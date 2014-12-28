@@ -37,3 +37,10 @@ Java code depends on `Object` base methods such as `equals()` or `hashCode()`.  
 On 64-bit Linux, the C++ types `short`, `int`, `long` happen to be identical in length to the Java types of that name, but this will not necessarily be the case in other architectures. The C++ types guaranteed to be identical to the Java ones are `int16_t`, `int32_t`, `int64_t`. In many cases where the Java code explicitly specified the integer length by using short or long, we should keep the same length and use int16_t and int64_t. For Java int, its translation should depend on context: Where the specific 4-byte length is important, use int32_t. Where the length was not important, leaving "int" is enough.
 
 Java does not have unsigned types, but you can use them (unsigned int, size_t, etc.) in C++ code if you understand the code in question. If Java code uses the non-sign-extended shift operator "a >>> b", convert it into "(unsigned ..) a >> b"
+
+# Interfaces
+
+Java code often has a class `implements` an interfaces. These do not always need to be translated to C++ inheritance, and often needs to be converted differently:
+
+## Comparable<T>
+A Java class which implements ```Comparable<T>``` can be used, for example, in Collections.sort(), and needs to implements a compareTo(T other). We can drop this interface TODO: and probably, probably instead of the compareTo() want to define operator<, et al., instead. Finish this section.
