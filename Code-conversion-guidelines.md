@@ -20,6 +20,7 @@ Every Java object reference is a pointer. The object can be shared among multipl
  * If a method only looks at an argument, the signature should specify a `const` reference.
  * If a method takes ownership of an argument, pass it by value (and the caller can use `std::move()`).
  * If both caller and callee continue using the object, use a `shared_ptr<>` (or a raw pointer if the lifetime is otherwise taken care of).
+ * If the reference is owned by an object or class, and users only dereference it, use unique_ptr<>. For example, a singleton class A in Java might have a static (per-class) field instance: `public static final A instance = new A();`. Its C++ equivalent is `static std::unique_ptr<A> instance (new A());`
 
 ## Containers
 
