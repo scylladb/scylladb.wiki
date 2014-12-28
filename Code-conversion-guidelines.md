@@ -51,3 +51,13 @@ Java code often has a class `implements` an interfaces. These do not always need
 
 ## Comparable<T>
 A Java class which implements ```Comparable<T>``` can be used, for example, in Collections.sort(), and needs to implements a compareTo(T other). We can drop this interface TODO: and probably, probably instead of the compareTo() want to define operator<, et al., instead. Finish this section.
+
+# SMP / Sharding
+
+In general, SMP is treated in the same way as clustering is treated in Cassandra:
+
+ * Global operations (schema changes) are broadcast across all cpus (each cpu has a local copy of the schema)
+ * Single row operations (insert, read) are unicast to the row's owner cpu
+ * Aggregate operations (multi-row select) use map/reduce to cpus that may contain the row
+
+See the `distributed<>` class.
