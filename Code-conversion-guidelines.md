@@ -8,6 +8,7 @@
 
  * Copy code comments where they make sense
  * Keep unconverted Java code in `#if 0` blocks
+ * Don't forget to add an include guard to headers
 
 # Lexical
 
