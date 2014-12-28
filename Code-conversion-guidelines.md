@@ -1,3 +1,9 @@
+# Administrative
+
+ * It's recommended to start with a copy of the Java code and convert it line by line.
+ * It is mandatory to keep the Apache License header, and add a "Modified by Cloudius Systems" (or your own name if you prefer).  This is required by the Apache license.
+ * As usual, add a "Copyright 2015 Cloudius Systems" line. Happy new year!
+
 # General
 
  * Copy code comments where they make sense
