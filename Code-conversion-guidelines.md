@@ -30,3 +30,9 @@ Which implementation class is used depends on the usage.  For lists, prefer `vec
 ## `Object` methods
 
 Java code depends on `Object` base methods such as `equals()` or `hashCode()`.  For simple (non-polymorphic) types we can simply implement `operator==()` and `std::hash<>`.  For type hierarchies these might need to delegate to a virtual method inside the base class.
+
+## Builtin integer types
+
+On 64-bit Linux, the C++ types `short`, `int`, `long` happen to be identical in length to the Java types of that name, but this will not necessarily be the case in other architectures. The C++ types guaranteed to be identical to the Java ones are `int16_t`, `int32_t`, `int64_t`. In many cases where the Java code explicitly specified the integer length by using short or long, we should keep the same length and use int16_t and int64_t. For Java int, its translation should depend on context: Where the specific 4-byte length is important, use int32_t. Where the length was not important, leaving "int" is enough.
+
+Java does not have unsigned types, but you can use them (unsigned int, size_t, etc.) in C++ code if you understand the code in question. If Java code uses the non-sign-extended shift operator "a >>> b", convert it into "(unsigned ..) a >> b"
