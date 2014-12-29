@@ -45,6 +45,10 @@ On 64-bit Linux, the C++ types `short`, `int`, `long` happen to be identical in 
 
 Java does not have unsigned types, but you can use them (unsigned int, size_t, etc.) in C++ code if you understand the code in question. If Java code uses the non-sign-extended shift operator "a >>> b", convert it into "(unsigned ..) a >> b"
 
+# java.lang.String
+
+Convert uses of java's `String` into use of `sstring` (`#include "core/sstring.hh"`).
+
 # Interfaces
 
 Java code often has a class `implements` an interfaces. These do not always need to be translated to C++ inheritance, and often needs to be converted differently:
