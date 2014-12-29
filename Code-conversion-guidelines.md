@@ -68,4 +68,6 @@ See the `distributed<>` class.
 
 # Utility classes
 
-In Java, all functions need to belong to some class. This often results in the "utility class" pattern, a class which cannot be instantiated, and has nothing but static methods. In C++, we prefer to use a `namespace` instead of a `class` in that case. Moreover, only the public functions should be declared in the header file - and private or protected functions (as well as static data) belongs in the source (.cc) file.
+In Java, all functions need to belong to some class. This often results in the "utility class" pattern, a class which cannot be instantiated, and has nothing but static methods. 
+
+In C++, we prefer to use a `namespace` instead of a `class` in that case. Only the public functions should be declared in the header file inside the name space; Private or protected functions, if any, and also static data, belongs in the source (.cc) file and should be declared static (file-local).
