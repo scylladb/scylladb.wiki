@@ -71,3 +71,11 @@ See the `distributed<>` class.
 In Java, all functions need to belong to some class. This often results in the "utility class" pattern, a class which cannot be instantiated, and has nothing but static methods. 
 
 In C++, we prefer to use a `namespace` instead of a `class` in that case. Only the public functions should be declared in the header file inside the name space; Private or protected functions, if any, and also static data, belongs in the source (.cc) file and should be declared static (file-local).
+
+# Method visiblity
+
+Java's method visibility modifiers (private/public/protected) are explained [here](http://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html). Watch out for one surprising difference between what they do in Java and in C++: in Java, methods declared with "protected" or no modifier at all are **additionally** visible to all other classes in the same package!
+
+As C++ has no similar feature (making class methods visible only to code in the same namespace), the closest approximations are 1. to make all non-"private" methods public in the C++ code, or 2. to use C++'s `friend` feature. Option 1 is easier.
+
+Of course, if you can verify that a certain protected or no-modifier method is not used by other classes in this package, then it can be converted to C++'s `protected` or `private` respectively.
