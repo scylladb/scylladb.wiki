@@ -65,3 +65,7 @@ In general, SMP is treated in the same way as clustering is treated in Cassandra
  * Aggregate operations (multi-row select) use map/reduce to cpus that may contain the row
 
 See the `distributed<>` class.
+
+# Utility classes
+
+In Java, all functions need to belong to some class. This often results in the "utility class" pattern, a class which cannot be instantiated, and has nothing but static methods. In C++, we prefer to use a `namespace` instead of a `class` in that case. Moreover, only the public functions should be declared in the header file - and private or protected functions (as well as static data) belongs in the source (.cc) file.
