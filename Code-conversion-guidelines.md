@@ -17,6 +17,7 @@
  * Packages/namespaces: strip `org.apache.cassandra`, rest of package name becomes the namespace.
  * Keep the directory structure (but strip org/apache/cassandra/).
  * Class and method names: `SomeClass` -> `some_class`, `someMethod()` -> `some_method()`.
+ * If the Java code had a class `SomeClass` and elsewhere a variable or method `someClass`, the above rule will yield the same name for both. While this is legal, it is confusing and can lead to hard-to-spot bugs, so please rename the variable or method.
 
 # Semantics
 
