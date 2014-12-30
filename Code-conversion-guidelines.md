@@ -47,6 +47,18 @@ On 64-bit Linux, the C++ types `short`, `int`, `long` happen to be identical in 
 
 Java does not have unsigned types, but you can use them (unsigned int, size_t, etc.) in C++ code if you understand the code in question. If Java code uses the non-sign-extended shift operator "a >>> b", convert it into "(unsigned ..) a >> b"
 
+Please remember that in Java, class fields of primitive types including the above integer types (and also boolean, float, etc.) are implicitly initialized to 0 (see [this](http://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)), but this is not the case in C++! So unless you are sure this is unnecessary (after understanding the code in question), please convert
+```
+    private long updateTimestamp;
+    private boolean isAlive;
+```
+to
+```
+private:
+    int64_t update_timestamp = 0;
+    bool is_alive = false;
+```
+
 # java.lang.String
 
 Convert uses of java's `String` into use of `sstring` (`#include "core/sstring.hh"`).
