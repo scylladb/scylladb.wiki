@@ -1,4 +1,5 @@
 ```
+cql/functions/* (Avi)
 db/composites/CType.java
 db/composites/CellNameType.java
 db/OnDiskAtom.java
