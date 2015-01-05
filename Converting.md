@@ -1,6 +1,8 @@
 ```
 cql/functions/* (Avi)
 
+db/{primitive types} (Avi)
+
 (Asias) {
 db/composites/CType.java
 db/composites/CellNameType.java
