@@ -3,6 +3,11 @@ cql/functions/* (Avi)
 
 db/{primitive types} (Avi)
 
+(Tomek) {
+utils/memory/*
+db/Memtable.java 
+}
+
 (Asias) {
 db/composites/CType.java
 db/composites/CellNameType.java
