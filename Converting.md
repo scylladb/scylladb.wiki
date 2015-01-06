@@ -17,5 +17,7 @@ db/RangeTombstone.java
 db/DeletionInfo.java
 io/IVersionedSerializer.java
 io/ISerializer.java
+db/Cell.Java
+utils/FBUtilities.java
 }
 ```
