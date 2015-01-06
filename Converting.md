@@ -20,5 +20,6 @@ io/ISerializer.java
 db/Cell.Java
 utils/FBUtilities.java
 db/CounterUpdateCell.java
+db/DeletedCell.java
 }
 ```
