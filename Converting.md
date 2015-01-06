@@ -19,5 +19,6 @@ io/IVersionedSerializer.java
 io/ISerializer.java
 db/Cell.Java
 utils/FBUtilities.java
+db/CounterUpdateCell.java
 }
 ```
