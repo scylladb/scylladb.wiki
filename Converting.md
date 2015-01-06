@@ -17,10 +17,13 @@ db/RangeTombstone.java
 db/DeletionInfo.java
 io/IVersionedSerializer.java
 io/ISerializer.java
+
 db/Cell.Java
 utils/FBUtilities.java
+
 db/CounterUpdateCell.java
 db/DeletedCell.java
 db/ExpiringCell.java
+db/CounterCell.java
 }
 ```
