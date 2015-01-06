@@ -21,5 +21,6 @@ db/Cell.Java
 utils/FBUtilities.java
 db/CounterUpdateCell.java
 db/DeletedCell.java
+db/ExpiringCell.java
 }
 ```
