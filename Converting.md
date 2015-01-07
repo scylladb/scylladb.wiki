@@ -25,5 +25,8 @@ db/CounterUpdateCell.java
 db/DeletedCell.java
 db/ExpiringCell.java
 db/CounterCell.java
+
+db/IMutation.java
+db/RowPosition.java
 }
 ```
