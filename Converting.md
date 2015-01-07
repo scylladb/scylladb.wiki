@@ -28,5 +28,8 @@ db/CounterCell.java
 
 db/IMutation.java
 db/RowPosition.java
+
+dht/IPartitioner.java
+dht/RingPosition.java
 }
 ```
