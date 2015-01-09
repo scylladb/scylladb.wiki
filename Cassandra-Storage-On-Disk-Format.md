@@ -77,9 +77,8 @@ enum {
     RANGE_TOMBSTONE_MASK = 0x10,
 };
 
-struct on_disk_atom_header {
-    struct composite name;
-    uint8_t mask; 
+/* Atoms are either cells or tombstones. */
+struct atom {
 };
 
 struct deletion_time {
@@ -94,8 +93,8 @@ struct row_header {
 
 struct row {
     struct row_header header;
-    struct tombstone tombstones[];
-    struct on_disk_atom columns[];
+    struct range_tombstone range_tombstones[];
+    struct atom atoms[];
     be16 end_of_row;
 };
 ```
