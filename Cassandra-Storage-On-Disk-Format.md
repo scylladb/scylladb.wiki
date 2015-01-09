@@ -67,8 +67,6 @@ struct compression_info {
 
 ### Data
 
-### Data
-
 ```c
 /* Used in on_disk_atom_header::mask */
 enum {
