@@ -94,6 +94,7 @@ struct row_header {
 
 struct row {
     struct row_header header;
+    struct tombstone tombstones[];
     struct on_disk_atom columns[];
     be16 end_of_row;
 };
