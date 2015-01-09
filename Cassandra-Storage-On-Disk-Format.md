@@ -67,10 +67,33 @@ struct compression_info {
 
 ### Data
 
+### Data
+
 ```c
-struct key_in_disk {
-    be16 size;
-    char key[key_size];
+/* Used in on_disk_atom_header::mask */
+enum {
+    DELETION_MASK        = 0x01,
+    EXPIRATION_MASK      = 0x02,
+    COUNTER_MASK         = 0x04,
+    COUNTER_UPDATE_MASK  = 0x08,
+    RANGE_TOMBSTONE_MASK = 0x10,
+};
+
+struct on_disk_atom_header {
+    struct composite name;
+    uint8_t mask; 
+};
+
+struct deletion_time {
+    be32 local_deletion_time;
+    be64 marked_for_delete_at;
+};
+
+struct row_header {
+    struct utf8 key;
+    struct deletion_time deletion_time;
+    struct on_disk_atom atom;
+    be16 end_of_row;
 };
 ```
 
