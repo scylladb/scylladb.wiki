@@ -93,7 +93,6 @@ struct row_header {
 
 struct row {
     struct row_header header;
-    struct range_tombstone range_tombstones[];
     struct atom atoms[];
     be16 end_of_row;
 };
