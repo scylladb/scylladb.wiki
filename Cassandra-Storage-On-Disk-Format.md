@@ -90,7 +90,11 @@ struct deletion_time {
 struct row_header {
     struct utf8 key;
     struct deletion_time deletion_time;
-    struct on_disk_atom atom;
+};
+
+struct row {
+    struct row_header header;
+    struct on_disk_atom columns[];
     be16 end_of_row;
 };
 ```
