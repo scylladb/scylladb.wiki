@@ -164,7 +164,7 @@ This is cheap, the bytes stored in columns remain unchanged.
 
   4) deleting a column
 
-If we want to avoid rewriting/invalidating rows in memory (Origin does not do that), we need to store additional information with versioned rows which will allow us to identify rows with stale data. One way to do that is to store a pointer to the schema with each row. **TODO: investigate**.
+If we want to avoid rewriting/invalidating rows in memory (Origin does not do that), we need to store additional information with versioned rows which will allow us to identify rows with stale data. Note: sstable flush in progress should not be affected by deletes, and we cannot invalidate such rows right away. So we need some way to identify stale rows. One way to do that is to store a pointer to the schema with each row. **TODO**.
 
 **TODO**: describe schema altering via thrift
 
