@@ -1,0 +1,239 @@
+# The conceptual data model
+
+sstables can be represented as
+
+```c++
+   sstable = map<blob, map<blob, blob>, order>
+```
+
+where the first blob is the row key, the second blob is the column name, and the third blob is the column value. The `order` parameter represents an implied ordering on keys determined by the natural ordering of tokens assigned by partitioner for given key.
+
+thrift and CQL have different models that map to this. How each blob is formatted and sorted depends on the schema.
+
+The CQL model is something like
+
+```c++
+   // some primitives can be null, some cannot:
+   primitive = optional<int> | optional<bigint> | optional<varint> | varchar | ...
+   composite = tuple<primitive...>
+   scalar = primitive | composite
+   collection = list<scalar> | map<scalar, scalar> | set<scalar>
+   type = primitive | composite | collection
+
+   row = tuple<type>
+   partition = struct {
+       row static_columns;
+       map<composite, row> columns;
+   };
+   partition_key = scalar;
+   order = function<bool(partition_key)>; // "less than" total ordering determined by partitioner
+   table = map<partition_key, partition, order>;
+```
+
+If we have
+
+```
+  create table foo (
+     id varchar,
+     color text,
+     n int,
+     s int static,
+     x varchar,
+     foo map<int, int>,
+     primary key (id, color, n)
+  )
+```
+
+this maps to
+
+```c++
+   row = struct {
+        sstring x;
+        map<int, int> foo;
+   };
+
+   clustering_key = struct {
+          sstring color;
+          int n;
+   };
+
+   partition = struct {
+        int s;
+        map<clustering_key, row> rows;
+   };
+
+   partition_key = sstring;
+
+   table = map<sstring, partition, order>;
+```
+
+Cassandra defines mapping between the various fields and the three blobs `(rowkey, colkey, value)` that go into the sstable.  In our example `id` would be mapped to `pkey`, and tuples
+
+```c++
+        ("s", s)  // the static column
+        ({color ":" n ":x"}, x)
+        ({color ":" n ":foo:" foo_key, foo_value)
+```
+
+would map into `(colkey, value)`.
+
+So in the end, all the extra layers of indirection in CQL translate to concatenating various field names and values together, and stuffing them into either the sstable row key, the sstable column key, the sstable column value.
+
+# In-memory data structures
+
+The requirements are:
+
+  - efficient lookup given a key (both row keys and collection keys)
+  - efficient scanning given a key range (- " -)
+  - efficiently reading and writing a given row (row should not be scattered around memory)
+  - efficiently updating a part of a row (should not copy entire row to update a single value)
+  - be able to hold part of a row (a row can be larger than memory)
+  - effective eviction of cached data from memory (anti fragmentation)
+  - compact storage so caching is effective
+
+```c++
+
+column_family = struct {
+   intrusive_multimap<decorated_row_key, versioned_row> for_scan;
+   intrusive_multihash<row_key, versioned_row> for_lookup;
+
+   // static columns
+   intrusive_multimap<decorated_partition_key, versioned_row> static_for_scan;
+   intrusive_multihash<partition_key, versioned_row> static_for_lookup;
+
+   // for supporting thrift out-of-schema columns, the versioned row has only one element, columns's value
+   intrusive_multimap<tuple<partition_key, bytes>, versioned_row> out_of_schema;
+}
+```
+
+To support both lookup and scan, we have separate indexes using `map` and `hash` associative containers (`for_lookup` and `for_scan`).
+
+The partition key is not ordered according to the natural ordering of its components but according to the ordering of tokens assigned by the partitioner. Therefore for range lookups we store the keys together with corresponding `tokens` (`decorated_row_key`).
+
+**TODO**:
+ * describe layout of `partition_key`, `row_key` and `decorated_row_key`.
+ * We avoid duplication of column names per non-PK columns, but duplication may still exist inside row keys. Eg. if we have a clustering column, the partitioning key is duplicated for each value of that column for the same partitioning key. This could be solved by using 2-level hierarchy, but that would add extra step to lookups and would fragment scans. Another solution would be to intern key components. That would slow down lookups though because of an extra indirection.
+
+In order to support incremental updates of individual cells, we store multiple immutable `versioned_rows` to represent each row. Versioned rows are stored in insertion order. Cell values in newer versioned rows hide those from older versioned rows.
+
+A versioned row is a single byte vector in memory, but designed to be easily parsed, and not to replicate metadata information (column names). It could look something like this:
+
+```
+versioned_row = struct {
+   int ref_count;               // for intrusive_ptr<>
+
+   vector<int> column_offset;   // column_offset[3] describes where to find the value of the 4th column
+                                // Each column can be present (>=0), missing (-1) or deleted (-2)
+   column value 0
+   column value 1
+   ...
+}
+```
+
+Column values are stored in a semi-serialized form:
+  - C++ primitive types (int, bool, etc.) are stored with native alignment and byte order (can be accessed using plain pointers)
+  - Compound types (strings, blobs, maps, whatnot) replace pointers with uint16_t offsets from the start of the row. This means a versioned_row can be moved around memory for compaction.
+
+With each value (that applies to collection elements too) we need to store a *timestamp* for conflict resolution.
+
+A versioned_row should also contain an indication whether the rows preceding and following it in memory are also the preceding and following rows on disk; if that's true a scan can avoid looking at the sstable. If false we must scan the sstable and memory simultaneously, and merge the results.
+
+## Handling TTL
+
+**TODO**
+
+## Commit log
+
+**TODO**
+
+## Handling schema changes
+
+These are the allowed schema transformations in CQL3:
+
+  1) renaming a column
+
+This is cheap, because we store the names in one place and can update it in-place.
+
+  2) adding new column
+
+One can only add regular columns (those not part of the primary key), so we can append the column to the list of regular columns and leave our versioned rows as they are, provided we store the column count with each row and do the bounds check on access. Bound miss is interpreted as missing data.
+
+  3) changing column's value type to a more generic type
+
+This is cheap, the bytes stored in columns remain unchanged.
+
+  4) deleting a column
+
+If we want to avoid rewriting/invalidating rows in memory (Origin does not do that), we need to store additional information with versioned rows which will allow us to identify rows with stale data. One way to do that is to store a pointer to the schema with each row. **TODO: investigate**.
+
+**TODO**: describe schema altering via thrift
+
+## Handling deletions
+
+When deleting cells we need to record that fact (`tuple<cell_name, timestamp>`) so that this information can be later used for resolving inconsistencies. Such record is called a tombstone. We must retain tombstones for at least `gc_grace_period` (configuration) so that nodes which were unavailable (partition, failure) can be healed.
+
+Tombstones need to be written back to sstables. Because tombstones are reconciled with records from other sstables, a tombstone can go away only when we know that the row is not present in any other sstable on current node.
+
+Tombstone accumulation was causing issues for Spotify. In one of their tables rows were immutable which meant that changing state involved removal of the current row followed by insertion of the new row with a different key. This generates a tombstones with every update. They said that in one case they saw 500k accumulated tombstones, processing of which was causing latency spikes.
+
+**TODO**: describe interaction with our data model.
+
+## Compatibility with thrift
+
+Not all tables created from CQL are compatible with thrift and vice versa.
+
+When creating a table in CQL one can use "WITH COMPACT STORAGE" to make the table thrift-compatible. This imposes some limitations on the schema:
+  - there may be only one column which is not part of the primary key
+  - table cannot have collections
+
+In Origin it also affects the way data is stored. Unless we want to be compatible on storage level, we could ignore that aspect.
+
+We could implement this CQL syntax by marking the table as compact and enforce constraints on the schema during table creation and altering. When returning data to thrift, we would have to transform the data appropriately.
+
+**TODO**: describe how the transformation will look like
+
+**Dense tables**
+
+Origin has a notion of a dense table.
+
+A dense table is a table in which all components of the comparator (aka. cell name type) correspond to clustering columns, ie no component is used to encode column name.
+
+Marking table as "compact" implies that it's "dense" (but not vice versa).
+
+The following tables are not dense:
+ * tables created from CQL which have only partition key column(s)
+ * tables created from thrift with any columns defined
+
+You cannot add new columns to dense tables via CQL.
+
+## Concurrency control
+
+Data inside versioned rows can be accessed concurrently from other cores, hence it should be immutable (at least the part which is accessed from other cores) and ref counted.
+
+Versioned rows which are undergoing a flush also need to be locked in memory and their content left untouched. Immutable versioned rows and ref counting allows for that.
+
+## SSTable flushing
+
+In Origin SSTable flushing can be triggered externally via mgmt interface or happens when amount of dirty data passes a threshold. Origin keeps dirty data in memtables. There may be multiple memtables holding data at the same time. After flushing starts, later writes are directed into a new table. Queries are satisfied from all memtables (and sstables).
+
+**TODO: describe interaction with the new data model**
+
+## Replication
+
+**TODO**
+
+## Schema persistence
+
+**TODO**
+
+## Compaction
+
+**TODO**
+
+## Memory allocation
+
+**TODO**
+
+## Read cache
+
+**TODO**
