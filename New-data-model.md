@@ -83,13 +83,13 @@ So in the end, all the extra layers of indirection in CQL translate to concatena
 
 The requirements are:
 
-  - efficient lookup given a key (both row keys and collection keys)
-  - efficient scanning given a key range (- " -)
-  - efficiently reading and writing a given row (row should not be scattered around memory)
-  - efficiently updating a part of a row (should not copy entire row to update a single value)
-  - be able to hold part of a row (a row can be larger than memory)
-  - effective eviction of cached data from memory (anti fragmentation)
-  - compact storage so caching is effective
+  * efficient lookup given a key (both row keys and collection keys)
+  * efficient scanning given a key range (- " -)
+  * efficiently reading and writing a given row (row should not be scattered around memory)
+  * efficiently updating a part of a row (should not copy entire row to update a single value)
+  * be able to hold part of a row (a row can be larger than memory)
+  * effective eviction of cached data from memory (anti fragmentation)
+  * compact storage so caching is effective
 
 ```c++
 
@@ -112,7 +112,7 @@ The partition key is not ordered according to the natural ordering of its compon
 
 **TODO**:
  * describe layout of `partition_key`, `row_key` and `decorated_row_key`.
- * We avoid duplication of column names per non-PK columns, but duplication may still exist inside row keys. Eg. if we have a clustering column, the partitioning key is duplicated for each value of that column for the same partitioning key. This could be solved by using 2-level hierarchy, but that would add extra step to lookups and would fragment scans. Another solution would be to intern key components. That would slow down lookups though because of an extra indirection.
+ * We avoid duplication of column names per non-PK columns, but duplication may still exist inside row keys. Eg. if we have a clustering column, the partitioning key is duplicated for each value of that column for the same partitioning key. This could be solved by using multi-level hierarchy (first lookup by partition key, then by clustering columns), but that would add extra step to lookups and would fragment scans. The problem could still exist if there are multiple clustering columns (though to a lesser degree). Another solution would be to intern cell name components and represent keys as vectors of pointers. That would slow down lookups though because of an extra indirection.
 
 In order to support incremental updates of individual cells, we store multiple immutable `versioned_rows` to represent each row. Versioned rows are stored in insertion order. Cell values in newer versioned rows hide those from older versioned rows.
 
