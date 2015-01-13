@@ -204,7 +204,7 @@ The following tables are not dense:
  * tables created from CQL which have only partition key column(s)
  * tables created from thrift with any columns defined
 
-You cannot add new columns to dense tables via CQL.
+You cannot add new columns to dense tables.
 
 ## Concurrency control
 
