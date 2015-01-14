@@ -199,11 +199,11 @@ Origin has a notion of a dense table.
 
 A dense table is a table in which all components of the comparator (aka. cell name type) correspond to clustering columns, ie no component is used to encode column name.
 
-Marking table as "compact" implies that it's "dense" (but not vice versa).
+Dense is not the same as compact. Creating a compact table with any clustering columns makes the table dense. But a compact table without any clustering columns is not dense. 
 
 The following tables are not dense:
  * tables created from CQL which have only partition key column(s)
- * tables created from thrift with any columns defined
+ * tables created from thrift with any columns defined (such tables cannot have compound comparator)
 
 You cannot add new columns to dense tables.
 
