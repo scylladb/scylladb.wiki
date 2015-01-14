@@ -172,7 +172,7 @@ Every cell can be deleted, so this type is sort of orthogonal to other cell type
  * it knows about data types of its components
  * it knows about the column name of the non-clustering component
 
-The concrete type of `CellName` encodes information about:
+The `CellName` class hierarchy encodes information about:
  * whether storage format is dense or not (`*DenseCellName`) (See *Compatibility with thrift*)
  * whether the column comparator is compound or not (`Compound*CellName` vs `Simple*CellName`) which determines whether the cell name is a composite or not. 
 
