@@ -178,6 +178,7 @@ The concrete type of `CellName` encodes information about:
 
 All this information could be extracted from the schema. We certainly don't need to replicate it in storage, it could be integrated from the schema at query time. **TODO**: investigate what would be the best API to return this information to the user.
 
+
 ## Handling TTL
 
 **TODO**
