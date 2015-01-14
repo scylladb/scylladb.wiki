@@ -18,7 +18,7 @@ The CQL model is something like
    composite = tuple<primitive...>
    scalar = primitive | composite
    collection = list<frozen_type> | map<frozen_type, frozen_type> | set<frozen_type> | tuple<frozen_type...>
-   frozen_type = primitive | frozen<collection> | frozen<...>
+   frozen_type = primitive | frozen<collection>
    type = primitive | composite | collection
 
    row = tuple<type>
