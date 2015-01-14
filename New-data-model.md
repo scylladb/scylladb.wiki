@@ -174,7 +174,7 @@ Every cell can be deleted, so this type is sort of orthogonal to other cell type
 
 The concrete type of `CellName` encodes information about:
  * whether storage format is dense or not (`*DenseCellName`) (See *Compatibility with thrift*)
- * whether the column comparator is compound or not (`Compound*CellName` vs `Simple*CellName`) which determines whether the cell name is a composite or not. **Note**: non-compact CQL tables are always `Compound*`, compact CQL with only one clustering column are `Simple*` otherwise they're `Compound*Dense`.
+ * whether the column comparator is compound or not (`Compound*CellName` vs `Simple*CellName`) which determines whether the cell name is a composite or not. **Note**: non-compact CQL tables are always `Compound*`, compact CQL with only one clustering column are `Simple*Dense` otherwise they're `Compound*Dense`.
 
 All this information could be extracted from the schema. We certainly don't need to replicate it in storage, it could be integrated from the schema at query time. **TODO**: investigate what would be the best API to return this information to the user.
 
