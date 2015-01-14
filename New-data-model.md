@@ -139,6 +139,45 @@ With each value (that applies to collection elements too) we need to store a *ti
 
 A versioned_row should also contain an indication whether the rows preceding and following it in memory are also the preceding and following rows on disk; if that's true a scan can avoid looking at the sstable. If false we must scan the sstable and memory simultaneously, and merge the results.
 
+
+
+## Data model in Origin
+
+This section describes how data is modeled in Origin. Later I'll add how this maps to our data model and APIs.
+
+`org.apache.cassandra.db.ColumnFamilyStore#getSequentialIterator()` returns an abstract iterator which yields sequence of `Row` objects. A `Row` object holds a decorated key (partition key) and a `ColumnFamily`. `ColumnFamily` represents a partition (**not** a table). It can be used to iterate over partition `Cells` (in clustering order). Each `Cell` has a name (`CellName`) and a value in serialized form (`ByteBuffer`).
+
+The same abstractions are used across in-memory storage (**memtables** and **row cache**).
+
+The `Cell` type is packed with responsibilities:
+ * it holds the cell name
+ * it holds the cell value
+ * it knows how to resolve conflicts (reconciliation)
+ * it knows how to expire
+ * ...
+
+The 'Cell' type hierarchy has multiple dimensions:
+ * `Buffer*` types mean the cell data is kept on heap (in Cell objects), `Native*` types mean the data (including Cell fields) is stored off heap
+ * Cell "kind": `*CounterCell`, `*DeletedCell`, `*ExpiringCell`, `*Cell`.
+
+I think we don't need a distinction between on-heap and off-heap in our data model.
+
+The information about cell type (Counter/Expiring/Regular) could be extracted from the schema. In that sense, `Cell` type hierarchy duplicates information which is already in the schema. We certainly can drop this information from the storage model. We could integrate schema information at the time data is queried and expose it the the user. **TODO**: analyze usages in more detail to determine what's the best way to do that.
+
+Every cell can be deleted, so this type is sort of orthogonal to other cell types. This information is not encoded in the schema, it's part of the cell's dynamic state. We could therefore have: `cell = variant<deleted_cell,live_cell>`.
+
+`CellName` is an abstraction which represents cell's location within partition (it does not hold the partitioning key). This type is packed with information:
+ * it knows about the number of components and their values (obviously)
+ * it knows which components correspond to clustering or static columns
+ * it knows about data types of its components
+ * it knows about the column name of the non-clustering component
+
+The concrete type of `CellName` encodes information about:
+ * whether storage format is dense or not (`*DenseCellName`) (See *Compatibility with thrift*)
+ * whether the column comparator is compound or not (`Compound*CellName` vs `Simple*CellName`) which determines whether the cell name is a composite or not. **Note**: non-compact CQL tables are always `Compound*`, compact CQL with only one clustering column are `Simple*` otherwise they're `Compound*Dense`.
+
+All this information could be extracted from the schema. We certainly don't need to replicate it in storage, it could be integrated from the schema at query time. **TODO**: investigate what would be the best API to return this information to the user.
+
 ## Handling TTL
 
 **TODO**
