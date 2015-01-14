@@ -219,6 +219,10 @@ In Origin SSTable flushing can be triggered externally via mgmt interface or hap
 
 **TODO: describe interaction with the new data model**
 
+## Column aliases
+
+**TODO**
+
 ## Replication
 
 **TODO**
