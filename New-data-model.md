@@ -17,7 +17,8 @@ The CQL model is something like
    primitive = optional<int> | optional<bigint> | optional<varint> | varchar | ...
    composite = tuple<primitive...>
    scalar = primitive | composite
-   collection = list<scalar> | map<scalar, scalar> | set<scalar>
+   collection = list<frozen_type> | map<frozen_type, frozen_type> | set<frozen_type> | tuple<frozen_type...>
+   frozen_type = primitive | frozen<collection> | frozen<...>
    type = primitive | composite | collection
 
    row = tuple<type>
