@@ -80,6 +80,22 @@ would map into `(colkey, value)`.
 
 So in the end, all the extra layers of indirection in CQL translate to concatenating various field names and values together, and stuffing them into either the sstable row key, the sstable column key, the sstable column value.
 
+# Data-size constraints
+
+We generally follow Origin here.
+
+* We can assume that an entire mutation will fit into memory
+* We can assume that an entire query page will fit into memory
+* We can assume that an entire cell will fit into memory
+* We **cannot** assume that an entire CQL row will fit into memory (*I'm not sure about this one*)
+* We **cannot** assume that partition will fit into memory
+
+Links:
+
+ http://wiki.apache.org/cassandra/CassandraLimitations
+
+ http://www.datastax.com/documentation/cassandra/1.2/cassandra/architecture/architecturePlanningAntiPatterns_c.html?scroll=concept_ds_emm_hwl_fk__multiple-gets
+
 # In-memory data structures
 
 The requirements are:
