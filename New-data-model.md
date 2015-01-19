@@ -192,7 +192,7 @@ The `CellName` class hierarchy encodes information about:
  * whether storage format is dense or not (`*DenseCellName`) (See *Compatibility with thrift*)
  * whether the column comparator is compound or not (`Compound*CellName` vs `Simple*CellName`) which determines whether the cell name is a composite or not. 
 
-**Note**: non-compact CQL tables are always `CompoundSparse*`, compact CQL with only one clustering column are `SimpleDense*` otherwise they're `CompoundDense*`. `SimpleSparse*` is for static thrift column families (with column definitions), or compact CQL tables without clustering columns.
+**Note**: non-compact CQL tables are always `CompoundSparse*`, compact CQL with only one clustering column are `SimpleDense*`, with more than one clustering column are `CompoundDense*`, with no clustering columns are `SimpleSparse*`. `SimpleSparse*` is also for static thrift column families (with column definitions).
 
 All this information could be extracted from the schema. We certainly don't need to replicate it in storage, it could be integrated from the schema at query time. **TODO**: investigate what would be the best API to return this information to the user.
 
