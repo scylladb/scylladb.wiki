@@ -289,7 +289,7 @@ Update execution starts at the node which gets the query. It's called the **coor
 
 Some updates require rows to be read and sent back to the coordinator, that includes:
  - removing element or element at particular index from a list column
- - light-weight transactions (LWT, or CAS), eg: `"UPDATE ... IF EXISTS"`
+ - light-weight transactions (LWT, or CAS), eg: `"UPDATE ... IF ..."`
 
 Other mutations do not require reads. Mutations are constructed by appending cells (live cells or tombstones for deleted cells), range tombstones and partition tombstone. Mutation of a single partition is represented by `Mutation` object. Mutation is composed of partition key (`ByteBuffer`) and a column family `UUID` to `ColumnFamily` mapping. The `ColumnFamily` implementation which backs mutations is `ArrayBackedSortedColumns`. As every `ColumnFamily`, also the one used by `Memtable`, this implementation stores `Cell` objects sorted by `ColumnName`.
 
