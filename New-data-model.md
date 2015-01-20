@@ -87,7 +87,7 @@ We generally follow Origin here.
 * We can assume that an entire mutation will fit into memory
 * We can assume that an entire query page will fit into memory
 * We can assume that an entire cell will fit into memory
-* We **cannot** assume that an entire CQL row will fit into memory (*I'm not sure about this one*)
+* We **cannot** assume that an entire CQL row will fit into memory (*I'm not sure if this couldn't be relaxed*)
 * We **cannot** assume that partition will fit into memory
 
 Links:
