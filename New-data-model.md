@@ -283,9 +283,11 @@ Any update made to a partition **discards** all cached rows for that partition. 
 
 The amount of data cached is configured per column family.
 
-Row caching can be configured to cache the whole partition or a fixed number of rows.
+Row caching can be configured to cache the whole partition or a fixed number of rows. Caching whole partition is not recommended because it may exhaust memory.
 
 Read cache, when enabled, is **populated** lazily on read. We populate the whole cache for given partition on each read, even if the read touches less data.
+
+Read cache is supposed to help workloads which mostly access head or tail of the partition and rarely the middle parts.
 
 ## SSTable flushing
 
