@@ -387,7 +387,7 @@ Not everything which is possible to do with range tombstones is yet possible to 
 
 There is an impedance mismatch between the CQL model (which our model wants to stay close to) and the low-level model. The low-level model is more powerful. We can easily translate the CQL model into low-level model, but the reverse is not always easy.
 
-Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which hash all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
+Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which has all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
 
 ## External data model
 
