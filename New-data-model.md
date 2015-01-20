@@ -227,16 +227,6 @@ If we want to avoid rewriting/invalidating rows in memory (Origin does not do th
 
 **TODO**: describe schema altering via thrift
 
-## Handling deletions
-
-When deleting cells we need to record that fact (`tuple<cell_name, timestamp>`) so that this information can be later used for resolving inconsistencies. Such record is called a tombstone. We must retain tombstones for at least `gc_grace_period` (configuration) so that nodes which were unavailable (partition, failure) can be healed.
-
-Tombstones need to be written back to sstables. Because tombstones are reconciled with records from other sstables, a tombstone can go away only when we know that the row is not present in any other sstable on current node.
-
-Tombstone accumulation was causing issues for Spotify. In one of their tables rows were immutable which meant that changing state involved removal of the current row followed by insertion of the new row with a different key. This generates a tombstones with every update. They said that in one case they saw 500k accumulated tombstones, processing of which was causing latency spikes.
-
-**TODO**: describe interaction with our data model.
-
 ## Compatibility with thrift
 
 Not all tables created from CQL are compatible with thrift and vice versa.
@@ -289,11 +279,194 @@ Read cache, when enabled, is **populated** lazily on read. We populate the whole
 
 Read cache is supposed to help workloads which mostly access head or tail of the partition and rarely the middle parts.
 
-## SSTable flushing
 
-In Origin SSTable flushing can be triggered externally via mgmt interface or happens when amount of dirty data passes a threshold. Origin keeps dirty data in memtables. There may be multiple memtables holding data at the same time. After flushing starts, later writes are directed into a new table. Queries are satisfied from all memtables (and sstables).
+## Eventual consistency
 
-**TODO: describe interaction with the new data model**
+In Cassandra, partition state is distributed among many nodes called replicas. The system is AP in CAP sense with eventual consistency, so regular updates do not require coordination. For eventual consistency to work, the partition state as a whole is treated as CRDT. State mutations hold partial information about the state. Mutations may arrive in different order, but merged together should resolve to the same view on each node. We need to therefore have a merge function defined on partition state which is **associative** and **commutative**.
+
+Cassandra favors writes to reads, the most expensive part of state merging happens during reads. Writes merge only the state of individual cells or collection items, but do not take into account deletions of parent structures like rows and partitions, these need to be processed by reads.
+
+Merging state involves combining information from these places:
+ * partition tombstone
+ * range tombstones
+ * memtable cells
+ * sstables (which include partition tombstones, range tombstones, cells)
+
+## Deletions
+
+When deleting cells we need to record that fact so that this information can be used for resolving data state. Such record is called a tombstone. We must retain tombstones for at least `gc_grace_period` (configuration) so that nodes which were unavailable (partition, failure) can be healed.
+
+It's also possible that we will receive a tombstone before we receive data which it removes, so we need to keep it so that we can resolve to the correct state.
+
+Tombstones need to be written back to sstables. Because tombstones are reconciled with records from other sstables. A tombstone can go away during compaction and only when it has expired and we know that the row is not present in any other sstable on current node (during major compaction by definition, or by checking bloom filters).
+
+Tombstone accumulation was causing issues for Spotify. In one of their tables rows were immutable which meant that changing state involved removal of the current row followed by insertion of the new row with a different key. This generates a tombstones with every update. They said that in one case they saw 500k accumulated tombstones, processing of which was causing latency spikes.
+
+In Origin recording deletes is fast. Deleting a partition is just storing deletion timestamp in a field.
+Deleting a row is storing range tombstone in a sorted per-partition structure.
+
+Cassandra purges deleted cells on each read request from the results. It uses a kind of forward iterator over deletion information (`InOrderTester`) and moves it as it moves over cells in comparator order. Range tombstones are applied in `org.apache.cassandra.db.RangeTombstoneList.InOrderTester#isDeleted`.
+
+Range tombstone is represented as a pair of composites and represents deletes on all cells whose cell name is contained between these composites (both ends inclusive) according to the comparator.
+
+This means that you could use range tombstones to delete:
+  * a range of CQL rows (including the ones which this node does not know about yet)
+  * a range of cells ordered by name within a row
+  * all CQl rows from a range except some range (requires 2 range tombstones)
+  * an ordered subset of collection items (eg. all keys beginning with 'FOO')
+
+We cannot model above on per-CQL object basis, it's not enough to associate tombstones with CQL rows or cells. The main reason is that the range may conver a huge amount of rows, most of which may never come to existence. We need to keep range tombstones in a separate structure.
+
+The following deletes involving range tombstones are supported by CQL 3.1 (skipping those which map to cell tombstones or partition tombstone):
+  * whole CQL row(s): `delete from table where pk = x;`, `delete from table where pk in (x, y);`
+  * a single collection element: `delete numbers[3] from table where pk = x;`
+  * whole collection: `delete numbers from table where pk = x;`
+
+We could model all of these using tombstones per CQL entity. Advantage would be better locality, no extra tombstone lookups during reads (See **Mutation model proposal**)
+
+Not everything which is possible to do with range tombstones is yet possible to do from CQL, but it's possible that CQL will evolve to make use of these features (?). I could imagine that tese extensions could be efficiently implemented:
+ * deleting a range of CQL rows: `delete from table where partition_key = x and clustering_column > "A";`
+ * deleting a range of items from a collection: `delete numbers[3:5] from table where pk = x;`
+ * deleting all items in a set beggining with a prefix: `delete names[starts_with("Tom")] from table where pk = x;`
+
+There is an impedance mismatch between the CQL model (which our model wants to stay close to) and the low-level model. The low-level model is more powerful. We can easily translate the CQL model into low-level model, but the reverse is not always easy.
+
+Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which hash all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
+
+## Updates
+
+Update execution starts at the node which gets the query. It's called the **coordinator** node. The query is parsed on that node and passed ot other nodes in form of mutations.
+
+Some mutations require rows to be read into memory, that includes:
+ - removing element or element at particular index from a list column
+ - light-weight transactions (LWT, or CAS), eg: `"UPDATE ... IF EXISTS"`
+
+Other mutations do not require reads. Mutations are constructed by appending cells (live cells or tombstones for deleted cells). Mutation of a single partition is represented by `Mutation` object. Mutation is composed of partition key (`ByteBuffer`) and a column family `UUID` to `ColumnFamily` mapping. The `ColumnFamily` implementation which backs mutations is `ArrayBackedSortedColumns`. As every `ColumnFamily`, also the one used by `Memtable`, this implementation stores `Cell` objects sorted by `ColumnName`.
+
+`Mutation` implements `IMutation`. The only other implementaion is `CounterMutation` which only adds consistency level setting as far as data is concerned. There's also some dispatching based on type, but it looks like we could get away with using aggregation and `variant<>`. I'm leaving counters out for now.
+
+There is one `Mutation` object per partition. A single `UPDATE` statement can only change a single row anyway, but CQL allows to batch requests, in which case coordinator may construct multiple `Mutation` objects and each of those may be sent to differnet nodes for execution. It's generally discouraged to update multiple partitions in one batch.
+
+Mutations are sent via `StorageProxy` to all **replicas** for given partition key. Each replica applies mutations to its local state. Depending on configured consistency level, we may wait for one or more replicas to respond. It's also possible for write to succeed even if all replicas time out (at consistency level "ANY"), thanks to a mechanism called **hinted handoff**. In such case the coordinator records the mutations in the hints table and will retry it once replicas are back up (timeout after 3 hours).
+
+Random notes about CQL updates:
+  - it is fine to use UPDATE statement with primary key which does not exist. The coordinator has no way of knowing if it exists or not, nor can the replicas distinguish that case from the case when they simply missed the insert. Also, looking at all sstables to check if the CQL row exists or not would be prohibitivly expensive.
+  - the difference between an update and an insert is subtle. You cannot use insert on counter tables
+
+
+**Updating lists**
+
+Lists can be modeled as sorted maps where keys are time-based UUIDs and values are element values:
+ * Appending an item creates a cell `(UUID(now), value)`.
+ * Prepanding an item creates a cell `(UUID(-now), value)`.
+ * Deleting an index involves reading the whole list, checking what is the key for n-th element and creating a tombstone for that key.
+ * Removing an element by value is similar to removal by index, but the list is scanned for the presence of the element.
+
+They are not CRDT types, removal depends on row state as seen by one of the replicas and is therefore unreliable.
+
+**Applying mutations**
+
+Mutations are applied to local node via `Keyspace.apply()`. First, mutation is logged in the **commit log**. After this operation we know the commit log position associated with this mutation. Memtables need to know the commit log positions of their updates because once one gets flushed into an sstable, its range in the commit log needs to be invalidated.
+
+We also need the commit log position to know to which memtable the update should go. When **memtable flush** is started, we mark the current commit log position and all writes which go into prior positions must be flushed. The memtable flush needs to wait for all writes which were started before we made the mark but have not yet completed (the data may be already in the commit log but not yet in the memtable). Origin has a synchronization mechanism for that built around `OpOrder` class. Reads and writes register in the current `OpOrder`. One can issue a barrier via `OpOrder.newBarrier()` to divide prior operations from later operations. The returned `Barrier` object allows the issuer to wait for all prior operations.
+
+Records written to the commit log are not immediately synced to disk. They are batched in memory and synced periodically. There is a setting (*commitlog_sync*) which determines whether writes should wait for **fsync** or not before they're applied and acked back. By default writes do not wait for fsync.
+
+Next, mutation is inserted into current memtable. First, row tombstone (partition deletion) and range tombstones (CQL row deletions) are applied. Partition tombstone is recorded in a field. Range tombstones are kept in a sorted structure which can be traversed in-order during reads.
+
+Saving cells to memtable is done by cloning their content via `MemtableAllocator#clone()` (called by `Cell#localCopy`). This basically serializes `Cell`'s content into the backing storage, which depends on the underlying `Allocator`. The memory allocated by memtable allocator is retained as long as the memtable is live. The memtable is removed one it's flushed onto disk (`View#replaceFlushed`).
+
+Some allocators put the cells on heap, some use off-heap (native) storage. Which allocator is used is determined in `org.apache.cassandra.config.DatabaseDescriptor#getMemtableAllocatorPool` and it comes from configuration. I empirically determined that `SlabAllocator` is used by default. This allocator uses on-heap allocaoted `ByteBuffers` (1 MB in size) onto which cells are appended.
+
+**Conflict resolution**
+
+Cell conflicts are resolved in `org.apache.cassandra.db.Cell#reconcile`. The default resolution logic is:
+  * most recent cell wins, based on **timestamp** field.
+  * in case of equal timestamps, we chose **live** cells before dead cells
+  * if both are live or dead, the one with **higher value** wins
+
+Reads are also using `reconcile()` to merge cells.
+
+The **timestamp** field is `int64_t` representing microseconds. However it has currently **millisecond** resolution (`org.apache.cassandra.service.ClientState#getTimestamp`) unless user-supplied timestamps are used.
+
+If two updates to the same row have the same timestamp, the system may eventually resolve to a state as if the updates did not execute atomically. See: https://aphyr.com/posts/294-call-me-maybe-cassandra
+
+`org.apache.cassandra.service.ClientState#getTimestamp` papers back over the problem by ensuring updates sent over a single client state have consecutive timestamps (in microsecond units).
+
+Read repair does not use `reconcile()`, it uses `diff()`, which only compares timestamps. Furthermore, the coordinator sends an update only if the conflicting cells have different timestamps. To me it seems looks like a bug because we may end up with replicas disagreeing about cell values.
+
+Cell reconciliation during compaction happens in `org.apache.cassandra.db.compaction.LazilyCompactedRow.Reducer#reduce`, which then calls `org.apache.cassandra.db.ArrayBackedSortedColumns#addColumn`, which calls `Cell#reconcile`.
+
+Cassandra favors fast updates to fast reads, it pushes the burden of merging state to the client. Updates do not try to reconcile the state, it happens during reads. A read has to reconcile the state from all sources (sstables and in-memory stores).
+
+
+## external data model
+
+This is the model meant to be used outside the DB engine (mutations, query results).
+
+```c++
+
+timestamp_type = int64_t;
+
+tombstone = struct {
+	timestamp_type timestamp;
+	time_point ttl;
+};
+
+deletable_aggregate<T> = struct {
+	// can have tombstone, value, or both
+	optional<tombstone> last_deleted;
+	optional<T> value;
+};
+
+mutation = struct {
+	UUID schema_id;
+	partition_key key;
+	deletable_aggregate<partition> value;
+};
+
+clustering_key = vector<any>;
+partition_key = vector<any>;
+
+partition = struct {
+	row static_row;
+	map<clustering_key, deletable_aggregate<row>> rows;
+	map<any, atomic_cell> out_of_schema; // SimpleSparse cells. All other cell name types can be mapped to CQL rows.
+};
+
+cell = any; // actual type from schema (atomic_cell, cql_map)
+
+row = struct {
+	map<column_id, cell> cells;
+};
+
+column_id = int;
+
+// atomic cells support no partial state updates
+atomic_cell = variant<tombstone, live_atomic_cell>;
+
+live_atomic_cell = struct {
+	timestamp_type timestamp;
+	optional<time_point> ttl;
+	any value;
+};
+
+cql_map = deletable_aggregate<map<any, atomic_cell>>;
+```
+
+## Reads
+
+Query starts on coordinator node in `org.apache.cassandra.service.StorageProxy#read`, interesting part starts in `org.apache.cassandra.service.StorageProxy#fetchRows`. The coordinator sends request for data to the nearest replica (snitch determines which), other nodes are queried for digests based on read-repair settings and consitency level. In case digests don't match, background read repair is conducted (full requests to all replicas, coordinator compares and sends diff to each).
+
+The Replica repsonds with `ReadResponse` which has data digest and a `Row`. A `Row` has a partition key and a `ColumnFamily`.
+
+Locally reads enter replica node in `org.apache.cassandra.db.Keyspace#getRow`. The whole read result must fit in memory. IF row cache is enabled, it's tried. See **Row cache** section.
+
+We need to `merge` data from both in-memory structures as well as from sstables which have this partition key. Each sstable has a `maxTimestamp` field which is used to stop reading if we saw partition tombstone newer than the sstable age. Then **filtering** is applied (in-memory).
+
+Cassandra purges **dropped columns** on each read request from the result set.
+
+Once we have the resulting set, it is **applied back** as a mutation in order to defragment the data by putting the whole request into the current memtable so that it will land in one sstable.
 
 ## Column aliases
 
@@ -314,4 +487,3 @@ In Origin SSTable flushing can be triggered externally via mgmt interface or hap
 ## Memory allocation
 
 **TODO**
-
