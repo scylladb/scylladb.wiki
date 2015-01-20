@@ -279,61 +279,12 @@ Read cache, when enabled, is **populated** lazily on read. We populate the whole
 
 Read cache is supposed to help workloads which mostly access head or tail of the partition and rarely the middle parts.
 
+## Updates
 
-## Eventual consistency
 
 In Cassandra, partition state is distributed among many nodes called replicas. The system is AP in CAP sense with eventual consistency, so regular updates do not require coordination. For eventual consistency to work, the partition state as a whole is treated as CRDT. State mutations hold partial information about the state. Mutations may arrive in different order, but merged together should resolve to the same view on each node. We need to therefore have a merge function defined on partition state which is **associative** and **commutative**.
 
 Cassandra favors writes to reads, the most expensive part of state merging happens during reads. Writes merge only the state of individual cells or collection items, but do not take into account deletions of parent structures like rows and partitions, these need to be processed by reads.
-
-Merging state involves combining information from these places:
- * partition tombstone
- * range tombstones
- * memtable cells
- * sstables (which include partition tombstones, range tombstones, cells)
-
-## Deletions
-
-When deleting cells we need to record that fact so that this information can be used for resolving data state. Such record is called a tombstone. We must retain tombstones for at least `gc_grace_period` (configuration) so that nodes which were unavailable (partition, failure) can be healed.
-
-It's also possible that we will receive a tombstone before we receive data which it removes, so we need to keep it so that we can resolve to the correct state.
-
-Tombstones need to be written back to sstables. Because tombstones are reconciled with records from other sstables. A tombstone can go away during compaction and only when it has expired and we know that the row is not present in any other sstable on current node (during major compaction by definition, or by checking bloom filters).
-
-Tombstone accumulation was causing issues for Spotify. In one of their tables rows were immutable which meant that changing state involved removal of the current row followed by insertion of the new row with a different key. This generates a tombstones with every update. They said that in one case they saw 500k accumulated tombstones, processing of which was causing latency spikes.
-
-In Origin recording deletes is fast. Deleting a partition is just storing deletion timestamp in a field.
-Deleting a row is storing range tombstone in a sorted per-partition structure.
-
-Cassandra purges deleted cells on each read request from the results. It uses a kind of forward iterator over deletion information (`InOrderTester`) and moves it as it moves over cells in comparator order. Range tombstones are applied in `org.apache.cassandra.db.RangeTombstoneList.InOrderTester#isDeleted`.
-
-Range tombstone is represented as a pair of composites and represents deletes on all cells whose cell name is contained between these composites (both ends inclusive) according to the comparator.
-
-This means that you could use range tombstones to delete:
-  * a range of CQL rows (including the ones which this node does not know about yet)
-  * a range of cells ordered by name within a row
-  * all CQl rows from a range except some range (requires 2 range tombstones)
-  * an ordered subset of collection items (eg. all keys beginning with 'FOO')
-
-We cannot model above on per-CQL object basis, it's not enough to associate tombstones with CQL rows or cells. The main reason is that the range may conver a huge amount of rows, most of which may never come to existence. We need to keep range tombstones in a separate structure.
-
-The following deletes involving range tombstones are supported by CQL 3.1 (skipping those which map to cell tombstones or partition tombstone):
-  * whole CQL row(s): `delete from table where pk = x;`, `delete from table where pk in (x, y);`
-  * a single collection element: `delete numbers[3] from table where pk = x;`
-  * whole collection: `delete numbers from table where pk = x;`
-
-We could model all of these using tombstones per CQL entity. Advantage would be better locality, no extra tombstone lookups during reads (See **Mutation model proposal**)
-
-Not everything which is possible to do with range tombstones is yet possible to do from CQL, but it's possible that CQL will evolve to make use of these features (?). I could imagine that tese extensions could be efficiently implemented:
- * deleting a range of CQL rows: `delete from table where partition_key = x and clustering_column > "A";`
- * deleting a range of items from a collection: `delete numbers[3:5] from table where pk = x;`
- * deleting all items in a set beggining with a prefix: `delete names[starts_with("Tom")] from table where pk = x;`
-
-There is an impedance mismatch between the CQL model (which our model wants to stay close to) and the low-level model. The low-level model is more powerful. We can easily translate the CQL model into low-level model, but the reverse is not always easy.
-
-Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which hash all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
-
-## Updates
 
 Update execution starts at the node which gets the query. It's called the **coordinator** node. The query is parsed on that node and passed ot other nodes in form of mutations.
 
@@ -399,8 +350,49 @@ Cell reconciliation during compaction happens in `org.apache.cassandra.db.compac
 
 Cassandra favors fast updates to fast reads, it pushes the burden of merging state to the client. Updates do not try to reconcile the state, it happens during reads. A read has to reconcile the state from all sources (sstables and in-memory stores).
 
+## Deletions
 
-## external data model
+When deleting cells we need to record that fact so that this information can be used for resolving data state. Such record is called a tombstone. We must retain tombstones for at least `gc_grace_period` (configuration) so that nodes which were unavailable (partition, failure) can be healed.
+
+It's also possible that we will receive a tombstone before we receive data which it removes, so we need to keep it so that we can resolve to the correct state.
+
+Tombstones need to be written back to sstables. Because tombstones are reconciled with records from other sstables. A tombstone can go away during compaction and only when it has expired and we know that the row is not present in any other sstable on current node (during major compaction by definition, or by checking bloom filters).
+
+Tombstone accumulation was causing issues for Spotify. In one of their tables rows were immutable which meant that changing state involved removal of the current row followed by insertion of the new row with a different key. This generates a tombstones with every update. They said that in one case they saw 500k accumulated tombstones, processing of which was causing latency spikes.
+
+In Origin recording deletes is fast. Deleting a partition is just storing deletion timestamp in a field.
+Deleting a row is storing range tombstone in a sorted per-partition structure.
+
+Cassandra purges deleted cells on each read request from the results. It uses a kind of forward iterator over deletion information (`InOrderTester`) and moves it as it moves over cells in comparator order. Range tombstones are applied in `org.apache.cassandra.db.RangeTombstoneList.InOrderTester#isDeleted`.
+
+Range tombstone is represented as a pair of composites and represents deletes on all cells whose cell name is contained between these composites (both ends inclusive) according to the comparator.
+
+This means that you could use range tombstones to delete:
+  * a range of CQL rows (including the ones which this node does not know about yet)
+  * a range of cells ordered by name within a row
+  * all CQl rows from a range except some range (requires 2 range tombstones)
+  * an ordered subset of collection items (eg. all keys beginning with 'FOO')
+
+We cannot model above on per-CQL object basis, it's not enough to associate tombstones with CQL rows or cells. The main reason is that the range may conver a huge amount of rows, most of which may never come to existence. We need to keep range tombstones in a separate structure.
+
+The following deletes involving range tombstones are supported by CQL 3.1 (skipping those which map to cell tombstones or partition tombstone):
+  * whole CQL row(s): `delete from table where pk = x;`, `delete from table where pk in (x, y);`
+  * a single collection element: `delete numbers[3] from table where pk = x;`
+  * whole collection: `delete numbers from table where pk = x;`
+
+We could model all of these using tombstones per CQL entity. Advantage would be better locality, no extra tombstone lookups during reads (See **Mutation model proposal**)
+
+Not everything which is possible to do with range tombstones is yet possible to do from CQL, but it's possible that CQL will evolve to make use of these features (?). I could imagine that tese extensions could be efficiently implemented:
+ * deleting a range of CQL rows: `delete from table where partition_key = x and clustering_column > "A";`
+ * deleting a range of items from a collection: `delete numbers[3:5] from table where pk = x;`
+ * deleting all items in a set beggining with a prefix: `delete names[starts_with("Tom")] from table where pk = x;`
+
+There is an impedance mismatch between the CQL model (which our model wants to stay close to) and the low-level model. The low-level model is more powerful. We can easily translate the CQL model into low-level model, but the reverse is not always easy.
+
+Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which hash all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
+
+
+## External data model
 
 This is the model meant to be used outside the DB engine (mutations, query results).
 
@@ -460,11 +452,15 @@ Query starts on coordinator node in `org.apache.cassandra.service.StorageProxy#r
 
 The Replica repsonds with `ReadResponse` which has data digest and a `Row`. A `Row` has a partition key and a `ColumnFamily`.
 
-Locally reads enter replica node in `org.apache.cassandra.db.Keyspace#getRow`. The whole read result must fit in memory. IF row cache is enabled, it's tried. See **Row cache** section.
+Locally reads enter replica node in `org.apache.cassandra.db.Keyspace#getRow`. The whole read result must fit in memory. If row cache is enabled, it's tried. See **Row cache** section.
 
-We need to `merge` data from both in-memory structures as well as from sstables which have this partition key. Each sstable has a `maxTimestamp` field which is used to stop reading if we saw partition tombstone newer than the sstable age. Then **filtering** is applied (in-memory).
+We need to `merge` data from both in-memory structures as well as from sstables which have this partition key. Merging state involves combining information from these places:
+ * partition tombstone
+ * range tombstones
+ * memtable cells
+ * sstables (which include partition tombstones, range tombstones, cells)
 
-Cassandra purges **dropped columns** on each read request from the result set.
+Cassandra purges tombstones and **dropped columns** on each read request from the result set.
 
 Once we have the resulting set, it is **applied back** as a mutation in order to defragment the data by putting the whole request into the current memtable so that it will land in one sstable.
 
