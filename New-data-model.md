@@ -281,7 +281,6 @@ Read cache is supposed to help workloads which mostly access head or tail of the
 
 ## Updates
 
-
 In Cassandra, partition state is distributed among many nodes called replicas. The system is AP in CAP sense with eventual consistency, so regular updates do not require coordination. For eventual consistency to work, the partition state as a whole is treated as CRDT. State mutations hold partial information about the state. Mutations may arrive in different order, but merged together should resolve to the same view on each node. We need to therefore have a merge function defined on partition state which is **associative** and **commutative**.
 
 Cassandra favors writes to reads, the most expensive part of state merging happens during reads. Writes merge only the state of individual cells or collection items, but do not take into account deletions of parent structures like rows and partitions, these need to be processed by reads.
@@ -294,9 +293,9 @@ Some mutations require rows to be read into memory, that includes:
 
 Other mutations do not require reads. Mutations are constructed by appending cells (live cells or tombstones for deleted cells). Mutation of a single partition is represented by `Mutation` object. Mutation is composed of partition key (`ByteBuffer`) and a column family `UUID` to `ColumnFamily` mapping. The `ColumnFamily` implementation which backs mutations is `ArrayBackedSortedColumns`. As every `ColumnFamily`, also the one used by `Memtable`, this implementation stores `Cell` objects sorted by `ColumnName`.
 
-`Mutation` implements `IMutation`. The only other implementaion is `CounterMutation` which only adds consistency level setting as far as data is concerned. There's also some dispatching based on type, but it looks like we could get away with using aggregation and `variant<>`. I'm leaving counters out for now.
+`Mutation` implements `IMutation`. The only other implementation is `CounterMutation` which only adds consistency level setting as far as data is concerned. There's also some dispatching based on type, but it looks like we could get away with using aggregation and `variant<>`. I'm leaving counters out for now.
 
-There is one `Mutation` object per partition. A single `UPDATE` statement can only change a single row anyway, but CQL allows to batch requests, in which case coordinator may construct multiple `Mutation` objects and each of those may be sent to differnet nodes for execution. It's generally discouraged to update multiple partitions in one batch.
+There is one `Mutation` object per partition. A single `UPDATE` statement can only change a single row anyway, but CQL allows to batch requests, in which case coordinator may construct multiple `Mutation` objects and each of those may be sent to different nodes for execution. It's generally discouraged to update multiple partitions in one batch.
 
 Mutations are sent via `StorageProxy` to all **replicas** for given partition key. Each replica applies mutations to its local state. Depending on configured consistency level, we may wait for one or more replicas to respond. It's also possible for write to succeed even if all replicas time out (at consistency level "ANY"), thanks to a mechanism called **hinted handoff**. In such case the coordinator records the mutations in the hints table and will retry it once replicas are back up (timeout after 3 hours).
 
@@ -309,11 +308,11 @@ Random notes about CQL updates:
 
 Lists can be modeled as sorted maps where keys are time-based UUIDs and values are element values:
  * Appending an item creates a cell `(UUID(now), value)`.
- * Prepanding an item creates a cell `(UUID(-now), value)`.
+ * Prepending an item creates a cell `(UUID(-now), value)`.
  * Deleting an index involves reading the whole list, checking what is the key for n-th element and creating a tombstone for that key.
  * Removing an element by value is similar to removal by index, but the list is scanned for the presence of the element.
 
-They are not CRDT types, removal depends on row state as seen by one of the replicas and is therefore unreliable.
+List is not a CRDT type, removal depends on row state as seen by one of the replicas and is therefore unreliable.
 
 **Applying mutations**
 
@@ -373,7 +372,7 @@ This means that you could use range tombstones to delete:
   * all CQl rows from a range except some range (requires 2 range tombstones)
   * an ordered subset of collection items (eg. all keys beginning with 'FOO')
 
-We cannot model above on per-CQL object basis, it's not enough to associate tombstones with CQL rows or cells. The main reason is that the range may conver a huge amount of rows, most of which may never come to existence. We need to keep range tombstones in a separate structure.
+We cannot model above on per-CQL object basis, it's not enough to associate tombstones with CQL rows or cells. The main reason is that the range may cover a huge amount of rows, most of which may never come to existence. We need to keep range tombstones in a separate structure.
 
 The following deletes involving range tombstones are supported by CQL 3.1 (skipping those which map to cell tombstones or partition tombstone):
   * whole CQL row(s): `delete from table where pk = x;`, `delete from table where pk in (x, y);`
@@ -385,16 +384,17 @@ We could model all of these using tombstones per CQL entity. Advantage would be 
 Not everything which is possible to do with range tombstones is yet possible to do from CQL, but it's possible that CQL will evolve to make use of these features (?). I could imagine that tese extensions could be efficiently implemented:
  * deleting a range of CQL rows: `delete from table where partition_key = x and clustering_column > "A";`
  * deleting a range of items from a collection: `delete numbers[3:5] from table where pk = x;`
- * deleting all items in a set beggining with a prefix: `delete names[starts_with("Tom")] from table where pk = x;`
+ * deleting all items in a set beginning with a prefix: `delete names[starts_with("Tom")] from table where pk = x;`
 
 There is an impedance mismatch between the CQL model (which our model wants to stay close to) and the low-level model. The low-level model is more powerful. We can easily translate the CQL model into low-level model, but the reverse is not always easy.
 
 Another example of model mismatch (not related to range tombstones) is deletion of CQL rows. In CQL there is a difference between a missing row and a row which hash all non-PK columns missing. It can't be represented using the low-level model cleany, so origin inserts a special "row marker" cell with an artificial column name (see `org.apache.cassandra.db.composites.CompoundSparseCellNameType#rowMarkerId`) to distinguish that.
 
-
 ## External data model
 
-This is the model meant to be used outside the DB engine (mutations, query results).
+This is the model meant to be used outside the DB engine (mutations, query results). Important part of it are algorithms, which are not included here.
+
+These entities are serialized and sent between cluster nodes (between coordinator and replicas). This model is meant to be similar to the one used by storage, so that we can avoid overhead and complexity of conversions.
 
 ```c++
 
