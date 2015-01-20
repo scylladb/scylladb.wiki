@@ -271,6 +271,22 @@ Data inside versioned rows can be accessed concurrently from other cores, hence 
 
 Versioned rows which are undergoing a flush also need to be locked in memory and their content left untouched. Immutable versioned rows and ref counting allows for that.
 
+## Row cache
+
+This section describes how read cache works in Origin.
+
+Origin has a row cache which is meant to speed up frequent queries so that they don't have to integrate the state of a row, which is expensive (see *Reads* section).
+
+Row cache stores only a contiguous subset of CQL rows. In case the whole query can be satisfied by row cache, it's used.
+
+Any update made to a partition **discards** all cached rows for that partition. See: https://issues.apache.org/jira/browse/CASSANDRA-2864, https://issues.apache.org/jira/browse/CASSANDRA-5357.
+
+The amount of data cached is configured per column family.
+
+Row caching can be configured to cache the whole partition or a fixed number of rows.
+
+Read cache, when enabled, is **populated** lazily on read. We populate the whole cache for given partition on each read, even if the read touches less data.
+
 ## SSTable flushing
 
 In Origin SSTable flushing can be triggered externally via mgmt interface or happens when amount of dirty data passes a threshold. Origin keeps dirty data in memtables. There may be multiple memtables holding data at the same time. After flushing starts, later writes are directed into a new table. Queries are satisfied from all memtables (and sstables).
@@ -297,6 +313,3 @@ In Origin SSTable flushing can be triggered externally via mgmt interface or hap
 
 **TODO**
 
-## Read cache
-
-**TODO**
