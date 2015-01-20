@@ -347,7 +347,6 @@ Read repair does not use `reconcile()`, it uses `diff()`, which only compares ti
 
 Cell reconciliation during compaction happens in `org.apache.cassandra.db.compaction.LazilyCompactedRow.Reducer#reduce`, which then calls `org.apache.cassandra.db.ArrayBackedSortedColumns#addColumn`, which calls `Cell#reconcile`.
 
-Cassandra favors fast updates to fast reads, it pushes the burden of merging state to the client. Updates do not try to reconcile the state, it happens during reads. A read has to reconcile the state from all sources (sstables and in-memory stores).
 
 ## Deletions
 
