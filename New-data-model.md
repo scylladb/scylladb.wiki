@@ -287,11 +287,11 @@ Cassandra favors writes to reads, the most expensive part of state merging happe
 
 Update execution starts at the node which gets the query. It's called the **coordinator** node. The query is parsed on that node and passed ot other nodes in form of mutations.
 
-Some mutations require rows to be read into memory, that includes:
+Some updates require rows to be read and sent back to the coordinator, that includes:
  - removing element or element at particular index from a list column
  - light-weight transactions (LWT, or CAS), eg: `"UPDATE ... IF EXISTS"`
 
-Other mutations do not require reads. Mutations are constructed by appending cells (live cells or tombstones for deleted cells). Mutation of a single partition is represented by `Mutation` object. Mutation is composed of partition key (`ByteBuffer`) and a column family `UUID` to `ColumnFamily` mapping. The `ColumnFamily` implementation which backs mutations is `ArrayBackedSortedColumns`. As every `ColumnFamily`, also the one used by `Memtable`, this implementation stores `Cell` objects sorted by `ColumnName`.
+Other mutations do not require reads. Mutations are constructed by appending cells (live cells or tombstones for deleted cells), range tombstones and partition tombstone. Mutation of a single partition is represented by `Mutation` object. Mutation is composed of partition key (`ByteBuffer`) and a column family `UUID` to `ColumnFamily` mapping. The `ColumnFamily` implementation which backs mutations is `ArrayBackedSortedColumns`. As every `ColumnFamily`, also the one used by `Memtable`, this implementation stores `Cell` objects sorted by `ColumnName`.
 
 `Mutation` implements `IMutation`. The only other implementation is `CounterMutation` which only adds consistency level setting as far as data is concerned. There's also some dispatching based on type, but it looks like we could get away with using aggregation and `variant<>`. I'm leaving counters out for now.
 
