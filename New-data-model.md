@@ -14,10 +14,14 @@ The CQL model is something like
 
 ```c++
    // some primitives can be null, some cannot:
-   primitive = optional<int> | optional<bigint> | optional<varint> | varchar | ...
+   primitive = optional<int> | optional<bigint> | optional<varint>
+             | varchar | ...
    composite = tuple<primitive...>
    scalar = primitive | composite
-   collection = list<frozen_type> | map<frozen_type, frozen_type> | set<frozen_type> | tuple<frozen_type...>
+   collection = list<frozen_type>
+              | map<frozen_type, frozen_type>
+              | set<frozen_type>
+              | tuple<frozen_type...>
    frozen_type = primitive | frozen<collection>
    type = primitive | composite | collection
 
