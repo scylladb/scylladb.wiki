@@ -13,3 +13,11 @@ Run the jvm as a shared library from the C++ code, opening a JVM and use its JMX
 Implement the RMI protocol in C++
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
 https://www.jcp.org/en/jsr/detail?id=160
+
+nodetools support SSL as describe here:
+https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-securing-JMX-authentication-for-nodetool-utility-OpsCenter-and-JConsol
+
+#### Security
+JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
+Security Layer (SASL), and the Java Authentication and Authorization Service
+(JAAS)
