@@ -12,3 +12,4 @@ Run the jvm as a shared library from the C++ code, opening a JVM and use its JMX
 ### C++ protocol implementation
 Implement the RMI protocol in C++
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
+https://www.jcp.org/en/jsr/detail?id=160
