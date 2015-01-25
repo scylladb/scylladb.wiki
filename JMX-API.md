@@ -21,3 +21,6 @@ https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-secu
 JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
 Security Layer (SASL), and the Java Authentication and Authorization Service
 (JAAS)
+### Serialization
+The protocol is based on the java Object Serialization Stream Protocol.
+https://docs.oracle.com/javase/7/docs/platform/serialization/spec/protocol.html
