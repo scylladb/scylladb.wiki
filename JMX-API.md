@@ -22,9 +22,22 @@ https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-secu
 
 ### The MBean server
 The MBean server is the java entity that externally open a JMX interface and internally allows registering and manipulating MBean.
+"The MBean server is a registry for MBeans in the agent. The MBean server is the 
+component that provides the services for manipulating MBeans. All management
+operations performed on the MBeans are done through the MBeanServer interface."
 
 To implement the JMX in C++, we will need to act as an MBean server for external communication. 
 #### MBean Server functionality (Chapter 7 of the JMX specification)
+Retrieve a specific MBean by its object name.
+■ Retrieve a collection of MBeans, by means of pattern matching on their names,
+and optionally by means of a filter applied to their attribute values. Such a filter
+can be constructed by using the query expressions defined in “Queries” on
+page 135.
+* Get one or several attribute value(s) of an MBean.
+* Invoke an operation on an MBean.
+* Discover the management interface of an MBean, that is, its attributes and
+operations. This is what is called the introspection of the MBean.
+* Register interest in the notifications emitted by an MBean.
 
 #### Security
 JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
