@@ -10,12 +10,15 @@ will be a standalone java application that will expose a JMX MBeans and that wou
 Run the jvm as a shared library from the C++ code, opening a JVM and use its JMX capabilities.
 
 ## C++ protocol implementation
-Implement the RMI protocol in C++
+### Standards
+
 The java RMI spec can be found:
 [RMI spec](http://docs.oracle.com/javase/8/docs/platform/rmi/spec/rmiTOC.html)
 
 [JSR 255](https://jcp.org/en/jsr/detail?id=255)
+
 [JSR 3](https://jcp.org/en/jsr/detail?id=3)
+
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
 [JMX standard](https://www.jcp.org/en/jsr/detail?id=160)
 
