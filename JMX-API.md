@@ -70,6 +70,10 @@ MBean server operation messages:
 Connection messages
 * CloseMessage
 
+#### Reverse Engineering of the protocol
+The JRMP is not really documented. Going over the code can be useful. The following class are part of the communication parts:
+* TCPTransport - Read from in input stream, the interesting parts starts at run0()
+  
 #### Security
 JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
 Security Layer (SASL), and the Java Authentication and Authorization Service
