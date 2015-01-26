@@ -22,7 +22,8 @@ JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
 ### Node Tool
 nodetools support SSL as describe here:
 https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-securing-JMX-authentication-for-nodetool-utility-OpsCenter-and-JConsol
-
+### JRMP AKA  RMI Transport Protocol
+[The RMI](http://docs.oracle.com/javase/7/docs/platform/rmi/spec/rmi-protocol.html)
 ### RMI-IIOP
 [RMI-IIOP specification](http://docs.oracle.com/cd/E13222_01/wls/docs81/rmi_iiop/rmiiiop2.html)
 
