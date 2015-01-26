@@ -13,16 +13,12 @@ Run the jvm as a shared library from the C++ code, opening a JVM and use its JMX
 ### Standards
 
 The java RMI spec can be found:
-[RMI spec](http://docs.oracle.com/javase/8/docs/platform/rmi/spec/rmiTOC.html)
-
-[JSR 255 - ](https://jcp.org/en/jsr/detail?id=255)
-
-[JSR 160 JavaTM Management Extensions (JMX) Remote API](https://www.jcp.org/en/jsr/detail?id=160)
-[JSR 3 ](https://jcp.org/en/jsr/detail?id=3)
+* [RMI spec](http://docs.oracle.com/javase/8/docs/platform/rmi/spec/rmiTOC.html)
+* [JSR 160 JavaTM Management Extensions (JMX) Remote API](https://www.jcp.org/en/jsr/detail?id=160)/
+[JSR 3 JavaTM Management Extensions (JMXTM) Specification](https://jcp.org/en/jsr/detail?id=3)
+* [JSR 255](https://jcp.org/en/jsr/detail?id=255)  - Dormant
 
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
-[JMX standard](https://www.jcp.org/en/jsr/detail?id=160)
-
 nodetools support SSL as describe here:
 https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-securing-JMX-authentication-for-nodetool-utility-OpsCenter-and-JConsol
 ### RMI-IIOP
