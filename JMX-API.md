@@ -21,8 +21,10 @@ The java RMI spec can be found:
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
 nodetools support SSL as describe here:
 https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-securing-JMX-authentication-for-nodetool-utility-OpsCenter-and-JConsol
+
 ### RMI-IIOP
 [RMI-IIOP specification](http://docs.oracle.com/cd/E13222_01/wls/docs81/rmi_iiop/rmiiiop2.html)
+
 ### The MBean server
 The MBean server is the java entity that externally open a JMX interface and internally allows registering and manipulating MBean.
 "The MBean server is a registry for MBeans in the agent. The MBean server is the 
@@ -46,7 +48,7 @@ Session vs Connection
 * A Session can have a state in the client, it does not necessarily have a state on the server. It can contains multiple connection.
 * A connection on the extreme can be made per request (when using UDP for example)
 
-#### Message 
+#### Message (15.3)
 Handshake messages:
 * HandshakeBeginMessage
 * HandshakeEndMessage
