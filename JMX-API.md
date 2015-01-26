@@ -18,6 +18,8 @@ Run the jvm as a shared library from the C++ code, opening a JVM and use its JMX
 * [JSR 262 Web Services Connector](https://jcp.org/en/jsr/detail?id=262) A JSR to connect over web service
 * [JSR 255](https://jcp.org/en/jsr/detail?id=255)  - Dormant
 JConsole uses by default either RMI/JRMP or RMI/JRMP over SSL.
+
+### Node Tool
 nodetools support SSL as describe here:
 https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-securing-JMX-authentication-for-nodetool-utility-OpsCenter-and-JConsol
 
