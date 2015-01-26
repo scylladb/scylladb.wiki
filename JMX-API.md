@@ -52,14 +52,17 @@ Handshake messages:
 * HandshakeEndMessage
 * HandshakeErrorMessage
 * VersionMessage
+
 Profile messages:
 * TLSMessage (JMXMP Connector only) 
 * SASLMessage (JMXMP Connector only)
+
 MBean server operation messages:
 * MBeanServerRequestMessage 
 * MBeanServerResponseMessage 
 * NotificationRequestMessage 
 * NotificationResponseMessage
+
 Connection messages
 * CloseMessage
 
