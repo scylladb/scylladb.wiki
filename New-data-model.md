@@ -308,7 +308,7 @@ Random notes about CQL updates:
   - the difference between an update and an insert is subtle. You cannot use insert on counter tables
 
 
-**Updating lists**
+### Updating lists
 
 Lists can be modeled as sorted maps where keys are time-based UUIDs and values are element values:
  * Appending an item creates a cell `(UUID(now), value)`.
@@ -318,7 +318,7 @@ Lists can be modeled as sorted maps where keys are time-based UUIDs and values a
 
 List is not a CRDT type, removal depends on row state as seen by one of the replicas and is therefore unreliable.
 
-**Applying mutations**
+### Applying mutations
 
 Mutations are applied to local node via `Keyspace.apply()`. First, mutation is logged in the **commit log**. After this operation we know the commit log position associated with this mutation. Memtables need to know the commit log positions of their updates because once one gets flushed into an sstable, its range in the commit log needs to be invalidated.
 
@@ -332,7 +332,7 @@ Saving cells to memtable is done by cloning their content via `MemtableAllocator
 
 Some allocators put the cells on heap, some use off-heap (native) storage. Which allocator is used is determined in `org.apache.cassandra.config.DatabaseDescriptor#getMemtableAllocatorPool` and it comes from configuration. I empirically determined that `SlabAllocator` is used by default. This allocator uses on-heap allocaoted `ByteBuffers` (1 MB in size) onto which cells are appended.
 
-**Conflict resolution**
+### Conflict resolution
 
 Cell conflicts are resolved in `org.apache.cassandra.db.Cell#reconcile`. The default resolution logic is:
   * most recent cell wins, based on **timestamp** field.
