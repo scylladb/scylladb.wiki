@@ -26,7 +26,7 @@ https://support.datastax.com/entries/43692547-Step-by-step-instructions-for-secu
 [The RMI](http://docs.oracle.com/javase/7/docs/platform/rmi/spec/rmi-protocol.html)
 ### RMI-IIOP
 [RMI-IIOP specification](http://docs.oracle.com/cd/E13222_01/wls/docs81/rmi_iiop/rmiiiop2.html)
-
+The RMI protocol makes use of two other protocols for its on-the-wire format: Java Object Serialization and HTTP
 ### The MBean server
 The MBean server is the java entity that externally open a JMX interface and internally allows registering and manipulating MBean.
 "The MBean server is a registry for MBeans in the agent. The MBean server is the 
