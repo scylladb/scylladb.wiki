@@ -72,6 +72,11 @@ Connection messages
 
 #### Reverse Engineering of the protocol
 The JRMP is not really documented. Going over the code can be useful. The following class are part of the communication parts:
+* DefaultMBeanServerInterceptor - This is the default class for MBean manipulation on the agent side. It
+contains the methods necessary for the creation, registration, and
+deletion of MBeans as well as the access methods for registered MBeans.
+This is the core component of the JMX infrastructure.
+* JmxMBeanServer - The default MbeanServer
 * TCPTransport - Read from in input stream, the interesting parts starts at run0()
   
 #### Security
