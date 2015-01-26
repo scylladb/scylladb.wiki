@@ -76,6 +76,7 @@ The JRMP is not really documented. Going over the code can be useful. The follow
 contains the methods necessary for the creation, registration, and
 deletion of MBeans as well as the access methods for registered MBeans.
 This is the core component of the JMX infrastructure.
+* MBeanServerDelegateImpl
 * JmxMBeanServer - The default MbeanServer
 * TCPTransport - Read from in input stream, the interesting parts starts at run0()
   
