@@ -87,11 +87,13 @@ This is the core component of the JMX infrastructure.
   * Create RMIConnector
     * RMIServerImpl.doNewClient -> RMIJRMPServerImpl.makeClient
   * RMIConnector.connect(null)
-   
+    * get server - RMIJRMPServerImpl
+    * connection = getConnection(server...) RMIConnectionImpl      
   * return RMIConnector
 * RMIConnector.getMBeanServerConnection
    * return RemoteMBeanServerConnection
-
+* RemoteMBeanServerConnection.getDomains
+   * RMIJRMPServerImpl.
 #### Security
 JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
 Security Layer (SASL), and the Java Authentication and Authorization Service
