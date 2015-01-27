@@ -81,12 +81,16 @@ This is the core component of the JMX infrastructure.
 * MBeanServerDelegateImpl
 * JmxMBeanServer - The default MbeanServer
 * TCPTransport - Read from in input stream, the interesting parts starts at run0()
+
 ##### Connect steps
-1. JMXConnectorFactory.connect(url, environment) c
-2. rmi.ClientProvider
-3. RMIConnector.connect(null)
-   RMIServerImpl.doNewClient -> RMIJRMPServerImpl.makeClient
-4. RMIConnectionImpl
+* JMXConnectorFactory.connect(url, environment)
+  * Create RMIConnector
+    * RMIServerImpl.doNewClient -> RMIJRMPServerImpl.makeClient
+  * RMIConnector.connect(null)
+   
+  * return RMIConnector
+* RMIConnector.getMBeanServerConnection
+   * return RemoteMBeanServerConnection
 
 #### Security
 JMX security. Namely the Java Secure Socket Extension (JSSE), the Simple Authentication and
