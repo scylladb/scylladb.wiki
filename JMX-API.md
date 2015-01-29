@@ -104,16 +104,24 @@ Security Layer (SASL), and the Java Authentication and Authorization Service
 The protocol is based on the java Object Serialization Stream Protocol.
 https://docs.oracle.com/javase/7/docs/platform/serialization/spec/protocol.html
 
+#### Implementation assumptions
+ * No security support
+ * no iiop support
+ * 
+More specific assumption in the estimation
+
 ### Estimation
 * socket - either plain socket, or http stream. 
   * For httpstream - modify httpd code to support http POST and httpstream - 3 days
 * TCPTransport - Protocol identifying and general command parsing 1 day, (Protocol can be one of three singleop, stream, multiplex, assumption multiplex is used)
   * Need to support Ping & DGCAck - 1 day
   * Call: (Transport.serviceCall & UnicastServerRef.dispatch) Assuming support for 1.2 version and up
-    * unmarshel method and parameters 2 days
+    * unmarshel method and parameters 3 days
     * call the method (function/handler registry)
-    * marshel the resutls 2 days
+    * marshel the results 3 days
     * Possible auto code generation for creating serializer/deserializer from java classed - 3 days
+
+The following java class, are part of the java code path, and are here as a reference, but are probably not needs to be implemented.
  * StreamRemoteCall
  * TCPEndpoint ep;
  * TCPChannel ch;
