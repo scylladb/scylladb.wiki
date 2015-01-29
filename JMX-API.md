@@ -109,8 +109,11 @@ https://docs.oracle.com/javase/7/docs/platform/serialization/spec/protocol.html
   * For httpstream - modify httpd code to support http POST and httpstream - 3 days
 * TCPTransport - Protocol identifying and general command parsing 1 day, (Protocol can be one of three singleop, stream, multiplex, assumption multiplex is used)
   * Need to support Ping & DGCAck - 1 day
-  * Transport.serviceCall - 
- * UnicastServerRef.dispatch
+  * Call: (Transport.serviceCall & UnicastServerRef.dispatch) Assuming support for 1.2 version and up
+    * unmarshel method and parameters 2 days
+    * call the method (function/handler registry)
+    * marshel the resutls 2 days
+    * Possible auto code generation for creating serializer/deserializer from java classed - 3 days
  * StreamRemoteCall
  * TCPEndpoint ep;
  * TCPChannel ch;
