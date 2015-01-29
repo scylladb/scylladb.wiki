@@ -120,9 +120,22 @@ More specific assumption in the estimation
     * call the method (function/handler registry)
     * marshel the results 3 days
     * Possible auto code generation for creating serializer/deserializer from java classed - 3 days
+* Protocol Message Implementation (
 
 The following java class, are part of the java code path, and are here as a reference, but are probably not needs to be implemented.
  * StreamRemoteCall
  * TCPEndpoint ep;
  * TCPChannel ch;
  * TCPConnection
+
+#### RMI messages implementation
+* Handshake & connection messages 3 days
+
+Profile messages
+* TLSMessage (JMXMP Connector only) will not be supported
+* SASLMessage (JMXMP Connector only) will not be supported
+
+* MBean server operation messages: MBeanServerRequestMessage, MBeanServerResponseMessage 2 days
+
+* NotificationRequestMessage will not be supported
+* NotificationResponseMessage will not be supported
