@@ -80,7 +80,7 @@ This is the core component of the JMX infrastructure.
 * RMIConnectionImpl - The RMI connection object
 * MBeanServerDelegateImpl
 * JmxMBeanServer - The default MbeanServer
-* TCPTransport - Read from an input stream, the interesting parts starts at run0()
+* TCPTransport - Read from an input stream, the interesting parts starts at run0(), run the executeAcceptLoop that do the accept
 * TCPConnection - Holds a tcp connection information holds the output stream for the connection
 * TCPChannel - 
 
