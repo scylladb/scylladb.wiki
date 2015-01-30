@@ -5,7 +5,8 @@ db/{primitive types} (Avi)
 
 (Tomek) {
 utils/memory/*
-db/Memtable.java 
+cql/*
+db/*
 }
 
 (Asias) {
