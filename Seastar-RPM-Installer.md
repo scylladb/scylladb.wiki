@@ -9,3 +9,13 @@ Seastar installation compose DPDK installation and seastar installation.
 ## Seastar installation
 * Install seastar
 
+# Solutions and tools
+## DKMS for DPDK installation
+The following steps are taken
+* Compile
+* sudo /sbin/modprobe uio
+* sudo /sbin/insmod $RTE_SDK/$RTE_TARGET/kmod/igb_uio.ko
+
+## Post installation configuration
+* setup huge pages
+* Bind ethernet device
