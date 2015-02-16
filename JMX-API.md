@@ -1,6 +1,26 @@
 # JMX API
 The purpose of the JMX API is to supply a JMX client the necessary functionality they have with a java implementation.
 
+# 1.0 Solution Description
+For the first phase, the management will be based on a RESTFull API and a java proxy.
+
+## Open Question
+* Should we support SSL for the the Rest API
+
+## Java Proxy
+A minimal java program that uses a Rest client to call seastar, it would expose MBean and would open the jmx connection to control it.
+
+## RESTFull Server and Swagger API
+Migrate the httpserver from the OSv repository. The lower connection layer would be replaced with the httpd implementation.
+
+The following functionality will be migrated:
+* GET/POST message implementation
+* Routes
+* Swagger API doc
+* Swagger Code generation
+* Exception and error handling
+* Json support
+
 # Solutions alternatives
 ## Java proxy
 In this approach, there will be an integrated API for the server
