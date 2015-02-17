@@ -23,7 +23,8 @@ The following functionality will be migrated:
 
 ## An alternative to migrate the httpserver OSv Implementation
 Use an existing C++ library with what other adaptations that are required to use C*.
-[https://docs.google.com/a/cloudius-systems.com/document/d/1RTI8AEnAsS0XeW-kjvdGMRd47gH-zYVbKSeVWj2batU/edit#heading=h.p31gj4bve5gd](Alternative http libraries)
+[Alternative http server libraries](https://docs.google.com/a/cloudius-systems.com/document/d/1RTI8AEnAsS0XeW-kjvdGMRd47gH-zYVbKSeVWj2batU/edit#heading=h.p31gj4bve5gd)
+
 * libhttpserver - originally suggested by Pekka for an API rewrite.
 * 
 
