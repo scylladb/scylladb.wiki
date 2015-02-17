@@ -33,4 +33,7 @@ db/RowPosition.java
 dht/IPartitioner.java
 dht/RingPosition.java
 }
+(calle) {
+db/commitlog/*
+}
 ```
