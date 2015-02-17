@@ -26,7 +26,7 @@ Use an existing C++ library with what other adaptations that are required to use
 [Alternative http server libraries](https://docs.google.com/a/cloudius-systems.com/document/d/1RTI8AEnAsS0XeW-kjvdGMRd47gH-zYVbKSeVWj2batU/edit#heading=h.p31gj4bve5gd)
 
 * libhttpserver - originally suggested by Pekka for an API rewrite.
-* 
+* [pion](https://github.com/splunk/pion) - A C++ boost based implementation
 
 # Solutions alternatives
 ## Java proxy
