@@ -10,6 +10,20 @@ Integer values are in big-endian (network byte order) format unless specified ot
 
 ## Commit Log
 
+```c
+struct header {
+    be32 version;
+    be64 id;
+    be32 crc;
+};
+
+struct sync_marker {
+    be32 next_marker;
+    be32 crc;
+};
+
+```
+
 ## SSTables
 
 SSTables ("sorted strings table") are organized into six component files:
