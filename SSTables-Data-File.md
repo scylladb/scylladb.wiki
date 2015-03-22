@@ -92,5 +92,8 @@ struct serialized_composite_name {
 So the surprising result is that even single-component column names produce wasteful double-serialization (unless the tables has WITH compact storage): For example, the column name "age", a composite name with just one component, is first serialized into `\0 \3 a g e \0` and then this serialized string is written as the column name, preceded by its own length, 6: `\0 \6 \0 \3 a g e \0`.
 
 Note that the above means we need to know, when reading an sstable, whether column names are composite or not. Therefore the sstable reader need to know if this table has "WITH compact storage" or not. (TODO: do we need to know anything else?).
-# CQL Row Marker
 
+# CQL Row Marker
+In some cases (namely, tables built through CQL without "WITH compact storage"), each row will contain a bizarre extra cell called a "CQL Row Marker" which the Cassandra developers (who apparently don't care about wasting space...) added to allow a row to remain even if all its columns are deleted. It's worth knowing that this extra cell exists, as its existance might surprise the uninitiated.
+
+The "CQL Row Marker" is a normal cell in a row, which has an "empty composite" name and an empty value. Note that the cell's column name is **not** empty - it can't be (an empty name is an end-of-row marker). Rather, it is a composite name with one empty-string component. Such a composite name is serialized, as explained above, to `\0 \0 \0` - the first two null bytes are the empty component's legth, and at the end we have the additional null added in the serialization. This three-null-bytes is what gets used as the column name.
