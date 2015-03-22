@@ -14,8 +14,8 @@ struct data_file {
 };
 ```
 
-## Row
-Each row begins with a header which includes among other things (see below) the row's key, and then sequence of _atoms_, each a cell (i.e., a column value) or a tombstone. The last atom in a row is special row-end atom, marking the end of the row.
+## Rows
+Each row begins with a header which includes the row's key and other things (see below), followed by a sequence of cells (column values) or tombstones (deleted columns) - both known as _atoms_. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
 struct row {
@@ -24,12 +24,15 @@ struct row {
 };
 ```
 
-Note that the row definition does not include its length. The reader can read the row incrementally until reaching the row-end atom, or we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File).
+Note that the row definition does not include its length. The reader can read the row incrementally until reaching the row-end atom, or we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File) - if we reached this row from a particular index entry, the next index entry will point to the byte after this row.
 
 ## Atom
+A row's value is a list of _atoms_, which can be of three types, end-of-row, cell, or tombstone:
 
 ```c++
 struct atom {
+    be16 name_length;  
+    char[] name;     
     union {
         struct cell_atom;
         struct tombstone_atom;
@@ -38,7 +41,10 @@ struct atom {
 };
 ```
 
-Each of the atom types begins with a be16 (2-byte integer). If this value is 0, this is an end-of-row atom which marks the end of the row.
+Each of the atom types begins with a byte-
+
+
+be16 (2-byte integer). If this value is 0, this is an end-of-row atom which marks the end of the row. Otherwise, 
 
 The most interesting atom type, `cell_atom`, includes a single cell (column's value for this row). It contains two byte strings - the serialized column name and the serialized value (Yes - the column name is repeated in its entirety on every row. The compression layer eliminates much of the disk-space waste).
 
