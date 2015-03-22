@@ -43,7 +43,7 @@ Each atom, of any type begins with a column name, a byte string with 16-bit leng
 ```c++
 struct atom {
     be16 column_name_length;
-    char[] column_name;
+    char column_name[column_name_length];
 }
 ```
 
@@ -65,40 +65,52 @@ struct nonempty_atom : atom {
 
 The mask determines which type of atom this is:
 
-If mask == 0, we have a regular cell:
+If mask & (RANGE_TOMBSTONE_MASK | COUNTER_MASK | EXPIRATION_MASK) == 0, we have a regular cell. This has has a 64-bit timestamp (can used to decide which value of a cell is most recent), and a value, serialized into a byte array with 32-bit length:
 
 ```C++
 struct cell_atom : nonempty_atom {
     be64 timestamp;
     be32 value_length;
-    char[] value;
+    char value[value_length]; 
 };
 ```
+
+(Note: The COUNTER_UPDATE_MASK and DELETION_MASK might be turned in for cell_atom, modifying its meaning).
 
 if mask & RANGE_TOMBSTONE_MASK, we have a
 
 ```C++
 struct range_tombstone_atom : nonempty_atom {
-    ?
+    u16 last_column_length;
+    char last_column_name[until_length];
+    struct deletion_time dt;
 };
 ```
+
+Such a range-tombstone atom effects not just the single column column_name, but the range between column_name and last_column_name (as usual, this range is defined using the underlying comparator of the column name type).
 
 if mask & COUNTER_MASK, we have a
 
 ```C++
-struct counter_atom : nonempty_atom {
-    ?
+struct counter_cell_atom : nonempty_atom {
+    be64 timestamp_of_last_delete;
+    be64 timestamp;
+    be32 value_length;
+    char value[value_length];
 };
 ```
 
 if mask & EXPIRATION_MASK, we have a
 
 ```C++
-struct expiration_atom : nonempty_atom {
-    ?
+struct expiring_cell_atom : nonempty_atom {
+    be32 ttl;
+    be32 expiration;
+    be64 timestamp;
+    be32 value_length;
+    char value[value_length];    
 };
 ```
-
 
 Note that it is not valid to have more than one RANGE_TOMBSTONE_MASK, COUNTER_MASK or EXPIRATION_MASK on the same atom.
 
