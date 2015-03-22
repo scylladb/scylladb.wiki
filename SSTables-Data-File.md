@@ -73,6 +73,7 @@ struct atom {
         }
     };
 };
+```
 
 ## Column name serialization
 
