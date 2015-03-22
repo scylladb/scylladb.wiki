@@ -27,50 +27,46 @@ struct row {
 Note that the row definition does not include its length. The reader can read the row incrementally until reaching the row-end atom, or we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File) - if we reached this row from a particular index entry, the next index entry will point to the byte after this row.
 
 ## Atom
-A row's value is a list of _atoms_, which can be of three types, end-of-row, cell, or tombstone:
+A row's value is a list of _atoms_, each of which is usually a cell (a column name and value) or an end-of-row atom, but can also be additional types of atoms as explained below.
+
+Each of the atom types begins with a column name, a byte string with 16-bit length. If the length of the name is 0 (in other words, the atom begins with two null bytes), this is an end-of-row atom, as the other atom types always have non-empty names.
+
+Note that, yes, the column names are repeated in each and every row. The compression layer eliminates much of the disk-space waste, but the overhead of parsing this verbose encoding remains.
+
+If the atom has a non-empty name, it is  _not_ an end-of-row, and following the name appears a 
 
 ```c++
-struct atom {
-    be16 name_length;  
-    char[] name;     
-    union {
-        struct cell_atom;
-        struct tombstone_atom;
-        struct end_of_row_atom;
-    };
-};
-```
-
-Each of the atom types begins with a byte-
-
-
-be16 (2-byte integer). If this value is 0, this is an end-of-row atom which marks the end of the row. Otherwise, 
-
-The most interesting atom type, `cell_atom`, includes a single cell (column's value for this row). It contains two byte strings - the serialized column name and the serialized value (Yes - the column name is repeated in its entirety on every row. The compression layer eliminates much of the disk-space waste).
-
-```c++
-struct cell_atom {
-    // name_length!=0, otherwise this would be the end-of-row atom
-    be16 name_length;  
-    char[] name;
-    be32 value_length;
-    char[] value;
-}
-```
-
-TODO: how do tombstones look?
-
-```c
-/* Used in on_disk_atom_header::mask */
-enum {
+enum class mask : char {
     DELETION_MASK        = 0x01,
     EXPIRATION_MASK      = 0x02,
     COUNTER_MASK         = 0x04,
     COUNTER_UPDATE_MASK  = 0x08,
     RANGE_TOMBSTONE_MASK = 0x10,
 };
+```
 
+```c++
+struct atom {
+    be16 column_name_length; // 0 for end of row
+    char[] column_name;
+    if (colum_name_length != 0) {
+        char mask;
+        if (mask & RANGE_TOMBSTONE_MASK) {
+            // tombstone atom
+        } else {
+            // cell atom
+            be32 value_length;
+            char[] value;
+        }
+    };
+};
 
+## Column name serialization
+
+## CQL Row Marker
+
+## Row header
+```c
 struct deletion_time {
     be32 local_deletion_time;
     be64 marked_for_delete_at;
