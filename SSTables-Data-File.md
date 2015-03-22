@@ -69,10 +69,39 @@ If mask == 0, we have a regular cell:
 
 ```C++
 struct cell_atom : nonempty_atom {
+    be64 timestamp;
     be32 value_length;
     char[] value;
 };
 ```
+
+if mask & RANGE_TOMBSTONE_MASK, we have a
+
+```C++
+struct range_tombstone_atom : nonempty_atom {
+    ?
+};
+```
+
+if mask & COUNTER_MASK, we have a
+
+```C++
+struct counter_atom : nonempty_atom {
+    ?
+};
+```
+
+if mask & EXPIRATION_MASK, we have a
+
+```C++
+struct expiration_atom : nonempty_atom {
+    ?
+};
+```
+
+
+Note that it is not valid to have more than one RANGE_TOMBSTONE_MASK, COUNTER_MASK or EXPIRATION_MASK on the same atom.
+
 
 # Name and value serialization
 It is important to remember that both column _names_ and _values_ described above are stored as a byte strings (preceded by its length, 16-bit or 32-bit). But in Cassandra, both names and values may have various types (as determined by the CQL schema), and those are **serialized** to a byte string before the byte string is serialized to disk as part of the atom.
