@@ -65,6 +65,7 @@ struct atom {
         struct end_of_row_atom;
     };
 };
+```
 
 Each of the atom types begins with a be16 (2-byte integer). If this value is 0, this is an end-of-row atom which marks the end of the row.
 
