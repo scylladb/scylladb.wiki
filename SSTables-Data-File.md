@@ -38,36 +38,39 @@ struct row_header {
 # Atoms (cells, end-of-row, and more)
 A row's value is a list of _atoms_, each of which is usually a cell (a column name and value) or an end-of-row atom, but can also be additional types of atoms as explained below.
 
-Each of the atom types begins with a column name, a byte string with 16-bit length. If the length of the name is 0 (in other words, the atom begins with two null bytes), this is an end-of-row atom, as the other atom types always have non-empty names.
-
-Note that, yes, the column names are repeated in each and every row. The compression layer eliminates much of the disk-space waste, but the overhead of parsing this verbose encoding remains.
-
-If the atom has a non-empty name, it is  _not_ an end-of-row, and following the name appears a 
+Each atom, of any type begins with a column name, a byte string with 16-bit length. If the length of the name is 0 (in other words, the atom begins with two null bytes), this is an end-of-row atom, as the other atom types always have non-empty names. Note that, yes, the column names are repeated in each and every row. The compression layer eliminates much of the disk-space waste, but the overhead of parsing this verbose encoding remains.
 
 ```c++
-enum class mask : char {
+struct atom {
+    be16 column_name_length;
+    char[] column_name;
+}
+```
+
+If the atom has a non-empty name, it is  _not_ an end-of-row, and following the name appears a single byte _mask_:
+
+```c++
+enum mask {
     DELETION_MASK        = 0x01,
     EXPIRATION_MASK      = 0x02,
     COUNTER_MASK         = 0x04,
     COUNTER_UPDATE_MASK  = 0x08,
     RANGE_TOMBSTONE_MASK = 0x10,
 };
+
+struct nonempty_atom : atom {
+    char mask;
+}
 ```
 
-```c++
-struct atom {
-    be16 column_name_length; // 0 for end of row
-    char[] column_name;
-    if (colum_name_length != 0) {
-        char mask;
-        if (mask & RANGE_TOMBSTONE_MASK) {
-            // tombstone atom
-        } else {
-            // cell atom
-            be32 value_length;
-            char[] value;
-        }
-    };
+The mask is determines which type of atom this is:
+
+If mask == 0, we have a regular cell:
+
+```C++
+struct cell_atom : nonempty_atom {
+    be32 value_length;
+    char[] value;
 };
 ```
 
