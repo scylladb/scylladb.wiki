@@ -1,7 +1,7 @@
 The data file contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the "Index" and "Summary" exist, and are described below.
 
-The data file may be compressed as described below. As we explain there, the compression layer offers random access to fixed-sized chunks of the uncompressed data, so that both random-access and sequential access to the uncompressed data is efficient, so in this presentation we can assume the data file is uncompressed.
-
+The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, similar to how ordinary files are accessed, so here we can assume the data file is uncompressed.
+## The data file
 The data file is nothing more than a long sequence of `row`s:
 
 ```c++
@@ -10,6 +10,7 @@ struct data_file {
 };
 ```
 
+## A row
 Each row begins with a header which includes the row's key, and then sequence of "atoms", each a column (a.k.a. cell) or a tombstone. The last atom in a row is an empty one, marking the end of the row. Note how the row does not start with its length - but this can be figured out from the index file, so by using the index file we can be sure we've read an entire row into memory before parsing it, if we wish.
 
 ```c++
