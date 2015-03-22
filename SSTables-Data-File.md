@@ -63,7 +63,7 @@ struct nonempty_atom : atom {
 }
 ```
 
-The mask is determines which type of atom this is:
+The mask determines which type of atom this is:
 
 If mask == 0, we have a regular cell:
 
@@ -74,7 +74,20 @@ struct cell_atom : nonempty_atom {
 };
 ```
 
-# Column name serialization
+# Name and value serialization
+It is important to remember that both column _names_ and _values_ described above are stored as a byte strings (preceded by its length, 16-bit or 32-bit). But in Cassandra, both names and values may have various types (as determined by the CQL schema), and those are **serialized** to a byte string before the byte string is serialized to disk as part of the atom.
+
+This has a surprising effect on the encoding of column names in the data file. Starting with Cassandra 1.2, unless the table is created "WITH compact storage", column names are always _composite_, i.e., a sequence of components. A composite column name is serialized to a byte array like this:
+
+struct serialized_composite_name {
+     struct {
+         be16 component_length;
+         char[] component; // of length component_length
+         char null;        // additional null character
+     } component[];
+}
+
+So the surprising result is that even single-component column names produce wasteful double-serialization (unless the tables has WITH compact storage): For example, the column name "age", a composite name with just one component, is first serialized into `\0 \3 a g e \0` and then this serialized string is written as the column name, preceded by its own length, 6: `\0 \6 \0 \3 a g e \0`.
 
 # CQL Row Marker
 
