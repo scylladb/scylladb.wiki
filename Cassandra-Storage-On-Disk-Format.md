@@ -6,7 +6,9 @@ This document describes the on-disk format for Cassandra's storage. This include
 
 ### Data Types
 
-Integer values are in big-endian (network byte order) format unless specified otherwise.
+Integer values are in big-endian (network byte order) format unless specified otherwise. We'll mark these as be16, be32, be64.
+
+Byte strings are represented by a length, either 16-bit or 32-bit, followed by the actual bytes.
 
 ## Commit Log
 
@@ -34,6 +36,58 @@ SSTables ("sorted strings table") are organized into six component files:
 * Filter
 * Statistics
 * Summary
+
+### Data
+The data file contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the "Index" and "Summary" exist, and are described below.
+
+The data file may be compressed as described below. As we explain there, the compression layer offers random access to fixed-sized chunks of the uncompressed data, so that both random-access and sequential access to the uncompressed data is efficient, so in this presentation we can assume the data file is uncompressed.
+
+The data file is nothing more than a long sequence of `row`s:
+
+```c++
+struct data_file {
+    struct row[];
+};
+```
+
+Each row
+```c++
+struct row {
+    struct row_header header;
+    struct atom atoms[];
+    be16 end_of_row;
+};
+
+```c
+/* Used in on_disk_atom_header::mask */
+enum {
+    DELETION_MASK        = 0x01,
+    EXPIRATION_MASK      = 0x02,
+    COUNTER_MASK         = 0x04,
+    COUNTER_UPDATE_MASK  = 0x08,
+    RANGE_TOMBSTONE_MASK = 0x10,
+};
+
+/* Atoms are either cells or tombstones. */
+struct atom {
+};
+
+struct deletion_time {
+    be32 local_deletion_time;
+    be64 marked_for_delete_at;
+};
+
+struct row_header {
+    struct utf8 key;
+    struct deletion_time deletion_time;
+};
+
+struct row {
+    struct row_header header;
+    struct atom atoms[];
+    be16 end_of_row;
+};
+```
 
 ### Index
 
@@ -76,39 +130,6 @@ struct compression_info {
     be64 data_length;
     be32 chunk_count;
     be64 chunk_offsets[chunk_count];
-};
-```
-
-### Data
-
-```c
-/* Used in on_disk_atom_header::mask */
-enum {
-    DELETION_MASK        = 0x01,
-    EXPIRATION_MASK      = 0x02,
-    COUNTER_MASK         = 0x04,
-    COUNTER_UPDATE_MASK  = 0x08,
-    RANGE_TOMBSTONE_MASK = 0x10,
-};
-
-/* Atoms are either cells or tombstones. */
-struct atom {
-};
-
-struct deletion_time {
-    be32 local_deletion_time;
-    be64 marked_for_delete_at;
-};
-
-struct row_header {
-    struct utf8 key;
-    struct deletion_time deletion_time;
-};
-
-struct row {
-    struct row_header header;
-    struct atom atoms[];
-    be16 end_of_row;
 };
 ```
 
