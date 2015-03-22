@@ -50,13 +50,36 @@ struct data_file {
 };
 ```
 
-Each row
+Each row begins with a header which includes the row's key, and then sequence of "atoms", each a column (a.k.a. cell) or a tombstone. The last atom in a row is an empty one, marking the end of the row. Note how the row does not start with its length - but this can be figured out from the index file, so by using the index file we can be sure we've read an entire row into memory before parsing it, if we wish.
+
 ```c++
 struct row {
     struct row_header header;
     struct atom atoms[];
-    be16 end_of_row;
 };
+
+struct atom {
+    union {
+        struct cell_atom;
+        struct tombstone_atom;
+        struct end_of_row_atom;
+    };
+};
+
+Each of the atom types begins with a be16 (2-byte integer). If this value is 0, this is an end-of-row atom which marks the end of the row.
+
+The most interesting atom type, `cell_atom`, includes a single cell (column's value for this row). It contains two byte strings - the serialized column name and the serialized value (Yes - the column name is repeated in its entirety on every row. The compression layer eliminates much of the disk-space waste).
+
+```c++
+struct cell_atom {
+    be16 name_length;  // name_length!=0, otherwise this would be the end-of-row atom
+    char[] name;
+    be32 value_length;
+    char[] value;
+}
+```
+
+TODO: how do tombstones look?
 
 ```c
 /* Used in on_disk_atom_header::mask */
@@ -68,9 +91,6 @@ enum {
     RANGE_TOMBSTONE_MASK = 0x10,
 };
 
-/* Atoms are either cells or tombstones. */
-struct atom {
-};
 
 struct deletion_time {
     be32 local_deletion_time;
@@ -80,12 +100,6 @@ struct deletion_time {
 struct row_header {
     struct utf8 key;
     struct deletion_time deletion_time;
-};
-
-struct row {
-    struct row_header header;
-    struct atom atoms[];
-    be16 end_of_row;
 };
 ```
 
