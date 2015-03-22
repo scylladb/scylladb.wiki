@@ -30,7 +30,8 @@ struct deletion_time {
 };
 
 struct row_header {
-    struct utf8 key;
+    be16 key_length;
+    char key[key_length];
     struct deletion_time deletion_time;
 };
 ```
