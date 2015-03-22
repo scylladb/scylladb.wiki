@@ -1,6 +1,8 @@
 The data file contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the "Index" and "Summary" exist, and are described below.
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, similar to how ordinary files are accessed, so here we can assume the data file is uncompressed.
+# Summary of the format
+# Detailed explanation of the format
 ## The data file
 The data file is nothing more than a long sequence of `row`s:
 
