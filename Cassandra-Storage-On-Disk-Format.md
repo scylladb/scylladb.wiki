@@ -73,7 +73,8 @@ The most interesting atom type, `cell_atom`, includes a single cell (column's va
 
 ```c++
 struct cell_atom {
-    be16 name_length;  // name_length!=0, otherwise this would be the end-of-row atom
+    // name_length!=0, otherwise this would be the end-of-row atom
+    be16 name_length;  
     char[] name;
     be32 value_length;
     char[] value;
