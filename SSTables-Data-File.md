@@ -2,63 +2,11 @@ The data file contains a part of the actual data stored in the database. Basical
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, similar to how ordinary files are accessed, so here we can assume the data file is uncompressed.
 # Format summary
-```c++
-/* Used in on_disk_atom_header::mask */
-enum {
-    DELETION_MASK        = 0x01,
-    EXPIRATION_MASK      = 0x02,
-    COUNTER_MASK         = 0x04,
-    COUNTER_UPDATE_MASK  = 0x08,
-    RANGE_TOMBSTONE_MASK = 0x10,
-};
-
-
-struct deletion_time {
-    be32 local_deletion_time;
-    be64 marked_for_delete_at;
-};
-
-struct row_header {
-    struct utf8 key;
-    struct deletion_time deletion_time;
-};
-
-struct cell_atom {
-    // name_length!=0, otherwise this would be the end-of-row atom
-    be16 name_length;  
-    char[] name;
-    be32 value_length;
-    char[] value;
-}
-
-
-struct row {
-    struct row_header header;
-    struct atom atoms[];
-};
-
-struct atom {
-    union {
-        struct cell_atom;
-        struct tombstone_atom;
-        struct end_of_row_atom;
-    };
-};
-
-struct row {
-    struct row_header header;
-    struct atom atoms[];
-};
-
-
-struct data_file {
-    struct row[];
-};
-```
+Put here just the structure definitions from below
 
 # Detailed explanation
 ## The data file
-The data file is nothing more than a long sequence of `row`s:
+The data file is nothing more than a long sequence of rows:
 
 ```c++
 struct data_file {
@@ -66,15 +14,21 @@ struct data_file {
 };
 ```
 
-## A row
-Each row begins with a header which includes the row's key, and then sequence of "atoms", each a column (a.k.a. cell) or a tombstone. The last atom in a row is an empty one, marking the end of the row. Note how the row does not start with its length - but this can be figured out from the index file, so by using the index file we can be sure we've read an entire row into memory before parsing it, if we wish.
+## Row
+Each row begins with a header which includes among other things (see below) the row's key, and then sequence of _atoms_, each a cell (i.e., a column value) or a tombstone. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
 struct row {
     struct row_header header;
     struct atom atoms[];
 };
+```
 
+Note that the row definition does not include its length. The reader can read the row incrementally until reaching the row-end atom, or we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File).
+
+## Atom
+
+```c++
 struct atom {
     union {
         struct cell_atom;
