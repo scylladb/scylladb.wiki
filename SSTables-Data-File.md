@@ -79,6 +79,7 @@ It is important to remember that both column _names_ and _values_ described abov
 
 This has a surprising effect on the encoding of column names in the data file. Starting with Cassandra 1.2, unless the table is created "WITH compact storage", column names are always _composite_, i.e., a sequence of components. A composite column name is serialized to a byte array like this:
 
+```c++
 struct serialized_composite_name {
      struct {
          be16 component_length;
@@ -86,8 +87,10 @@ struct serialized_composite_name {
          char null;        // additional null character
      } component[];
 }
+```
 
 So the surprising result is that even single-component column names produce wasteful double-serialization (unless the tables has WITH compact storage): For example, the column name "age", a composite name with just one component, is first serialized into `\0 \3 a g e \0` and then this serialized string is written as the column name, preceded by its own length, 6: `\0 \6 \0 \3 a g e \0`.
 
+Note that the above means we need to know, when reading an sstable, whether column names are composite or not. Therefore the sstable reader need to know if this table has "WITH compact storage" or not. (TODO: do we need to know anything else?).
 # CQL Row Marker
 
