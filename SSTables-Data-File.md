@@ -1,6 +1,6 @@
 The _data file_ contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns.
 
-The data file alone does not provide an efficient means to efficiently find a row with a specific key. For this, the [SSTables Index File](SSTables Index File) and  [SSTables Summary File](SSTables Summary File) exist. Additionally the [SSTables Bloom Filter File](SSTables Bloom Filter File) exists for quickly determining if a specific key exists exists in this SSTable (A Cassandra table is written incrementally to several separate SSTables).
+The data file alone does not provide an efficient means to efficiently find a row with a specific key. For this, the [SSTables Index File](SSTables Index File) and  [SSTables Summary File](SSTables Summary File) exist. Additionally the [SSTables Bloom Filter File](SSTables Bloom Filter File) exists for quickly determining if a specific key exists exists in this SSTable (a Cassandra table is written incrementally to several separate SSTables).
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, like an ordinary file, so here we can assume the data file is uncompressed.
 
@@ -13,12 +13,14 @@ struct data_file {
 };
 ```
 
-The code usually skips directly to the position of a row with a desired key (using the index file). TODO: do we also read the whole file sequentially somewhere? maybe compaction? If so we need to offer an efficient API for that too.
+The code usually skips directly to the position of a row with a desired key (using the index file), so we'll want an API to efficiently read this whole row. We'll probably (TODO: find what uses this... compaction?) also need an API to efficiently iterate over successive rows (without rereading the same disk blocks).
 
 # Rows
-> Reference **SSTableIdentityIterator.java**, constructor.
+> References:
+> **SSTableIdentityIterator.java**, constructor.
+> **DeletionTime.java**
 
-Each row begins with a header which includes the row's _key_ and deletion time, followed by a sequence of _cells_ (column names and values) or other types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
+Each row begins with a header which includes the row's _key_, if (and when) it was deleted, followed by a sequence of _cells_ (column names and values) or other types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
 struct row {
@@ -33,12 +35,15 @@ Note that the row definition does not include its length - the reader reads the 
 
 If we reached a particular row through the index, we may already know we have the right key, and can skip the key at the beginning of the row without bothering to deserialize it.
 
+The deletion_time structure determines whether this is a row tombstone - i.e., whether the whole row has been deleted, and if so, when:
 ```c
 struct deletion_time {
     be32 local_deletion_time;
     be64 marked_for_delete_at;
 };
 ```
+The special value LIVE = (MAX_BE32, MIN_BE64), i.e., the bytes 7F FF FF FF 80 00 00 00 00 00 00 00, is the default for live, undeleted, rows.
+`marked_for_delete_at` is a timestamp (typically in microseconds since the UNIX epoch) after which data should be considered deleted. If set to MIN_BE64, the data has not been marked for deletion at all. `local_deletion_time` is the local server timestamp (in _seconds_ since the UNIX) epoch when this tombstone was created - this is only used for purposes of purging the tombstone after gc_grace_seconds have elapsed.
 
 # Atoms (cells, end-of-row, and more)
 
