@@ -28,10 +28,9 @@ struct compression_info {
     be32 chunk_count;
     be64 chunk_offsets[chunk_count];
 };
+```
 
 The **compressor_name** can be one of three strings supported by Cassandra - "LZ4Compressor", "SnappyCompressor", or "DeflateCompressor". Cassandra defaults to LZ4Compressor, but a user could choose any one of the three.
-
-```
 
 # The compressed Data File
 
