@@ -63,6 +63,8 @@ struct index {
 
 ### Compression Info (optional)
 
+[SSTables Compression](SSTables Compression)
+
 The compression info file is optional and only used if the data file is compressed. The info file specifies which compression algorithm is used and metadata for the compressed chunks in the data file.
 
 ```c
