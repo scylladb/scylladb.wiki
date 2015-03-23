@@ -35,6 +35,8 @@ struct compression_info {
 
 The **compressor_name** can be one of three strings supported by Cassandra: "LZ4Compressor", "SnappyCompressor" or "DeflateCompressor". Cassandra defaults to LZ4Compressor, but a user could choose any one of the three.
 
+The **options** may contain additional options for the decompressor, But usually no options are listed, and only one option exists: "crc_check_chance", whose value is a floating-point string which defaults (if the option doesn't appear) to "1.0", and determines the probability that we verify the checksum of a compressed chunk we read.
+
 # The compressed Data File
 
 The compressed data file is a sequence of compressed chunked, each the compressed version of a fixed-sized (`chunk_length` from the Compression Info File) uncompressed chunk. Each compressed chunk is followed by a be32 (big-endian 4-byte integer) Adler32 checksum of the _compressed_ data, which can be used to verify the data hasn't been corrupted.
