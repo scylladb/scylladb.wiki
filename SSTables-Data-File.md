@@ -11,6 +11,8 @@ struct data_file {
 };
 ```
 
+The code usually skips directly to the position of a row with a desired key (using the index file). TODO: do we also read the whole file sequentially somewhere? maybe compaction?
+
 # Rows
 > Reference **SSTableIdentityIterator.java**, constructor.
 
