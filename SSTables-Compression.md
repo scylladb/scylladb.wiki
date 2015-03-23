@@ -1,8 +1,8 @@
 # Chunked compression of Data File
 
-SSTables compression allows to optionally compress the [[SSTables Data File]](SSTables Data File), which is the biggest part of the SSTable (the other parts, like the index, cannot be compressed).
+SSTables compression allows to optionally compress the [[SSTables Data File]], which is the biggest part of the SSTable (the other parts, like the index, cannot be compressed).
 
-Because random-access read from the data file is important (see [[SSTables Index File]](SSTables Index File) ), Cassandra implements _chunked_ compression: The uncompressed data is divided into chunks of a configurable fixed size (usually 64 KB), and each of these chunks is compressed separately and written into the compressed data file. The compressed chunks have different lengths, so we need to remember their offsets so we can seek to an arbitrary chunk containing our desired uncompressed data. This list of offsets is stored in a separate Compression Info File, described below.
+Because random-access read from the data file is important (see [[SSTables Index File]]), Cassandra implements _chunked_ compression: The uncompressed data is divided into chunks of a configurable fixed size (usually 64 KB), and each of these chunks is compressed separately and written into the compressed data file. The compressed chunks have different lengths, so we need to remember their offsets so we can seek to an arbitrary chunk containing our desired uncompressed data. This list of offsets is stored in a separate Compression Info File, described below.
 
 
 # The Compression Info File
