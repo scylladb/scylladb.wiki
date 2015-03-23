@@ -1,6 +1,7 @@
-The data file contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the "Index" and "Summary" exist, and are described below.
+The _data file_ contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the [SSTables Index](SSTables Index) and  [SSTables Summary](SSTables Summary) exist.
 
-The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, similar to how ordinary files are accessed, so here we can assume the data file is uncompressed.
+The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, like an ordinary file, so here we can assume the data file is uncompressed.
+
 # The data file
 The data file is nothing more than a long sequence of rows:
 
@@ -11,7 +12,7 @@ struct data_file {
 ```
 
 # Rows
-Each row begins with a header which includes the row's key and other things (see below), followed by a sequence of cells (column values) or tombstones (deleted columns) - both known as _atoms_. The last atom in a row is special row-end atom, marking the end of the row.
+Each row begins with a header which includes the row's _key_ and other things (see below), followed by a sequence of _cells_ (column values) or or types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
 struct row {
@@ -20,7 +21,7 @@ struct row {
 };
 ```
 
-Note that the row definition does not include its length. The reader can read the row incrementally until reaching the row-end atom, or we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File) - if we reached this row from a particular index entry, the next index entry will point to the byte after this row.
+Note that the row definition does not include its length - the reader reads the row incrementally until reaching the row-end atom. Alternatively, if we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File): If we reached this row from a particular index entry, the next index entry will point to the byte after the end of this row.
 
 # Row header
 ```c
