@@ -4,7 +4,6 @@ SSTables compression allows to optionally compress the [[SSTables Data File]], w
 
 Because random-access read from the data file is important (see [[SSTables Index File]]), Cassandra implements _chunked_ compression: The uncompressed file is divided into chunks of a configurable fixed size (usually 64 KB), and each of these chunks is compressed separately and written to the compressed data file, followed by a 4-byte checksum of the compressed chunk. The compressed chunks have different lengths, so we need to remember their offsets so we can seek to an arbitrary chunk containing our desired uncompressed data. This list of offsets is stored in a separate Compression Info File, described below.
 
-
 # The Compression Info File
 > References: **CompressedRandomAccessReader.java**, **CompressionMetadata.java**, **CompressionParameters.java**.
 
@@ -39,6 +38,10 @@ The **options** may contain additional options for the decompressor, But usually
 
 **chunk_length** is the length of the chunks into which the original uncompressed data is divided before compression. The decompressor needs to know this chunk size as well, so when given a desired byte offset in the original uncompressed file, it can determine which chunk it needs to uncompress. The chunk length defaults to 65536 bytes, but can be any power of two.
 
+**data_length** is the total length of the uncompressed data.
+
+**chunks_offsets** is the list of offsets of the compressed chunks inside the compressed file. To read data in position `p` in the uncompressed file, we calculates `p / chunk_length` is the uncompressed chunk number. The compressed version of this check is now begins in `chunk_offsets[p / chunk_length]`. The compressed chunk ends 4 bytes before the beginning of the next chunk (because, as explained above, every compressed chunk is followed by a 4-byte checksum).
+
 # The compressed Data File
 
-The compressed data file is a sequence of compressed chunked, each the compressed version of a fixed-sized (`chunk_length` from the Compression Info File) uncompressed chunk. Each compressed chunk is followed by a be32 (big-endian 4-byte integer) Adler32 checksum of the _compressed_ data, which can be used to verify the data hasn't been corrupted.
+As explained above, the compressed data file is a sequence of compressed chunked, each a compressed version of a fixed-sized (`chunk_length` from the Compression Info File) uncompressed chunk. Each compressed chunk is followed by a be32 (big-endian 4-byte integer) Adler32 checksum of the _compressed_ data, which can be used to verify the data hasn't been corrupted.
