@@ -11,38 +11,32 @@ struct data_file {
 };
 ```
 
-The code usually skips directly to the position of a row with a desired key (using the index file). TODO: do we also read the whole file sequentially somewhere? maybe compaction?
+The code usually skips directly to the position of a row with a desired key (using the index file). TODO: do we also read the whole file sequentially somewhere? maybe compaction? If so we need to offer an efficient API for that too.
 
 # Rows
 > Reference **SSTableIdentityIterator.java**, constructor.
 
-Each row begins with a header which includes the row's _key_ and other things (see below), followed by a sequence of _cells_ (column values) or or types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
+Each row begins with a header which includes the row's _key_ and deletion time, followed by a sequence of _cells_ (column names and values) or other types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
 struct row {
-    struct row_header header;
+    be16 key_length;
+    char key[key_length];
+    struct deletion_time deletion_time;
     struct atom atoms[];
 };
 ```
 
 Note that the row definition does not include its length - the reader reads the row incrementally until reaching the row-end atom. Alternatively, if we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File): If we reached this row from a particular index entry, the next index entry will point to the byte after the end of this row.
 
-# Row header
-```c
-struct row_header {
-    be16 key_length;
-    char key[key_length];
-    struct deletion_time deletion_time;
-};
+If we reached a particular row through the index, we may already know we have the right key, and can skip the key at the beginning of the row without bothering to deserialize it.
 
+```c
 struct deletion_time {
     be32 local_deletion_time;
     be64 marked_for_delete_at;
 };
-
 ```
-
-
 
 # Atoms (cells, end-of-row, and more)
 
