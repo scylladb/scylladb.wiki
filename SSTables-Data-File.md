@@ -25,19 +25,25 @@ Note that the row definition does not include its length - the reader reads the 
 
 # Row header
 ```c
-struct deletion_time {
-    be32 local_deletion_time;
-    be64 marked_for_delete_at;
-};
-
 struct row_header {
     be16 key_length;
     char key[key_length];
     struct deletion_time deletion_time;
 };
+
+struct deletion_time {
+    be32 local_deletion_time;
+    be64 marked_for_delete_at;
+};
+
 ```
 
+
+
 # Atoms (cells, end-of-row, and more)
+
+> Reference **OnDiskAtom.java**, deserializeFromSSTable().
+
 A row's value is a list of _atoms_, each of which is usually a cell (a column name and value) or an end-of-row atom, but can also be additional types of atoms as explained below.
 
 Each atom, of any type begins with a column name, a byte string with 16-bit length. If the length of the name is 0 (in other words, the atom begins with two null bytes), this is an end-of-row atom, as the other atom types always have non-empty names. Note that, yes, the column names are repeated in each and every row. The compression layer eliminates much of the disk-space waste, but the overhead of parsing this verbose encoding remains.
