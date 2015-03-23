@@ -12,6 +12,8 @@ struct data_file {
 ```
 
 # Rows
+> Reference **SSTableIdentityIterator.java**, constructor.
+
 Each row begins with a header which includes the row's _key_ and other things (see below), followed by a sequence of _cells_ (column values) or or types of _atoms_ described below. The last atom in a row is special row-end atom, marking the end of the row.
 
 ```c++
