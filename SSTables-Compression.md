@@ -6,6 +6,9 @@ Because random-access read from the data file is important (see [[SSTables Index
 
 
 # The Compression Info File
+> References: **CompressedRandomAccessReader.java**, **CompressionMetadata.java**, **CompressionParameters.java**.
+
+
 The Compression Info File only exists if the data file is compressed. The Compression Info File specifies the compression parameters that the decompressor needs to know (such as the compression algorithm and chunk size), and the list of offsets of the compressed chunks in the compressed file:
 
 ```c
@@ -30,7 +33,7 @@ struct compression_info {
 };
 ```
 
-The **compressor_name** can be one of three strings supported by Cassandra - "LZ4Compressor", "SnappyCompressor", or "DeflateCompressor". Cassandra defaults to LZ4Compressor, but a user could choose any one of the three.
+The **compressor_name** can be one of three strings supported by Cassandra: "LZ4Compressor", "SnappyCompressor" or "DeflateCompressor". Cassandra defaults to LZ4Compressor, but a user could choose any one of the three.
 
 # The compressed Data File
 
