@@ -1,4 +1,4 @@
-The _data file_ contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the [SSTables Index](SSTables Index) and  [SSTables Summary](SSTables Summary) exist.
+The _data file_ contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the [SSTables Index File](SSTables Index File) and  [SSTables Summary File](SSTables Summary File) exist.
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, like an ordinary file, so here we can assume the data file is uncompressed.
 
