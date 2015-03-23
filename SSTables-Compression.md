@@ -37,6 +37,8 @@ The **compressor_name** can be one of three strings supported by Cassandra: "LZ4
 
 The **options** may contain additional options for the decompressor, But usually no options are listed, and only one option exists: "crc_check_chance", whose value is a floating-point string which defaults (if the option doesn't appear) to "1.0", and determines the probability that we verify the checksum of a compressed chunk we read.
 
+**chunk_length** is the length of the chunks into which the original uncompressed data is divided before compression. The decompressor needs to know this chunk size as well, so when given a desired byte offset in the original uncompressed file, it can determine which chunk it needs to uncompress. The chunk length defaults to 65536 bytes, but can be any power of two.
+
 # The compressed Data File
 
 The compressed data file is a sequence of compressed chunked, each the compressed version of a fixed-sized (`chunk_length` from the Compression Info File) uncompressed chunk. Each compressed chunk is followed by a be32 (big-endian 4-byte integer) Adler32 checksum of the _compressed_ data, which can be used to verify the data hasn't been corrupted.
