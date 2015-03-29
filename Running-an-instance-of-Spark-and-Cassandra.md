@@ -51,6 +51,7 @@ https://www.datastax.com/documentation/cassandra/2.0/cassandra/install/installDe
 ```
 wget http://www.us.apache.org/dist/spark/spark-1.1.1/spark-1.1.1.tgz 
 tar xvf spark-1.1.1.tgz
+cd spark-1.1.1
 sbt/sbt assembly
 ```
 (*Warning*: download most of the internet)
@@ -73,6 +74,7 @@ cqlsh> INSERT INTO test.kv(key, value) VALUES ('key2', 2);
 
 * Running Spark CLI 
 ```
+cd cd spark-1.1.1
 bin/spark-shell --jars ~/spark-cassandra-connector/spark-cassandra-connector/target/scala-2.10/spark-cassandra-connector-java-assembly-1.1.2-SNAPSHOT.jar
 ```
 
