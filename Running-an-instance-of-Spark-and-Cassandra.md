@@ -107,6 +107,7 @@ scala> firstRow.getInt("value")
 
 Working with CassandraSQLContext
 ```
+scala> import org.apache.spark.sql.cassandra.CassandraSQLContext
 scala> val cc = new CassandraSQLContext(sc)
 scala> import org.apache.spark.sql.SchemaRDD;
 scala> val rdd: SchemaRDD = cc.sql("SELECT * from test.kv");
