@@ -75,7 +75,7 @@ cqlsh> INSERT INTO test.kv(key, value) VALUES ('key2', 2);
 * Running Spark CLI 
 ```
 cd cd spark-1.1.1
-bin/spark-shell --jars ~/spark-cassandra-connector/spark-cassandra-connector/target/scala-2.10/spark-cassandra-connector-java-assembly-1.1.2-SNAPSHOT.jar
+bin/spark-shell --jars ~/spark-cassandra-connector/spark-cassandra-connector-java/target/scala-2.10/spark-cassandra-connector-java-assembly-1.1.2-SNAPSHOT.jar 
 ```
 
 Importing relevant libs:
