@@ -63,10 +63,9 @@ cd spark-cassandra-connector
 sbt/sbt assembly
 ```
 
-* Provision Cassandra
-In cqlsh:
+* Provision Cassandra with *cqlsh*
 ```
-CREATE KEYSPACE test WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1 };
+cqlsh> CREATE KEYSPACE test WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1 };
 cqlsh> CREATE TABLE test.kv(key text PRIMARY KEY, value int);
 cqlsh> INSERT INTO test.kv(key, value) VALUES ('key1', 1);
 cqlsh> INSERT INTO test.kv(key, value) VALUES ('key2', 2);
@@ -113,5 +112,5 @@ scala> println(rdd.first)
 ```
 
 Source:
-http://christopher-batey.blogspot.co.il/2015/01/spark-12-with-cassandra-21-setting-up.html
-https://github.com/datastax/spark-cassandra-connector
+* http://christopher-batey.blogspot.co.il/2015/01/spark-12-with-cassandra-21-setting-up.html
+* https://github.com/datastax/spark-cassandra-connector
