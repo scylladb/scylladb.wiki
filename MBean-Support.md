@@ -2,6 +2,9 @@
 For maximal compatibility with the Java implementation, urchin would support the same MBeans.
 
 # By Mbean
+|Mbean|method|API|
+|-----|------|---|
+|StorageServiceMBean|getCurrentGenerationNumber|/storage/generation_number/current|
 
 # NodeTool functionality
 ## Info
