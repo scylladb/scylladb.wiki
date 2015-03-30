@@ -7,40 +7,29 @@ For maximal compatibility with the Java implementation, urchin would support the
 ## Info
 * StorageServiceMBean:
   * isInitialized
-  *getLocalHostId
-
-isRPCServerRunning
-isNativeTransportRunning
-getLoadString
-getCurrentGenerationNumber
-getTokens
-
-
-RuntimeMXBean
-getUptime
-
-MemoryMXBean
-getHeapMemoryUsage
-
-
-ColumnFamilyStoreMBean
-getColumnFamilyMetric
-getColumnFamilyName
-
-* Dynamically register:
-ColumnFamilies
-IndexColumnFamilies
-
-EndpointSnitchInfoMBean
-getDatacenter
-getRack
-
-
-CacheServiceMBean
-
+  * getLocalHostId
+  * isRPCServerRunning
+  * isNativeTransportRunning
+  * getLoadString
+  * getCurrentGenerationNumber
+  * getTokens
+* RuntimeMXBean
+  * getUptime
+* MemoryMXBean
+  * getHeapMemoryUsage
+*ColumnFamilyStoreMBean
+  * getColumnFamilyMetric
+  * getColumnFamilyName
+* ColumnFamilies
+  * IndexColumnFamilies
+* EndpointSnitchInfoMBean
+  * getDatacenter
+  * getRack
+* CacheServiceMBean
 
 Metric object:
-StorageMetrics
-exeption
 
-CacheMetrics
+* StorageMetrics
+  * exeption
+
+* CacheMetrics
