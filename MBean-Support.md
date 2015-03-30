@@ -20,7 +20,7 @@ For maximal compatibility with the Java implementation, urchin would support the
   * getUptime
 * MemoryMXBean
   * getHeapMemoryUsage
-*ColumnFamilyStoreMBean
+* ColumnFamilyStoreMBean
   * getColumnFamilyMetric
   * getColumnFamilyName
 * ColumnFamilies
