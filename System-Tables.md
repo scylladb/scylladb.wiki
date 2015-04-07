@@ -1,0 +1,1 @@
+* **system.schema_columns:** contains a description of the schema for all tables.
