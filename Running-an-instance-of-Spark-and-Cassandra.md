@@ -114,6 +114,9 @@ scala> val rdd: SchemaRDD = cc.sql("SELECT * from test.kv");
 scala> println(rdd.first)
 ```
 
+### A fantastic and almost real-life simple example is at:
+https://gist.github.com/erichgess/a02aefddd6231c91babb#file-cassandra-schemas
+
 Source:
 * http://christopher-batey.blogspot.co.il/2015/01/spark-12-with-cassandra-21-setting-up.html
 * https://github.com/datastax/spark-cassandra-connector
