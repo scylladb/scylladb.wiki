@@ -1,0 +1,1 @@
+The SSTables Data File contains rows of data. This document discusses how to interpret the various fields described in [SSTables Data File](SSTables Data File) in the context of Urchin, and how to convert this data into Urchin's native data structure: **mutation_partition**.
