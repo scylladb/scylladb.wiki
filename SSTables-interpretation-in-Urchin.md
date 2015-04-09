@@ -2,3 +2,5 @@ The SSTables Data File contains rows of data. This document discusses how to int
 
 ## Mutations ##
 Each row in the SSTable isn't necessarily a full row of data. Rather, it is just a _mutation_, a list of changed (added or deleted) columns and their new values (or "tombstone" for a deleted column), and a timestamp for each such change (this timestamp is used for reconciling conflicting mutations). The full data row needs to be composed from potentially multiple sstables and/or the in-memory table(s).
+
+Urchin's internal representation for such a mutation is a `class mutation_partition`.
