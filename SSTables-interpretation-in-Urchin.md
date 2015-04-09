@@ -6,3 +6,4 @@ Each row in the SSTable isn't necessarily a full row of data. Rather, it is just
 Urchin's internal representation for such a mutation is a `class mutation_partition`.
 
 ## Cell names ##
+As explained in [SSTables Data File](SSTables Data File), Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), cell names aren't plain strings, but are rather a composite name - a list of name components.
