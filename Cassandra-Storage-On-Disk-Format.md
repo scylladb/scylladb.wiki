@@ -81,7 +81,7 @@ struct {
 * NOTE: each metadata_metadata entry corresponds to a metadata stored in the file.
 
 ### Summary
-
+```c
 struct summary_entry {
     char key[...]; // variable-length.
     be64 position;
@@ -105,7 +105,7 @@ struct summary_la {
     be32 last_key_size;
     char last_key[last_key_size];
 };
-
+```
 ## References
 
 http://distributeddatastore.blogspot.fi/2013/08/cassandra-sstable-storage-format.html
