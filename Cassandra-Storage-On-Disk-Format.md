@@ -96,8 +96,8 @@ struct summary_la {
         be32 size_at_full_sampling;
     } header;
 
-    std::vector<le32> positions;
-    std::vector<summary_entry> entries;
+    le32 positions[header.size];
+    summary_entry entries[header.size];
 
     be32 first_key_size;
     char first_key[first_key_size];
