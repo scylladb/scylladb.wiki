@@ -6,14 +6,15 @@ Each row in the SSTable isn't necessarily a full row of data. Rather, it is just
 Urchin's internal representation for such a mutation is a `class mutation_partition`.
 
 ## Column names ##
-As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema, so Urchin's rows do not store the full column name, but rather a numberic id which points to the known list of columns from the schema, so we need to translate the names into ids.
+As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema, so Urchin's rows do not store the full column name, but rather a numberic id which points to the known list of columns from the schema, so we need to translate the names into ids by looking for them in the schema.
 
-## Clustering columns ##
-But there's more to column names we need to understand beyond the field names mentioned in the CQL schema.
+## Composite column names ##
 
-Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(c1:c2:...)**
+But the column names mentioned in the sstable cells aren't always one of the field names mentioned in the schema, so cannot be looked up in the schema without further processing:
 
-When no clustering keys are involved, cell names have just one component. For example, when a table is created with the following CQL command:
+Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(part1:part2:...)**
+
+Things are simplest when no clustering keys are involved; Then, cell names have just one component. For example, when a table is created with the following CQL command:
 ```
 CREATE TABLE harels (
         name text,
@@ -23,9 +24,10 @@ CREATE TABLE harels (
 INSERT INTO harels (name, age) VALUES ('nadav', 40);
 ```
 
-In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`).
+In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`). This only component, "age", can be looked up in the table's schema, and converted to a column id in the `mutation_partition`.
 
-When we have a clustering column, the situation is more complex:
+## Clustering keys ##
+When we do have a clustering key, column names in the sstable no longer have a single component:
 ```
 USE try1;
 
