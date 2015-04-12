@@ -38,6 +38,8 @@ For example, if we inspects with the `sstable2json` tool the table created in th
 
 Note the first cell, with the empty name ("") and value (the second ""). As usual, the empty name is not an empty string, but the composite **()** (serialized on disk as '\000 \000 \000').
 
+I believe can simply ignore these CQL Row Marker cells, and not duplicate them in Urchin's internal format. We just need a different way to allow empty rows (only key, no columns) to exist, to circumvent the problems in CASSANDRA-4361 and mentioned in the comment in UpdateStatement.Java.
+
 ## Clustering keys ##
 When we do have a clustering key, column names in the sstable no longer have a single component:
 ```
@@ -66,7 +68,7 @@ In Urchin nomenclature, this single **partition** (with key name="nyh") has mult
 
 So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a partition key. If "nick" is the partition key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component is the actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
 
-TODO: talk about the extra "nyh:" thing. Maybe CQL row marker?
+The silly cell with key **(nyh:)** (empty second component) and empty value is the "CQL Row Marker" described above, which appears for each _row_ (combination of partition key and clustering key) separately.
 
 # Static Rows
 
