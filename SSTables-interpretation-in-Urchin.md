@@ -64,7 +64,7 @@ Note how name and nick form the primary key, but the CQL syntax specifies that t
            ["nyh:age","40",1427032626839065]]}
 ```
 
-In other words, the composite column name **(nyh:age)** is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in **(nyh:age)**, the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column nick, and only the last component, "age", is an actual name of a field from the CQL schema.
+In other words, the composite column name (nyh:age) is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in (nyh:age), the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column nick, and only the last component, "age", is an actual name of a field from the CQL schema.
 
 In Urchin nomenclature, this single **partition** (with key name="nadav") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and as explained above, are kept as column ids, not names).
 
