@@ -74,7 +74,4 @@ The silly cell with key **(nyh:)** (empty second component) and empty value is t
 
 # Collections
 
-# CQL Marker Row
-
-
 # Composite primary key and clustering key
