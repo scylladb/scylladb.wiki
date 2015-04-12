@@ -73,7 +73,7 @@ So when converting an sstable row into a `mutation_partition`, we need to consul
 The silly cell with key **(nyh:)** (empty second component) and empty value is the "CQL Row Marker" described above, which appears for each _row_ (combination of partition key and clustering key) separately.
 
 # Static Columns
-A static column is a special column which is shared by all rows of the same partition. As we saw above, the case multiple rows per partition happens when there is a clustering column. When Datastax introduced static columns in Cassandra 2.0.6, they used the following example (http://www.datastax.com/dev/blog/cql-in-2-0-6):
+A static column is a special column which is shared by all rows of the same partition. As we saw above, the case of multiple rows per partition happens when there is a clustering column. When Datastax introduced static columns in Cassandra 2.0.6, they used the following example (http://www.datastax.com/dev/blog/cql-in-2-0-6):
 
 ```
 CREATE TABLE bills (
