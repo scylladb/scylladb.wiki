@@ -11,7 +11,7 @@ As explained in [SSTables Data File](SSTables Data File), the sstable row (a mut
 ## Clustering columns ##
 But there's more to column names we need to understand beyond the field names mentioned in the CQL schema.
 
-Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity let's write here a composite name as **[c1, c2, ...]**
+Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **[c1:c2:...]**
 
 When no clustering keys are involved, cell names have just one component. For example, when a table is created with the following CQL command:
 ```
@@ -24,3 +24,28 @@ INSERT INTO harels (name, age) VALUES ('nadav', 40);
 ```
 
 In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string [age] (on disk, `\003 a g e \0`).
+
+When we have a clustering column, the situation is more complex:
+```
+USE try1;
+
+CREATE TABLE harels2 (
+        name text,
+        nick text,
+        age int,
+        PRIMARY KEY ((name), nick)
+) WITH compression = {};
+
+INSERT INTO harels2 (name, nick, age) VALUES ('nadav', 'nyh', 40);
+```
+
+Note how name & nick form the primary key, but the **partition key** is name, and the **clustering key** is nick. This means that different tables entries that have the same name (but different nick) will appear in the same partition, i.e., in the same sstable row. Inside that row, different nicks can appear, each with its own age. To see what this looks like in the sstable we can use the _sstable2json_ tool, and see:
+```
+{"key": "nadav",
+ "cells": [["nyh:","",1427032626839065],
+           ["nyh:age","40",1427032626839065]]}
+```
+
+# Collections
+
+# Translating to mutation_partition
