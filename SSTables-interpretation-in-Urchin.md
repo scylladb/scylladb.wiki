@@ -30,7 +30,7 @@ In this table, we have a row with the key "nadav", and in this row, one cell, wi
 ## CQL Row Marker ##
 As explained in [SSTables Data File](SSTables Data File), Cassandra always (except when a COMPACT table is used and other esoteric exceptions) adds to each row an empty-named and empty-valued bogus "cell", to solve various problems involving finding a row after its only column has been deleted. This is also explained in a comment in UpdateStatement.Java, and in https://issues.apache.org/jira/browse/CASSANDRA-4361.
 
-For example, if we inspects with `tools/bin/sstable2json` the table created in the previous example, we find:
+For example, if we inspect with `tools/bin/sstable2json` the table created in the previous example, we find:
 ```
 {"key": "nadav",
  "cells": [["","",1426688662900463],
