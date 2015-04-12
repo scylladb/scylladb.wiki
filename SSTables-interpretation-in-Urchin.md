@@ -177,7 +177,7 @@ The resulting SSTable row is:
 
 Here we also have two components in the column names, but we need to know this is not the case of a clustering key ("favorites" isn't a value of a clustering column) but that of a collection. We need to consult the schema to tell the two cases apart (in this case, there are no clustering columns, so no component needs to be treated as a clustering column, so when we see two components, it must be a collection).
 
-In a collection, the _second_ component is the serialized values in the collection. In our case, it is byte array "kittens" which sstable2json formats as hex (TODO: why? verify the on-disk file contains 'kittens' and not the hex!). The value of the column is empty for a set (for an ordered _list_, it is not empty - see below).
+In a collection, we have a cell for each item in the collection, and _second_ component is the serialized value. E.g., in our case, the byte array "kittens" is shown by sstable2json in hex (6b697474656e73) - in the actual SSTable the hex does not appear (there is the length of the string followed by the actual bytes). The value of each of these cells is empty for a _set_ (for the ordered _list_, it is not empty - see below).
 
 The weird cell in the beginning of the above sstable2json output (with favorites:_) is not a normal cell - this is how sstable prints a range tombstone, whose range is between "favorites:_" and "favorites:!", the markedForDeleteAt value is 1428855312063524 and localDeletionTime is 1428855312.  TODO: purpose of this column?
 
