@@ -179,9 +179,11 @@ Here we also have two components in the column names, but we need to know this i
 
 In a collection, we have a cell for each item in the collection, and _second_ component is the serialized value. E.g., in our case, the byte array "kittens" is shown by sstable2json in hex (6b697474656e73) - in the actual SSTable the hex does not appear (there is the length of the string followed by the actual bytes). The value of each of these cells is empty for a _set_ (for the ordered _list_, it is not empty - see below).
 
-The weird cell in the beginning of the above sstable2json output (with favorites:_) is not a normal cell - this is how sstable prints a range tombstone, whose range is between "favorites:_" and "favorites:!", the markedForDeleteAt value is 1428855312063524 and localDeletionTime is 1428855312.  TODO: purpose of this column?
+The weird cell in the beginning of the above sstable2json output (with favorites:_) is not a normal cell - this is how sstable prints a range tombstone, whose range is between "favorites:_" and "favorites:!", the markedForDeleteAt value is 1428855312063524 and localDeletionTime is 1428855312.  The reason for it appears to be as follows: Because each of the collection's items is a separate cell, when we *set* the collection (as in the INSERT command we used) the intention is to delete any old item in the collection, if there are any, and add the new items. The range tombstone takes care of deleting all the old items.
 
-For a **list** collections, things are similar and only slightly more complicated:
+TODO: why this specific _ and !? Is doesn't look like these characters "_" and "!" actually appear in the sstable file, and perhaps just sstable2json prints it this way? Try to understand what is actually in the file.
+
+For the ordered **list** collection, things are similar, but not quite the same because of the need to keep the desired item order:
 
 ```
 CREATE TABLE col1 (
@@ -189,11 +191,10 @@ CREATE TABLE col1 (
      favorites list<text>,
      PRIMARY KEY (user)
 );
-
 INSERT INTO col1 (user, favorites) VALUES ('user1', ['raindrops', 'kittens']);
 ```
 
-The resulting SSTable row is:
+The resulting SSTable row is now:
 ```
 {"key": "user1",
  "cells": [["","",1428854738475900],
@@ -201,6 +202,8 @@ The resulting SSTable row is:
            ["favorites:c2bcd290e12d11e49cac000000000000","7261696e64726f7073",1428854738475900],
            ["favorites:c2bcd291e12d11e49cac000000000000","6b697474656e73",1428854738475900]]}
 ```
+
+Note how this time, the items ("raindrops" and "kittens") are the value of the cell, not in the column name. In the column name we have some long strings intended simply to sort in the right order. TODO: understand why these specific strings and not something much shorter.
 
 
 TODO: What do collections look like in mutation_partition (the target of our conversion).
