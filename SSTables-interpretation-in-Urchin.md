@@ -205,5 +205,6 @@ The resulting SSTable row is now:
 
 Note how this time, the items ("raindrops" and "kittens") are the value of the cell, not in the column name. In the column name we have some long strings intended simply to sort in the right order. TODO: understand why these specific strings and not something much shorter.
 
+TODO: also show map collection.
 
 TODO: What do collections look like in mutation_partition (the target of our conversion).
