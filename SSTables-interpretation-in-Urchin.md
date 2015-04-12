@@ -26,6 +26,18 @@ INSERT INTO harels (name, age) VALUES ('nadav', 40);
 
 In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`). This only component, "age", can be looked up in the table's schema, and converted to a column id in the `mutation_partition`.
 
+## CQL Row Marker ##
+As explained in [SSTables Data File](SSTables Data File), Cassandra always (excepts when a COMPACT table is used) adds to each row an empty-named and empty-valued bogus "cell", to solve various problems involving finding a row after its only column has been deleted (see comment in UpdateStatement.Java, and discussion in https://issues.apache.org/jira/browse/CASSANDRA-4361).
+
+For example, if we inspects with the `sstable2json` tool the table created in the previous example, we find:
+```
+{"key": "nadav",
+ "cells": [["","",1426688662900463],
+           ["age","40",1426688662900463]]}
+```
+
+Note the first cell, with the empty name ("") and value (the second ""). As usual, the empty name is not an empty string, but the composite **()** (serialized on disk as '\000 \000 \000').
+
 ## Clustering keys ##
 When we do have a clustering key, column names in the sstable no longer have a single component:
 ```
