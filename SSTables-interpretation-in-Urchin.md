@@ -132,9 +132,7 @@ The resulting SSTable row is:
 
 Note how the column name "amount" is now prefixed by two components, the values of the two clustering columns. Of course, a schema can have any number of clustering columns and as a result, expect that number of prefix components in the SSTable's column names.
 
-As before, all but the last column-name component are expected to be values of the clustering-key of the various rows inside the partition, and only the last component is a column name to be looked up in the schema. 
-
-TODO: Is this observation also true for collections? If not, we can't use it and need to instead look at the first few components whose number is the number of clustering columns in the schema.
+As before, all but the last column-name component are expected to be values of the clustering-key of the various rows inside the partition, and only the last component is a column name to be looked up in the schema. It's safer, though, to consult with the schema to see the number of clustering columns instead of guessing it as the number of components minus one. This is a good sanity check, and also necessary when collections are concerned (see below).
 
 # Compound partition key
 The row key read from the SSTable can also be a composite (a list of components) if the schema if the partition key is compound, for example in:
@@ -175,3 +173,7 @@ The resulting SSTable row is:
            ["favorites:c2bcd290e12d11e49cac000000000000","7261696e64726f7073",1428854738475900],
            ["favorites:c2bcd291e12d11e49cac000000000000","6b697474656e73",1428854738475900]]}
 ```
+
+Here we also have two components in the column names, but we need to know this is not the case of a clustering key ("favorites" isn't a value of a clustering column) but that of a collection. We need to consult the schema to tell the two cases apart (in this case, there are no clustering columns, so no component needs to be treated as a clustering column, so when we see two components, it must be a collection).
+
+TODO: What do collections look like in mutation_partition (the target of our conversion).
