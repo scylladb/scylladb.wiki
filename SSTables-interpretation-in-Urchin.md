@@ -154,4 +154,24 @@ Note the extra pair of parenthesis in the "PRIMARY KEY" specification, which say
 The key of each SSTable row is now the pair (user, expense_id), a composite with two components.
 
 # Collections
+The encoding of _collections_ in SSTables is more complex.
 
+Consider this table:
+```
+CREATE TABLE col1 (
+     user text,
+     favorites list<text>,
+     PRIMARY KEY (user)
+);
+
+INSERT INTO col1 (user, favorites) VALUES ('user1', ['raindrops', 'kittens']);
+```
+
+The resulting SSTable row is:
+```
+{"key": "user1",
+ "cells": [["","",1428854738475900],
+           ["favorites:_","favorites:!",1428854738475899,"t",1428854738],
+           ["favorites:c2bcd290e12d11e49cac000000000000","7261696e64726f7073",1428854738475900],
+           ["favorites:c2bcd291e12d11e49cac000000000000","6b697474656e73",1428854738475900]]}
+```
