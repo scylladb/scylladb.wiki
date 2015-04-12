@@ -86,7 +86,23 @@ CREATE TABLE bills (
 
 This is a table of bills (amounts that certain users need to pay). According to the "PRIMARY KEY" line, the partition key is "user", and "expense_id" is the clustering key; This means that there will be a partition (sstable row) for each user, and for each such partition, we can have multiple expenses (_rows_), each with a different clustering-key expense_id,  and corresponding amount. But the "balance" column is for all the different expenses of the same user.
 
-So if we do:
+So if we insert one expense for 'user1', and set user1's balance::
+```
+INSERT INTO bills (user, balance) VALUES ('user1', 17);
+INSERT INTO bills (user, expense_id, amount) VALUES ('user1', 1, 8);
+```
+
+What is written to the sstable looks like this (as usual, output from `sstable2json`):
+```
+{"key": "user1",
+ "cells": [[":balance","17",1428849747953348],
+           ["1:","",1428849747970947],
+           ["1:amount","8",1428849747970947]]}
+]
+```
+The (1:amount) and (1:) is what we already saw above, the new thing here is the (:balance), a static column.
+
+So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static column into one row (`_static_row`) stored in Urchin's `mutation_partition`.
 
 # Compound primary key and clustering key
 Does it matter?
