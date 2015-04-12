@@ -135,7 +135,7 @@ Note how the column name "amount" is now prefixed by two components, the values 
 As before, all but the last column-name component are expected to be values of the clustering-key of the various rows inside the partition, and only the last component is a column name to be looked up in the schema. It's safer, though, to consult with the schema to see the number of clustering columns instead of guessing it as the number of components minus one. This is a good sanity check, and also necessary when collections are concerned (see below).
 
 # Compound partition key
-The row key read from the SSTable can also be a composite (a list of components) if the schema if the partition key is compound, for example in:
+The row key read from the SSTable can also be a composite (a list of components) if the schema says the partition key is compound. For example:
 
 ```
 CREATE TABLE bills2 (
