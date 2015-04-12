@@ -99,14 +99,42 @@ What is written to the sstable looks like this (as usual, output from `sstable2j
  "cells": [[":balance","17",1428849747953348],
            ["1:","",1428849747970947],
            ["1:amount","8",1428849747970947]]}
-]
 ```
 The (1:amount) and (1:) is what we already saw above, the new thing here is the (:balance), a static column.
 
 So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static column into one row (`_static_row`) stored in Urchin's `mutation_partition`.
 
 
-# Collections
+# Compound clustering key
+When the clustering key is compound, i.e., composed of multiple columns, the SSTable column names will contain more than two components. For example consider:
+
+```
+USE try1;
+CREATE TABLE bills3 (
+     user text,
+     expense_id int,
+     year int,
+     amount int,
+     PRIMARY KEY (user, year, expense_id)
+);
+
+INSERT INTO bills3 (user, year, expense_id, amount) VALUES ('user1', 2015, 1, 8);
+```
+
+Here as usual, the first column name in "PRIMARY KEY", user, is the partition key, but the two others, year and expense_id are both clustering columns, forming a compound clustering key. I.e., each partition contains several rows, each defined by (and sorted by) the pair (year, expense_id).
+
+The resulting SSTable row is:
+```
+{"key": "user1",
+ "cells": [["2015:1:","",1428853746711253],
+           ["2015:1:amount","8",1428853746711253]]}
+```
+
+Note how the column name "amount" is now prefixed by two components, the values of the two clustering columns. Of course, a schema can have any number of clustering columns and as a result, expect that number of prefix components in the SSTable's column names.
+
+As before, all but the last column-name component are expected to be values of the clustering-key of the various rows inside the partition, and only the last component is a column name to be looked up in the schema. 
+
+TODO: Is this observation also true for collections? If not, we can't use it and need to instead look at the first few components whose number is the number of clustering columns in the schema.
 
 # Compound partition key
 The row key read from the SSTable can also be a composite (a list of components) if the schema if the partition key is compound, for example in:
@@ -121,6 +149,9 @@ CREATE TABLE bills2 (
 INSERT INTO bills (user, expense_id, amount) VALUES ('user1', 1, 8);
 ```
 
+Note the extra pair of parenthesis in the "PRIMARY KEY" specification, which says that expense_id is part of the partition key, not a clustering ey.
+
 The key of each SSTable row is now the pair (user, expense_id), a composite with two components.
 
-# Compound clustering key
+# Collections
+
