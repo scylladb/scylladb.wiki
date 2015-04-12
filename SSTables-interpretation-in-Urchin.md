@@ -46,6 +46,10 @@ Note how name & nick form the primary key, but the **partition key** is name, an
            ["nyh:age","40",1427032626839065]]}
 ```
 
+In other words, the composite column name **(nyh:age)** is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in **(nyh:age)**, the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column (nick), and only the last component, "age", is an actual name of a field from the CQL schema.
+
+TODO: talk about the nyh: thing. Maybe CQL row marker?
+
 # Collections
 
-# Translating to mutation_partition
+# CQL Marker Row
