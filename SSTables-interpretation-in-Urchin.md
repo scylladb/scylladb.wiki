@@ -68,7 +68,7 @@ In other words, the composite column name (nyh:age) is used to store the age for
 
 In Urchin nomenclature, this single **partition** (with key name="nadav") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and as explained above, are kept as column ids, not names).
 
-So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a partition key. If "nick" is the partition key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component an actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
+So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a clustering key. If "nick" is the clustering key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component an actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
 
 The silly cell with key **(nyh:)** (empty second component) and empty value is the "CQL Row Marker" described above, which appears for each _row_ (combination of partition key and clustering key) separately.
 
