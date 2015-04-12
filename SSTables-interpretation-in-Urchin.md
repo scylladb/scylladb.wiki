@@ -8,10 +8,9 @@ As we'll explain below when discussing clustering columns, the best term for wha
 For these reasons, Urchin's internal representation for a row we read from the SSTable is called `class mutation_partition`.
 
 ## Column names ##
-As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation partition) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema, so Urchin's rows do not store the full column name, but rather a numberic id which points to the known list of columns from the schema, so we need to translate the names into ids by looking for them in the schema.
+As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation partition) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema. So Urchin's rows do not store the full column name, but rather store a numberic id which points to the known list of columns from the schema. So as we read column names from the SSTable, we need to translate the names into ids by looking for them in the schema.
 
 ## Composite column names ##
-
 But the column names mentioned in the sstable cells aren't always one of the field names mentioned in the schema, so cannot be looked up in the schema without further processing:
 
 Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(part1:part2:...)**
