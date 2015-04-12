@@ -154,7 +154,33 @@ The key of each SSTable row is now the pair (user, expense_id), a composite with
 # Collections
 The encoding of _collections_ in SSTables is more complex.
 
-Consider this table:
+Consider this table defining with a column which is a *set* collection:
+```
+CREATE TABLE col2 (
+     user text,
+     favorites set<text>,
+     PRIMARY KEY (user)
+);
+
+INSERT INTO col2 (user, favorites) VALUES ('user1', {'raindrops', 'kittens'});
+```
+
+The resulting SSTable row is:
+
+```
+{"key": "user1",
+ "cells": [["","",1428855312063525],
+           ["favorites:_","favorites:!",1428855312063524,"t",1428855312],
+           ["favorites:6b697474656e73","",1428855312063525],
+           ["favorites:7261696e64726f7073","",1428855312063525]]}
+```
+
+Here we also have two components in the column names, but we need to know this is not the case of a clustering key ("favorites" isn't a value of a clustering column) but that of a collection. We need to consult the schema to tell the two cases apart (in this case, there are no clustering columns, so no component needs to be treated as a clustering column, so when we see two components, it must be a collection).
+
+In a collection, the _second_ component is an encoding of the values in the collection: CONTINUE HERE
+
+For a **list** collections, things are similar and only slightly more complicated:
+
 ```
 CREATE TABLE col1 (
      user text,
@@ -174,6 +200,5 @@ The resulting SSTable row is:
            ["favorites:c2bcd291e12d11e49cac000000000000","6b697474656e73",1428854738475900]]}
 ```
 
-Here we also have two components in the column names, but we need to know this is not the case of a clustering key ("favorites" isn't a value of a clustering column) but that of a collection. We need to consult the schema to tell the two cases apart (in this case, there are no clustering columns, so no component needs to be treated as a clustering column, so when we see two components, it must be a collection).
 
 TODO: What do collections look like in mutation_partition (the target of our conversion).
