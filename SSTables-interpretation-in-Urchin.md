@@ -30,19 +30,20 @@ In this table, we have a row with the key "nadav", and in this row, one cell, wi
 ## CQL Row Marker ##
 As explained in [SSTables Data File](SSTables Data File), Cassandra always (except when a COMPACT table is used and other esoteric exceptions) adds to each row an empty-named and empty-valued bogus "cell", to solve various problems involving finding a row after its only column has been deleted. This is also explained in a comment in UpdateStatement.Java, and in https://issues.apache.org/jira/browse/CASSANDRA-4361.
 
-For example, if we inspects with the `sstable2json` tool the table created in the previous example, we find:
+For example, if we inspects with `tools/bin/sstable2json` the table created in the previous example, we find:
 ```
 {"key": "nadav",
  "cells": [["","",1426688662900463],
            ["age","40",1426688662900463]]}
 ```
 
-Note the first cell, with the empty name ("") and value (the second ""). As usual, the empty name is not an empty string, but the composite **()** (serialized on disk as '\000 \000 \000').
+The first cell, with the empty name ("") and value (the second ""), is the "CQL Row Marker". As usual, the empty name "" shown by sstable2json is not actually an empty string, but a composite with one empty component, **()** (serialized on disk as '\000 \000 \000').
 
-I believe can simply ignore these CQL Row Marker cells, and not duplicate them in Urchin's internal format. We just need a different way to allow empty rows (only key, no columns) to exist, to circumvent the problems in CASSANDRA-4361 and mentioned in the comment in UpdateStatement.Java.
+I hope we can simply ignore these CQL Row Marker cells, and not duplicate them in Urchin's internal format. We just need a different way to allow empty rows (a row with only a key, but no data columns) to exist, to circumvent the problems mentioned in CASSANDRA-4361 and the comment in UpdateStatement.Java.
 
 ## Clustering keys ##
-When we do have a clustering key, column names in the sstable no longer have a single component:
+When the table has a clustering key, column names in the sstable no longer have a single component:
+
 ```
 USE try1;
 
@@ -56,21 +57,20 @@ CREATE TABLE harels2 (
 INSERT INTO harels2 (name, nick, age) VALUES ('nadav', 'nyh', 40);
 ```
 
-Note how name & nick form the primary key, but the **partition key** is name, and the **clustering key** is nick. This means that different tables entries that have the same name (but different nick) will appear in the same partition, i.e., in the same sstable row. Inside that row, different nicks can appear, each with its own age. To see what this looks like in the sstable we can use the _sstable2json_ tool, and see:
+Note how name and nick form the primary key, but the CQL syntax specifies that the **partition key** is name, and the **clustering key** is nick. This means that different tables entries that have the same name (but different nick) will appear in the same partition, i.e., in the same sstable row. Inside that partition, different nicks can appear, each with its own age. To see what this looks like in the sstable we again use the _sstable2json_ tool, and see:
 ```
 {"key": "nadav",
  "cells": [["nyh:","",1427032626839065],
            ["nyh:age","40",1427032626839065]]}
 ```
 
-In other words, the composite column name **(nyh:age)** is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in **(nyh:age)**, the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column (nick), and only the last component, "age", is an actual name of a field from the CQL schema.
+In other words, the composite column name **(nyh:age)** is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in **(nyh:age)**, the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column nick, and only the last component, "age", is an actual name of a field from the CQL schema.
 
-In Urchin nomenclature, this single **partition** (with key name="nyh") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and is stored as column ids, not names).
+In Urchin nomenclature, this single **partition** (with key name="nadav") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and as explained above, are kept as column ids, not names).
 
-So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a partition key. If "nick" is the partition key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component is the actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
+So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a partition key. If "nick" is the partition key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component an actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
 
 The silly cell with key **(nyh:)** (empty second component) and empty value is the "CQL Row Marker" described above, which appears for each _row_ (combination of partition key and clustering key) separately.
-
 
 # Static Columns
 A static column is a special column which is shared by all rows of the same partition. As we saw above, the case multiple rows per partition happens when there is a clustering column. When Datastax introduced static columns in Cassandra 2.0.6, they used the following example (http://www.datastax.com/dev/blog/cql-in-2-0-6):
