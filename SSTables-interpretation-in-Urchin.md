@@ -11,7 +11,7 @@ As explained in [SSTables Data File](SSTables Data File), the sstable row (a mut
 ## Clustering columns ##
 But there's more to column names we need to understand beyond the field names mentioned in the CQL schema.
 
-Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **[c1:c2:...]**
+Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(c1:c2:...)**
 
 When no clustering keys are involved, cell names have just one component. For example, when a table is created with the following CQL command:
 ```
@@ -23,7 +23,7 @@ CREATE TABLE harels (
 INSERT INTO harels (name, age) VALUES ('nadav', 40);
 ```
 
-In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string [age] (on disk, `\003 a g e \0`).
+In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`).
 
 When we have a clustering column, the situation is more complex:
 ```
