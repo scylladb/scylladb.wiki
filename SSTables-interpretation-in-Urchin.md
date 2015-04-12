@@ -5,5 +5,12 @@ Each row in the SSTable isn't necessarily a full row of data. Rather, it is just
 
 Urchin's internal representation for such a mutation is a `class mutation_partition`.
 
-## Cell names ##
-As explained in [SSTables Data File](SSTables Data File), Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), cell names aren't plain strings, but are rather a composite name - a list of name components.
+## Column names ##
+As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema, so Urchin's rows do not store the full column name, but rather a numberic id which points to the known list of columns from the schema, so we need to translate the names into ids.
+
+## Clustering columns ##
+But there's more to column names we need to understand beyond the field names mentioned in the CQL schema.
+
+Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components (see [SSTables Data File](SSTables Data File) for this list's encoding).
+
+When no clustering keys are involved, cell names have just one component
