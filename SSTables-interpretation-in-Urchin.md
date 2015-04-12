@@ -183,6 +183,29 @@ The weird cell in the beginning of the above sstable2json output (with favorites
 
 TODO: why this specific _ and !? Is doesn't look like these characters "_" and "!" actually appear in the sstable file, and perhaps just sstable2json prints it this way? Try to understand what is actually in the file.
 
+The second type of collection, the **map**, is similar to the **set**, just the value is not empty but rather the desired value in the map. For example,
+
+```
+CREATE TABLE col4 (
+     user text,
+     favorites map<text,int>,
+     PRIMARY KEY (user)
+) WITH compression = {};
+INSERT INTO col4 (user, favorites) VALUES ('user1', {'raindrops' : 1, 'kittens' : 2});
+```
+
+We see in the SSTable with sstable2json:
+
+```
+{"key": "user1",
+ "cells": [["","",1428864848550739],
+           ["favorites:_","favorites:!",1428864848550738,"t",1428864848],
+           ["favorites:6b697474656e73","00000002",1428864848550739],
+           ["favorites:7261696e64726f7073","00000001",1428864848550739]]}
+```
+
+I.e., indeed exactly the same as the representation of the set, except the cell's values are the desired 1 and 2. The way the values are printed above as strings ("0000002") is just an artefact of how sstable2json works - the value is represented in the SSTable as an actual serialized int (32-bit length 4, followed by 4 bytes of the integer's representation) as expected.
+
 For the ordered **list** collection, things are similar, but not quite the same because of the need to keep the desired item order:
 
 ```
@@ -203,8 +226,8 @@ The resulting SSTable row is now:
            ["favorites:c2bcd291e12d11e49cac000000000000","6b697474656e73",1428854738475900]]}
 ```
 
-Note how this time, the items ("raindrops" and "kittens") are the value of the cell, not in the column name. In the column name we have some long strings intended simply to sort in the right order. TODO: understand why these specific strings and not something much shorter.
+Note how this time, the items ("raindrops" and "kittens") are the value of the cell, not in the column name. In the column name we have some long strings intended simply to sort in the right order. These long hex strings are misrepresented by sstable2json - they are not a hex string but rather a 16-byte byte array which probably is some sort of UUID.
 
-TODO: also show map collection.
+TODO: We should find the actual code that writes these supposed-UUIDs and understand how they are chosen beyond having the right order among them. I'm guessing their choice has something to do with what is explained in http://www.datastax.com/dev/blog/cql3_collections - that we want it to be possible for a mutation to _append_ to a list or _prepend_ to it, without reading the existing collection first. Maybe the choice of these ids somehow help achieve that, but I don't know how.
 
-TODO: What do collections look like in mutation_partition (the target of our conversion).
+Urchin's internal storage of a collection in a mutation is the `class collection_mutation`, and we need to convert the above described representation into that class. TODO: I still can't figure out exactly what is the internal structure of our collection_mutation (which hides behind an opaque byte array), or what functions we are supposed to call to build one). 
