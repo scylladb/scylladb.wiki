@@ -10,3 +10,9 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
+
+## Drivers
+* [Netflix/astyanax](https://github.com/Netflix/astyanax)
+* [Datastax Java driver](https://github.com/datastax/java-driver)
+* [Hector](https://github.com/hector-client/hector) (no CQL support)
+
