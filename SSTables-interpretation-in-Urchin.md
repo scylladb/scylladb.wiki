@@ -23,4 +23,4 @@ CREATE TABLE harels (
 INSERT INTO harels (name, age) VALUES ('nadav', 40);
 ```
 
-In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string (`\003 a g e \0`).
+In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string [age] (on disk, `\003 a g e \0`).
