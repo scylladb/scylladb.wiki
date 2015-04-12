@@ -11,11 +11,11 @@ For these reasons, Urchin's internal representation for a row we read from the S
 As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation partition) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema. So Urchin's rows do not store the full column name, but rather store a numberic id which points to the known list of columns from the schema. So as we read column names from the SSTable, we need to translate the names into ids by looking for them in the schema.
 
 ## Composite column names ##
-But the column names mentioned in the sstable cells aren't always one of the field names mentioned in the schema, so cannot be looked up in the schema without further processing:
+But the column names mentioned in the sstable cells usually aren't a field name mentioned in the schema, and additional processing needs to be done to the column names which we read from the SSTable.
 
-Starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but are rather a composite name - a list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(part1:part2:...)**
+The first issue is that starting with Cassandra 1.2 (and unless `WITH COMPACT STORAGE` is used), column names aren't plain strings, but each is rather rather a _composite_ name - a short list of name components. See [SSTables Data File](SSTables Data File) for this list's on-disk encoding, but for simplicity of exposition let's use the convention of writing a composite name as **(part1:part2:...)**
 
-Things are simplest when no clustering keys are involved; Then, cell names have just one component. For example, when a table is created with the following CQL command:
+Things are simplest when no clustering keys are involved; Then, cell names have just one component. For example, consider the table created with the following CQL command:
 ```
 CREATE TABLE harels (
         name text,
@@ -25,10 +25,10 @@ CREATE TABLE harels (
 INSERT INTO harels (name, age) VALUES ('nadav', 40);
 ```
 
-In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`). This only component, "age", can be looked up in the table's schema, and converted to a column id in the `mutation_partition`.
+In this table, we have a row with the key "nadav", and in this row, one cell, with the column name "age" encoded as a single-component composite string **(age)** (on disk, `\003 a g e \0`). This only component, "age", can be looked up in the table's schema, and converted to a column id in the `mutation_partition`, as explained above.
 
 ## CQL Row Marker ##
-As explained in [SSTables Data File](SSTables Data File), Cassandra always (excepts when a COMPACT table is used) adds to each row an empty-named and empty-valued bogus "cell", to solve various problems involving finding a row after its only column has been deleted (see comment in UpdateStatement.Java, and discussion in https://issues.apache.org/jira/browse/CASSANDRA-4361).
+As explained in [SSTables Data File](SSTables Data File), Cassandra always (except when a COMPACT table is used and other esoteric exceptions) adds to each row an empty-named and empty-valued bogus "cell", to solve various problems involving finding a row after its only column has been deleted. This is also explained in a comment in UpdateStatement.Java, and in https://issues.apache.org/jira/browse/CASSANDRA-4361.
 
 For example, if we inspects with the `sstable2json` tool the table created in the previous example, we find:
 ```
