@@ -177,7 +177,9 @@ The resulting SSTable row is:
 
 Here we also have two components in the column names, but we need to know this is not the case of a clustering key ("favorites" isn't a value of a clustering column) but that of a collection. We need to consult the schema to tell the two cases apart (in this case, there are no clustering columns, so no component needs to be treated as a clustering column, so when we see two components, it must be a collection).
 
-In a collection, the _second_ component is an encoding of the values in the collection: CONTINUE HERE
+In a collection, the _second_ component is the hex encoding of the serialized values in the collection: For example, "6b697474656e73" is ASCII for "kittens". The value of the column is empty for a set (for an ordered _list_, it is not empty - see below).
+
+CONTINUE HERE: what is the favorites:_ column?
 
 For a **list** collections, things are similar and only slightly more complicated:
 
