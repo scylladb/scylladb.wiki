@@ -1,9 +1,11 @@
 The SSTables Data File contains rows of data. This document discusses how to interpret the various fields described in [SSTables Data File](SSTables Data File) in the context of Urchin, and how to convert this data into Urchin's native data structure: **mutation_partition**.
 
 ## SSTable rows ##
-Each row in the SSTable isn't necessarily a full row of data. Rather, it is just a _mutation_, a list of changed (added or deleted) columns and their new values (or "tombstone" for a deleted column), and a timestamp for each such change (this timestamp is used for reconciling conflicting mutations). The full data row needed by a request will be composed from potentially multiple sstables and/or the in-memory table(s).
+Each row in the SSTable isn't necessarily a full row of data. Rather, it is just a **mutation**, a list of changed (added or deleted) columns and their new values (or "tombstone" for a deleted column), and a timestamp for each such change (this timestamp is used for reconciling conflicting mutations). The full data row needed by a request will be composed from potentially multiple sstables and/or the in-memory table(s).
 
-Urchin's internal representation for such a mutation is a `class mutation_partition`.
+As we'll explain below when discussing clustering columns, the best term for what we read from one row in the SSTable isn't a "row", but rather a **partition**.
+
+For these reasons, Urchin's internal representation for a row we read from the SSTable is called `class mutation_partition`.
 
 ## Column names ##
 As explained in [SSTables Data File](SSTables Data File), the sstable row (a mutation) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema, so Urchin's rows do not store the full column name, but rather a numberic id which points to the known list of columns from the schema, so we need to translate the names into ids by looking for them in the schema.
