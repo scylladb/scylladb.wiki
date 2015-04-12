@@ -105,8 +105,22 @@ The (1:amount) and (1:) is what we already saw above, the new thing here is the 
 
 So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static column into one row (`_static_row`) stored in Urchin's `mutation_partition`.
 
-# Compound primary key and clustering key
-Does it matter?
 
 # Collections
 
+# Compound partition key
+The row key read from the SSTable can also be a composite (a list of components) if the schema if the partition key is compound, for example in:
+
+```
+CREATE TABLE bills2 (
+     user text,
+     expense_id int,
+     amount int,
+     PRIMARY KEY ((user, expense_id))
+);
+INSERT INTO bills (user, expense_id, amount) VALUES ('user1', 1, 8);
+```
+
+The key of each SSTable row is now the pair (user, expense_id), a composite with two components.
+
+# Compound clustering key
