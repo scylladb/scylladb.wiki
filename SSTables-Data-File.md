@@ -131,6 +131,9 @@ Note that it is not valid to have more than one RANGE_TOMBSTONE_MASK, COUNTER_MA
 
 
 # Name and value serialization
+
+> References: **Composite.java**, **CompositeType.java**.
+
 It is important to remember that both column _names_ and _values_ described above are stored as a byte strings (preceded by its length, 16-bit or 32-bit). But in Cassandra, both names and values may have various types (as determined by the CQL schema), and those are **serialized** to a byte string before the byte string is serialized to disk as part of the atom.
 
 This has a surprising effect on the encoding of column names in the data file. Starting with Cassandra 1.2, unless the table is created "WITH compact storage", column names are always _composite_, i.e., a sequence of components. A composite column name is serialized to a byte array like this:
@@ -140,14 +143,16 @@ struct serialized_composite_name {
      struct {
          be16 component_length;
          char[] component; // of length component_length
-         char null;        // additional null character
+         char end_of_component;        // usually 0, can be -1 (\0xff) or 1 (\0x01) - see below.
      } component[];
 }
 ```
 
+Then `end_of_component` is usually 0, but can also be -1 or 1 for specifying not a specific column but ranges, as explained in comments in Composite.java and CompositeType.java.
+
 So the surprising result is that even single-component column names produce wasteful double-serialization (unless the tables has WITH compact storage): For example, the column name "age", a composite name with just one component, is first serialized into `\0 \3 a g e \0` and then this serialized string is written as the column name, preceded by its own length, 6: `\0 \6 \0 \3 a g e \0`.
 
-Note that the above means we need to know, when reading an sstable, whether column names are composite or not. Therefore the sstable reader need to know if this table has "WITH compact storage" or not. (TODO: do we need to know anything else?).
+Note that the above means we need to know, when reading an sstable, whether column names are composite or not. Therefore the sstable reader need to know if this table has "WITH compact storage" or not.
 
 # CQL Row Marker
 In some cases (namely, tables built through CQL without "WITH compact storage"), each row will contain a bizarre extra cell called a "CQL Row Marker" which the Cassandra developers (who apparently don't care about wasting space...) added to allow a row to remain even if all its columns are deleted. It's worth knowing that this extra cell exists, as its existance might surprise the uninitiated.
