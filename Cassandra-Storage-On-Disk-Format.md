@@ -72,10 +72,10 @@ The compression info file is optional and only used if the data file is compress
 
 ### Statistics
 ```c
-uint32_t Size;
+be32 Size;
 struct {
-    uint32_t metadata_type;
-    uint32_t offset; /* offset into this file */ 
+    be32 metadata_type;
+    be32 offset; /* offset into this file */ 
 } metadata_metadata[Size];
 ```
 * NOTE: each metadata_metadata entry corresponds to a metadata stored in the file.
