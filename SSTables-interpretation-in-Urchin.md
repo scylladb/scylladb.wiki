@@ -102,7 +102,9 @@ What is written to the sstable looks like this (as usual, output from `sstable2j
 ```
 The (1:amount) and (1:) is what we already saw above, the new thing here is the (:balance), a static column.
 
-So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static column into one row (`_static_row`) stored in Urchin's `mutation_partition`.
+So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static columns into one row (`_static_row`) stored in Urchin's `mutation_partition`.
+
+TODO: CompositeType.java explains that static columns do not really have an empty first component (size 0), but rather the first component has the fake size STATIC_MARKER = 0xFFFF (65536). We need to verify this.
 
 
 # Compound clustering key
