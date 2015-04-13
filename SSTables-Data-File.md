@@ -97,7 +97,7 @@ if mask & RANGE_TOMBSTONE_MASK, we have a
 ```C++
 struct range_tombstone_atom : nonempty_atom {
     u16 last_column_length;
-    char last_column_name[until_length];
+    char last_column_name[last_column_length];
     struct deletion_time dt;
 };
 ```
