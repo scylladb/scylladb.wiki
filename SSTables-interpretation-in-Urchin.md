@@ -51,7 +51,7 @@ CREATE TABLE harels2 (
         name text,
         nick text,
         age int,
-        PRIMARY KEY ((name), nick)
+        PRIMARY KEY (name, nick)
 ) WITH compression = {};
 
 INSERT INTO harels2 (name, nick, age) VALUES ('nadav', 'nyh', 40);
