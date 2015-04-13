@@ -1,6 +1,6 @@
 The _data file_ contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns.
 
-The data file alone does not provide an efficient means to efficiently find a row with a specific key. For this, the [SSTables Index File](SSTables Index File) and  [SSTables Summary File](SSTables Summary File) exist. Additionally the [SSTables Bloom Filter File](SSTables Bloom Filter File) exists for quickly determining if a specific key exists exists in this SSTable (a Cassandra table is written incrementally to several separate SSTables).
+The data file alone does not provide an efficient means to efficiently find a row with a specific key. For this, the [SSTables Index File](SSTables Index File) and  [SSTables Summary File](SSTables Summary File) exist. Additionally the [SSTables Bloom Filter File](SSTables Bloom Filter File) exists for quickly determining if a specific key exists in this SSTable (a Cassandra table is written incrementally to several separate SSTables).
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, like an ordinary file, so here we can assume the data file is uncompressed.
 
