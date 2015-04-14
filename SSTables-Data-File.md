@@ -62,7 +62,7 @@ struct atom {
 }
 ```
 
-If the atom has a non-empty name, it is  _not_ an end-of-row, and following the name appears a single byte _mask_:
+If the atom has a non-empty name, it is  _not_ an end-of-row, and following column_name appears a single byte _mask_:
 
 ```c++
 enum mask {
@@ -80,7 +80,7 @@ struct nonempty_atom : atom {
 
 The mask determines which type of atom this is:
 
-If mask & (RANGE_TOMBSTONE_MASK | COUNTER_MASK | EXPIRATION_MASK) == 0, we have a regular cell. This has has a 64-bit timestamp (can used to decide which value of a cell is most recent), and a value, serialized into a byte array with 32-bit length:
+If mask & (RANGE_TOMBSTONE_MASK | COUNTER_MASK | EXPIRATION_MASK) == 0, we have a regular cell. This has a 64-bit timestamp (can be used to decide which value of a cell is most recent), and a value, serialized into a byte array with 32-bit length:
 
 ```C++
 struct cell_atom : nonempty_atom {
