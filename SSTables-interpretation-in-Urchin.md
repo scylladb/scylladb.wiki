@@ -153,6 +153,8 @@ Note the extra pair of parenthesis in the "PRIMARY KEY" specification, which say
 
 The key of each SSTable row is now the pair (user, expense_id), a composite with two components.
 
+TODO: Print the resulting SSTable
+
 # Collections
 The encoding of _collections_ in SSTables is more complex.
 
