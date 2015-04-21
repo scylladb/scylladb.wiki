@@ -1,6 +1,7 @@
 A page of utilities integrated with Cassandra, and should work as is with Urchin
 * NodeTool
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
+* [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
 * OpCenter
 * [sstableloader](http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsBulkloader_t.html)
 * [sstablescrub](http://www.datastax.com/documentation/cassandra/1.2/cassandra/tools/toolsSSTableScrub_t.html
