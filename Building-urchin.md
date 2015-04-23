@@ -1,5 +1,7 @@
-Build dependencies for Fedora:
+Urchin build dependencies for Fedora:
 
 ```
-sudo yum install antlr3-C++-devel thrift-devel lz4-devel snappy-devel
+sudo yum install antlr3 antlr3-C++-devel thrift-devel lz4-devel snappy-devel
 ```
+
+This is in addition to the build dependencies for Seastar, which are listed in the [Seastar README](https://github.com/cloudius-systems/seastar/blob/master/README.md)
