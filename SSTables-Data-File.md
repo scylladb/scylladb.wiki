@@ -49,7 +49,7 @@ The special value LIVE = (MAX_BE32, MIN_BE64), i.e., the bytes 7F FF FF FF 80 00
 
 # Atoms (cells, end-of-row, and more)
 
-> Reference **OnDiskAtom.java**, deserializeFromSSTable().
+> References: **OnDiskAtom.java**:deserializeFromSSTable(), **ColumnSerializer**:deserializeColumnBody(), **RangeTombstone**:deserializeBody().
 
 A row's value is a list of _atoms_, each of which is usually a cell (a column name and value) or an end-of-row atom, but can also be additional types of atoms as explained below.
 
