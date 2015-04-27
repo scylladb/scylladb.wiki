@@ -236,7 +236,7 @@ To merely keep the list items in order, Cassandra could have used small integers
 
 Urchin's internal storage of a collection in a mutation is the `class collection_mutation`, and we need to convert the above described representation into that class. TODO: I still can't figure out exactly what is the internal structure of our collection_mutation (which hides behind an opaque byte array), or what functions we are supposed to call to build one). 
 
-# Expiring cells
+# Cells with expiration time
 An SSTable cell may have an expiration time, as explained http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html. Such a cell is marked by the EXPIRATION_MASK bit in the mask byte, and in addition to the cell's normal fields, has two additional fields, "ttl" and "expiration", both 32-bit and measured in seconds. "ttl" is the original time-to-live (number of seconds until expiration) specified when the cell was created, and "expiration" is the absolute time when the cell should be expired (in seconds since the Unix Epoch).
 
 The following CQL example creates a cell with a time-to-live of 3600 seconds:
@@ -259,3 +259,9 @@ sstable2json prints the resulting SSTable row as:
 ```
 
 Note how each of cells (the cql row marker, and our actual data cell) have a TTL of 3600 seconds, and an expiration time calculated by adding 3600 to the current time on the server. The fact that the row marker also got this TTL is not certain to be a good thing - see discussion in https://issues.apache.org/jira/browse/CASSANDRA-5762.
+
+# Cell tombstone
+
+We've already discussed row tombstones (marking the deletion of an entire row) and range tombstone (marking the deletion of a range of columns). We can also have a cell tombstone, marking the deletion of a single cell. Such a cell is encoded in the SSTable like a normal cell, except the mask has the DELETION_MASK bit, and the _value_ of the cell, instead of the deleted value, contains the serialized `local_deletion_time` (the local server time in seconds since the epoch). This is probably only needed for the purpose of purging the tombstone after gc_grace_seconds have elapsed.
+
+CONTINUE HERE (verify the above)
