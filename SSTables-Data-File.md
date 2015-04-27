@@ -4,7 +4,7 @@ The data file alone does not provide an efficient means to efficiently find a ro
 
 The data file may be compressed as described in [SSTables Compression](SSTables Compression). As we explain there, the compression layer offers random access to the uncompressed data, like an ordinary file, so here we can assume the data file is uncompressed.
 
-This document explains the format of the data file, but glosses over the question of how to translate the data read from the SSTable into Urchin's internal format. This is discussed in [SSTables interpretation in Urchin](SSTables interpretation in Urchin).
+This document explains the format of the sstable data file, but glosses over the question of how higher-level Cassandra concepts - such as clustering columns, static columns, collections, etc., translate to sstable data. This is discussed in [SSTables interpretation in Urchin](SSTables interpretation in Urchin).
 
 # The data file
 The data file is nothing more than a long sequence of rows:
