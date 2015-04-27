@@ -238,3 +238,24 @@ Urchin's internal storage of a collection in a mutation is the `class collection
 
 # Expiring cells
 An SSTable cell may have an expiration time, as explained http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html. Such a cell is marked by the EXPIRATION_MASK bit in the mask byte, and in addition to the cell's normal fields, has two additional fields, "ttl" and "expiration", both 32-bit and measured in seconds. "ttl" is the original time-to-live (number of seconds until expiration) specified when the cell was created, and "expiration" is the absolute time when the cell should be expired (in seconds since the Unix Epoch).
+
+The following CQL example creates a cell with a time-to-live of 3600 seconds:
+
+```
+CREATE TABLE ttl (
+	name text,
+	age int,
+	PRIMARY KEY (name)
+);
+INSERT INTO ttl (name, age) VALUES ('nadav', 40) USING TTL 3600;
+```
+
+sstable2json prints the resulting SSTable row as:
+
+```
+{"key": "nadav",
+ "cells": [["","",1430151018675502,"e",3600,1430154618],
+           ["age","40",1430151018675502,"e",3600,1430154618]]}
+```
+
+Note how each of cells (the cql row marker, and our actual data cell) have a TTL of 3600 seconds, and an expiration time calculated by adding 3600 to the current time on the server.
