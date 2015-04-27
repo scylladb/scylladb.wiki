@@ -11,6 +11,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
 * [Kiji] (https://github.com/kijiproject) - complete framework for RESTapi, analytics and more for websites who needs shopping cart and more. On top of C* and HBase. By Wibidata
+* [Cassandra-sprint](https://github.com/spring-projects/spring-data-cassandra) Client java code that eases the work of the developer
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
