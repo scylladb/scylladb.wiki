@@ -146,6 +146,6 @@ So, in each gossip round there will be 1-3 SYN messages sending to 1-3 nodes.
 
 
 ## Links
-* [ArchitectureGossip] ((http://wiki.apache.org/cassandra/ArchitectureGossip))
+* [ArchitectureGossip] (http://wiki.apache.org/cassandra/ArchitectureGossip)
 * [Gossip Protocol in Cassandra](http://www.edureka.co/blog/gossip-protocol-in-cassandra/)
 * [Cassandra Internals — Understanding Gossip] (https://www.youtube.com/watch?v=FuP1Fvrv6ZQ&list=PLqcm6qE9lgKJkxYZUOIykswDndrOItnn2&index=49)
