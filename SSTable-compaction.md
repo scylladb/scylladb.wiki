@@ -24,3 +24,13 @@ Ideally, the old SSTables would be deleted as soon as the merge is done, but we 
 One way we could handle this is using shared_ptr's: We'll have an in-memory object representing each SSTable, reference counted by using in through a shared_ptr. Additionally, we have a list of the live sstable shared_ptrs, keeping them alive. A request starts by copying all the live shared_ptrs (i.e., increasing these sstables' reference count) - this loop is atomic because it doesn't block (only one core accesses a set of SSTables). This keeps these sstables objects alive during this request's processing. The sstable object's destructor will delete the on-disk file. Of course, we musn't delete the list-of-live-sstable-shared_ptrs on shutdown, or we'll end up deleting all the on-disk sstables.
 
 There is the possibility that the server shuts down or crashes while some already-merged SSTables are still in use (and therefore not deleted) - and we don't want these SSTables to be "resurrected" when the server comes up again, because we already have the merged SStable that replaces them. There are various ways to solve this problem (TODO: What does Cassandra use?): 1. Each sstable has a number ("generation"), each sstable can list the generations it superceded, and when a superceded sstable is noticed during startup time, it is deleted. 2. Delete the sstable as soon as it is not needed, using the fact that on Linux, an open file is still readable even if deleted. This solution is fragile and unfriendly to the file system. 3. Keep a persistant list of live sstables. This is the option which Apache Lucene uses.
+
+# Rate limiting
+
+Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s - TODO: verify) that limits the disk throughput used by compaction. We could have the same parameter.
+
+# Caching after compaction
+
+Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the 
+
+Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
