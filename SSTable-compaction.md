@@ -11,6 +11,12 @@ Compaction is efficient in two senses:
 
 Both properties are the result of the choice to keep in each SSTable the partitions sorted by their key (hence their name - _sorted string tables_), making merging them into a new sorted SSTable a simple and efficient operation (see http://en.wikipedia.org/wiki/Merge_algorithm if this is not obvious to you).
 
+# Merging partitions
+
+As implied above, the basic building block of the compaction is reading several SSTable partitions with the same partition key, and merging them correctly (taking the latest value or deletion of each column, correctly handling range tombstones, cell expiration times and tombstone gc times, etc.).
+
+We already have this building block ready for our in-memory mutation_partition class (TODO: method name?), so it would be easiest to read each sstable partition into a mutation_partition, merge several of those (who share the same partition key) from different SSTables, and convert the result back to sstable format. However, in the long run, merging will be more efficient if we merge the sstable format directly instead of converting formats.
+
 # Deleting the old SSTables
 While a merge of several SSTables is ongoing, the request path continues to read the old SSTables.
 Ideally, the old SSTables would be deleted as soon as the merge is done, but we mustn't do that if there are in-flight reads from this SSTable.
