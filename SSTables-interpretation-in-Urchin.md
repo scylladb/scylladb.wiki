@@ -262,6 +262,30 @@ Note how each of cells (the cql row marker, and our actual data cell) have a TTL
 
 # Cell tombstone
 
-We've already discussed row tombstones (marking the deletion of an entire row) and range tombstone (marking the deletion of a range of columns). We can also have a cell tombstone, marking the deletion of a single cell. Such a cell is encoded in the SSTable like a normal cell, except the mask has the DELETION_MASK bit, and the _value_ of the cell, instead of the deleted value, contains the serialized `local_deletion_time` (the local server time in seconds since the epoch). This is probably only needed for the purpose of purging the tombstone after gc_grace_seconds have elapsed.
+We've already discussed row tombstones (marking the deletion of an entire row) and range tombstone (marking the deletion of a range of columns). We can also have a cell tombstone, marking the deletion of a single cell. A deleted cell is encoded in the SSTable like a normal cell, except the mask has the DELETION_MASK bit, and the _value_ of the cell contains the serialized `local_deletion_time` (the local server time in seconds since the epoch), which is probably only needed for the purpose of purging the tombstone after gc_grace_seconds have elapsed.
 
-CONTINUE HERE (verify the above)
+To create an sstable with a deleted cell in Cassandra, consider creating a table with some data:
+
+```
+CREATE TABLE deleted (
+	name text,
+	age int,
+	PRIMARY KEY (name)
+);
+INSERT INTO deleted (name, age) VALUES ('nadav', 40);
+```
+
+Then flushing this data to an SSTable (with `bin/nodetool flush keyspacename`), and then deleting the cell we added:
+
+```
+DELETE age FROM deleted WHERE name = 'nadav';
+```
+
+When the second SSTable is flushed, it will have a cell tombstone. sstable2json shows the second SSTable like this:
+
+```
+{"key": "nadav",
+ "cells": [["age",1430200516,1430200516937621,"d"]]}
+```
+
+Note how the cell has the DELETION_MASK bit (written as a "d"), its "value" is the local-deletion-time, 1430200516, and as usual it has a timestamp.
