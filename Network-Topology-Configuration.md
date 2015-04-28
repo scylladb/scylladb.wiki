@@ -1,1 +1,1 @@
-Starting contents
+# How it goes in Cassandra
