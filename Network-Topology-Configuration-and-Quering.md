@@ -1,10 +1,28 @@
 ## How it goes in Cassandra?
-One of the important features in Cassandra is clustering. This includes spreading the data among different Nodes and creating _replicas_ of the same data on different Nodes. Read [this](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureIntro_c.html) article for more details on a Cassandra design in general and [this](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureDataDistributeDistribute_c.html) one for a brief explanation on how data is distributed across the cluster. And in order to start clustering first thing to do is to define the set of Nodes to spread the data on.
+One of the important features in Cassandra is clustering. This includes spreading the data among different Nodes and creating _replicas_ of the same data on different Nodes. Read [this](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureIntro_c.html)[1] article for more details on a Cassandra design in general and [this](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureDataDistributeDistribute_c.html)[2] one for a brief explanation on how data is distributed across the cluster. And in order to start clustering first thing to do is to define the set of Nodes to spread the data on.
 
 The main components that define the Nodes configuration are:
 * cassandra.yaml - contains the configuration of the current Node such as:
    * _listen_address_ and _listen_interface_ - address or interface to bind to and tell other Cassandra nodes to connect to.
    * _seed_provider_ - addresses of hosts that are deemed contact points.
-* [cassandra-topology.properties](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchPFSnitch_t.html) - defines which Nodes belong to which _Racks_ and _Data Centers_. It contains the information for the whole cluster.
-* [cassandra-rackdc.properties](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchGossipPF_c.html) - contains the _Data Center_ and _Rack_ name of the local node. This information will be propagated to other Nodes of the cluster via gossip.
-* _Snitch_es - this is a family of classes that implement the topology metric and are used for querying the relative distance between Nodes. The most interesting feature of _snitch_es is a [dynamic snitching](http://www.datastax.com/dev/blog/dynamic-snitching-in-cassandra-past-present-and-future).
+* [cassandra-topology.properties](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchPFSnitch_t.html)[3] - defines which Nodes belong to which _Racks_ and _Data Centers_. It contains the information for the whole cluster.
+* [cassandra-rackdc.properties](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchGossipPF_c.html)[4] - contains the _Data Center_ and _Rack_ name of the local node. This information will be propagated to other Nodes of the cluster via gossip.
+* _Snitch_es - this is a family of classes that implement the topology metric and are used for querying the relative distance between Nodes. The most interesting feature of _snitch_es is a [dynamic snitching](http://www.datastax.com/dev/blog/dynamic-snitching-in-cassandra-past-present-and-future)[5].
+
+## Types of snitches
+<TODO>
+
+## Dynamic snitching
+As described in [5], the dynamic snitching is relevant for reads only since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
+
+The main challenges are:
+1. Define the *goodness* metric as exact as possible.
+2. Don't waist too much resources in order to achieve (1).
+3. React on the topology and *goodness* metric changes as fast as possible.
+
+To achieve the above Cassandra is using its proprietary scoring method based on the periodic sampling of the read queries from the nodes.
+* Scores are updated once per sampling period (100 msec).
+* Number of samples per sampling period is caped by some number (10K).
+* Every specified time period (10 min) the scores are reset in order to re-sample all Nodes in case some dead Nodes have recovered.
+
+In _urchin_
