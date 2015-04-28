@@ -34,3 +34,15 @@ Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s - TODO:
 Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the 
 
 Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
+
+# Compaction Strategies
+References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_path_c.html?scroll=concept_ds_wt3_32w_zj__dml-compaction http://docs.datastax.com/en/cql/3.1/cql/cql_reference/tabProp.html?scroll=tabProp__moreCompaction
+
+Cassandra has several "compaction strategies" - SizeTieredCompactionStrategy, DateTieredCompactionStrategy, and LeveledCompactionStrategy:
+
+## SizeTieredCompactionStrategy
+This is Cassandra's default compaction strategy. This strategy triggers a compaction when there are a number of similarly sized SSTables on disk as configured by the table subproperty min_threshold.
+## DateTieredCompactionStrategy
+This strategy is designed for time series data. The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
+## LeveledCompactionStrategy
+TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra
