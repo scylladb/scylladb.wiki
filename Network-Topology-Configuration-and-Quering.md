@@ -10,7 +10,7 @@ The main components that define the Nodes configuration are:
 * _Snitch_es - this is a family of classes that implement the topology metric and are used for querying the relative distance between Nodes. The most interesting feature of _snitch_es is a [dynamic snitching](http://www.datastax.com/dev/blog/dynamic-snitching-in-cassandra-past-present-and-future)[5].
 
 ## Types of snitches
-<TODO>
+TODO
 
 ## Dynamic snitching
 As described in [5], the dynamic snitching is relevant for reads only since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
@@ -25,4 +25,4 @@ To achieve the above Cassandra is using its proprietary scoring method based on 
 * Number of samples per sampling period is caped by some number (10K).
 * Every specified time period (10 min) the scores are reset in order to re-sample all Nodes in case some dead Nodes have recovered.
 
-In _urchin_
+### The Urchin way
