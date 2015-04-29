@@ -64,7 +64,10 @@ The topology above may be represented as
 ```
 std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
 ```
-
+And for lookups: 
+```
+std::unordered_map<net::ipv4_address, std::string> for both get_data_center() and get_rack() queries.
+```
 
 ## Dynamic snitching
 As described in [5], the dynamic snitching is relevant only for reads since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
