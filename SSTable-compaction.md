@@ -42,7 +42,7 @@ So far we've discussed why to compact several SSTables into one, and how to do i
 
 Cassandra implements three "compaction strategies": `SizeTieredCompactionStrategy`, `LeveledCompactionStrategy` and `DateTieredCompactionStrategy`:
 
-## Size-Tiered Compaction Strategy
+## Size-Tiered Compaction
 This is Cassandra's oldest (dating back to the original Google BigTable paper), and still default compaction strategy.
 The idea here is to trigger compaction when we have enough (four by default) similarly sized SSTables. These are merged together, to form one larger SSTables. Later, when several large SSTables have accumulated, they will be merged to form one even-larger SSTable - and so on.
 
@@ -61,7 +61,13 @@ Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra poi
 2. Compaction requires a lot of temporary space: In worst case, we need to merge all existing SSTables into one, so we need half the disk to be empty to write the output file and only later can delete the old SSTables.
 
 
-## LeveledCompactionStrategy
+## Leveled Compaction
+This compaction strategy was introduced in Cassandra 1.0, based on Google's LevelDB.
+
+The basic insight here is that we don't really need to compact several small SSTables into one bigger SSTable. This bigger SSTable causes the problems described above - obsolete values remaining for a long time and reads need to access the big old SSTable for a long time - so we'd like to avoid it.
+ 
+CONTINUE HERE - EXPLAIN WHAT LEVELED COMPACTION REALLY DOES
+
 TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
 
 In more details (see `LeveledCompactionStrategy`, `LeveledCompactionStrategyOptions`):
