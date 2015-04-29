@@ -23,7 +23,7 @@ The topology above may be represented as
 std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
 ```
 ## Dynamic snitching
-As described in [5], the dynamic snitching is relevant for reads only since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
+As described in [5], the dynamic snitching is relevant only for reads since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
 
 The main challenges are:
 1. Define the *goodness* metric as exact as possible.
