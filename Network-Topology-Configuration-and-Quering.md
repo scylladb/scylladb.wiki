@@ -20,7 +20,7 @@ The main abstractions that define the topology are:
 ### Urchin way
 The above may be represented as 
 ```
-std::unordered_map<std::string, std::unordered_map<std::string, ipv4_address>>
+std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
 ```
 
 ## Dynamic snitching
