@@ -1,5 +1,5 @@
 # Why compaction
-In Cassandra, SSTables are immutable: New data, as well mutations overriding or deleting old data, are inserted into a memory table, and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables migh contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different sstables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
+In Cassandra, SSTables are immutable: New data, as well mutations overriding or deleting old data, are inserted into a memory table, and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables might contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different sstables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
 
 For these reasons, **compaction** is needed. Compaction is the process of reading several SSTables and outputting _one_ SSTable containing the merged, most recent, information.
 
@@ -62,15 +62,16 @@ Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra poi
 
 
 ## Leveled Compaction
-This compaction strategy was introduced in Cassandra 1.0, based on Google's LevelDB.
+This compaction strategy was introduced in Cassandra 1.0, based on Google's LevelDB (see its design in http://leveldb.googlecode.com/svn/trunk/doc/impl.html).
 
 The basic insight here is that we don't really need to compact several small SSTables into one bigger SSTable. This bigger SSTable causes the problems described above - obsolete values remaining for a long time and reads need to access the big old SSTable for a long time - so we'd like to avoid it.
- 
-CONTINUE HERE - EXPLAIN WHAT LEVELED COMPACTION REALLY DOES
 
-TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
+With leveled compaction, instead of a huge SSTables we use "runs" of small (fixed size - by default 160 MB) SSTables. A "run" is LSM jargon for a set of SSTables which are guaranteed to be non-overlapping - i.e., each partition appears in exactly one of the SSTables in the run. This concept is used in Level Compaction as follows:
 
-In more details (see `LeveledCompactionStrategy`, `LeveledCompactionStrategyOptions`):
+New SSTables are created in "Level 0". These SSTables may (of course) overlap.
+
+
+In more details (see `LeveledCompactionStrategy`):
 
 TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
 ## DateTieredCompactionStrategy
