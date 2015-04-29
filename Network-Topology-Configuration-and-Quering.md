@@ -26,9 +26,11 @@ std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_addres
 As described in [5], the dynamic snitching is relevant only for reads since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
 
 The main challenges are:
+
 1. Define the *goodness* metric as exact as possible.
 2. Don't waist too much resources in order to achieve (1).
 3. React on the topology and *goodness* metric changes as fast as possible.
+
 
 To achieve the above Cassandra is using its proprietary scoring method based on the periodic sampling of the read queries from the nodes.
 * Scores are updated once per sampling period (100 msec).
