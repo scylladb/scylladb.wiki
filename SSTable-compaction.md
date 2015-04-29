@@ -52,7 +52,10 @@ The idea here is to trigger compaction when we have a number of similarly sized 
 
 In this manner, we have several size tiers (small sstables, large sstables, even-larger sstables, etc.) and in each tier we have roughly the same number of files; When one tier is full, we merge all its tables to one table in the next tier.
 
-In more details: We define a "Bucket" is a collection of similar-sized sstables. The "small" bucket are  SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB).
+In more details (see `SizeTieredCompactionStrategy`, `SizeTieredCompactionStrategyOptions`):
+
+We define a "Bucket" is a collection of similar-sized sstables, and the SSTables are groups to buckets. The "small" bucket contains SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB). SStables are groups into buckets of similarly-sized files, such file sizes in the bucket are between 0.5 and 1.5 of the average size in the bucket (DEFAULT_BUCKET_LOW, DEFAULT_BUCKET_HIGH, respectively).
+
 
 TODO: look at the code, find also the parameters involved (number of sstables per tier? Size ratio between tiers?)
 
