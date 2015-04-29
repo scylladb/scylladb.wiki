@@ -42,13 +42,9 @@ So far we've discussed why to compact several SSTables into one, and how to do i
 
 Cassandra implements three "compaction strategies": `SizeTieredCompactionStrategy`, `LeveledCompactionStrategy` and `DateTieredCompactionStrategy`:
 
-
-References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_path_c.html?scroll=concept_ds_wt3_32w_zj__dml-compaction http://docs.datastax.com/en/cql/3.1/cql/cql_reference/tabProp.html?scroll=tabProp__moreCompaction http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
-
-
-## SizeTieredCompactionStrategy
+## Size-Tiered Compaction Strategy
 This is Cassandra's oldest (dating back to the original Google BigTable paper), and still default compaction strategy.
-The idea here is to trigger compaction when we have a number of similarly sized SSTables. These are merged together, to form one larger SSTables. Later, when several large SSTables have accumulated, they will be merged to form one even-larger SSTable - and so on.
+The idea here is to trigger compaction when we have enough (four by default) similarly sized SSTables. These are merged together, to form one larger SSTables. Later, when several large SSTables have accumulated, they will be merged to form one even-larger SSTable - and so on.
 
 In this manner, we have several size tiers (small sstables, large sstables, even-larger sstables, etc.) and in each tier we have roughly the same number of files; When one tier is full, we merge all its tables to one table in the next tier.
 
@@ -60,12 +56,15 @@ Why was SizeTieredCompactionStrategy not "good enough" and LeveledCompactionStra
 
 As noted in http://www.datastax.com/dev/blog/when-to-use-leveled-compaction, SizeTieredCompactionStrategy is great if rows are written once and never modified (or written a few times and then not modified again). In that case, each row will eventually end up being written as a whole to one compacted SSTable, and reads are efficient. But, if our use case involves continuously modifying existing rows, with size-tiered compaction, each row will always be split across several SSTables, making reads slow. This doesn't happen in leveled compacation (see below).
 
-Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra points out other disadvantages of size-tiered compaction, even if the workload is write-mostly:
+Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra points out two other disadvantages of size-tiered compaction, even if the workload is write-mostly:
+1. Obsolete data (overwritten or deleted columns) in a very large SSTable will stay behind for a long time, and waste a lot of space, for a long time until finally merged.
+2. Compaction requires a lot of temporary space: In worst case, we need to merge all existing SSTables into one, so we need half the disk to be empty to write the output file and only later can delete the old SSTables.
 
 
 ## LeveledCompactionStrategy
 TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
 
+In more details (see `LeveledCompactionStrategy`, `LeveledCompactionStrategyOptions`):
 
 TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
 ## DateTieredCompactionStrategy
