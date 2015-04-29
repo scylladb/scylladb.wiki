@@ -17,6 +17,8 @@ The main abstractions that define the topology are:
 * Rack - contains a few Nodes
 * Data Centre - contains a few Racks
 
+Beyond that snitches differ in the way they parse the input configuration. One exception is only [GossipingPropertyFileSnitch](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchGossipPF_c.html), which also propagates the local configuration to other Nodes via gossip.
+
 Every snitch has to implement the following interface:
 ```
 public interface IEndpointSnitch
@@ -62,14 +64,18 @@ public interface IEndpointSnitch
 ### The Urchin way
 The topology above may be represented as 
 ```
-std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
+cluster_topology std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
 ```
 And for lookups: 
 ```
-std::unordered_map<net::ipv4_address, std::string> for both get_data_center() and get_rack() queries.
+ip2rack std::unordered_map<net::ipv4_address, std::string>;
+ip2dc std::unordered_map<net::ipv4_address, std::string>;
 ```
 
+Unlike Cassandra, we will move all the parsing into separate class (outside the _snitch_ class) that will do the parsing depending on the specific input option: local configuration files, EC2, GCE, etc. The output in all cases is going to be the `cluster_topology` map as described above.
+
 ## Dynamic snitching
+Dynamic snitching (scores update) is maybe the most complicated and CPU-consuming part of the snitching flow.  
 As described in [5], the dynamic snitching is relevant only for reads since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
 
 The main challenges are:
