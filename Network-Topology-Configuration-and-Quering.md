@@ -12,7 +12,13 @@ The main components that define the Nodes configuration are:
 ## Types of snitches
 There are a few types of [_snitches_](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchesAbout_c.html) that differ in the way they are initialized. After the initialization phase they all switch to a _dynamic snitching_.
 
+The main abstractions that define the topology are:
+* Node's IP address
+* Rack - contains a few Nodes
+* Data Centre - contains a few Racks
 
+### Urchin way
+The above may be represented as an std::unordered_map<std::string, std::unordered_map<std::string, ipv4_address>>
 
 ## Dynamic snitching
 As described in [5], the dynamic snitching is relevant for reads only since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
