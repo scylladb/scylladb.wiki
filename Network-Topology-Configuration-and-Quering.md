@@ -17,11 +17,55 @@ The main abstractions that define the topology are:
 * Rack - contains a few Nodes
 * Data Centre - contains a few Racks
 
+Every snitch has to implement the following interface:
+```
+public interface IEndpointSnitch
+{
+    /**
+     * returns a String repesenting the rack this endpoint belongs to
+     */
+    public String getRack(InetAddress endpoint);
+
+    /**
+     * returns a String representing the datacenter this endpoint belongs to
+     */
+    public String getDatacenter(InetAddress endpoint);
+
+    /**
+     * returns a new <tt>List</tt> sorted by proximity to the given endpoint
+     */
+    public List<InetAddress> getSortedListByProximity(InetAddress address, Collection<InetAddress> unsortedAddress);
+
+    /**
+     * This method will sort the <tt>List</tt> by proximity to the given address.
+     */
+    public void sortByProximity(InetAddress address, List<InetAddress> addresses);
+
+    /**
+     * compares two endpoints in relation to the target endpoint, returning as Comparator.compare would
+     */
+    public int compareEndpoints(InetAddress target, InetAddress a1, InetAddress a2);
+
+    /**
+     * called after Gossiper instance exists immediately before it starts gossiping
+     */
+    public void gossiperStarting();
+
+    /**
+     * Returns whether for a range query doing a query against merged is likely
+     * to be faster than 2 sequential queries, one against l1 followed by one against l2.
+     */
+    public boolean isWorthMergingForRangeQuery(List<InetAddress> merged, List<InetAddress> l1,  List<InetAddress> l2);
+}
+```
+
 ### The Urchin way
 The topology above may be represented as 
 ```
 std::unordered_map<std::string, std::unordered_map<std::string, net::ipv4_address>>
 ```
+
+
 ## Dynamic snitching
 As described in [5], the dynamic snitching is relevant only for reads since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
 
