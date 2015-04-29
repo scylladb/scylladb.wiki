@@ -1,9 +1,9 @@
 # Why compaction
-In Cassandra, SSTables are immutable: new data, as well mutations overriding or deleting old data, are inserted into a memory table, and the memory table is periodically dumped to disk to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., both an old value and new value of the same cell, or an old value for a cell later deleted. This is fine - Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. But it's a waste of disk space. Another waste is that different sstables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
+In Cassandra, SSTables are immutable: New data, as well mutations overriding or deleting old data, are inserted into a memory table, and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables migh contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different sstables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
 
 For these reasons, **compaction** is needed. Compaction is the process of reading several SSTables and outputting _one_ SSTable containing the merged, most recent, information.
 
-The technique of keeping sorted files and merging them is a classic one, known as [Log Structured Merge (LSM) tree](http://en.wikipedia.org/wiki/Log-structured_merge-tree). The Wikipedia article describes this technique as being invented in 1996, but the earliest popular application I'm aware was in the Lucene search engine in 1999 - the merging technique is what really set Lucene apart from its contemporary search engine libraries.
+The technique of keeping sorted files and merging them is a well-known one, sometimes called [Log Structured Merge (LSM) tree](http://en.wikipedia.org/wiki/Log-structured_merge-tree). The Wikipedia article describes this technique as having been invented in 1996, but the earliest popular application I'm aware was in the Lucene search engine in 1999 - the merging technique is what really set Lucene apart from its contemporary search engine libraries.
 
 # Efficiency of compaction
 Compaction is efficient in two senses:
@@ -38,9 +38,13 @@ Because Cassandra uses the OS's page cache for caching reads from the SSTable, i
 Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
 
 # Compaction Strategies
+So far we've discussed why to compact several SSTables into one, and how to do it. The next question we need to ask is what _policy_ (or _strategy_) to use - when to compact, and which sstables to compact.
+
+Cassandra implements three "compaction strategies": `SizeTieredCompactionStrategy`, `LeveledCompactionStrategy` and `DateTieredCompactionStrategy`:
+
+
 References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_path_c.html?scroll=concept_ds_wt3_32w_zj__dml-compaction http://docs.datastax.com/en/cql/3.1/cql/cql_reference/tabProp.html?scroll=tabProp__moreCompaction http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
 
-Cassandra has several "compaction strategies" - SizeTieredCompactionStrategy, LeveledCompactionStrategy and DateTieredCompactionStrategy:
 
 ## SizeTieredCompactionStrategy
 This is Cassandra's oldest, and default compaction strategy.
