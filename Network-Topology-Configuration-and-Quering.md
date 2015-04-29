@@ -10,7 +10,7 @@ The main components that define the Nodes configuration are:
 * _Snitch_es - this is a family of classes that implement the topology metric and are used for querying the relative distance between Nodes. The most interesting feature of _snitch_es is a [dynamic snitching](http://www.datastax.com/dev/blog/dynamic-snitching-in-cassandra-past-present-and-future)[5].
 
 ## Types of snitches
-TODO
+There are a few types of _snitches_ that differ in the way they are initialized. After the initialization phase they all switch to a _dynamic snitching_.
 
 ## Dynamic snitching
 As described in [5], the dynamic snitching is relevant for reads only since for writes they "send them all and block until the consistency level is achieved". The dynamic snitch handles the task of choosing the best possible replica to ask by monitoring the performance of reads from the various replicas and choosing the best one based on this history.
@@ -26,7 +26,7 @@ To achieve the above Cassandra is using its proprietary scoring method based on 
 * Every specified time period (10 min) the scores are reset in order to re-sample all Nodes in case some "bad" Nodes have recovered.
 
 ### The Urchin way
-Since _urchin_ is based on the _seastar_ and _seastar_ has its own TCP user space stack we may significantly simplify the above by exposing the current RTT of the TCP connection to the specific Node. RTT is an ultimate latency metric and requires zero additional code or wasted CPU cycles to get.
+Since _urchin_ is based on the _seastar_ and _seastar_ has its own TCP user space stack we may significantly simplify the above by exposing the current RTT of the TCP connection to the specific Node. RTT is an ultimate latency metric and requires zero additional code or wasted CPU cycles to get. RTT is also an ultimate measure of a _distance_ between the Nodes.
 
 The "re-sampling" will also happen _automatically_ during _write_ operations.
 
