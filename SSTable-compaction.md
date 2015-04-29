@@ -54,10 +54,11 @@ In this manner, we have several size tiers (small sstables, large sstables, even
 
 In more details (see `SizeTieredCompactionStrategy`, `SizeTieredCompactionStrategyOptions`):
 
-We define a "Bucket" is a collection of similar-sized sstables, and the SSTables are groups to buckets. The "small" bucket contains SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB). SStables are groups into buckets of similarly-sized files, such file sizes in the bucket are between 0.5 and 1.5 of the average size in the bucket (DEFAULT_BUCKET_LOW, DEFAULT_BUCKET_HIGH, respectively).
+Cassandra defines a "Bucket" is a collection of similar-sized sstables, and the SSTables are groups to buckets. The "small" bucket contains SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB). SStables are groups into buckets of similarly-sized files, such file sizes in the bucket are between 0.5 and 1.5 of the average size in the bucket (DEFAULT_BUCKET_LOW, DEFAULT_BUCKET_HIGH, respectively). Very "cold" (hardly read SSTables) are omitted from consideration, as are not worth bothering with, as the main purpose of compaction is to improve read performance (DEFAULT_COLD_READS_TO_OMIT = 0.05). At least 4, and no more than 32, SSTables in the same bucket are considered for compaction (this 4 and 32 are per-table parameters: getMinimumCompactionThreshold(), getMaximumCompactionThreshold()).
 
+Why was SizeTieredCompactionStrategy not "good enough" and LeveledCompactionStrategy was developed (see below?)
 
-TODO: look at the code, find also the parameters involved (number of sstables per tier? Size ratio between tiers?)
+As noted in http://www.datastax.com/dev/blog/when-to-use-leveled-compaction, SizeTieredCompactionStrategy is great if rows are written once and never modified (or written a few times and then not modified again). In that case, each row will eventually end up being written as a whole to one compacted SSTable. But, if our use case involves continuously modifying existing rows, 
 
 ## LeveledCompactionStrategy
 TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
