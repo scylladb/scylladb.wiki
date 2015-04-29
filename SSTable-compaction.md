@@ -48,10 +48,18 @@ References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_pa
 
 ## SizeTieredCompactionStrategy
 This is Cassandra's oldest, and default compaction strategy.
+The idea here is to trigger compaction when we have a number of similarly sized SSTables. These are merged together, to form one larger SSTables. Later, when several large SSTables have accumulated, they will be merged to form one even-larger SSTable - and so on.
 
+In this manner, we have several size tiers (small sstables, large sstables, even-larger sstables, etc.) and in each tier we have roughly the same number of files; When one tier is full, we merge all its tables to one table in the next tier.
 
- This strategy triggers a compaction when there are a number of similarly sized SSTables on disk as configured by the table subproperty min_threshold.
-## DateTieredCompactionStrategy
-This strategy is designed for time series data. The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
+In more details: We define a "Bucket" is a collection of similar-sized sstables. The "small" bucket are  SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB).
+
+TODO: look at the code, find also the parameters involved (number of sstables per tier? Size ratio between tiers?)
+
 ## LeveledCompactionStrategy
 TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
+
+
+TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
+## DateTieredCompactionStrategy
+This strategy is designed for time series data. The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
