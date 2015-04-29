@@ -66,10 +66,11 @@ This compaction strategy was introduced in Cassandra 1.0, based on Google's Leve
 
 The basic insight here is that we don't really need to compact several small SSTables into one bigger file. We need to compact (remove duplicates, delete outdated stuff, etc.), but not create a big file - this big SSTable causes the problems described above - obsolete values remaining for a long time and reads need to access the big old SSTable for a long time - so we'd like to avoid it.
 
-With leveled compaction, instead of a huge SSTables we use "runs" of small (fixed size - by default 160 MB) SSTables. A "run" is LSM jargon for a set of SSTables which are guaranteed to be non-overlapping - i.e., each partition appears in exactly one of the SSTables in the run. This concept is used in Level Compaction as follows:
+With leveled compaction, instead of a huge SSTables we use "runs" of small (fixed size - by default 160 MB) SSTables. A "run" is LSM jargon for a set of SSTables which are guaranteed to be non-overlapping - i.e., each partition appears in exactly one of the SSTables in the run. This concept is used in leveled Compaction as follows:
 
-* New SSTables are created in "Level 0". These SSTables may (of course) overlap.
-* The other levels are each a _run_ as defined above, of exponentially increasing size: Level 1 contains 10 non-overlapping SSTables (~160 MB each), Level 2 contains 100 non-overlapping SSTables, etc.
+* New SSTables are created in "Level 0". These SSTables may overlap.
+* The other levels are each a _run_ as defined above, of exponentially increasing size: "Level 1" contains 10 non-overlapping SSTables (~160 MB each), "Level 2" contains 100 non-overlapping SSTables, etc.
+* When we have an SSTable (or several in Level 0), we CONTINUE HERE
 
 
 In more details (see `LeveledCompactionStrategy`):
