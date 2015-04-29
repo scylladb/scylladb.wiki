@@ -47,7 +47,7 @@ References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_pa
 
 
 ## SizeTieredCompactionStrategy
-This is Cassandra's oldest, and default compaction strategy.
+This is Cassandra's oldest (dating back to the original Google BigTable paper), and still default compaction strategy.
 The idea here is to trigger compaction when we have a number of similarly sized SSTables. These are merged together, to form one larger SSTables. Later, when several large SSTables have accumulated, they will be merged to form one even-larger SSTable - and so on.
 
 In this manner, we have several size tiers (small sstables, large sstables, even-larger sstables, etc.) and in each tier we have roughly the same number of files; When one tier is full, we merge all its tables to one table in the next tier.
@@ -56,9 +56,12 @@ In more details (see `SizeTieredCompactionStrategy`, `SizeTieredCompactionStrate
 
 Cassandra defines a "Bucket" is a collection of similar-sized sstables, and the SSTables are groups to buckets. The "small" bucket contains SStables smaller than minSSTableSize (by default, DEFAULT_MIN_SSTABLE_SIZE = 50 MB). SStables are groups into buckets of similarly-sized files, such file sizes in the bucket are between 0.5 and 1.5 of the average size in the bucket (DEFAULT_BUCKET_LOW, DEFAULT_BUCKET_HIGH, respectively). Very "cold" (hardly read SSTables) are omitted from consideration, as are not worth bothering with, as the main purpose of compaction is to improve read performance (DEFAULT_COLD_READS_TO_OMIT = 0.05). At least 4, and no more than 32, SSTables in the same bucket are considered for compaction (this 4 and 32 are per-table parameters: getMinimumCompactionThreshold(), getMaximumCompactionThreshold()).
 
-Why was SizeTieredCompactionStrategy not "good enough" and LeveledCompactionStrategy was developed (see below?)
+Why was SizeTieredCompactionStrategy not "good enough" and LeveledCompactionStrategy was developed (see below)?
 
-As noted in http://www.datastax.com/dev/blog/when-to-use-leveled-compaction, SizeTieredCompactionStrategy is great if rows are written once and never modified (or written a few times and then not modified again). In that case, each row will eventually end up being written as a whole to one compacted SSTable. But, if our use case involves continuously modifying existing rows, 
+As noted in http://www.datastax.com/dev/blog/when-to-use-leveled-compaction, SizeTieredCompactionStrategy is great if rows are written once and never modified (or written a few times and then not modified again). In that case, each row will eventually end up being written as a whole to one compacted SSTable, and reads are efficient. But, if our use case involves continuously modifying existing rows, with size-tiered compaction, each row will always be split across several SSTables, making reads slow. This doesn't happen in leveled compacation (see below).
+
+Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra points out other disadvantages of size-tiered compaction, even if the workload is write-mostly:
+
 
 ## LeveledCompactionStrategy
 TODO: explain. see http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
