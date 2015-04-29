@@ -23,6 +23,11 @@ The main challenges are:
 To achieve the above Cassandra is using its proprietary scoring method based on the periodic sampling of the read queries from the nodes.
 * Scores are updated once per sampling period (100 msec).
 * Number of samples per sampling period is caped by some number (10K).
-* Every specified time period (10 min) the scores are reset in order to re-sample all Nodes in case some dead Nodes have recovered.
+* Every specified time period (10 min) the scores are reset in order to re-sample all Nodes in case some "bad" Nodes have recovered.
 
 ### The Urchin way
+Since _urchin_ is based on the _seastar_ and _seastar_ has its own TCP user space stack we may significantly simplify the above by exposing the current RTT of the TCP connection to the specific Node. RTT is an ultimate latency metric and requires zero additional code or wasted CPU cycles to get.
+
+The "re-sampling" will also happen _automatically_ during _write_ operations.
+
+All the above assumes that TCP is used as L4 protocol. If we decide to move to UDP in the future, then we may open an additional TCP socket that will periodically send some "keep alive" messages to the other side to keep RTT updated. The other side could just ignore these messages.
