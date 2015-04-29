@@ -72,7 +72,11 @@ ip2rack std::unordered_map<net::ipv4_address, std::string>;
 ip2dc std::unordered_map<net::ipv4_address, std::string>;
 ```
 
-Unlike Cassandra, we will move all the parsing into separate class (outside the _snitch_ class) that will do the parsing depending on the specific input option: local configuration files, EC2, GCE, etc. The output in all cases is going to be the `cluster_topology` map as described above.
+Unlike Cassandra, we will move all the parsing into separate class (outside the _snitch_ class) that will do the parsing depending on the specific input option: local configuration files, EC2, GCE, etc. The output in all cases is going to be the `cluster_topology` map as described above that will be given to _snitch_ constructor.
+
+The gossiping of the local configuration also doesn't belong to snitch too and should be done by the _parser_ class.
+
+The _snitch_ class is going to have a `extend_topology(cluster_sub_topology)` method that should be called when new Node configuration is received via gossip. `cluster_sub_topology` is a map of the same type as `cluster_topology` above.
 
 ## Dynamic snitching
 Dynamic snitching (scores update) is maybe the most complicated and CPU-consuming part of the snitching flow.  
