@@ -3,6 +3,8 @@ In Cassandra, SSTables are immutable: new data, as well mutations overriding or 
 
 For these reasons, **compaction** is needed. Compaction is the process of reading several SSTables and outputting _one_ SSTable containing the merged, most recent, information.
 
+The technique of keeping sorted files and merging them is a classic one, known as [Log Structured Merge (LSM) tree](http://en.wikipedia.org/wiki/Log-structured_merge-tree). The Wikipedia article describes this technique as being invented in 1996, but the earliest popular application I'm aware was in the Lucene search engine in 1999 - the merging technique is what really set Lucene apart from its contemporary search engine libraries.
+
 # Efficiency of compaction
 Compaction is efficient in two senses:
 
@@ -38,10 +40,13 @@ Things are simpler (and more elegant) in Urchin which bypasses the OS page cache
 # Compaction Strategies
 References: http://docs.datastax.com/en/cassandra/2.0/cassandra/dml/dml_write_path_c.html?scroll=concept_ds_wt3_32w_zj__dml-compaction http://docs.datastax.com/en/cql/3.1/cql/cql_reference/tabProp.html?scroll=tabProp__moreCompaction http://www.slideshare.net/planetcassandra/compaction-compaction-everywhere
 
-Cassandra has several "compaction strategies" - SizeTieredCompactionStrategy, DateTieredCompactionStrategy, and LeveledCompactionStrategy:
+Cassandra has several "compaction strategies" - SizeTieredCompactionStrategy, LeveledCompactionStrategy and DateTieredCompactionStrategy:
 
 ## SizeTieredCompactionStrategy
-This is Cassandra's default compaction strategy. This strategy triggers a compaction when there are a number of similarly sized SSTables on disk as configured by the table subproperty min_threshold.
+This is Cassandra's oldest, and default compaction strategy.
+
+
+ This strategy triggers a compaction when there are a number of similarly sized SSTables on disk as configured by the table subproperty min_threshold.
 ## DateTieredCompactionStrategy
 This strategy is designed for time series data. The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
 ## LeveledCompactionStrategy
