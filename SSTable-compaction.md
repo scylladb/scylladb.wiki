@@ -69,15 +69,26 @@ Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra poi
 This compaction strategy was introduced in Cassandra 1.0, based on Google's LevelDB (see its design in http://leveldb.googlecode.com/svn/trunk/doc/impl.html).
 
 With leveled compaction, instead of a potentially huge SSTables we use small, fixed-size (by default 160 MB) SSTables divided into different "levels". The technique works as follows:
+(TODO: other sources say the default size is 5 MB???)
 
 
-* New SSTables are created in "Level 0". These SSTables may overlap.
-* The other levels (all except level 0) are each a **run** of SSTables, of exponentially increasing size: "Level 1" is a run of 10 SSTables (~160 MB each), "Level 2" is a run of 100 SSTables, etc.
+* New SSTables (dumped from memtables) are created in "Level 0".
+* The other levels (all except level 0) are each a **run** of SSTables, of exponentially increasing size: "Level 1" is a run of 10 SSTables (of 160 MB each), "Level 2" is a run of 100 SSTables (160 MB each), etc.
     * A **run** of SSTables is a LSM terminology (see http://en.wikipedia.org/wiki/Log-structured_merge-tree) for a set of SSTables with non-overlapping key _ranges_. In other words, each SSTable has a range (between its first key and its last key - remember that the keys are sorted), and these ranges are disjoint between the different SSTables in a single level.
     * A run can be thought of as a split-up huge SSTable. The benefit of a run is that while a huge SSTable must be rewritten as a whole on modification, in a run we can modify only parts of it (individual sstables) while keeping the disjoint key requirement. This is what leveled compaction does.
-* When we have enough sstables in Level 0,
-* CONTINUE HERE: http://docs.basho.com/riak/latest/ops/advanced/backends/leveldb/ explains why at worst case, we merge one file from Ln to 12 files from L(n+1). The key point is that in Ln a single file is already just a small range, and because there are 10 times more files in L(n+1), it corresponds to 10 files in Ln+1.
-* CONTINUE HERE: two times more io
+* When we have enough (e.g., 4) sstables in Level 0, we compact them with all 10 sstables in Level 1. This compaction works like this: We read in parallel the 4 sstables in level 0 and 10 in level 1, and write new sstables for level 1 (replacing the 10 old ones we've compacted). We don't create one large sstable - rather, we write one sstable and when we reach the size limit (160 MB), we start a new sstable. Because the merge happens on sorted keys, the new sstables we generate are a run, i.e,, have non-overlapping key ranges.
+* Now, after the compaction of level 0 into level 1, it is possible that we have more than the desired number 10 of sstables in level1. We pick one excess sstable from level 1, and compact it into level 2:
+    * We take one sstable from level 1 (this sstable will be deleted after the compaction)
+    * We look at this sstable's key range, and find all sstables in level 2 which overlap with it.
+    * Typically, there are about 12 of these (the level 1 sstable spans roughly 1/10th of the keys, while each level 2 sstable spans roughtly 1/100th of the keys, so 10 level-2 sstables will overlap the level-1 sstable's range, plus two more on the edges).
+    * As before, we compact the one sstable from level 1 and the 12 sstables from level 2 and replace all of those with new sstables in level 2.
+* After this compaction of level 1 into level 2, now we can have excess sstables in level 2 so we merge them into level 3. Again, one sstable from level 2 will need to be compacted with around 10 sstables from level 3.
+
+With the leveled compaction strategy, sstable reads are efficient: First, it's important to note that the great number of small sstables doesn't mean we need to look up a key in that many sstables, because we know the sstables in each level have disjoint ranges, so we only need to look in one sstable in each level.
+But in the more typical case, we just need to read one sstable. http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra claims that "90% of all reads will be satisfied from a single sstable (assuming nearly-uniform row size)." (TODO: understand why).
+The other factors making this compaction strategy efficient is that at most 10% of space will be wasted by obsolete rows (TODO: understand why), and only enough space for ~10x the small sstable size needs to be reserved for temporary use by compaction.
+
+* CONTINUE HERE: the downside of this method is two times more io on writes (TODO: understand why) so it is not good for write-new-data-mostly workloads.
 
 
 In more details (see `LeveledCompactionStrategy`):
