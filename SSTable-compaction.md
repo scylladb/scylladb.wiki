@@ -11,7 +11,7 @@ Compaction is efficient in two senses:
 1. It does not involve reading all the sstables into memory.
 2. It requires mostly sequential disk reads.
 
-Both properties are the result of the choice to keep in each SSTable the partitions sorted by their key (hence their name - _sorted string tables_), making merging them into a new sorted SSTable a simple and efficient operation (see http://en.wikipedia.org/wiki/Merge_algorithm if this is not obvious to you).
+Both properties are the result of the choice to keep in each SSTable the partitions sorted by their key (hence their name - _sorted string tables_), making merging them into a new sorted SSTable a simple and efficient operation (see http://en.wikipedia.org/wiki/Merge_algorithm if this is not obvious to you). We have one example implementation of this algorithm as a C++ template in OSv, `nway_merger.hh`.
 
 # Merging partitions
 
