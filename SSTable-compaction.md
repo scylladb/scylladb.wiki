@@ -72,6 +72,8 @@ With leveled compaction, instead of a potentially huge SSTables we use small, fi
     * A **run** of SSTables is a LSM terminology (see http://en.wikipedia.org/wiki/Log-structured_merge-tree) for a set of SSTables with non-overlapping key _ranges_. In other words, each SSTable has a range (between its first key and its last key - remember that the keys are sorted), and these ranges are disjoint between the different SSTables in a single level.
     * A run can be thought of as a split-up huge SSTable. The benefit of a run is that while a huge SSTable must be rewritten as a whole on modification, in a run we can modify only parts of it (individual sstables) while keeping the disjoint key requirement. This is what leveled compaction does.
 * When we have enough sstables in Level 0,
+* CONTINUE HERE: http://docs.basho.com/riak/latest/ops/advanced/backends/leveldb/ explains why at worst case, we merge one file from Ln to 12 files from L(n+1). The key point is that in Ln a single file is already just a small range, and because there are 10 times more files in L(n+1), it corresponds to 10 files in Ln+1.
+* CONTINUE HERE: two times more io
 
 
 In more details (see `LeveledCompactionStrategy`):
