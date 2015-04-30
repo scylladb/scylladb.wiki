@@ -68,7 +68,7 @@ Snitches retrieve the topology information in different places:
 
 1. From the Gossiper.endpointStateMap.
 2. From PropertyFileSnitch.
-3. From SystemKeyspace using the following query: "SELECT peer, data_center, rack from system.peers"
+3. From SystemKeyspace using the following query: `SELECT peer, data_center, rack from system.peers`
 
 * EC2Snitch, EC2MultiRegionSnitch, GoogleCloudSnitch, CloudstackSnitch - like GossipingPropertyFileSnitch except for source (2).
 
