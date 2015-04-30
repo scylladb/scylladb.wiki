@@ -70,7 +70,7 @@ With leveled compaction, instead of a potentially huge SSTables we use small, fi
 * New SSTables are created in "Level 0". These SSTables may overlap.
 * The other levels (all except level 0) are each a **run** of SSTables, of exponentially increasing size: "Level 1" is a run of 10 SSTables (~160 MB each), "Level 2" is a run of 100 SSTables, etc.
     * A **run** of SSTables is a LSM terminology (see http://en.wikipedia.org/wiki/Log-structured_merge-tree) for a set of SSTables with non-overlapping key _ranges_. In other words, each SSTable has a range (between its first key and its last key - remember that the keys are sorted), and these ranges are disjoint between the different SSTables in a single level.
-    * A run can be thought of as a split-up huge SSTable. The benefit of a run is that while a huge SSTable must be compacted as a whole, in a run we can modify only parts of it while keeping the disjoint key requirement (and this is indeed what leveled compaction does).
+    * A run can be thought of as a split-up huge SSTable. The benefit of a run is that while a huge SSTable must be rewritten as a whole on modification, in a run we can modify only parts of it (individual sstables) while keeping the disjoint key requirement. This is what leveled compaction does.
 * When we have enough sstables in Level 0,
 
 
