@@ -64,13 +64,13 @@ Also http://www.datastax.com/dev/blog/leveled-compaction-in-apache-cassandra poi
 ## Leveled Compaction
 This compaction strategy was introduced in Cassandra 1.0, based on Google's LevelDB (see its design in http://leveldb.googlecode.com/svn/trunk/doc/impl.html).
 
-The basic insight here is that we don't really need to compact several small SSTables into one bigger file. We need to compact (remove duplicates, delete outdated stuff, etc.), but not create a big file - this big SSTable causes the problems described above - obsolete values remaining for a long time and reads need to access the big old SSTable for a long time - so we'd like to avoid it.
+With leveled compaction, instead of a potentially huge SSTables we use small, fixed-size (by default 160 MB) SSTables divided into different "levels". The technique works as follows:
 
-With leveled compaction, instead of a huge SSTables we use "runs" of small (fixed size - by default 160 MB) SSTables. A "run" is LSM jargon for a set of SSTables which are guaranteed to be non-overlapping - i.e., each partition appears in exactly one of the SSTables in the run. This concept is used in leveled Compaction as follows:
 
 * New SSTables are created in "Level 0". These SSTables may overlap.
-* The other levels are each a _run_ as defined above, of exponentially increasing size: "Level 1" contains 10 non-overlapping SSTables (~160 MB each), "Level 2" contains 100 non-overlapping SSTables, etc.
-* When we have an SSTable (or several in Level 0), we CONTINUE HERE
+* The other levels (all except level 0) are each a **run** of SSTables, of exponentially increasing size: "Level 1" contains 10 SSTables (~160 MB each), "Level 2" contains 100 SSTables, etc.
+* A **run** of SSTables is a LSM terminology (see http://en.wikipedia.org/wiki/Log-structured_merge-tree) for a set of SSTables with non-overlapping key _ranges_. In other words, each SSTable has a range (between its first key and its last key - remember that the keys are sorted), and these ranges are disjoint between the different SSTables in a single level.
+* When we have enough sstables in Level 0,
 
 
 In more details (see `LeveledCompactionStrategy`):
