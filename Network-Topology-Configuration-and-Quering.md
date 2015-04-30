@@ -66,9 +66,9 @@ Snitches retrieve the topology information in different places:
 * PropertyFileSnitch - holds the topology map inside the snitch instance.
 * GossipingPropertyFileSnitch - contains a PropertyFileSnitch instance but retrieves the topology info in the following order (moves to the next source if previous is not available):
 
-    1. From the Gossiper.endpointStateMap.
-    2. From PropertyFileSnitch.
-    3. From SystemKeyspace using the following query: "SELECT peer, data_center, rack from system.peers"
+1. From the Gossiper.endpointStateMap.
+2. From PropertyFileSnitch.
+3. From SystemKeyspace using the following query: "SELECT peer, data_center, rack from system.peers"
 
 * EC2Snitch, EC2MultiRegionSnitch, GoogleCloudSnitch, CloudstackSnitch - like GossipingPropertyFileSnitch except for source (2).
 
