@@ -45,7 +45,7 @@ Things are simpler (and more elegant) in Urchin which bypasses the OS page cache
 
 TODO: talk about: background "thread" (on different CPU from that responsible from this) shard, vs. do small pieces of the merge on the shard's CPU (hurting latency).
 
-# When to use compacted tables
+# When to start using compacted tables
 
 While a compaction is in progress, if read requests come in the most straight-forward thing to do is to continue serving them from the old sstables. The more elaborate thing we could do is to start using the partially written sstable for the key range it already contains (and use the old sstables for keys outside this range).
 
