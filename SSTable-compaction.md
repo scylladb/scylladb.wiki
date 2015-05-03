@@ -41,6 +41,12 @@ Because Cassandra uses the OS's page cache for caching reads from the SSTable, i
 
 Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
 
+# Scheduling
+
+TODO: talk about: background "thread" (on different CPU from that responsible from this) shard, vs. do small pieces of the merge on the shard's CPU (hurting latency).
+
+TODO: talk about: using a merge's result before the merge is complete, allowing to read from one SSTable instead of several. May be useful esp. for size tiered (where merge may be very length) or the small-pieces-concurrent-merging option above, where the merge is done slowly.
+
 # Compaction Strategies
 So far we've discussed why to compact several SSTables into one, and how to do it. The next question we need to ask is what _policy_ (or _strategy_) to use - when to compact, and which sstables to compact.
 
