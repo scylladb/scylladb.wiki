@@ -74,9 +74,11 @@ Snitches retrieve the topology information in different places:
 * EC2Snitch, EC2MultiRegionSnitch, GoogleCloudSnitch, CloudstackSnitch - like GossipingPropertyFileSnitch except for source (2).
 
 ### The Urchin way
-* We will implement the SimpleSnitch and RackInferringSnitch the same way as they are in C*.
-* For others we will implement the base class (_base_snitch_) that will always retrieve the information from sources (1) and (3) as described above.
-* PropertyFileSnitch in its constructor will push the endpoint information from the property file into the Gossiper.endpointStateMap.
+* We will implement a pure virtual class _snitch_base_ that implements all methods but getRack() and getDatacenter().
+* All snitches will inherit from it:
+ * SimpleSnitch and RackInferringSnitch will implement the missing methods the same way they do it in C*.
+ * For others we will implement them to always retrieve the information from sources (1) and (3) as described above.
+ * PropertyFileSnitch in its constructor will push the endpoint information from the property file into the Gossiper.endpointStateMap.
 
 Like in C* the specifications of _base_snitch_ will be responsible for parsing the corresponding inputs depending on their types.
 
