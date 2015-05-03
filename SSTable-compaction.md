@@ -1,6 +1,6 @@
 # About this document
 
-This document starts by explaining what is compaction, and why Cassandra uses it. It then discusses the relatively-straighforward **mechanism** of the compaction, followed by the more eleborate (and interesting) discussion of the **policy** of the compaction (i.e., when to compact, and what).
+This document starts by explaining what is compaction, and why Cassandra uses it. It then discusses the relatively-straighforward **mechanism** of the compaction (how to compact, where to run it, etc.), followed by a discussion of the **policy** of the compaction (i.e., when to compact, and what).
 
 # Why compaction
 In Cassandra, SSTables are immutable: Mutations, adding new data or overriding or deleting old data, are inserted into a memory table and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables might contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different SSTables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
