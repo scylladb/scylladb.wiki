@@ -37,13 +37,22 @@ Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s - TODO:
 
 # Caching after compaction
 
-Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the 
+Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the pre-merge partitions. 
 
 Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
 
 # Scheduling
 
 TODO: talk about: background "thread" (on different CPU from that responsible from this) shard, vs. do small pieces of the merge on the shard's CPU (hurting latency).
+
+# When to use compacted tables
+
+While a compaction is in progress, if read requests come in the most straight-forward thing to do is to continue serving them from the old sstables. The more elaborate thing we could do is to start using the partially written sstable for the key range it already contains (and use the old sstables for keys outside this range).
+
+The second approach (use partially-written sstables) has a theoretical advantage when the compaction takes a long time, e.g., a very large sstable (see the size-tiered compaction strategy below) or rate-limited background compaction. If a request comes in that prior to the compaction would have required reading from multiple sstables, it is possible that the data it needs is already available in partially-written sstable, and can be satisfied with just one read. This will not help really hot requests (where the row cache would contain that response) but may help a situation where we have different cold requests.
+
+It isn't clear if the benefits of the second approach (use partially-written sstables) are worth the extra hassle. Cassandra started with the first (simple) option, then in and https://issues.apache.org/jira/browse/CASSANDRA-6916 switched to the second option, and in https://issues.apache.org/jira/browse/CASSANDRA-8833 is considering switching back.
+
 
 TODO: talk about: using a merge's result before the merge is complete, allowing to read from one SSTable instead of several. May be useful esp. for size tiered (where merge may be very length) or the small-pieces-concurrent-merging option above, where the merge is done slowly.
 
