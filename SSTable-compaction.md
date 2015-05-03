@@ -106,12 +106,23 @@ The other factors making this compaction strategy efficient is that at most 10% 
 In more details (see `LeveledCompactionStrategy`):
 
 TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
-## DateTieredCompactionStrategy
-This was the last compaction strategy added to Cassandra, designed for time series data. It was written by Björn Hegerfors, who describes it here: https://labs.spotify.com/2014/12/18/date-tiered-compaction/.
+## Date-Tiered Compaction
+This was the last compaction strategy added to Cassandra (in version 2.1), designed for **time series** data. It was written by Björn Hegerfors, who describes it here: https://labs.spotify.com/2014/12/18/date-tiered-compaction/.
 
- The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
+A time series in Cassandra uses the time of a data point as the _clustering key_. A query on a time series is usually a range query on a given partition; The most common query is of the form "values from the last hour/day/week".
+
+In a time-series use case, we see some common features that the Size-Tiered of Leveled compaction do not take advantage of:
+
+1. Clustering key and timestamp (write time) are correlated.
+2. Data is added in time order. Only few out-of-order writes, typically rearranged by just a few seconds.
+3. Data is only deleted through TTL or by deleting an entire partition.
+4. The rate at which data is written is nearly constant.
+
+The idea of this compaction strategy is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
 
 TODO: link to, and explain from:
  http://www.datastax.com/dev/blog/datetieredcompactionstrategy
 
 TODO: make sure I covered everything in http://docs.datastax.com/en/cql/3.1/cql/cql_reference/compactSubprop.html
+
+In more details (see `DateTieredCompactionStrategy`):
