@@ -80,7 +80,7 @@ Snitches retrieve the topology information in different places:
  * For others we will implement them to always retrieve the information from sources (1) and (3) as described above.
  * PropertyFileSnitch in its constructor will push the endpoint information from the property file into the Gossiper.endpointStateMap.
 
-Like in C* the specifications of _base_snitch_ will be responsible for parsing the corresponding inputs depending on their types.
+Like in C* the _snitch_base_ sons will be responsible for parsing the corresponding inputs depending on their types.
 
 ## Dynamic snitching
 Dynamic snitching (scores update) is maybe the most complicated and CPU-consuming part of the snitching flow.  
