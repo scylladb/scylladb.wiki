@@ -3,50 +3,58 @@
 This document starts by explaining what is compaction, and why Cassandra uses it. It then discusses the relatively-straighforward **mechanism** of the compaction, followed by the more eleborate (and interesting) discussion of the **policy** of the compaction (i.e., when to compact, and what).
 
 # Why compaction
-In Cassandra, SSTables are immutable: New data, as well mutations overriding or deleting old data, are inserted into a memory table, and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables might contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different sstables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
+In Cassandra, SSTables are immutable: Mutations, adding new data or overriding or deleting old data, are inserted into a memory table and this memory table is periodically dumped to disk - each time to a fresh new SSTable. After a while, we have many separate SSTables. These SSTables might contain outdated data - e.g., different SSTables might contain both an old value and new value of the same cell, or an old value for a cell later deleted. That is fine, as Cassandra uses timestamps on each value or deletion to figure out which is the most recent value. However, it is a waste of disk space. It also slows down reads: different SSTables can hold different columns of the same row, so a query might need to read from multiple SSTables to compose its result.
 
 For these reasons, **compaction** is needed. Compaction is the process of reading several SSTables and outputting _one_ SSTable containing the merged, most recent, information.
 
-The technique of keeping sorted files and merging them is a well-known one, sometimes called [Log Structured Merge (LSM) tree](http://en.wikipedia.org/wiki/Log-structured_merge-tree). The Wikipedia article describes this technique as having been invented in 1996, but the earliest popular application I'm aware was in the Lucene search engine in 1999 - the merging technique is what really set Lucene apart from its contemporary search engine libraries.
+This technique, of keeping sorted files and merging them, is a well-known one and often called [Log-Structured Merge (LSM) tree](http://en.wikipedia.org/wiki/Log-structured_merge-tree). The Wikipedia article describes this technique as having been invented in 1996, but the earliest popular application I'm aware was in the Lucene search engine in 1999 - the merging technique is what really set Lucene apart from its contemporary search engine libraries, because its indexing was both high-performance and up-to-the-minute (containing all the latest information).
 
 # Efficiency of compaction
 Compaction is efficient in two senses:
 
-1. It does not involve reading all the sstables into memory.
+1. It does not involve reading entire sstables into memory.
 2. It requires mostly sequential disk reads.
 
-Both properties are the result of the choice to keep in each SSTable the partitions sorted by their key (hence their name - _sorted string tables_), making merging them into a new sorted SSTable a simple and efficient operation (see http://en.wikipedia.org/wiki/Merge_algorithm if this is not obvious to you). We have one example implementation of this algorithm as a C++ template in OSv, `nway_merger.hh`.
+Both properties are the result of the choice to keep in each SSTable the partitions sorted by their key (hence their name - _sorted string tables_), making merging them into a new sorted SSTable a simple and efficient operation (see http://en.wikipedia.org/wiki/Merge_algorithm if this is not obvious to you). We have an example implementation of the merge algorithm as a C++ template in OSv, `nway_merger.hh`.
 
 # Merging partitions
+The merge algorithm described above requires the ability to read several SSTable partitions with the same partition key, and then merge them correctly (taking the latest value or deletion of each column, correctly handling range tombstones, cell expiration times and tombstone gc times, etc.).
 
-As implied above, the basic building block of the compaction is reading several SSTable partitions with the same partition key, and merging them correctly (taking the latest value or deletion of each column, correctly handling range tombstones, cell expiration times and tombstone gc times, etc.).
+We already have this building block ready for our in-memory mutation_partition class (`mutation_partition::apply`), so the easiest approach to start with is to: 1. read each SSTable partition into a mutation_partition, 2. merge several of those (who share the same partition key) from different SSTables, and 3. convert the result back to SSTable format. However, in the long run, merging will be more efficient if we could merge the SSTable format directly, instead of converting formats back and forth.
 
-We already have this building block ready for our in-memory mutation_partition class (TODO: method name?), so it would be easiest to read each sstable partition into a mutation_partition, merge several of those (who share the same partition key) from different SSTables, and convert the result back to sstable format. However, in the long run, merging will be more efficient if we merge the sstable format directly instead of converting formats.
+If our merge process goes through mutation_partition objects, and given that our in-memory data ("memtable") also uses these objects, one optimization we can use fairly easily (but with modest expected gain) is to avoid writing the last memtable to disk before compaction - and compact it directly from memory.
 
 # Deleting the old SSTables
 While a merge of several SSTables is ongoing, the request path continues to read the old SSTables.
-Ideally, the old SSTables would be deleted as soon as the merge is done, but we mustn't do that if there are in-flight reads from this SSTable.
+Ideally, the old SSTables would be deleted as soon as the merge is done, but we must not delete an SSTable that still has in-progress reads.
 
-One way we could handle this is using shared_ptr's: We'll have an in-memory object representing each SSTable, reference counted by using in through a shared_ptr. Additionally, we have a list of the live sstable shared_ptrs, keeping them alive. A request starts by copying all the live shared_ptrs (i.e., increasing these sstables' reference count) - this loop is atomic because it doesn't block (only one core accesses a set of SSTables). This keeps these sstables objects alive during this request's processing. The sstable object's destructor will delete the on-disk file. Of course, we musn't delete the list-of-live-sstable-shared_ptrs on shutdown, or we'll end up deleting all the on-disk sstables.
+One way we could handle this is using shared_ptr's: We'll have an in-memory object representing each SSTable, reference counted by using in through a shared_ptr. Additionally, we have a list of the live sstable shared_ptrs, keeping them alive. A request starts by copying all the live shared_ptrs (i.e., increasing these sstables' reference count) - this loop is atomic because it doesn't block (only one core accesses a set of SSTables). This keeps these sstables objects alive during this request's processing. The sstable object's destructor, eventually called when it has no more references, will finally delete the on-disk file. Of course, we musn't delete the list-of-live-sstable-shared_ptrs on shutdown, or we'll end up deleting all the on-disk sstables.
 
-There is the possibility that the server shuts down or crashes while some already-merged SSTables are still in use (and therefore not deleted) - and we don't want these SSTables to be "resurrected" when the server comes up again, because we already have the merged SStable that replaces them. There are various ways to solve this problem (TODO: What does Cassandra use?): 1. Each sstable has a number ("generation"), each sstable can list the generations it superceded, and when a superceded sstable is noticed during startup time, it is deleted. 2. Delete the sstable as soon as it is not needed, using the fact that on Linux, an open file is still readable even if deleted. This solution is fragile and unfriendly to the file system. 3. Keep a persistant list of live sstables. This is the option which Apache Lucene uses.
+There is the possibility that the server shuts down or crashes while some already-merged SSTables are still in use (and therefore not deleted) - and we don't want these SSTables to be "resurrected" when the server comes up again, because we already have the merged SStable that replaces them. There are various ways to solve this problem (TODO: What does Cassandra use?): 1. Each SSTable has a number ("generation"). Each SSTable can list the generations it superseded, and when a superseded SSTable is noticed during startup time, it is deleted. 2. Delete the sstable as soon as it is not needed, using the fact that on Linux, an open file is still readable even if deleted. This solution is fragile and unfriendly to the file system. 3. Keep a persistent list (on-disk file) of live SSTables. This is the option which Apache Lucene uses.
 
 # Rate limiting
 
-Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s - TODO: verify) that limits the disk throughput used by compaction. We could have the same parameter.
+Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s) that limits the disk throughput used by compaction. We could have the same parameter.
+
+# Scheduling
+
+Cassandra does compaction in a background thread, or several of those (e.g., leveled compaction, explained below, can happen in parallel). The OS divides the available cores between these background threads, and the request threads, so everything happens automatically albeit inefficiently.
+
+In Urchin, on the other hand, we have two design options to choose from:
+
+1. **Per-cpu compaction**: In Urchin, each CPU is responsible for its own shard (collection of sstables). In this option, each CPU also does the compaction of its own sstables.
+2. **Dedicated core**: In this option, one CPU (or several CPUs) is dedicated to the compaction process.
+
+The per-cpu option fits the Urchin design much better, but we need to be careful for it not to increase latency. Since only one core can answer for this shard, if this core is busy doing some long merge, the answer will be delayed. So we must divide the compaction work into very small tasks, and make sure only a small amount of work is done on the merge before continuing the event loop. We need to figure out how small this "small amount" can be to 1. not increase latency by a significant amount, 2. make sure the merging progresses as fast as we want it to, and 3. not waste too much performance on "context switching" between the tiny tasks.
+
+The dedicated core approach ensures latency isn't increased at all during merge, and because of code locality will probably offer slightly better performance, but we need to reconcile it with Urchin's sharded design - the dedicated core will need to read SSTables that don't belong to it according to Urchin's sharding. Moreover, we'll need to figure out how to share the dedicated cores, and/or how many cores to dedicate. Dedicating cores can also hurt the peak performance, as they will be unutilized when compaction is not in progress.
 
 # Caching after compaction
-
 Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the pre-merge partitions. 
 
 Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
 
-# Scheduling
-
-TODO: talk about: background "thread" (on different CPU from that responsible from this) shard, vs. do small pieces of the merge on the shard's CPU (hurting latency).
-
 # When to start using compacted tables
-
 While a compaction is in progress, if read requests come in the most straight-forward thing to do is to continue serving them from the old sstables. The more elaborate thing we could do is to start using the partially written sstable for the key range it already contains (and use the old sstables for keys outside this range).
 
 The second approach (use partially-written sstables) has a theoretical advantage when the compaction takes a long time, e.g., a very large sstable (see the size-tiered compaction strategy below) or rate-limited background compaction. If a request comes in that prior to the compaction would have required reading from multiple sstables, it is possible that the data it needs is already available in partially-written sstable, and can be satisfied with just one read. This will not help really hot requests (where the row cache would contain that response) but may help a situation where we have different cold requests.
