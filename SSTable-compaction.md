@@ -102,3 +102,9 @@ In more details (see `LeveledCompactionStrategy`):
 TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
 ## DateTieredCompactionStrategy
 This strategy is designed for time series data. The intent here is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
+
+TODO: link to, and explain from:
+ https://labs.spotify.com/2014/12/18/date-tiered-compaction/ 
+ http://www.datastax.com/dev/blog/datetieredcompactionstrategy
+
+TODO: make sure I covered everything in http://docs.datastax.com/en/cql/3.1/cql/cql_reference/compactSubprop.html
