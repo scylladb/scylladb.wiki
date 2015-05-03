@@ -106,23 +106,27 @@ The other factors making this compaction strategy efficient is that at most 10% 
 In more details (see `LeveledCompactionStrategy`):
 
 TODO: look at the code. look at configuration parameters (table subproperty min_threshold).
+
 ## Date-Tiered Compaction
-This was the last compaction strategy added to Cassandra (in version 2.1), designed for **time series** data. It was written by Björn Hegerfors, who describes it here: https://labs.spotify.com/2014/12/18/date-tiered-compaction/.
+This was the last compaction strategy added to Cassandra (in version 2.1), designed for **time series** data. It was written by Björn Hegerfors, who describes it well in https://labs.spotify.com/2014/12/18/date-tiered-compaction/.
 
-A time series in Cassandra uses the time of a data point as the _clustering key_. A query on a time series is usually a range query on a given partition; The most common query is of the form "values from the last hour/day/week".
+A time series in Cassandra uses the time of a data point as the _clustering key_. In a time-series use case, we see some common features that the do not take advantage of:
 
-In a time-series use case, we see some common features that the Size-Tiered of Leveled compaction do not take advantage of:
-
-1. Clustering key and timestamp (write time) are correlated.
+1. Clustering key and write time are correlated.
 2. Data is added in time order. Only few out-of-order writes, typically rearranged by just a few seconds.
 3. Data is only deleted through TTL or by deleting an entire partition.
 4. The rate at which data is written is nearly constant.
 
-The idea of this compaction strategy is to have each sstable span a known time period - e.g., the last sstable spans the last hour, the second-last sstable spans the 4 hours before that, and so on. Another feature Cassandra has here is that when all data expires with a TTL, it can drop an entire SSTable when everything in it has expired, without compacting it at all (TODO: does the sstable metadata have information about max/min expiration times?). 
+A query on a time series is usually a range query on a given partition; The most common query is of the form "values from the last hour/day/week".
+
+Cassandra remembers (in memory) the minimum and maximum clustering keys of each sstable, so because of the above assumptions, it can easily know which sstable (before compaction) contains data relevant to a particular requested time range. However, both Size-Tiered and Leveled compaction destroy this neat ordering, and usually merges old and new data in the same output sstable, making it no longer possible to rule out a whole "old" sstable from a search for "new" data. Moreover, while the other two compaction strategies always aim to move all the rows of a partition into the same sstable, for time series this is less important, because a query for new data will actually be more efficient if just the new data is in a separate sstable, and the query doesn't need to read huge partitions containing both old and new data.
+
+So the idea of the time-tiered compaction strategy is to compact sstables such sstables are compacted with their time-wise neighbors, and their sizes increase exponentially as they grow older. For example, we can have the last minute of data in one sstable (DEFAULT_BASE_TIME_SECONDS = 60), another minute before that in an sstable, then the 4 minutes before that in one sstable, then the 4 minutes before that, then an sstable of the 16 minutes before that, and so on. This structure can easily be maintained by compaction, very similar to what we did in size-tierd compaction: When we have 4 small (one-minute) consecutive (time-wise) sstables, we compact them into on 4-minute sstable. When we have 4 of those bigger sstables one after another (time-wise), we merge them into a 16-minute sstable.
 
 TODO: link to, and explain from:
  http://www.datastax.com/dev/blog/datetieredcompactionstrategy
 
-TODO: make sure I covered everything in http://docs.datastax.com/en/cql/3.1/cql/cql_reference/compactSubprop.html
 
-In more details (see `DateTieredCompactionStrategy`):
+In more details (see `DateTieredCompactionStrategy`, `DateTieredCompactionStrategyOptions`):
+
+TODO: make sure I covered everything in http://docs.datastax.com/en/cql/3.1/cql/cql_reference/compactSubprop.html
