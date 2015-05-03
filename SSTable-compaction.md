@@ -51,10 +51,7 @@ While a compaction is in progress, if read requests come in the most straight-fo
 
 The second approach (use partially-written sstables) has a theoretical advantage when the compaction takes a long time, e.g., a very large sstable (see the size-tiered compaction strategy below) or rate-limited background compaction. If a request comes in that prior to the compaction would have required reading from multiple sstables, it is possible that the data it needs is already available in partially-written sstable, and can be satisfied with just one read. This will not help really hot requests (where the row cache would contain that response) but may help a situation where we have different cold requests.
 
-It isn't clear if the benefits of the second approach (use partially-written sstables) are worth the extra hassle. Cassandra started with the first (simple) option, then in and https://issues.apache.org/jira/browse/CASSANDRA-6916 switched to the second option, and in https://issues.apache.org/jira/browse/CASSANDRA-8833 is considering switching back.
-
-
-TODO: talk about: using a merge's result before the merge is complete, allowing to read from one SSTable instead of several. May be useful esp. for size tiered (where merge may be very length) or the small-pieces-concurrent-merging option above, where the merge is done slowly.
+It isn't clear if the benefits of the second approach (use partially-written sstables) are worth the extra hassle. Cassandra started with the first (simple) option, then in and https://issues.apache.org/jira/browse/CASSANDRA-6916 switched to the second option, and in https://issues.apache.org/jira/browse/CASSANDRA-8833 is considering switching back. For us, the appeal of the second approach is less than it was in Cassandra, because one of its benefits is helping warm the page cache, which is not relevant for us because we use a row cache, not the OS's page cache (see discussion above).
 
 # Compaction Strategies
 So far we've discussed why to compact several SSTables into one, and how to do it. The next question we need to ask is what _policy_ (or _strategy_) to use - when to compact, and which sstables to compact.
