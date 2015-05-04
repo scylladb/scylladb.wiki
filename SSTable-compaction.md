@@ -49,6 +49,19 @@ The per-cpu option fits the Urchin design much better, but we need to be careful
 
 The dedicated core approach ensures latency isn't increased at all during merge, and because of code locality will probably offer slightly better performance. But we need to reconcile it with Urchin's sharded design - the dedicated core will need to read SSTables that don't belong to it according to Urchin's sharding. Moreover, we'll need to figure out how to share the dedicated cores, and/or how many cores to dedicate. Dedicating cores can also hurt the peak performance, as they will be unutilized when compaction is not in progress (e.g., we might not need a whole core to reach the maximum desired compaction bandwidth described above)..
 
+# Memory use during compaction
+Compaction uses some temporary memory, and of course our goal is to limit this use.
+
+Initially - while (as suggested above) we convert SSTable partitions to mutation_partition instead of operating on the original SSTable format - this means keeping a whole mutation from each compacted SSTable in memory, i.e., a total memory requirement of the merged partition length.
+
+But for non-huge partitions we'll probably read a fixed-sized buffer instead of just one partition. For spinning disks, this buffer should be fairly long to reduce the number of seeks, but for SSDs it can be kept low. We'll need one such buffer for each compacted SSTable, so a single compaction which typically involves 4-14 files will need 14 of them, so it makes to keep the buffer small on an SSD.
+
+If the memory use of these buffers is significant, it also means it's not desirable to drag on a single compaction for very long, taking up this buffer space for the whole duration. Because we want a limit on the total (across the whole system) disk bandwidth used for compaction, it may make sense to limit the number of compactions ongoing in parallel: If we start two compactions in parallel, and limit their combined disk throughput, each will take twice as long to complete - and therefore keep its memory buffers allocated for twice as long. Of course, there are other reasons why parallel compaction is desirable so it should not always be avoided (e.g., if we have more than one disk, or if in the per-cpu compaction approach, the cpus are busy).
+
+# Disk use during compaction
+
+Compaction can also require a significant amount of temporary disk space (this is true for compaction strategies other than the leveled compaction - see details below). This is another reason to want to limit the number of parallel compactions.
+
 # Caching after compaction
 Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the pre-merge partitions. 
 
