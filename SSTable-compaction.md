@@ -32,6 +32,8 @@ One way we could handle this is using shared_ptr's: We'll have an in-memory obje
 
 There is the possibility that the server shuts down or crashes while some already-merged SSTables are still in use (and therefore not deleted) - and we don't want these SSTables to be "resurrected" when the server comes up again, because we already have the merged SStable that replaces them. There are various ways to solve this problem (TODO: What does Cassandra use?): 1. Each SSTable has a number ("generation"). Each SSTable can list the generations it superseded, and when a superseded SSTable is noticed during startup time, it is deleted. 2. Delete the sstable as soon as it is not needed, using the fact that on Linux, an open file is still readable even if deleted. This solution is fragile and unfriendly to the file system. 3. Keep a persistent list (on-disk file) of live SSTables. This is the option which Apache Lucene uses.
 
+New sstables are written to a special file name (Cassandra uses the word "tmp" in the file name), and renamed to their regular name after completely written. This ensures that after a crash, we don't pick up a half-written sstable. Theoretically, we could even continue the merge around where it left off (although this feature can definitely wait).
+
 # Rate limiting
 
 Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s) that limits the disk throughput used by compaction. We could have the same parameter.
@@ -45,9 +47,7 @@ In Urchin, on the other hand, we have two design options to choose from:
 1. **Per-cpu compaction**: In Urchin, each CPU is responsible for its own shard (collection of sstables). In this option, each CPU also does the compaction of its own sstables.
 2. **Dedicated core**: In this option, one CPU (or several CPUs) is dedicated to the compaction process.
 
-The per-cpu option fits the Urchin design much better, but we need to be careful for it not to increase latency. Since only one core can answer for this shard, if this core is busy doing some long merge, the answer will be delayed. So we must divide the compaction work into very small tasks, and make sure only a small amount of work is done on the merge before continuing the event loop. We need to figure out how small this "small amount" can be to 1. not increase latency by a significant amount, 2. make sure the merging progresses is as fast as we want it to, and 3. not waste too much performance on "context switching" between the tiny tasks.
-
-The dedicated core approach ensures latency isn't increased at all during merge, and because of code locality will probably offer slightly better performance. But we need to reconcile it with Urchin's sharded design - the dedicated core will need to read SSTables that don't belong to it according to Urchin's sharding. Moreover, we'll need to figure out how to share the dedicated cores, and/or how many cores to dedicate. Dedicating cores can also hurt the peak performance, as they will be unutilized when compaction is not in progress (e.g., we might not need a whole core to reach the maximum desired compaction bandwidth described above)..
+**We will go with the per-cpu option**, as it fits the Urchin design much better. Since only one core can answer for a shard, if this core is busy doing some long merge, the answer will be delayed. So we must divide the compaction work into very small tasks, and make sure only a small amount of work is done on the merge before continuing the event loop. We need to figure out how small this "small amount" can be to 1. not increase latency by a significant amount, 2. make sure the merging progresses is as fast as we want it to, and 3. not waste too much performance on "context switching" between the tiny tasks.
 
 # Memory use during compaction
 Compaction uses some temporary memory, and of course our goal is to limit this use.
@@ -147,3 +147,12 @@ Date-tiered compaction also helps in making the TTL (expiration times on data) m
 In more details (see `DateTieredCompactionStrategy`, `DateTieredCompactionStrategyOptions`):
 
 TODO: make sure I covered everything in http://docs.datastax.com/en/cql/3.1/cql/cql_reference/compactSubprop.html
+
+# Major compactions
+
+Cassandra also has a feature called "Major compaction" which, according to  http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsCompact.html, is a compaction with two unrelated properties:
+
+1. We do compaction for all the tables in the keyspace (not just compacting where its needed).
+2. For each table, all its SSTables are compacted into a single SSTable.
+
+Such "major compaction" never happens automatically - it can only be started manually via "nodetool". It is not normally something which should be done. In many cases (e.g., Date-Tierd compaction strategy) it is downright counter-productive. Looking on the Internet, both users and Datastax recommend against using it. So we probably shouldn't implement it - at least not initially.
