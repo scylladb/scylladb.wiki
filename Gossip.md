@@ -18,7 +18,7 @@ class endpoint_state {
 }
 ```
 
-`heart_beat_state` contains a `_generation` filed and `_version` filed:
+`heart_beat_state` contains a `_generation` field and `_version` field:
 
 ```C++
 class heart_beat_state {
@@ -90,7 +90,7 @@ Now, node A and node B should have the same information.
 ## How to use Gossip service
 
 ### 1) Add application state to the cluster
-First, grap a Gossiper instance. Second, add the `application_state` you want to Gossip around. For example, to add Add the LOAD `application_state`.
+First, grab a Gossiper instance. Second, add the `application_state` you want to Gossip around. For example, to add Add the LOAD `application_state`.
 
 ```C++
 auto& gossiper = gms::get_local_gossiper();
@@ -128,20 +128,33 @@ class foo : public i_endpoint_state_change_subscriber {
 
 #### How gossip tracks live member 
 
-`gossier::_live_endpoints` does not include itself. `goissier::endpoint_state_map` includes itself.
+`gossiper::_live_endpoints` does not include itself. `gossiper::endpoint_state_map` includes itself.
 
 #### How many messages each Gossip round generate
-* `gossiper::make_random_gossip_digest` prepares a `std::vector<gossip_digest> digests` from `gossier::endpoint_state_map`
+* `gossiper::make_random_gossip_digest` prepares a `std::vector<gossip_digest> digests` from `gossiper::endpoint_state_map`
 *  A SYN message is cooked from diegests
 * `gossiper::do_gossip_to_live_member` picks one of the node in 'gossiper::_live_endpoints' randomly and sends the SYN message to it
-* `gossiper::do_gossip_to_unreachable_member`picks one of the node in 'gossiper::_unreachable_endpoints' randomly and sends the SYN message to it if the following conditions are met: 
+* `gossiper::do_gossip_to_unreachable_member` picks one of the node in 'gossiper::_unreachable_endpoints' randomly and sends the SYN message to it if the following conditions are met: 
  - `unreachable_endpoint_count > 0`
  -  a random number `rand_dbl` between 0 and 1 is generated and `rand_dbl` < `unreachable_endpoint_count / (live_endpoint_count + 1)`
-* `gossiper::do_gossip_to_seed` picks one of the node in 'gossier::_seeds' randomly and sends the SYN message to it if *any* of the following condition is met:
+* `gossiper::do_gossip_to_seed` picks one of the node in 'gossiper::_seeds' randomly and sends the SYN message to it if *any* of the following condition is met:
   - `live_endpoint_count == 0`
   -  a random number `rand_dbl` between 0 and 1 is generated and `rand_dbl` < `seeds_count / (live_endpoint_count + unreachable_endpoint_count)`
 
-So, in each gossip round there will be 1-3 SYN messages sending to 1-3 nodes. 
+So, in each gossip round there will be 1-3 SYN messages sending to 1-3 nodes.
+
+### Sharding
+There is one gossiper instance per node and it runs on cpu0 only. We can not guarantee there will always be a core to core tcp connection within messaging service, so messaging service needs to listen on all cpus. When a remote node connects to local node with a connection bound to cpu other than cpu0, we need to forward this message to cpu0. Thus, we will call `gossiper::init_messaging_service_handler` on all the cpus to register callbacks in `gossiper::start`, so that we listen on all the cpus. For instance, the SYN verb handler looks like:
+
+```
+ms().register_handler(messaging_verb::GOSSIP_DIGEST_SYN, [] (gossip_digest_syn syn_msg) {
+    return smp::submit_to(0, [syn_msg = std::move(syn_msg)] () mutable {
+        auto& gossiper = gms::get_local_gossiper();
+        return gossiper.handle_syn_msg(std::move(syn_msg));
+    });
+});
+```
+
 
 
 
