@@ -198,3 +198,4 @@ In the above example, if the remote is dead after timestamp 1s, 1.2s, 1.5s, 1.8s
 * [ArchitectureGossip] (http://wiki.apache.org/cassandra/ArchitectureGossip)
 * [Gossip Protocol in Cassandra](http://www.edureka.co/blog/gossip-protocol-in-cassandra/)
 * [Cassandra Internals — Understanding Gossip] (https://www.youtube.com/watch?v=FuP1Fvrv6ZQ&list=PLqcm6qE9lgKJkxYZUOIykswDndrOItnn2&index=49)
+* [The φ Accrual Failure Detector] (http://ddg.jaist.ac.jp/pub/HDY+04.pdf)
