@@ -155,7 +155,43 @@ ms().register_handler(messaging_verb::GOSSIP_DIGEST_SYN, [] (gossip_digest_syn s
 });
 ```
 
+### How failure detector works
+`gossiper::do_status_check()` runs every second. It checks all the nodes in `gossiper::endpoint_state_map`. For each node, it calls `failure_detector::interpret(endpoint)`, which calls `double phi = arrival_window::phi(now)` to get a `phi` number. 
 
+```C++
+class arrival_window {
+	....
+    utils::bounded_stats_deque _arrival_intervals;
+    ....
+}
+double arrival_window::phi(long tnow) {
+    long t = tnow - _tlast;
+    return t / mean();
+}
+double arrival_window::mean() {
+    return _arrival_intervals.mean();
+    
+}
+```
+
+`_arrival_intervals` is of type `utils::bounded_stats_deque` which is a bounded statistic queue. In failure detector, the queue size is 1000. So, the failure detector will remember the most recent 1000 samples of the internal time when local node talks to remote node. 
+
+`gossiper::apply_state_locally` and `gossiper::notify_failure_detector` will call `failure_detector::report` to add samples to `std::map<inet_address, arrival_window> failure_detector::_arrival_samples`.
+
+For instance, assume local node talks to a remote node at timestamp: 1s, 1.2s, 1.5s, 1.8s, then `_arrival_intervals` will contain 3 samples: 0.2s, 0.3s, 0.3s. The mean is 0.27s. When timestamp goes to 2s, we have t  = 2.0 - 1.8 = 0.2s, so phi = 0.2 / 0.27 = 0.74.
+
+Then, it checks if a node is down using the method below. If ture, it calls `gossiper::convict` to mark the node is dead.
+
+```C++
+if (PHI_FACTOR * phi > get_phi_convict_threshold()) {
+    for (auto& listener : _fd_evnt_listeners) {
+        listener->convict(ep, phi);
+    }
+}
+static constexpr const double PHI_FACTOR{1.0 / std::log(10.0)} == 0.434
+By default, get_phi_convict_threshold() == 8
+```
+In the above example, if the remote is dead after timestamp 1s, 1.2s, 1.5s, 1.8s. In order to detect it, we need phi > 8 / 0.434 = 18 and phi = (tnow - tlast) / mean = (tnow - 1.8 ) / 0.27, then we need (tnow - 1.8) > 18 * 0.27 = 4.86s. So around 5 seconds later, we will notice remote node is dead.
 
 
 ## Links
