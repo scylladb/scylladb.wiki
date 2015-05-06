@@ -17,7 +17,7 @@ The main abstractions that define the topology are:
 * Rack - contains a few Nodes
 * Data Centre - contains a few Racks
 
-Beyond that snitches differ in the way they parse the input configuration. One exception is only [GossipingPropertyFileSnitch](http://docs.datastax.com/en/cassandra/2.1/cassandra/architecture/architectureSnitchGossipPF_c.html), which also propagates the local configuration to other Nodes via gossip.
+Beyond that snitches differ in the way they parse the input configuration. After that all non-trivial snitches (trivial snitches are a SimpleSnitch and RackInferringSnitch) broadcast the information about the local Node using Gossip.
 
 Every snitch has to implement the following interface:
 ```
@@ -78,7 +78,7 @@ Snitches retrieve the topology information in different places:
 * All snitches will inherit from it:
  * SimpleSnitch and RackInferringSnitch will implement the missing methods the same way they do it in C*.
  * For others we will implement them to always retrieve the information from sources (1) and (3) as described above.
- * PropertyFileSnitch in its constructor will push the endpoint information from the property file into the Gossiper.endpointStateMap.
+ * PropertyFileSnitch will behave similarly to the GossipingPropertyFileSnitch and will broadcast the information about itself via Gossip. The rest of the cluster topology will be eventually received via gossip. Since property file has to be the same on all Nodes, the current Node is going to eventually have exactly the same information about the Nodes as if it read it from the local property file. However this would allow us not to implement a "special" flow for the PropertyFileSnitch and utilize the same flow we are going to use for more advanced snitches.
 
 Like in C* the _snitch_base_ sons will be responsible for parsing the corresponding inputs depending on their types.
 
