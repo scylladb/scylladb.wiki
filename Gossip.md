@@ -156,6 +156,8 @@ ms().register_handler(messaging_verb::GOSSIP_DIGEST_SYN, [] (gossip_digest_syn s
 ```
 
 ### How failure detector works
+
+#### 1) check
 `gossiper::do_status_check()` runs every second. It checks all the nodes in `gossiper::endpoint_state_map`. For each node, it calls `failure_detector::interpret(endpoint)`, which calls `double phi = arrival_window::phi(now)` to get a `phi` number. 
 
 ```C++
@@ -174,7 +176,7 @@ double arrival_window::mean() {
 }
 ```
 
-`_arrival_intervals` is of type `utils::bounded_stats_deque` which is a bounded statistic queue. In failure detector, the queue size is 1000. So, the failure detector will remember the most recent 1000 samples of the internal time when local node talks to remote node. 
+`_arrival_intervals` is of type `utils::bounded_stats_deque` which is a bounded statistic queue. In failure detector, the queue size is 1000. So, the failure detector will remember the most recent 1000 samples of the internal time.
 
 `gossiper::apply_state_locally` and `gossiper::notify_failure_detector` will call `failure_detector::report` to add samples to `std::map<inet_address, arrival_window> failure_detector::_arrival_samples`.
 
@@ -192,6 +194,45 @@ static constexpr const double PHI_FACTOR{1.0 / std::log(10.0)} == 0.434
 By default, get_phi_convict_threshold() == 8
 ```
 In the above example, if the remote is dead after timestamp 1s, 1.2s, 1.5s, 1.8s. In order to detect it, we need phi > 8 / 0.434 = 18 and phi = (tnow - tlast) / mean = (tnow - 1.8 ) / 0.27, then we need (tnow - 1.8) > 18 * 0.27 = 4.86s. So around 5 seconds later, we will notice remote node is dead.
+
+#### 2) update
+
+`gossiper.notify_failure_detector()` is called  when remote node tell local node some new information about other nodes, i.e., ACK message's callback  and  ACK2 message's callback. In `gossiper::notify_failure_detector`, if remote node tells local node that a endpoint's 1) generation is newer or 2) generation is the same but heart beat version is newer, then local node will update the endpoint's timestamp by calling `endpoint_state::update_timestamp()` and call `failure_detector::report(endpoint)` to update failure detector's arriavl sample. 
+
+```C++
+void failure_detector::report(inet_address ep) {
+    long now = db_clock::now().time_since_epoch().count();
+    auto it = _arrival_samples.find(ep);
+    if (it == _arrival_samples.end()) {
+        // avoid adding an empty ArrivalWindow to the Map
+        auto heartbeat_window = arrival_window(SAMPLE_SIZE);
+        heartbeat_window.add(now);
+        _arrival_samples.emplace(ep, heartbeat_window);
+    } else {
+        it->second.add(now);
+    }
+}
+class failure_detector {
+   ...
+	std::map<inet_address, arrival_window> _arrival_samples;
+	...
+}
+void arrival_window::add(long value) {
+   ...
+   long inter_arrival_time = value - _tlast;
+   _arrival_intervals.add(inter_arrival_time);
+   ...
+}
+
+```
+
+Please note, imagine a situation that:
+
+* Node A can talk to Node B
+* Node B can talk to Node C
+* Node A can not talk to Node C due to whaterver network issue
+
+Will Node A think Node C be dead? No, becasue Node A maintains Node C's arriaval samples and the sample will be updated when Node B tells Node A about Node C. To be more specific, when Node A sends a SYN message to Node B, Node B will send a ACK message back to Node A containing Node C's endpoint_state information with the `endpoint_state::_heart_beat_state` newer than Node A knows.
 
 
 ## Links
