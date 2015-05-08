@@ -260,9 +260,6 @@ sstable2json prints the resulting SSTable row as:
 
 Note how each of cells (the cql row marker, and our actual data cell) have a TTL of 3600 seconds, and an expiration time calculated by adding 3600 to the current time on the server. The fact that the row marker also got this TTL is not certain to be a good thing - see discussion in https://issues.apache.org/jira/browse/CASSANDRA-5762.
 
-**How to generate expiration time from a 64-bit timestamp and a 32-bit TTL of a cell:**
-We store timestamp of cells as a 64-bit value. So we need to divide it by 1e6, i.e. convert timestamp of seconds into microseconds, before adding TTL to it so as to get the expiration time.
-
 # Cell tombstone
 
 We've already discussed row tombstones (marking the deletion of an entire row) and range tombstone (marking the deletion of a range of columns). We can also have a cell tombstone, marking the deletion of a single cell. A deleted cell is encoded in the SSTable like a normal cell, except the mask has the DELETION_MASK bit, and the _value_ of the cell contains the serialized `local_deletion_time` (the local server time in seconds since the epoch), which is probably only needed for the purpose of purging the tombstone after gc_grace_seconds have elapsed.
