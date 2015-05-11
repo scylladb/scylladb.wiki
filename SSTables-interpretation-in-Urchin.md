@@ -158,7 +158,7 @@ TODO: Print the resulting SSTable
 # Collections
 The encoding of _collections_ in SSTables is more complex.
 
-Consider this table defining with a column which is a *set* collection:
+Consider this table definition with a column which is a *set* collection:
 ```
 CREATE TABLE col2 (
      user text,
