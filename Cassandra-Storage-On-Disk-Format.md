@@ -61,6 +61,21 @@ struct index {
 };
 ```
 
+### CRC
+
+CRC file is generated if compression isn't defined in the schema. CRC file stores chunk size, and a vector of checksums. Each checksum in the vector corresponds to a chunk of the data file.
+
+```c
+struct crc {
+    be32 chunk_size;
+    be32 checksums[...];
+};
+```
+
+### Digest
+
+Digest file stores a string to the checksum of data file in decimal format.
+
 ### Compression Info (optional)
 
 [SSTables Compression](SSTables Compression)
