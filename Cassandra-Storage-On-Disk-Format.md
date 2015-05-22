@@ -63,7 +63,7 @@ struct index {
 
 ### CRC
 
-CRC file is generated if compression isn't defined in the schema. CRC file stores chunk size, and a vector of checksums. Each checksum in the vector corresponds to a chunk of the data file.
+CRC file is generated if compression isn't defined in the schema. CRC file stores chunk size, and a vector of 32-bit checksum. Each checksum in the vector corresponds to a chunk of the data file. Adler is the checksum algorithm used.
 
 ```c
 struct crc {
@@ -74,7 +74,7 @@ struct crc {
 
 ### Digest
 
-Digest file stores a string to the checksum of data file in decimal format.
+Digest file stores a string to the checksum of data file in decimal format. Adler is the checksum algorithm used.
 
 ### Compression Info (optional)
 
