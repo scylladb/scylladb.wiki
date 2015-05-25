@@ -1,6 +1,13 @@
 # JMX API
 The purpose of the JMX API is to supply a JMX client the necessary functionality they have with a java implementation.
 
+# The urchin-jmx project
+The JMX proxy is located in its own project under:
+```
+https://github.com/cloudius-systems/urchin-jmx
+```
+It uses maven to compile, it contains a README file that describe how to compile and run it
+
 # 1.0 Solution Description
 For the first phase, the management will be based on a RESTFull API and a java proxy.
 
