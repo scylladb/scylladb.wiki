@@ -74,7 +74,7 @@ struct crc {
 
 ### Digest
 
-Digest file stores a string to the checksum of data file in decimal format. Adler is the checksum algorithm used.
+Digest file stores the checksum of the complete SSTable data file as a string (decimal form). Adler is the checksum algorithm used.
 
 ### Compression Info (optional)
 
