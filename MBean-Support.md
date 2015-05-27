@@ -5,6 +5,11 @@ For maximal compatibility with the Java implementation, urchin would support the
 |Mbean|method|API|
 |-----|------|---|
 |StorageServiceMBean|getCurrentGenerationNumber|/storage/generation_number/current|
+|CommitLogMBean||
+|GossiperMBean|||
+|EndpointSnitchInfoMbean|||
+|MessagingServiceMBean|||
+
 
 # NodeTool functionality
 ## Info
