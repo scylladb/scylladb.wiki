@@ -14,26 +14,26 @@ For maximal compatibility with the Java implementation, urchin would support the
 ## By Metrics
 |Metrics|method|API|Multi|
 |-----|------|---|----|
-| StressMetrics ||||
-| SEPMetrics ||||
-| FileCacheMetrics ||||
-| CQLMetrics ||||
-| DroppedMessageMetrics ||||
-| CommitLogMetrics ||||
-| ReadRepairMetrics ||||
 | CacheMetrics ||||
-| KeyspaceMetrics ||||
 | CASClientRequestMetrics ||||
-| ThreadPoolMetrics ||||
 | ClientMetrics ||||
-| ColumnFamilyMetrics ||||
-| HintedHandoffMetrics ||||
-| LatencyMetrics ||||
 | ClientRequestMetrics ||||
-| StorageMetrics ||||
+| ColumnFamilyMetrics ||||
+| CommitLogMetrics ||||
 | CompactionMetrics ||||
 | ConnectionMetrics ||||
+| CQLMetrics ||||
+| DroppedMessageMetrics ||||
+| FileCacheMetrics ||||
+| HintedHandoffMetrics ||||
+| KeyspaceMetrics ||||
+| LatencyMetrics ||||
+| ReadRepairMetrics ||||
+| SEPMetrics ||||
+| StorageMetrics ||||
 | StreamingMetrics ||||
+| StressMetrics ||||
+| ThreadPoolMetrics ||||
 # NodeTool functionality
 ## Info
 * StorageServiceMBean:
