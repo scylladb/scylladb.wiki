@@ -18,7 +18,7 @@ For maximal compatibility with the Java implementation, urchin would support the
 | CASClientRequestMetrics ||||
 | ClientMetrics ||||
 | ClientRequestMetrics ||||
-| ColumnFamilyMetrics ||||
+| ColumnFamilyMetrics |||*|
 | CommitLogMetrics ||||
 | CompactionMetrics ||||
 | ConnectionMetrics ||||
@@ -26,7 +26,7 @@ For maximal compatibility with the Java implementation, urchin would support the
 | DroppedMessageMetrics ||||
 | FileCacheMetrics ||||
 | HintedHandoffMetrics ||||
-| KeyspaceMetrics ||||
+| KeyspaceMetrics |||*|
 | LatencyMetrics ||||
 | ReadRepairMetrics ||||
 | SEPMetrics ||||
