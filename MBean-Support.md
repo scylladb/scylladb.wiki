@@ -1,7 +1,8 @@
 # Intro
 For maximal compatibility with the Java implementation, urchin would support the same MBeans.
 
-# By Mbean
+# By Objects
+## By MBean
 |Mbean|method|API|
 |-----|------|---|
 |StorageServiceMBean|getCurrentGenerationNumber|/storage/generation_number/current|
@@ -10,7 +11,29 @@ For maximal compatibility with the Java implementation, urchin would support the
 |EndpointSnitchInfoMbean|||
 |MessagingServiceMBean|||
 
-
+## By Metrics
+|Metrics|method|API|
+|-----|------|---|
+| StressMetrics |||
+| SEPMetrics |||
+| FileCacheMetrics |||
+| CQLMetrics |||
+| DroppedMessageMetrics |||
+| CommitLogMetrics |||
+| ReadRepairMetrics |||
+| CacheMetrics |||
+| KeyspaceMetrics |||
+| CASClientRequestMetrics |||
+| ThreadPoolMetrics |||
+| ClientMetrics |||
+| ColumnFamilyMetrics |||
+| HintedHandoffMetrics |||
+| LatencyMetrics |||
+| ClientRequestMetrics |||
+| StorageMetrics |||
+| CompactionMetrics |||
+| ConnectionMetrics |||
+| StreamingMetrics |||
 # NodeTool functionality
 ## Info
 * StorageServiceMBean:
