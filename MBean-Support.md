@@ -12,7 +12,7 @@ For maximal compatibility with the Java implementation, urchin would support the
 |MessagingServiceMBean|||
 
 ## By Metrics
-|Metrics|method|API|Multi|
+|Metrics|method|API|Per-Keyspace|
 |-----|------|---|----|
 | CacheMetrics ||||
 | CASClientRequestMetrics ||||
