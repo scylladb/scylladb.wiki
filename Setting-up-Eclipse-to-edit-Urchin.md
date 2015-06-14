@@ -36,3 +36,8 @@ Edit the "CDT GCC Built-in Compiler Settings" by unchecking the "Use global prov
 
 Rebuild the index using Project -> C/C++ Index -> Rebuild.
 Don't forget this last step, even if Eclipse pretended to have rebuilt your index after you changed the setting above!
+
+# Generated code
+Some of our header files are generated, and lives in build/*/gen. We need to tell Eclipse to add this to the include path. Remember you need to set up Eclipse after having run "ninja" once, or these files will be missing!
+
+As above, right click your project and choose "Properties". Now "C/C++ General" -> "Preprocessor ...". In Gnu C++, in "CDT User Setting Entries", click "Add..." and add the directory `build/release/gen`.
