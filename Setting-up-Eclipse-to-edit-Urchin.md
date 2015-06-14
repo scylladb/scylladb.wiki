@@ -36,7 +36,3 @@ Edit the "CDT GCC Built-in Compiler Settings" by unchecking the "Use global prov
 
 Rebuild the index using Project -> C/C++ Index -> Rebuild.
 Don't forget this last step, even if Eclipse pretended to have rebuilt your index after you changed the setting above!
- 
-# Generated code
-
-    #3, make sure the #include paths include the generated code. 
