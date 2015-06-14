@@ -1,0 +1,42 @@
+# Heap size
+In `/etc/eclipse.ini`, Eclipse's maximum heap size is specified, and usually set to 1024 MB. This is likely to be not enough (at least, it isn't for me). So edit `/etc/eclipse.ini`, replacing the line
+
+```
+-Xmx1024m
+```
+
+By something bigger, e.g.,
+
+```
+-Xmx2024m
+```
+
+On Fedora systems, `/etc/eclipse.ini` get overwritten on every Eclipse upgrade, so you'll need to repeat this change after upgrading Eclipse.
+
+# CDT hack to partially support C++14 capture
+From [here](https://drive.google.com/drive/u/1/folders/0B1wZ5nEzmjS2enlKcXg5b3NwVWc) download `org.eclipse.cdt.repo.zip`.
+
+In Eclipse, click on "Help -> Install New Software" (Help? Really?!).
+
+Click "Add..." then "Archive..." and choose the zip file you just downloaded.
+
+Mark the "CDT Main Features -> C/C++ Development Tools" (I don't think you need any of the other stuff) and click "Next".
+After a short wait, it tells you you already have this so a upgrade will be performed. click "Next".
+Accept the license, and click "Finish".
+
+When seeing a "Security Warning" about unsigned content, trust Avi and press OK.
+
+When asked, say it is "OK" to restart Eclipse.
+
+# Configure Eclipse for C++14
+Create a C++ project for Urchin with the directory you checked out.
+
+In Eclipse, right-click on project's name, "Properties". Now go to "C/C++ General" -> "Preprocessor ..."
+Edit the "CDT GCC Built-in Compiler Settings" by unchecking the "Use global provider shared between projects" and add to the command at the bottom the string "-std=gnu++1y". Then "move up" this "CDT GCC Built-in Compiler Settings" to the top.
+
+Rebuild the index using Project -> C/C++ Index -> Rebuild.
+Don't forget this last step, even if Eclipse pretended to have rebuilt your index after you changed the setting above!
+ 
+# Generated code
+
+    #3, make sure the #include paths include the generated code. 
