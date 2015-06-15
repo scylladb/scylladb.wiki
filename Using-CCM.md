@@ -4,10 +4,10 @@
 * Checkout https://github.com/cloudius-systems/urchin-ccm
 * Update urchin_env.sh
 
-### Prepare 
+### Prepare urchin dir 
 
-* create a conf directory <urchin-dir>/conf
-* copy cassandra.yaml from origin into <urchin-dir>conf directory
+* create a conf directory `<urchin-dir>/conf`
+* copy cassandra.yaml from ORIGIN into `<urchin-dir>/conf` directory
 
 ### Usage
 
