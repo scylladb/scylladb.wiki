@@ -12,16 +12,20 @@
 ### Usage
 
 Create cluster
-     ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>
+
+`ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>`
 
 Start cluster
-     ccm start --no-wait
+
+`ccm start --no-wait`
 
 List clusters
-     ccm list
+
+`ccm list`
 
 Stop+Remove
-     ccm remove
+
+`ccm remove`
 
 
 
