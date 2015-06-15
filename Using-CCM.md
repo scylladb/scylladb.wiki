@@ -1,0 +1,27 @@
+### Install
+
+* Install requirements https://github.com/cloudius-systems/urchin-ccm#requirements
+* Checkout https://github.com/cloudius-systems/urchin-ccm
+* Update urchin_env.sh
+
+### Prepare 
+
+* create a conf directory <urchin-dir>/conf
+* copy cassandra.yaml from origin into <urchin-dir>conf directory
+
+### Usage
+
+Create cluster
+ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>
+
+Start cluster
+ccm start --no-wait
+
+List clusters
+ccm list
+
+Stop+Remove
+ccm remove
+
+
+
