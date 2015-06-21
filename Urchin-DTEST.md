@@ -6,7 +6,7 @@
 
 ### Prepare urchin dir 
 
-Follow CCM instructions
+Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CCM
 
 ### Usage
 
