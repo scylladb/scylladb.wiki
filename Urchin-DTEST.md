@@ -1,6 +1,6 @@
 ### Install
 
-* Install and configure ccm [Urchin CCM]
+* Install and configure urchin-ccm
 * PreInstall requirements https://github.com/cloudius-systems/urchin-dtest#prerequisites
 * Checkout https://github.com/cloudius-systems/urchin-dtest
 
