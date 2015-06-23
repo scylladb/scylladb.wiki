@@ -1,4 +1,4 @@
-* Run urchin
+* Run Urchin, in the Urchin source directory:
 
 ```bash
 rm -r tmp
