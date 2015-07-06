@@ -13,6 +13,8 @@
 
 ### Usage
 
+In the shell executing urchin-ccm commands execute `source urchin_env.sh`
+
 Create cluster
 
 `ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>`
