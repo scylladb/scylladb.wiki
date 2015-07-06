@@ -1,6 +1,7 @@
 ### Install
 
 * Install requirements https://github.com/cloudius-systems/urchin-ccm#requirements
+* Install cassandra python driver http://datastax.github.io/python-driver/installation.html
 * Checkout https://github.com/cloudius-systems/urchin-ccm
 * Update urchin_env.sh
 
