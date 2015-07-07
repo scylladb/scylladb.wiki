@@ -4,8 +4,8 @@ Cassandra keeps several replicas (_replication factor_) for each key range, on s
 
 Cassandra employs three mechanisms to solve this problem:
 
-1. **Hinted Handoff**: Another replica remembers for an unavailable node the new data it lost, and sends it again when the node becomes available again. See [[Hinted Handoff]].
-2. **Read Repair**: For a percentage of the queries, Cassandra sends the query to several replicas, and if they send different responses, we determine the most up-to-date data (using the timestamps of data and tombstones) and repair the others. The actual implementation is more elaborate - only one replica sends a full response and the others (initially) just send digets - see [[Read Repair]] for more information.
+1. **Hinted Handoff**: Another replica remembers for an unavailable node the new data it lost, and sends it again when the node becomes available again.
+2. **Read Repair**: For a percentage of the queries, Cassandra sends the query to several replicas, and if they send different responses, we determine the most up-to-date data (using the timestamps of data and tombstones) and repair the others. The actual implementation is more elaborate - only one replica sends a full response and the others (initially) just send digets - see [[http://wiki.apache.org/cassandra/ReadRepair]] for more information.
 3. **Repair** (a.k.a. Anti-Entropy Repair, or Node Repair) - the replicas compare their full data (or parts of it), and the most up-to-date version of each piece of data is resolved and saved at each replica. While the previous approaches can fix most problems, this third mechanism can solve problems the first two can't.  This repair mechanism is the topic of this document.
 
 # Why routine repairs
@@ -16,6 +16,8 @@ Cassandra best-practice manuals (see [this](http://docs.datastax.com/en/cassandr
 One of the reasons why routine repair is important is an undesirable side-effect of repair - "resurrection" of deleted data: Cassandra keeps tombstones for deleted data, but deletes those tombstones after some period of _gc_grace_ (e.g., 1 week). If we do repairs more than 1 week apart, it is possible that some replicas deleted data but already erased the tombstone, but one replicas missed the deletion and still has the live data. In that case, the repair process (not seeing the tombstones which have already been deleted) will "resurrect" the already-deleted data. For this reason it is important to do repairs at least more often than gc_grace. 
 
 Another case where routine node repair is recommended is for write-mostly data. Read repair can often repair problems, but as its name suggest, only happens for data which is read frequently.
+
+# How repair works
 
 
 # Sources
