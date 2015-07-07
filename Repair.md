@@ -5,7 +5,7 @@ Cassandra keeps several replicas (_replication factor_) for each key range, on s
 Cassandra employs three mechanisms to solve this problem:
 1. **Hinted handoff**,
 
-The third mechanism is the topic of this document. The other two are discussed in [Hinted Handoff] and [Read Repair]. 
+The third mechanism is the topic of this document. The other two are discussed in [[Hinted Handoff]] and [[Read Repair]].
 
 
 # Sources
