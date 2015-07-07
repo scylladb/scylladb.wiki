@@ -11,7 +11,7 @@ Cassandra employs three mechanisms to solve this problem:
 # Why routine repairs
 
 In Cassandra, repairs are not automatically - they need to be done manually (or scripted) using [nodetool](http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsRepair.html). However, the
-Cassandra best-practice manuals (see [this](http://docs.datastax.com/en/cassandra/2.0/cassandra/operations/ops_repair_nodes_c.html) recommend running a repair at regular intervals.
+Cassandra best-practice manuals (see [this](http://docs.datastax.com/en/cassandra/2.0/cassandra/operations/ops_repair_nodes_c.html)) recommend running a repair at regular intervals.
 
 One of the reasons why routine repair is important is an undesirable side-effect of repair - "resurrection" of deleted data: Cassandra keeps tombstones for deleted data, but deletes those tombstones after some period of _gc_grace_ (e.g., 1 week). If we do repairs more than 1 week apart, it is possible that some replicas deleted data but already erased the tombstone, but one replicas missed the deletion and still has the live data. In that case, the repair process (not seeing the tombstones which have already been deleted) will "resurrect" the already-deleted data. For this reason it is important to do repairs at least more often than gc_grace. 
 
