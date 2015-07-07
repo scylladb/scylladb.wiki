@@ -23,6 +23,9 @@ Cassandra's repair mechanism is based on the one described in the Amazon Dynamo 
 
 When repairing a column family (table), Cassandra builds a **Merkle Tree** for the data in each replica. Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - in fact Cassandra does a **major compaction** to build the Merkle trees. Each repairs involves **two** major compactions: The first to build the tree ("validation compaction") and the second to read the disagreeing ranges. [TODO: this doesn't sound right to me -if there is little disagreement, the second pass shouldn't need to read the entire sstables]
 
+# The relevant code
+See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
+
 # Further reading
 
 1. [https://wiki.apache.org/cassandra/AntiEntropy](https://wiki.apache.org/cassandra/AntiEntropy)
