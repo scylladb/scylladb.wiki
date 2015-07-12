@@ -23,7 +23,20 @@ Node repair is also recommended on a node that comes up after having been down f
 
 Cassandra's repair mechanism is based on the one described in the Amazon Dynamo [paper](http://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
 
-When repairing a column family (table), Cassandra builds a **Merkle Tree** for the data in each replica. Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - the so-called "validation compaction" is basically the read part of a "major compaction" (where all the sstables are compacted). Each repairs involves **two** major compactions: The first to build the tree ("validation compaction") and the second to read the disagreeing ranges. [TODO: this doesn't sound right to me -if there is little disagreement, the second pass shouldn't need to read the entire sstables]
+When repairing a column family (table), Cassandra builds a [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) for the data in each replica.
+
+Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - the so-called "validation compaction" is basically the read part of a "major compaction" (where all the sstables are compacted). Each repairs involves **two** major compactions: The first to build the tree ("validation compaction") and the second to read the disagreeing ranges. [TODO: this doesn't sound right to me -if there is little disagreement, the second pass shouldn't need to read the entire sstables]
+
+In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to exchange the data in the conflicting key range.
+
+# Repair options
+
+nodetool repair has several options that determine what gets repaired, and how:
+1. ```-pr``` (```--partitioner-range```): repair only the primary partition range on this node. Useful for running routine repair on each node on separate schedule - so we end up repairing each partition range once.
+2. sequential repair (default since Cassandra 2.0.2): 
+3. parallel (```-par```)
+4. incremental repair
+5. explicit range (```-st <start-token> -et <end-token>```).
 
 # Incremental Repair
 http://www.datastax.com/dev/blog/more-efficient-repairs
