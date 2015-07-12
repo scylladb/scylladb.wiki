@@ -17,6 +17,8 @@ One of the reasons why routine repair is important is an undesirable side-effect
 
 Another case where routine node repair is recommended is for write-mostly data: Read repair can often repair problems, but as its name suggest, only happens for data which is read frequently.
 
+Routine repair is not urgent, and can be scheduled to low-usage hours.
+
 Node repair is also recommended on a node that comes up after having been down for a longer period than Hinted Handoff normally keeps hints for.
 
 # How repair works
@@ -33,7 +35,7 @@ In Cassandra, different nodes do not replicate exactly the same set of data, but
 
 nodetool repair has several options that determine what gets repaired, and how:
 1. ```-pr``` (```--partitioner-range```): repair only the primary partition range on this node. Useful for running routine repair on each node on separate schedule - so we end up repairing each partition range once.
-2. sequential repair (default since Cassandra 2.0.2): 
+2. sequential repair (the default): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most requests to it.
 3. parallel (```-par```)
 4. incremental repair
 5. explicit range (```-st <start-token> -et <end-token>```).
