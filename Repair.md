@@ -51,8 +51,19 @@ http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_
 
 * ```utils/MerkleTree.java``` an implementation of the Merkle Tree.
 * ```repair/*```
-     * hello
-     * hello
+     * RepairSession -  A given RepairSession repairs a set of replicas for a given range on a list
+ * of column families. For each of the column family to repair, RepairSession creates a RepairJob that handles the repair of that CF.
+     * RepairJob - run a repair on the given column family
+         * RepairJobDesc - simple type describing a RepairJob
+     * RepairSession - 
+     * RepairMessageVerbHandler - handle repair messages.
+     * RepairParalelism - simpl enum to store parallelism option (sequential, parallel, or dc_parallel)
+     * SyncTask -
+     * LocalSyncTask. small class (117 lines), stream between local (coordinator) and replica.
+     * RemoteSyncTask
+     * NodePair - for repair message
+     * Syncstat -
+     * Repair result - simple container for RepairJobDesc and list of SyncStat
 * ```repair/messages/*```
 * ```db/compaction/CompactionManager.java``` does something Merkle?
 
