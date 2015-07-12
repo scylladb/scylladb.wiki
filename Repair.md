@@ -34,6 +34,7 @@ In Cassandra, different nodes do not replicate exactly the same set of data, but
 # Repair options
 
 nodetool repair has several options that determine what gets repaired, and how:
+
 1. ```-pr``` (```--partitioner-range```): repair only the primary partition range on this node. Useful for running routine repair on each node on separate schedule - so we end up repairing each partition range once.
 2. sequential repair (the default): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most requests to it.
 3. parallel (```-par```)
