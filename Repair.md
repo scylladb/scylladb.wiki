@@ -23,11 +23,16 @@ Node repair is also recommended on a node that comes up after having been down f
 
 # How repair works
 
-Cassandra's repair mechanism is based on the one described in the Amazon Dynamo [paper](http://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+Cassandra's repair mechanism is based on the one described in the Amazon Dynamo [paper](http://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).
 
-When repairing a column family (table), Cassandra builds a [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) for the data in each replica.
+When repairing a column family (table), Cassandra builds a [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) for the data in each replica, with which it can efficiently decide which parts of the data are different between the replicas.
 
-Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - the so-called "validation compaction" is basically the read part of a "major compaction" (where all the sstables are compacted). Each repairs involves **two** major compactions: The first to build the tree ("validation compaction") and the second to read the disagreeing ranges. [TODO: this doesn't sound right to me -if there is little disagreement, the second pass shouldn't need to read the entire sstables]
+Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - the so-called "validation compaction" is basically the read part of a "major compaction" (where all the sstables are compacted). Following that is another potentially intensive period of reading the disagreeing data and streaming it over the network between the nodes.
+
+> [This page](http://wiki.apache.org/cassandra/ArchitectureAntiEntropy) describes an idea of how Cassandra
+> could save the Merkle trees (or something more resembling a bloom filter or a cardinality estimator) per
+> sstable, and avoid the need for a lengthy "validation compaction" on every repair. This was never done in
+> Cassandra, maybe we should do it in the future.
 
 In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to stream the data in the conflicting key range.
 
