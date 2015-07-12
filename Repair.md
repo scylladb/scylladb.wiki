@@ -34,23 +34,27 @@ Building the trees is done only at time of repair, and is a fairly lengthy and I
 > sstable, and avoid the need for a lengthy "validation compaction" on every repair. This was never done in
 > Cassandra, maybe we should do it in the future.
 
-In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to stream the data in the conflicting key range.
+In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of partition ranges, and each partition range might be replicated on a different set of nodes. So repair happens for each range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to stream the data in the conflicting key range.
 
-Cassandra uses a Merkle tree of fixed size - 2^15 = 32768 leaf nodes. So if a node has a million partitions, 30 partitions will be streamed for each partition in need in repair, resulting in a lot of streaming and on the target node, storage and compaction time. This problem is known as _overstreaming_ (see [this](http://www.datastax.com/dev/blog/advanced-repair-techniques)), and can be solved with 
+Cassandra uses a Merkle tree of fixed size - 2^15 = 32768 leaf nodes. So if a node has a million partitions, 30 partitions will be streamed for each partition in need of repair, resulting in a lot of streaming and on the target node, storage and compaction time. This problem is known as _overstreaming_ (see [this](http://www.datastax.com/dev/blog/advanced-repair-techniques)), and can be solved with subrange repair or incremental repair (see below).
 
 # Repair options
 
 nodetool repair has several options that determine what gets repaired, and how:
 
-1. ```-pr``` (```--partitioner-range```): repair only the primary partition range on this node. Useful for running routine repair on each node on separate schedule - so we end up repairing each partition range once.
-2. sequential repair (the default, called "snapshot" repair in the past): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the validation compaction (merkle tree building) sequentially, one node at a time, and then do repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most requests to it.
-3. parallel (```-par```)
-4. incremental repair
-5. subrange repair (```-st <start-token> -et <end-token>```). See [this](http://www.datastax.com/dev/blog/advanced-repair-techniques).
+1. Partitioner Range repair (```-pr``` or ```--partitioner-range```): repair only the primary partition range on this node (not data for which this node is a replica). This is useful for running routine repair on each node on a separate schedule - so we end up repairing each partition range only once. But it's not useful for other repair scenarios.
+2. Sequential repair (the default, called "snapshot" repair in the past): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the validation compaction (Merkle tree building) sequentially, one node at a time, and then do repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most of requests to it.
+3. Parallel repair (```-par```): Build all Merkle trees in parallel, and then do all the repair in parallel. Can finish faster than sequential repair, but slow down all replicas at the same time thereby potentially hurting access performance during the repair.
+4. Incremental repair (```-inc```). The new way - see below.
+5. Subrange repair (```-st <start-token> -et <end-token>```). See [this](http://www.datastax.com/dev/blog/advanced-repair-techniques).
 
 # Incremental Repair
-http://www.datastax.com/dev/blog/more-efficient-repairs
-http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html
+Incremental Repair is a new repair technique introduced in Cassanra 2.1, and described
+[here](http://www.datastax.com/dev/blog/more-efficient-repairs),
+[here](http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html), and
+[here](http://www.datastax.com/dev/blog/anticompaction-in-cassandra-2-1).
+
+Incremental repair works by building separate SSTables for data which has already been repaired, and data which still needs repair. An "anticompaction" process  splits an "unrepaired" sstable into a part belonging to a range that we just repaired (and therefore should move to a "repaired" sstable), and the rest. Additionally, the compaction strategies are modified to uphold the repaired-unrepaired segregation; For example, compaction will always compact repaired sstables with other repaired sstables, and unrepaired with unrepaired. For leveled-compaction, Cassandra will use leveled compaction only for the repaired sstables (which hopefully should be most of the data), and use size-tiered compaction for the unrepaired sstables. See the above links for more information.
 
 # The relevant code
 
