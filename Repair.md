@@ -82,8 +82,9 @@ The **RepairMessageVerbHandler** class handles the repair messages between nodes
 * ```SYNC_REQUEST``` (**messages.SyncRequest**) - creates a **StreamingRepairTask**. That performs data streaming between two remote replica which neither is not repair coordinator. Task will send **messages. SyncComplete** message back to coordinator upon streaming completion.
 * ```ANTICOMPACTION_REQUEST``` (**messages.AnticompactionRequest**) calls ActiveRepairService's doAntiCompaction(), which ends up running CompactionManager's submitAntiCompaction.
 
+The **messages.RepairMessage** class is the base class for the internal repair-related messages in the repair.messages packages: AnticompactionRequest, PrepareMessage, SnapshotMessage, SyncComplete, SyncRequest, ValidationComplete, ValidationRequest.
 
-* ```repair/messages/*```
+The **messages.RepairOption** class describes the asynchronous repair request, sent by NodeTool and processed by **StorageService**.
 
 # Further reading
 
