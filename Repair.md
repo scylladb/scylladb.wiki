@@ -49,23 +49,48 @@ http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_
 
 # The relevant code
 
-* ```utils/MerkleTree.java``` an implementation of the Merkle Tree.
-* ```repair/*```
-     * RepairSession -  A given RepairSession repairs a set of replicas for a given range on a list
- * of column families. For each of the column family to repair, RepairSession creates a RepairJob that handles the repair of that CF.
-     * RepairJob - run a repair on the given column family
-         * RepairJobDesc - simple type describing a RepairJob
-     * RepairSession - 
-     * RepairMessageVerbHandler - handle repair messages.
-     * RepairParalelism - simpl enum to store parallelism option (sequential, parallel, or dc_parallel)
-     * SyncTask -
-     * LocalSyncTask. small class (117 lines), stream between local (coordinator) and replica.
-     * RemoteSyncTask
-     * NodePair - for repair message
-     * Syncstat -
+Most of the rest of the repair code is in the ``repair`` package (see good overview comment in RepairSession.java). Some of the descriptions below are excerpts from comments in the code.
+
+**utils.MerkleTree.java** is an implementation of the Merkle Tree.
+
+**service.ActiveRepairService** is the starting point for manual "active" repairs. Each user triggered repair will correspond to one or multiple repair session (see **RepairSession**), one for each token range to repair. On repair session might repair multiple column families. For each of those column families, the repair session will request Merkle trees for each replica of the range being repaired, diff those trees upon receiving them, schedule the streaming ofthe parts to repair (based on the tree diffs) and wait for all those operation. The creation of a repair session is done through the submitRepairSession that returns a future on the completion of that session.
+
+A given **RepairSession** repairs a set of replicas for a given range on a list of column families. For each of the column family to repair, RepairSession creates a RepairJob that handles the repair of that CF.
+
+A given RepairJob has the 2 main phases:
+1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()).
+2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between 2 trees, the concerned SyncTask will start a streaming of the difference between the 2 endpoint concerned.
+
+The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete())).
+
+A given session will execute the first phase (validation phase) of each of it's job sequentially. In other words, it will start the first job and only start the next one once that first job validation phase is complete. This is done so that the replica only create one Merkle tree at a time, which is our way to ensure that such creation starts roughly at the same time on every node (see CASSANDRA-2816). However the synchronization phases are allowed to run concurrently (with each other and with validation phases).
+
+A given RepairJob has 2 modes: either sequential or not (isSequential flag). If sequential,
+it will requests Merkle tree creation from each replica in sequence (though in that case
+we still first send a message to each node to flush and snapshot data so each merkle tree
+creation is still done on similar data, even if the actual creation is not
+done simultaneously). If not sequential, all Merkle tree are requested in parallel.
+Similarly, if a job is sequential, it will handle one SyncTask at a time, but will handle
+all of them in parallel otherwise.
+
+
+The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJob. A RepairJob is described using a descriptor **RepairJobDesc**:
+* ```PREPARE_MESSAGE``` (**messages.PrepareMessage**) - opens column families, and register repair in service.ActiveRepairService
+* ```SNAPSHOT``` - create snapshots of sstables
+* ```VALIDATION_REQUEST``` (**messages.ValidationReques**) - creates **Validator** and passes it to **compaction.CompactionManager**'s submitValidation()
+
+Additional minor classes:
+
+* RepairParalelism - simpl enum to choose parallelism option (sequential, parallel, or dc_parallel)
+* LocalSyncTask, RemoteSyncTask - types of SyncTask
+* NodePair - for repair message, simple type holding two node addresses.
+* Syncstat -
      * Repair result - simple container for RepairJobDesc and list of SyncStat
+* SnapshotTask
+* StreamingRepairTask
+* TreeResponse
+
 * ```repair/messages/*```
-* ```db/compaction/CompactionManager.java``` does something Merkle?
 
 # Further reading
 
