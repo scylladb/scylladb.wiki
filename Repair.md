@@ -58,9 +58,9 @@ Incremental repair works by building separate SSTables for data which has alread
 
 # The relevant code
 
-Most of the rest of the repair code is in the ``repair`` package (see good overview comment in RepairSession.java). Some of the descriptions below are excerpts from comments in the code.
+Most of the the repair code is in the ``repair`` package, though some is outside. Here is a description of the relevant classes (some of these descriptions are excerpts from comments in the code).
 
-**utils.MerkleTree.java** is an implementation of the Merkle Tree.
+**utils.MerkleTree.java** is an implementation of the Merkle Tree algorithm.
 
 **service.ActiveRepairService** is the starting point for manual "active" repairs. Each user triggered repair will correspond to one or multiple repair session (see **RepairSession**), one for each token range to repair. On repair session might repair multiple column families. For each of those column families, the repair session will request Merkle trees for each replica of the range being repaired, diff those trees upon receiving them, schedule the streaming ofthe parts to repair (based on the tree diffs) and wait for all those operation. The creation of a repair session is done through the submitRepairSession that returns a future on the completion of that session.
 
