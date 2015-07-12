@@ -13,7 +13,7 @@ Cassandra employs three mechanisms to solve this problem:
 In Cassandra, repairs are not done automatically - they need to be done manually (or scripted) using [nodetool](http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsRepair.html). However, the
 Cassandra best-practice manuals (see [this](http://docs.datastax.com/en/cassandra/2.0/cassandra/operations/ops_repair_nodes_c.html)) recommend running a repair at regular intervals.
 
-One of the reasons why routine repair is important is an undesirable side-effect of repair - "resurrection" of deleted data: Cassandra keeps tombstones for deleted data, but deletes those tombstones after some period of _gc_grace_ (e.g., 1 week). If we do repairs more rarely than 1 week apart, it is possible that some replicas deleted data but already erased the tombstone, but one replicas missed the deletion and still has the live data. In that case, the repair process (not seeing the tombstones which have already been expunged) will "resurrect" the already-deleted data. For this reason it is important to do repairs at least more often than gc_grace. 
+One of the reasons why routine repair is important is an undesirable side-effect of repair - "resurrection" of deleted data: Cassandra keeps tombstones for deleted data, but deletes those tombstones after some period of _gc_grace_ (e.g., 1 week). If we do repairs more rarely than 1 week apart, it is possible that some replicas deleted data but already erased the tombstone, but one replicas missed the deletion and still has the live data. In that case, the repair process (not seeing the tombstones which have already been expunged) will "resurrect" the already-deleted data. For this reason it is important to do repairs at least more often than gc_grace. _Note:_ in uses cases (such as "time series") where deletion only happens through a TTL defined at the time of insertion and where the clocks are syncrhonized, repair is not necessary.
 
 Another case where routine node repair is recommended is for write-mostly data: Read repair can often repair problems, but as its name suggest, only happens for data which is read frequently.
 
@@ -29,20 +29,19 @@ When repairing a column family (table), Cassandra builds a [Merkle tree](https:/
 
 Building the trees is done only at time of repair, and is a fairly lengthy and I/O intensive process similar to compaction - the so-called "validation compaction" is basically the read part of a "major compaction" (where all the sstables are compacted). Each repairs involves **two** major compactions: The first to build the tree ("validation compaction") and the second to read the disagreeing ranges. [TODO: this doesn't sound right to me -if there is little disagreement, the second pass shouldn't need to read the entire sstables]
 
-In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to exchange the data in the conflicting key range.
+In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to stream the data in the conflicting key range.
 
-As a Cassandra uses a Merkle tree of fixed size - 2^15 = 32768 leaf nodes. 
-This happens because the Merkle trees don’t have infinite resolution and Cassandra makes a tradeoff between the size and space. Currently, Cassandra uses a fixed depth of 15 for the tree (32K leaf nodes). For a node containing a million partitions with one damaged partition, about 30 partitions are streamed, which is the number that fall into each of the leaves of the tree. Of course, the problem gets worse when more partitions exist per node, and results in a lot of disk space usage and needless compaction. 
+Cassandra uses a Merkle tree of fixed size - 2^15 = 32768 leaf nodes. So if a node has a million partitions, 30 partitions will be streamed for each partition in need in repair, resulting in a lot of streaming and on the target node, storage and compaction time. This problem is known as _overstreaming_ (see [this](http://www.datastax.com/dev/blog/advanced-repair-techniques)), and can be solved with 
 
 # Repair options
 
 nodetool repair has several options that determine what gets repaired, and how:
 
 1. ```-pr``` (```--partitioner-range```): repair only the primary partition range on this node. Useful for running routine repair on each node on separate schedule - so we end up repairing each partition range once.
-2. sequential repair (the default): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most requests to it.
+2. sequential repair (the default, called "snapshot" repair in the past): When a range has three replicas, don't do the repair on all three at once, but rather take a "snapshot" (hard link) of the three, and then perform the validation compaction (merkle tree building) sequentially, one node at a time, and then do repairs in pairs. The benefit is that at any time, one of the three replicas is not busy doing the repair - so it maintains its top performance, and the dynamic snitch can divert most requests to it.
 3. parallel (```-par```)
 4. incremental repair
-5. explicit range (```-st <start-token> -et <end-token>```).
+5. subrange repair (```-st <start-token> -et <end-token>```). See [this](http://www.datastax.com/dev/blog/advanced-repair-techniques).
 
 # Incremental Repair
 http://www.datastax.com/dev/blog/more-efficient-repairs
@@ -58,3 +57,4 @@ See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
 3. [https://wiki.apache.org/cassandra/HintedHandoff](https://wiki.apache.org/cassandra/HintedHandoff)
 4. [http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms](http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms)
 5. [http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html](http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html)
+6. [http://www.datastax.com/dev/blog/advanced-repair-techniques](http://www.datastax.com/dev/blog/advanced-repair-techniques)
