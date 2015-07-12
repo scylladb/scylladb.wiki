@@ -1,6 +1,6 @@
 # Introduction
 
-Cassandra keeps several replicas (_replication factor_) for each key range, on several different machines. These replicas are in danger of becoming slightly out of sync with each other, e.g., when one replica is briefly unavailable while writes are done to the other replicas, or when a transient network problem caused a write not to reach one replica, despite being ready and willing to accept requests.
+Cassandra keeps several replicas (the so-called _replication factor_) for each key range, on several different machines. These replicas are in danger of becoming slightly out of sync with each other, e.g., when one replica is briefly unavailable while writes are done to the other replicas, or when a transient network problem caused a write not to reach one replica, despite being ready and willing to accept requests.
 
 Cassandra employs three mechanisms to solve this problem:
 
