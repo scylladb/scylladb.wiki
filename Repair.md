@@ -59,7 +59,7 @@ A given **RepairSession** repairs a set of replicas for a given range on a list 
 
 A given RepairJob has the 2 main phases:
 1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()).
-2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between 2 trees, the concerned SyncTask will start a streaming of the difference between the 2 endpoint concerned.
+2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between 2 trees, the concerned SyncTask will start a streaming of the difference between the 2 endpoint concerned. There are two kind of SyncTask, depending on whether one of the two endpoints is local: **LocalSyncTask** and **RemoteSyncTask**.
 
 The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete())).
 
@@ -77,17 +77,19 @@ all of them in parallel otherwise.
 The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJob. A RepairJob is described using a descriptor **RepairJobDesc**:
 * ```PREPARE_MESSAGE``` (**messages.PrepareMessage**) - opens column families, and register repair in service.ActiveRepairService
 * ```SNAPSHOT``` - create snapshots of sstables
-* ```VALIDATION_REQUEST``` (**messages.ValidationReques**) - creates **Validator** and passes it to **compaction.CompactionManager**'s submitValidation()
+* ```VALIDATION_REQUEST``` (**messages.ValidationRequest**) - creates **Validator** and passes it to **compaction.CompactionManager**'s submitValidation().  The Validator is a builder of a Merkle tree for a column family. It's lifecycle: 1. prepare() - Initialize tree with samples. 2. add() - 0 or more times, to add hashes to the tree.3. complete() - Enqueues any operations that were blocked waiting for a valid tree.
+* ```SYNC_REQUEST``` (**messages.SyncRequest**) - creates a **StreamingRepairTask**. That performs data streaming between two remote replica which neither is not repair coordinator. Task will send **messages. SyncComplete** message back to coordinator upon streaming completion.
+* ```ANTICOMPACTION_REQUEST``` (**messages.AnticompactionRequest**) calls ActiveRepairService's doAntiCompaction(), which ends up running CompactionManager's submitAntiCompaction.
+
 
 Additional minor classes:
 
 * RepairParalelism - simpl enum to choose parallelism option (sequential, parallel, or dc_parallel)
-* LocalSyncTask, RemoteSyncTask - types of SyncTask
 * NodePair - for repair message, simple type holding two node addresses.
 * Syncstat -
      * Repair result - simple container for RepairJobDesc and list of SyncStat
 * SnapshotTask
-* StreamingRepairTask
+* 
 * TreeResponse
 
 * ```repair/messages/*```
