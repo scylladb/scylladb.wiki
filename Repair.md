@@ -51,6 +51,8 @@ http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_
 
 * ```utils/MerkleTree.java``` an implementation of the Merkle Tree.
 * ```repair/*```
+     * hello
+     * hello
 * ```repair/messages/*```
 * ```db/compaction/CompactionManager.java``` does something Merkle?
 
