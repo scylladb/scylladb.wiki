@@ -58,20 +58,20 @@ Most of the rest of the repair code is in the ``repair`` package (see good overv
 A given **RepairSession** repairs a set of replicas for a given range on a list of column families. For each of the column family to repair, RepairSession creates a RepairJob that handles the repair of that CF.
 
 A given RepairJob has the 2 main phases:
-1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()).
-2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between 2 trees, the concerned SyncTask will start a streaming of the difference between the 2 endpoint concerned. There are two kind of SyncTask, depending on whether one of the two endpoints is local: **LocalSyncTask** and **RemoteSyncTask**.
+1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()). Merkle trees are kept in a **TreeResponse** object.
+2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between two trees, the concerned SyncTask will start a streaming of the difference between the two endpoint concerned. There are two kind of SyncTask, depending on whether one of the two endpoints is local: **LocalSyncTask** and **RemoteSyncTask**.
 
 The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete())). RepairJob returns a **RepairResult**, a simple container for a a **RepairJobDesc** (a simple descriptor for a RepairJob) and a list of SyncStat objects, each counting the number of differences in a pair of nodes (**NodePair** holds a pair of node addresses).
 
 A given session will execute the first phase (validation phase) of each of it's job sequentially. In other words, it will start the first job and only start the next one once that first job validation phase is complete. This is done so that the replica only create one Merkle tree at a time, which is our way to ensure that such creation starts roughly at the same time on every node (see CASSANDRA-2816). However the synchronization phases are allowed to run concurrently (with each other and with validation phases).
 
-A given RepairJob has 2 modes: either sequential or not (isSequential flag). If sequential,
+A given RepairJob has 3 modes, determined by the **RepairParallelism** enum: SEQUENTIAL ("sequential"), PARALLEL ("parallel") or DATACENTER_AWARE ("dc_parallel"). If sequential,
 it will requests Merkle tree creation from each replica in sequence (though in that case
 we still first send a message to each node to flush and snapshot data so each merkle tree
 creation is still done on similar data, even if the actual creation is not
 done simultaneously). If not sequential, all Merkle tree are requested in parallel.
 Similarly, if a job is sequential, it will handle one SyncTask at a time, but will handle
-all of them in parallel otherwise.
+all of them in parallel otherwise and use a **SnapshotTask** to create the required snapshots.
 
 RepairSession eventually returns a **RepairSessionResult**, mainly a collection of RepairResult (the results of the several RepairJob, desscribed above).
 
@@ -82,13 +82,6 @@ The **RepairMessageVerbHandler** class handles the repair messages between nodes
 * ```SYNC_REQUEST``` (**messages.SyncRequest**) - creates a **StreamingRepairTask**. That performs data streaming between two remote replica which neither is not repair coordinator. Task will send **messages. SyncComplete** message back to coordinator upon streaming completion.
 * ```ANTICOMPACTION_REQUEST``` (**messages.AnticompactionRequest**) calls ActiveRepairService's doAntiCompaction(), which ends up running CompactionManager's submitAntiCompaction.
 
-
-Additional minor classes:
-
-* RepairParalelism - simpl enum to choose parallelism option (sequential, parallel, or dc_parallel)
-* SnapshotTask
-* 
-* TreeResponse
 
 * ```repair/messages/*```
 
