@@ -73,20 +73,23 @@ A given RepairJob has the 2 main phases:
 
 The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete()). RepairJob returns a **RepairResult**, a container for a a **RepairJobDesc** (a simple descriptor for a RepairJob) and a list of **SyncStat** objects, each counting the number of differences in a pair of nodes (**NodePair** holds a pair of node addresses).
 
-A given session will execute the first phase (validation phase) of each of it's job sequentially. In other words, it will start the first job and only start the next one once that first job validation phase is complete. This is done so that the replica only create one Merkle tree at a time, which is our way to ensure that such creation starts roughly at the same time on every node (see CASSANDRA-2816). However the synchronization phases are allowed to run concurrently (with each other and with validation phases).
+A RepairJob has three modes, determined by the **RepairParallelism** enum: SEQUENTIAL ("sequential"), PARALLEL ("parallel") or DATACENTER_AWARE ("dc_parallel"). 
 
-A given RepairJob has 3 modes, determined by the **RepairParallelism** enum: SEQUENTIAL ("sequential"), PARALLEL ("parallel") or DATACENTER_AWARE ("dc_parallel"). If sequential,
-it will requests Merkle tree creation from each replica in sequence (though in that case
+In sequential mode, a given session will execute the first phase (validation phase) of each of its jobs sequentially. In other words, it will start the first job and only start the next one once that first job validation phase is complete. This is done so that the replica only creates one Merkle tree at a time, which is our way to ensure that such creation starts roughly at the same time on every node (see CASSANDRA-2816). However the synchronization phases are allowed to run concurrently (with each other and with validation phases).
+
+
+If sequential, it will requests Merkle tree creation from each replica in sequence (though in that case
 we still first send a message to each node to flush and snapshot data so each merkle tree
 creation is still done on similar data, even if the actual creation is not
-done simultaneously). If not sequential, all Merkle tree are requested in parallel.
+done simultaneously - see CASSANDRA-2816; **SnapshotTask** creates the required snapshots). If not sequential, all Merkle tree are requested in parallel.
 Similarly, if a job is sequential, it will handle one SyncTask at a time, but will handle
-all of them in parallel otherwise and use a **SnapshotTask** to create the required snapshots.
+all of them in parallel otherwise.
 
 RepairSession eventually returns a **RepairSessionResult**, mainly a collection of RepairResult (the results of the several RepairJob, desscribed above).
 
-The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJobDesc.
-* ```PREPARE_MESSAGE``` (**messages.PrepareMessage**) - opens column families, and register repair in service.ActiveRepairService
+The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJobDesc:
+
+* ```PREPARE_MESSAGE``` (**messages.PrepareMessage**) - opens column families, and register repair in service.ActiveRepairService.
 * ```SNAPSHOT``` - create snapshots of sstables
 * ```VALIDATION_REQUEST``` (**messages.ValidationRequest**) - creates **Validator** and passes it to **compaction.CompactionManager**'s submitValidation().  The Validator is a builder of a Merkle tree for a column family. It's lifecycle: 1. prepare() - Initialize tree with samples. 2. add() - 0 or more times, to add hashes to the tree.3. complete() - Enqueues any operations that were blocked waiting for a valid tree.
 * ```SYNC_REQUEST``` (**messages.SyncRequest**) - creates a **StreamingRepairTask**. That performs data streaming between two remote replica which neither is not repair coordinator. Task will send **messages. SyncComplete** message back to coordinator upon streaming completion.
