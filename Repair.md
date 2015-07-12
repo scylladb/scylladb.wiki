@@ -62,9 +62,9 @@ Most of the the repair code is in the ``repair`` package, though some is outside
 
 **utils.MerkleTree.java** is an implementation of the Merkle Tree algorithm.
 
-**service.ActiveRepairService** is the starting point for manual "active" repairs. Each user triggered repair will correspond to one or multiple repair session (see **RepairSession**), one for each token range to repair. On repair session might repair multiple column families. For each of those column families, the repair session will request Merkle trees for each replica of the range being repaired, diff those trees upon receiving them, schedule the streaming ofthe parts to repair (based on the tree diffs) and wait for all those operation. The creation of a repair session is done through the submitRepairSession that returns a future on the completion of that session.
+**service.ActiveRepairService** is the starting point for manual repairs. Each user-triggered repair will correspond to one or multiple repair session (see **RepairSession**), one for each token range to repair. One repair session might repair multiple column families. For each of those column families, the repair session will request Merkle trees for each replica of the range being repaired, diff those trees upon receiving them, schedule the streaming of the parts to repair (based on the tree diffs) and wait for all those operations. The creation of a repair session is done through the submitRepairSession() function that returns a future on the completion of that session.
 
-A given **RepairSession** repairs a set of replicas for a given range on a list of column families. For each of the column family to repair, RepairSession creates a RepairJob that handles the repair of that CF.
+A given **RepairSession** repairs a set of replicas for a given range on a list of column families. For each of the column family to repair, RepairSession creates a **RepairJob** that handles the repair of that CF.
 
 A given RepairJob has the 2 main phases:
 1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()). Merkle trees are kept in a **TreeResponse** object.
