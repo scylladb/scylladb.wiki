@@ -31,6 +31,9 @@ Building the trees is done only at time of repair, and is a fairly lengthy and I
 
 In Cassandra, different nodes do not replicate exactly the same set of data, but rather each node holds a set of key ranges, and each key range might be replicated on a different set of nodes. So repair happens for each key range separately: the initiator finds the set of peers holding replicas of this range, tells each of them to prepare a Merkle tree, and finally compares them, and when finding a difference, it tells the conflicting nodes to exchange the data in the conflicting key range.
 
+As a Cassandra uses a Merkle tree of fixed size - 2^15 = 32768 leaf nodes. 
+This happens because the Merkle trees don’t have infinite resolution and Cassandra makes a tradeoff between the size and space. Currently, Cassandra uses a fixed depth of 15 for the tree (32K leaf nodes). For a node containing a million partitions with one damaged partition, about 30 partitions are streamed, which is the number that fall into each of the leaves of the tree. Of course, the problem gets worse when more partitions exist per node, and results in a lot of disk space usage and needless compaction. 
+
 # Repair options
 
 nodetool repair has several options that determine what gets repaired, and how:
@@ -43,6 +46,7 @@ nodetool repair has several options that determine what gets repaired, and how:
 
 # Incremental Repair
 http://www.datastax.com/dev/blog/more-efficient-repairs
+http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html
 
 # The relevant code
 See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
@@ -53,4 +57,4 @@ See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
 2. [http://wiki.apache.org/cassandra/ReadRepair](http://wiki.apache.org/cassandra/ReadRepair)
 3. [https://wiki.apache.org/cassandra/HintedHandoff](https://wiki.apache.org/cassandra/HintedHandoff)
 4. [http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms](http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms)
-5. [http://docs.datastax.com/en/cassandra/2.0/cassandra/operations/ops_repair_nodes_c.html](http://docs.datastax.com/en/cassandra/2.0/cassandra/operations/ops_repair_nodes_c.html)
+5. [http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html](http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html)
