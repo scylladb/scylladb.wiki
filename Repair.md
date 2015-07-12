@@ -48,7 +48,11 @@ http://www.datastax.com/dev/blog/more-efficient-repairs
 http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html
 
 # The relevant code
-See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
+
+* ```utils/MerkleTree.java``` an implementation of the Merkle Tree.
+* ```repair/*```
+* ```repair/messages/*```
+* ```db/compaction/CompactionManager.java``` does something Merkle?
 
 # Further reading
 
@@ -58,3 +62,4 @@ See also [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
 4. [http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms](http://www.slideshare.net/ClmentLARDEUR/deep-into-cassandra-data-repair-mechanisms)
 5. [http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html](http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html)
 6. [http://www.datastax.com/dev/blog/advanced-repair-techniques](http://www.datastax.com/dev/blog/advanced-repair-techniques)
+7. [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
