@@ -61,7 +61,7 @@ A given RepairJob has the 2 main phases:
 1. _Validation phase_, **ValidationTask**: the job requests Merkle trees from each of the replica involves and waits until all trees are received (in RepairSession.validationComplete()).
 2. _Synchronization phase_, **SyncTask**: once all trees are received, the job compares each tree with all the other using a SyncTask. If there is difference between 2 trees, the concerned SyncTask will start a streaming of the difference between the 2 endpoint concerned. There are two kind of SyncTask, depending on whether one of the two endpoints is local: **LocalSyncTask** and **RemoteSyncTask**.
 
-The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete())).
+The job is done once all its SyncTasks are done (i.e. have either computed no differences or the streaming they started is done (RepairSession.syncComplete())). RepairJob returns a **RepairResult**, a simple container for a a **RepairJobDesc** (a simple descriptor for a RepairJob) and a list of SyncStat objects, each counting the number of differences in a pair of nodes (**NodePair** holds a pair of node addresses).
 
 A given session will execute the first phase (validation phase) of each of it's job sequentially. In other words, it will start the first job and only start the next one once that first job validation phase is complete. This is done so that the replica only create one Merkle tree at a time, which is our way to ensure that such creation starts roughly at the same time on every node (see CASSANDRA-2816). However the synchronization phases are allowed to run concurrently (with each other and with validation phases).
 
@@ -73,8 +73,9 @@ done simultaneously). If not sequential, all Merkle tree are requested in parall
 Similarly, if a job is sequential, it will handle one SyncTask at a time, but will handle
 all of them in parallel otherwise.
 
+RepairSession eventually returns a **RepairSessionResult**, mainly a collection of RepairResult (the results of the several RepairJob, desscribed above).
 
-The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJob. A RepairJob is described using a descriptor **RepairJobDesc**:
+The **RepairMessageVerbHandler** class handles the repair messages between nodes for a given RepairJobDesc.
 * ```PREPARE_MESSAGE``` (**messages.PrepareMessage**) - opens column families, and register repair in service.ActiveRepairService
 * ```SNAPSHOT``` - create snapshots of sstables
 * ```VALIDATION_REQUEST``` (**messages.ValidationRequest**) - creates **Validator** and passes it to **compaction.CompactionManager**'s submitValidation().  The Validator is a builder of a Merkle tree for a column family. It's lifecycle: 1. prepare() - Initialize tree with samples. 2. add() - 0 or more times, to add hashes to the tree.3. complete() - Enqueues any operations that were blocked waiting for a valid tree.
@@ -85,9 +86,6 @@ The **RepairMessageVerbHandler** class handles the repair messages between nodes
 Additional minor classes:
 
 * RepairParalelism - simpl enum to choose parallelism option (sequential, parallel, or dc_parallel)
-* NodePair - for repair message, simple type holding two node addresses.
-* Syncstat -
-     * Repair result - simple container for RepairJobDesc and list of SyncStat
 * SnapshotTask
 * 
 * TreeResponse
