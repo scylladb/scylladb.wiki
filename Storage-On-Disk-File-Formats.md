@@ -1,8 +1,8 @@
-# Cassandra Storage On-Disk Format
+# Storage On-Disk File Formats
 
 ## Introduction
 
-This document describes the on-disk format for Cassandra's storage. This includes the commit log and SSTables. This specification does _not_ discuss Cassandra's in-memory representation ("memtables").
+This document describes the on-disk file formats for storage. This includes the commit log and SSTables. The formats are binary compatible with Apache Cassandra.
 
 ### Data Types
 
