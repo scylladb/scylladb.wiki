@@ -10,6 +10,6 @@ Welcome to the Urchin wiki!
 
 * [[Directory Layout and Bootstrapping|Directory-layout-and-bootstrapping]]
 * [[System Tables|System-Tables]]
-* [[Storage On-Disk File Formats|Cassandra-Storage-On-Disk-Format]]
+* [[Storage On-Disk File Formats|Storage-On-Disk-File-Formats]]
 * [[Gossip|Gossip]]
 * [[Repair|Repair]]
