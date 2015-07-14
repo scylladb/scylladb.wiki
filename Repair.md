@@ -19,7 +19,10 @@ Another case where routine node repair is recommended is for write-mostly data: 
 
 Routine repair is not urgent, and can be scheduled to low-usage hours.
 
-Node repair is also recommended on a node that comes up after having been down for a longer period than Hinted Handoff normally keeps hints for.
+Node repair is also recommended on a node that comes up after having been down for a longer period than Hinted Handoff normally keeps hints for, as define in config:
+```
+max_hint_window_in_ms: 10800000 # 3 hours
+```
 
 # How repair works
 
