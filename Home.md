@@ -12,4 +12,5 @@ Welcome to the Urchin wiki!
 * [[System Tables|System-Tables]]
 * [[Storage On-Disk File Formats|Storage-On-Disk-File-Formats]]
 * [[Gossip|Gossip]]
+* [[Schema Distribution|Schema-Distribution]]
 * [[Repair|Repair]]
