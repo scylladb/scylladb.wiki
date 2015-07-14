@@ -102,6 +102,12 @@ The **messages.RepairMessage** class is the base class for the internal repair-r
 
 The **messages.RepairOption** class describes the asynchronous repair request, sent by NodeTool and processed by **StorageService**.
 
+# Launching a repair job
+Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8]. To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9]
+
+```nodetool repair``` is using both to act as a sync command line operation.
+Since the actual operation is async, killing the nodetool will not stop the repair.
+
 # Further reading
 
 1. [https://wiki.apache.org/cassandra/AntiEntropy](https://wiki.apache.org/cassandra/AntiEntropy)
@@ -111,3 +117,5 @@ The **messages.RepairOption** class describes the asynchronous repair request, s
 5. [http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html](http://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_repair_nodes_c.html)
 6. [http://www.datastax.com/dev/blog/advanced-repair-techniques](http://www.datastax.com/dev/blog/advanced-repair-techniques)
 7. [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
+8. [[https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/service/StorageServiceMBean.java#L288]]
+9. [[https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/service/StorageServiceMBean.java#L294]]
