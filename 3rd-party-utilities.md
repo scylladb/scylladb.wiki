@@ -10,9 +10,12 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * sstableupgrade
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
-* [Kiji] (https://github.com/kijiproject) - complete framework for RESTapi, analytics and more for websites who needs shopping cart and more. On top of C* and HBase. By Wibidata
+* [Kiji] (https://github.com/kijiproject) - complete framework for RESTapi, analytics and more for websites who needs shopping cart and more. On top of C* and HBase. By Wibidata.
+<dor> The cto told me they don't use it no more and Kiji itself may be dead
 * [Cassandra-spring](https://github.com/spring-projects/spring-data-cassandra) Client java code that eases the work of the developer
 * [hdfs2cass](https://github.com/spotify/hdfs2cass) Spotify tool form migrating HDFS data into C*
+* [ctop] (https://github.com/hailocab/ctop) Cassandra top - see what's going on w/ C*
+
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
