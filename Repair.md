@@ -6,7 +6,7 @@ Cassandra employs three mechanisms to solve this problem:
 
 1. **Hinted Handoff**: One node remembers for an unavailable node the new data it couldn't send to it, and sends it again when the node becomes available again.
 2. **Read Repair**: For a percentage of the queries, Cassandra sends the query to several replicas, and if they send different responses, we determine the most up-to-date data (using the timestamps of data and tombstones) and repair the others. The actual implementation is more elaborate - only one replica sends a full response and the others (initially) just send digests - see [[http://wiki.apache.org/cassandra/ReadRepair]] for more information.
-3. **Repair** (a.k.a. Anti-Entropy Repair, Active Repair, or Node Repair) - the replicas compare their full data (or parts of it), and the most up-to-date version of each piece of data is reconciled and saved at each replica. While the previous approaches can fix most problems, this third mechanism can solve problems the first two can't.  This repair mechanism is the topic of this document.
+3. **Repair**, also known as (in various sources) Anti-Entropy Repair, Active Repair, Async Repair, or Node Repair. The replicas compare their full data (or parts of it), and the most up-to-date version of each piece of data is reconciled and saved at each replica. While the previous approaches can fix most problems, this third mechanism can solve problems the first two can't.  This repair mechanism is the topic of this document.
 
 # When to repair
 
@@ -63,7 +63,7 @@ Incremental repair works by building separate SSTables for data which has alread
 
 Most of the the repair code is in the ``repair`` package, though some is outside. Here is a description of the relevant classes (some of these descriptions are excerpts from comments in the code).
 
-**utils.MerkleTree.java** is an implementation of the Merkle Tree algorithm.
+**service.StorageService** has methods repairAsync(), forceRepairAsync(), forceRepairRangeAsync(), forceTerminateAllRepairSessions(). These are used by manual operations (like NodeTool). They use a service.ActiveRepairService singleton:
 
 **service.ActiveRepairService** is the starting point for manual repairs. Each user-triggered repair will correspond to one or multiple repair session (see **RepairSession**), one for each token range to repair. One repair session might repair multiple column families. For each of those column families, the repair session will request Merkle trees for each replica of the range being repaired, diff those trees upon receiving them, schedule the streaming of the parts to repair (based on the tree diffs) and wait for all those operations. The creation of a repair session is done through the submitRepairSession() function that returns a future on the completion of that session.
 
@@ -101,6 +101,9 @@ The **RepairMessageVerbHandler** class handles the repair messages between nodes
 The **messages.RepairMessage** class is the base class for the internal repair-related messages in the repair.messages packages: AnticompactionRequest, PrepareMessage, SnapshotMessage, SyncComplete, SyncRequest, ValidationComplete, ValidationRequest.
 
 The **messages.RepairOption** class describes the asynchronous repair request, sent by NodeTool and processed by **StorageService**.
+
+**utils.MerkleTree.java** is an implementation of the Merkle Tree algorithm.
+
 
 # Launching a repair job
 Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8]. To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9]
