@@ -15,6 +15,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [Cassandra-spring](https://github.com/spring-projects/spring-data-cassandra) Client java code that eases the work of the developer
 * [hdfs2cass](https://github.com/spotify/hdfs2cass) Spotify tool form migrating HDFS data into C*
 * [ctop] (https://github.com/hailocab/ctop) Cassandra top - see what's going on w/ C*
+* [Aegisthus](https://github.com/Netflix/aegisthus) A Bulk Data Pipeline out of Cassandra
 
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
