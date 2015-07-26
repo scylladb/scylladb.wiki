@@ -7,6 +7,13 @@
 * ``LIST [PERMISSIONS|USERS]`` is not supported.
 * ``REVOKE`` is not supported.
 * ``TRUNCATE`` is not supported.
+* ```CREATE TABLE with```
+  * ```durable_writes``` is not supported
+  * ```caching``` is not supported
+  * ```populate_io_cache_on_flush``` is not supported
+
+## Data Types
+* counters   
 
 ## CQL binary protocol
 
