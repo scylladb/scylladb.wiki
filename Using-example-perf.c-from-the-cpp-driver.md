@@ -14,7 +14,20 @@ Build examples/perf:
 Run:
      First connect to C* with cqlsh and create the keyspace and table:
 
+     CREATE KEYSPACE examples 
+        WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+
+     USE examples;
+
+     CREATE TABLE songs (
+       id uuid PRIMARY KEY,
+       title text,
+       album text,
+       artist text,
+       tags set<text>,
+       data blob
+     );
+
 Later, run the perf program:
      LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../../build ./perf
-
 
