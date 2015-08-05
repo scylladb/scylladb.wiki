@@ -8,7 +8,7 @@
 **Fedora:**
 
 ```
-sudo easy_install psutil PyAML
+sudo easy_install psutil PyAML cassandra-driver
 ```
 
 ### Prepare urchin dir 
