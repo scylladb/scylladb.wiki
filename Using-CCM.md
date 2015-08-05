@@ -5,6 +5,12 @@
 * Checkout https://github.com/cloudius-systems/urchin-ccm
 * Update urchin_env.sh
 
+*Fedora:*
+
+```
+sudo easy_install psutil PyAML
+```
+
 ### Prepare urchin dir 
 
 * create a conf directory `<urchin-dir>/conf`
