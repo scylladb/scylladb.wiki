@@ -5,7 +5,7 @@
 * Checkout https://github.com/cloudius-systems/urchin-ccm
 * Update urchin_env.sh
 
-*Fedora:*
+**Fedora:**
 
 ```
 sudo easy_install psutil PyAML
