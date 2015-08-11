@@ -106,7 +106,7 @@ The **messages.RepairOption** class describes the asynchronous repair request, s
 
 
 # Launching a repair job
-Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8]. To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9]
+Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8], which returns a small integer id for this repair command. To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9] - the notifications object contains two integers: the command id (previously returned by a repairAsync command), and the command's status (ActiveRepairService.Status - can be STARTED, SESSION_SUCCESS, SESSION_FAILED, FINISHED or RUNNING).
 
 ```nodetool repair``` is using both to act as a sync command line operation.
 Since the actual operation is async, killing the nodetool will not stop the repair.
