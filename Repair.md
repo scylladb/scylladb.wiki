@@ -105,9 +105,20 @@ The **messages.RepairOption** class describes the asynchronous repair request, s
 **utils.MerkleTree.java** is an implementation of the Merkle Tree algorithm.
 
 
-# Launching a repair job
-Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8], which returns a small integer id for this repair command. To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9] - the notifications object contains two integers: the command id (previously returned by a repairAsync command), and the command's status (ActiveRepairService.Status - can be STARTED, SESSION_SUCCESS, SESSION_FAILED, FINISHED or RUNNING).
+# Launching and tracking repair via JMX
+Repair can be launch from JMX using *org.apache.cassandra.service.repairAsync* [8], which returns a small integer id for this repair command.
 
+To find out when a repair is done, one can subscribe to JMX notification on the same MBean on type "repair"[9] - the notifications object contains a human-readable message, and two integers: the command id (the id previously returned by a repairAsync command), and the command's status (ActiveRepairService.Status - can be STARTED, SESSION_SUCCESS, SESSION_FAILED, FINISHED or RUNNING).
+
+If the "isTraced" repair option is off, the user will get a "STARTED" notification is once for the repair command, a "FINISHED" notification once when the repair completed (either successfully or not). Additionally, after every RepairSession (i.e., repair of one token range) completed, it will get a SESSION_SUCCESS or SESSION_FAILED, as appropriate.
+
+When "isTraced" is on, we additionally get "RUNNING" notification with tracing messages in them.
+
+The Nodetool implementation of the repair using JMX (see *org.apache.cassandra.tools.RepairRunner*) simply checks whether it saw any SESSION_FAILED message before the final FINISHED message (it always waits for the FINISHED message before completing). So theoretically things could have been simpler if we just had one FINISHED message with a success boolean, and that's it. However, RepairRunner does another thing, which is to print all the human-consumable messages on the notifications it gets. This might perhaps be useful to the user, although I'm not sure this sort of very coarse "progress report" is really useful, especially for parallel repair (where all the sessions are expected to finish around the same time).
+
+TODO: also mention forceTerminateAllRepairSessions
+
+# Nodetool
 ```nodetool repair``` is using both to act as a sync command line operation.
 Since the actual operation is async, killing the nodetool will not stop the repair.
 
