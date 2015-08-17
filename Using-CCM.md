@@ -13,6 +13,7 @@ sudo easy_install psutil PyAML cassandra-driver
 
 ### Prepare urchin dir 
 
+* download urchin-jmx in parallel to urchin directory, compile it with mvn install
 * download cloudius cassandra repo and compile it (ant)
 * create a resources directory `<urchin-dir>/resources`
 * create a soft link from cassandra diretory into resources `ln -s <cassandra-dir> <urchin-dir>/resources/cassandra`
