@@ -26,6 +26,10 @@ Create cluster
 
 `ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>`
 
+* install_dir - urchin_dir - release version will be used
+* install_dir - urchin_dir/build/release - release version will be used
+* install_dir - urchin_dir/build/debug - debug version will be used
+
 **Please note the tool requires urchin-jmx (compiled), it assumes it is parallel to the urchin-dir named urchin-jmx**
 
 Start cluster
