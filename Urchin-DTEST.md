@@ -10,5 +10,5 @@ Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CC
 
 ### Usage
 
-1. `export CASSANDRA_DIR=<urchin-dir>`
+1. `export CASSANDRA_DIR=<urchin-dir>` or `export CASSANDRA_DIR=<urchin_dir>/build/release` or `export CASSANDRA_DIR=<urchin-dir>/build/debug`
 2. `nosetests -v simple_no_driver_test.py`
