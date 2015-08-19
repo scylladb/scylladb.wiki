@@ -1,4 +1,4 @@
-**This page will be moved to the web site**
+# Scylla 9.0 Compatibility Matrix
 
 * NA - Not Available in Scylla
 * NC - Available, not compatible with Apache Cassandra 
@@ -34,10 +34,10 @@
 | |  Three | Yes
 | |  Quorum | Yes
 | | All | Yes
-| |  Local One | No
-| |  Local Qurum | No
-| |  Each quorum | No
-| | SERIAL | No
+| |  Local One | NA
+| |  Local Qurum | NA
+| |  Each quorum | NA
+| | SERIAL | NA
 | | LOCAL_SERIAL | Yes
 | row / key cache || NC (see here for more) |
 | Secondary Index || NA |
