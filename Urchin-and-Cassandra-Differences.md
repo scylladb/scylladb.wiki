@@ -13,7 +13,7 @@
   * ```populate_io_cache_on_flush``` is not supported
 
 ## Data Types
-* counters   
+* counters are not supported
 
 ## CQL binary protocol
 
