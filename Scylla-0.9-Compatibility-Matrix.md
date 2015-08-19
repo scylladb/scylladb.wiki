@@ -1,4 +1,4 @@
-# Scylla 9.0 Compatibility Matrix
+# Scylla 0.9 Compatibility Matrix
 
 * NA - Not Available in Scylla
 * NC - Available, not compatible with Apache Cassandra 
