@@ -69,7 +69,7 @@
 | vNode Disable | | NA |
 | Lightweight transactions | | NA |
 | Triggers | | NA |
-|  Batch Requests | | Yes |
+|  Batch Requests | | Yes (not including conditional updates) |
 |  Counters | | NA |
 | Time to live (TTL) | | Yes |
 | Repair | |  (see nodetool form more)
