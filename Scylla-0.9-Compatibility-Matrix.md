@@ -38,7 +38,7 @@
 | |  Local Qurum | NA
 | |  Each quorum | NA
 | | SERIAL | NA
-| | LOCAL_SERIAL | Yes
+| | LOCAL_SERIAL | NA
 | row / key cache || NC (see here for more) |
 | Secondary Index || NA |
 | Super Column  || NA |
