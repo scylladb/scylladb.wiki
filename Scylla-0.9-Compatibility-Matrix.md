@@ -107,8 +107,8 @@
 | DROP INDEX | | NA
 | DROP KEYSPACE | | Yes
 | DROP TABLE | | Yes
-| DROP TRIGGER | | Yes
-| DROP TYPE | | Yes
+| DROP TRIGGER | | NA
+| DROP TYPE | | NA
 | DROP USER | | NA
 | GRANT | | NA
 | INSERT | | Yes
