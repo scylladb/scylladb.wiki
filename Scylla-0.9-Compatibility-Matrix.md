@@ -48,7 +48,7 @@
 | Snitch |
 | | SimpleSnitch | Yes |
 | |  RackInferringSnitch | Yes |
-| |  PropertyFileSnitch | Yes (?) |
+| |  PropertyFileSnitch | NA |
 | |  GossipingPropertyFileSnitch | Yes |
 | | Dynamic snitching | NA |
 | |  EC2Snitch | NA|
