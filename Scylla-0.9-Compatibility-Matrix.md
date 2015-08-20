@@ -61,7 +61,8 @@
 | | OrderPreservingPartitioner | NA |
 | | ByteOrderedPartitioner | NA |
 | | CollatingOrderPreservingPartitioner | NA |
-| Compression | | Yes |
+| Protocol options |
+| | Compression | NA |
 | Encryption | | NA |
 | Authentication | | NA |
 | Authorization | | NA |
