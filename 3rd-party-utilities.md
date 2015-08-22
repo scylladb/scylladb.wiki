@@ -32,3 +32,4 @@ This list does NOT contains tools which integrated with C* but are more then uti
 
 * [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C*
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
+* [Cyanite](http://cyanite.io/index.html) Graphite backend that scales using C*
