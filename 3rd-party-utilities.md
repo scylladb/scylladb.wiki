@@ -19,7 +19,6 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
   * Health checks
   * scheduling repairs, cleanup, Replace Node Rolling restart
-* [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
 
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
@@ -29,3 +28,7 @@ This list does NOT contains tools which integrated with C* but are more then uti
 * [Datastax Java driver](https://github.com/datastax/java-driver)
 * [Hector](https://github.com/hector-client/hector) (no CQL support)
 
+## Apps
+
+* [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C*
+* [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
