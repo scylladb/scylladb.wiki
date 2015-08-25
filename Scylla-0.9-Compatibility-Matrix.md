@@ -85,20 +85,49 @@
 | Feature  | Options | Support
 | ------------- |-------------|----------|
 | CREATE KEYSPACE | | Yes
-| | WITH REPLICATION | Yes
+| | WITH REPLICATION | Yes (see below)
 | | DURABLE_WRITES | NA
 | | IF NOT EXISTS | Yes
+| CREATE KEYSPACE REPLICATION Class
+| | SimpleStrategy | Yes
+| | NetworkTopologyStrategy | NA
+| | OldNetworkTopologyStrategy | NA
 | CREATE TABLE | | Yes
 | | Primary key column | Yes
 | | compound primary key  | Yes
 | | composite partition key  | Yes
 | | clustering order  | Yes
 | | static column  | Yes
+| CREATE TABLE Att| | Yes
+| | comment | Yes
+| | read_repair_chance | NA
+| | dclocal_read_repair_chance | NA
+| | gc_grace_seconds | NA
+| | bloom_filter_fp_chance | NA
+| | compaction | Yes (see below) 
+| | compression | Yes (see below)
+| | caching	| NA
+| | default_time_to_live | NA
+| CREATE TABLE compaction 
+| | enabled  | Yes
+| | tombstone_threshold  | NA
+| | tombstone_compaction_interval  | NA
+| | unchecked_tombstone_compaction  | NA
+| | min_sstable_size  | NA
+| | min_threshold  | NA
+| | max_threshold  | NA
+| | bucket_low  | NA
+| | bucket_high  | NA
+| | sstable_size_in_mb | NA
+| CREATE TABLE compression
+| | sstable_compression LZ4Compressor | Yes
+| | sstable_compression SnappyCompressor | Yes
+| | sstable_compression DeflateCompressor | NA
+| | chunk_length_kb | NA
+| | crc_check_chance | NA
+| CREATE TABLE compression | 
 | ALTER KEYSPACE | | NA
 | ALTER TABLE | | NA
-| CREATE TABLE | | Yes
-| |  Compaction | Yes
-| |  Compression | Yes
 | ALTER TYPE | | NA
 | ALTER USER | | NA
 | BATCH | | Yes
