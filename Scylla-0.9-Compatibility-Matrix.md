@@ -107,7 +107,7 @@
 | | compaction | Yes (see below) 
 | | compression | Yes (see below)
 | | caching	| NA
-| | default_time_to_live | NA
+| | default_time_to_live | Yes
 | CREATE TABLE compaction 
 | | enabled  | Yes
 | | tombstone_threshold  | NA
