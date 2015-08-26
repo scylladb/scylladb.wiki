@@ -86,7 +86,7 @@
 | ------------- |-------------|----------|
 | CREATE KEYSPACE | | Yes
 | | WITH REPLICATION | Yes (see below)
-| | DURABLE_WRITES | NA
+| | DURABLE_WRITES | Yes
 | | IF NOT EXISTS | Yes
 | CREATE KEYSPACE REPLICATION Class
 | | SimpleStrategy | Yes
