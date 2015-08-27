@@ -19,7 +19,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
   * Health checks
   * scheduling repairs, cleanup, Replace Node Rolling restart
-
+* [Doradus](https://github.com/dell-oss/Doradus) -  REST service that extends Cassandra, from Dell
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
