@@ -122,8 +122,8 @@
 | CREATE TABLE compression
 | | sstable_compression LZ4Compressor | Yes
 | | sstable_compression SnappyCompressor | Yes
-| | sstable_compression DeflateCompressor | NA
-| | chunk_length_kb | NA
+| | sstable_compression DeflateCompressor | Yes
+| | chunk_length_kb | Yes
 | | crc_check_chance | NA
 | CREATE TABLE compression | 
 | ALTER KEYSPACE | | NA
