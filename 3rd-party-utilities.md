@@ -21,6 +21,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
   * Health checks
   * scheduling repairs, cleanup, Replace Node Rolling restart
 * [Doradus](https://github.com/dell-oss/Doradus) -  REST service that extends Cassandra, from Dell
+* [cassandra-lucene-index](https://github.com/Stratio/cassandra-lucene-index) a plugin for Apache Cassandra that extends its index functionality to provide near real time search such as ElasticSearch or Solr
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
