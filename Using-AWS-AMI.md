@@ -45,11 +45,11 @@ sudo systemctl  status  scylla-server
 
 If you installed scylla using rpm
 
-`sudo rm -rf  /var/lib/scylla/{commitlog,data} ;sudo -u scylla mkdir /var/lib/scylla/{commitlog,data}`
+`sudo rm -rf  /var/lib/scylla/{commitlog,data} ;sudo -u scylla mkdir /var/lib/scylla/{commitlog,data}; sudo find /var/lib/scylla`
 
 If you are using the ami which mount scylla data under /data directory
 
-`sudo rm -rf  /data/{commitlog,data}; sudo -u scylla mkdir /data/{commitlog,data}`
+`sudo rm -rf  /data/{commitlog,data}; sudo -u scylla mkdir /data/{commitlog,data}; sudo find /data`
 
 Note there might a .lock find under commitlog or data directory which will prevent scylla boots up.
 
