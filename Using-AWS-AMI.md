@@ -27,7 +27,7 @@
 curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo
 ```
 
-* To check if there any cql (port 9042) or cql traffic (9160)
+* To check if there is any cql (port 9042) or cql traffic (9160)
 
 `sudo  tshark -i eth0 -f "tcp and port 9042 or port 9160"`
 
