@@ -31,6 +31,27 @@ curl --silent -X GET --header "Accept: application/json" "http://`hostname`:1000
 
 `sudo  tshark -i eth0 -f "tcp and port 9042 or port 9160"`
 
+* To start / stop scylla server
+```
+sudo systemctl  start  scylla-server
+
+sudo systemctl  stop  scylla-server
+
+sudo systemctl  status  scylla-server
+
+```
+
+* To clear up data
+
+If you installed scylla using rpm
+
+`sudo rm -rf  /var/lib/scylla/{commitlog,data} ;sudo -u scylla mkdir /var/lib/scylla/{commitlog,data}`
+
+If you are using the ami which mount scylla data under /data directory
+`sudo rm -rf  /data/{commitlog,data}; sudo -u scylla mkdir /data/{commitlog,data}`
+
+Note there might a .lock find under commitlog or data directory which will prevent scylla boots up.
+
 * A script to run cassandra-stress against all your node and monitor
 
 ```
