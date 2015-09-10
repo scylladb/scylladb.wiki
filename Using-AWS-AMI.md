@@ -1,4 +1,4 @@
-To start a cluster
+### To start a cluster
 
 1. Step 1: Choose an Amazon Machine Image (AMI) 
     1.  My AMI (select AMI), 
@@ -14,4 +14,50 @@ To start a cluster
 1. Step 4: Add Storage
     1. Add New Volumne: /dev/sdb
     1. Add New Volumne: /dev/sdc
-1. ...
+1. Step 5: Modify security group
+    1. Open port 9042 (for cql)
+    1. Open port 10000 (for http api)
+    1. open port 7000 (for inter-node communication)
+
+
+### Some helpful cmds
+* To check what nodes are live, you can run this cmd on all the nodes
+
+```
+curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo
+```
+
+* To check if there any cql (port 9042) or cql traffic (9160)
+
+`sudo  tshark -i eth0 -f "tcp and port 9042 or port 9160"`
+
+* A script to run cassandra-stress against all your node and monitor
+
+```
+IPS="127.0.0.1 127.0.0.2 127.0.0.3"
+IPS="172.30.0.145 172.30.0.146 172.30.0.147"
+export IPS
+rm -f perf.write.log.*
+for IP in $IPS;do
+    echo === start cassandra-stress against $IP ===
+    cassandra-stress write duration=1m no-warmup -mode simplenative cql3 -rate threads=10 -node $IP -log file=perf.write.log.$IP >perf.write.log.${IP}.err 2>&1 &
+    sleep 5
+done
+
+get_output() {
+    echo "=================================  node status: $IPS"
+    for IP in $IPS; do
+        curl --silent -X GET --header "Accept: application/json" "http://${IP}:10000/gossiper/endpoint/live/";echo
+    done;
+    echo "=================================  perf status"
+    echo "type,      total ops,    op/s,    pk/s,   row/s,    mean,     med,     .95,     .99,    .999,     max,   time,   stderr, errors,  gc: #,  max ms,  sum ms,  sdv ms,      mb"
+    tail -n 3 perf.write.log.*
+}
+export -f get_output
+watch -n 1 get_output
+
+cat perf.write.log.*|grep 'op rate'
+pkill java
+
+exit 0
+```
