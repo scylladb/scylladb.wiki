@@ -49,7 +49,7 @@ If you installed scylla using rpm
 
 If you are using the ami which mount scylla data under /data directory
 
-```sudo rm -rf  /data/{commitlog,data}; sudo -u scylla mkdir /data/{commitlog,data}; sudo find /data```
+```sudo chown scylla.scylla /data; sudo rm -rf /data/{commitlog,data}; sudo -u scylla mkdir /data/{commitlog,data}; sudo find /data```
 
 Note there might a .lock find under commitlog or data directory which will prevent scylla boots up.
 
