@@ -15,6 +15,12 @@ Note that you need to enable remote jmx for the nodetool to connect to it:
 java -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=7199 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -jar target/urchin-mbean-1.0.jar
 ```
 
+## Setting API ip and port
+By default the the JMX would connect to a node on the localhost on port 10000.
+
+The jmx API uses the system properties to set the IP address and Port of the API it connect to. To change the ip address use the apiaddress property (e.g. -Dapiaddress=1.1.1.1) To change the port use the apiport (e.g. -Dapiport=10001)
+
+
 # 1.0 Solution Description
 For the first phase, the management will be based on a RESTFull API and a java proxy.
 
