@@ -27,6 +27,12 @@
 curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo
 ```
 
+* To check important node config
+
+```
+sudo cat /var/lib/scylla/conf/scylla.yaml|grep -E 'seeds|rpc_address|listen_address|cluster_name'|grep -v "#"|sort
+```
+
 * To get the tokens of the cluster
 
 ```
