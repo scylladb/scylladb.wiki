@@ -10,7 +10,6 @@
 `    --clustername sl`  
 `    --totalnodes 3`  
 `    --version community`  
-`    --rpcbinding`
 1. Step 4: Add Storage
     1. Add New Volumne: /dev/sdb
     1. Add New Volumne: /dev/sdc
