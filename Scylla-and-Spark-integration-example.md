@@ -118,3 +118,122 @@ Expected output:
 ```
 
 Based on http://www.planetcassandra.org/getting-started-with-apache-spark-and-cassandra/ and http://koeninger.github.io/spark-cassandra-example/#1.
+
+### RoadTrip example
+These is a short guide explaining how to run a Spark example application available [here](https://github.com/jsebrien/spark-tests) with Scylla.
+
+#### Prerequisites
+- Scylla
+- Maven
+- Git
+
+#### Get the source code
+You can get the source code of this example by cloning the following repository:
+```
+https://github.com/jsebrien/spark-tests
+```
+#### Disable Cassandra
+`spark-tests` are configured to launch Cassandra which is not what we want to achieve here. The following patch disables Cassandra. It can be applied, for example, using `git apply --ignore-whitespace -`.
+```diff
+diff --git a/src/main/java/blog/hashmade/spark/util/CassandraUtil.java b/src/main/java/blog/hashmade/spark/util/CassandraUtil.java
+index 37bbc2e..bfe5517 100644
+--- a/src/main/java/blog/hashmade/spark/util/CassandraUtil.java
++++ b/src/main/java/blog/hashmade/spark/util/CassandraUtil.java
+@@ -14,7 +14,7 @@ public final class CassandraUtil {
+ 	}
+ 
+ 	static Session startCassandra() throws Exception {
+-		EmbeddedCassandraServerHelper.startEmbeddedCassandra();
++		//EmbeddedCassandraServerHelper.startEmbeddedCassandra();
+ 		Thread.sleep(EMBEDDED_CASSANDRA_SERVER_WAITING_TIME);
+ 		Cluster cluster = new Cluster.Builder().addContactPoints("localhost")
+ 				.withPort(9142).build();
+```
+#### Update connector
+`spark-tests` use Spark Cassandra Connector in version 1.1.0 which is too old for our purposes. Before 1.3.0 the connector used to use Thrift as well CQL and that won't work with Scylla. Updating the example isn't very complicated and can be accomplished by applying the following patch:
+```diff
+diff --git a/pom.xml b/pom.xml
+index 673e22b..1245ffc 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -142,7 +142,7 @@
+ 		<dependency>
+ 			<groupId>org.apache.spark</groupId>
+ 			<artifactId>spark-core_2.10</artifactId>
+-			<version>1.1.0</version>
++			<version>1.3.0</version>
+ 			<exclusions>
+ 				<exclusion>
+ 					<groupId>com.google.guava</groupId>
+@@ -157,7 +157,7 @@
+ 		<dependency>
+ 			<groupId>org.apache.spark</groupId>
+ 			<artifactId>spark-streaming_2.10</artifactId>
+-			<version>1.1.0</version>
++			<version>1.3.0</version>
+ 		</dependency>
+ 		<dependency>
+ 			<groupId>org.cassandraunit</groupId>
+@@ -173,18 +173,18 @@
+ 		<dependency>
+ 			<groupId>com.datastax.cassandra</groupId>
+ 			<artifactId>cassandra-driver-core</artifactId>
+-			<version>2.1.2</version>
++			<version>2.1.7.1</version>
+ 		</dependency>
+ 		<!-- Datastax -->
+ 		<dependency>
+ 			<groupId>com.datastax.spark</groupId>
+ 			<artifactId>spark-cassandra-connector_2.10</artifactId>
+-			<version>1.1.0-beta2</version>
++			<version>1.3.0</version>
+ 		</dependency>
+ 		<dependency>
+ 			<groupId>com.datastax.spark</groupId>
+ 			<artifactId>spark-cassandra-connector-java_2.10</artifactId>
+-			<version>1.1.0-beta2</version>
++			<version>1.3.0</version>
+ 		</dependency>
+ 		<dependency>
+ 			<groupId>net.sf.supercsv</groupId>
+diff --git a/src/main/java/blog/hashmade/spark/DatastaxSparkTest.java b/src/main/java/blog/hashmade/spark/DatastaxSparkTest.java
+index 1027e42..190eb3d 100644
+--- a/src/main/java/blog/hashmade/spark/DatastaxSparkTest.java
++++ b/src/main/java/blog/hashmade/spark/DatastaxSparkTest.java
+@@ -43,8 +43,7 @@ public class DatastaxSparkTest {
+ 	            .setAppName("DatastaxtTests")
+ 	            .set("spark.executor.memory", "1g")
+ 				.set("spark.cassandra.connection.host", "localhost")
+-				.set("spark.cassandra.connection.native.port", "9142")
+-				.set("spark.cassandra.connection.rpc.port", "9171");
++				.set("spark.cassandra.connection.port", "9142");
+ 		SparkContext ctx = new SparkContext(conf);
+ 		SparkContextJavaFunctions functions = CassandraJavaUtil.javaFunctions(ctx);
+ 		CassandraJavaRDD<CassandraRow> rdd = functions.cassandraTable("roadtrips", "roadtrip");
+```
+#### Build the example
+The example can be built with Maven:
+```
+mvn compile
+```
+
+#### Start Scylla
+The application we are trying to run will try to connect with Scylla using custom port 9142. That's why when starting Scylla an additional flag is needed to make sure that's the port it listens on (alternatively, you can change all occurrences of 9142 to 9042 in the example source code).
+```
+scylla --native-transport-port=9142
+```
+
+#### Run the application
+With the example compiled and Scylla running all that is left to be done is to actually run the application:
+```
+mvn exec:java
+```
+
+
+### Scylla limitations
+- Scylla needs Spark Cassandra Connector 1.3.0 or later
+- Scylla doesn't populate `system.size_esitmates` and therefore the connector won't be able to perform automatic split sizing optimally
+- Operations `TRUNCATE`, `DROP KEYSPACE`, `DROP TABLE` are not supported
+- Counters are unsupported
+
+For more compatibility information consult [Scylla Compatibility Matrix](https://github.com/cloudius-systems/scylla/wiki/Scylla-0.9-Compatibility-Matrix)
