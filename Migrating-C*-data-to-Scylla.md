@@ -1,4 +1,4 @@
-Scylla supports versions ka and la of the SSTable format[1], meaning that your C* version should be 2.1.*. That's the most important requirement when migrating your data to Scylla. The migration itself should be fairly simple. 
+Scylla supports versions ka and la of the SSTable format[1], meaning that your C* version should be 2.1.* for compatibility. That's the most important requirement when migrating your data to Scylla. The migration itself should be fairly simple. 
 
 Migrating Data Directory
 -----
