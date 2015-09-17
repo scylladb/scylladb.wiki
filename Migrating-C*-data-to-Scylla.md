@@ -2,7 +2,7 @@ Scylla supports versions ka and la of the SSTable format[1], meaning that your C
 
 Migrating Data Directory
 -----
-Default data directory of Scylla is: /var/lib/scylla/data. Migration will be about copying your C* data to /var/lib/scylla/data. The copy will guarantee that your original data is preserved. Another option is to either soft or hand link /var/lib/scylla/data to your Cassandra data directory. Another option is to use Scylla parameter --datadir <path/to/data dir>.
+Default data directory of Scylla is: /var/lib/scylla/data. Migration will be about copying your C* data to /var/lib/scylla/data. The copy will guarantee that your original data is preserved. Another option is to either soft or hand link /var/lib/scylla/data to your Cassandra data directory. Another option is to use Scylla parameter --datadir <path/to/data dir>, which will allow your data directory to be anywhere you want.
 
 About Commit log Directory
 -----
