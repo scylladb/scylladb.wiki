@@ -10,6 +10,6 @@ Default commitlog directory of Scylla is: /var/lib/scylla/commitlog. Commit log 
 
 Migrating cassandra.yaml config file
 -----
-Please note that Scylla has it own config files at <scylla_dir>/conf. However, you can also choose to use the C* one using the Scylla parameter --config-files `<path/to/yaml config file>`.
+Please note that Scylla has it own config files at /path/to/scylla/conf. However, you can also choose to use the C* one using the Scylla parameter --config-files `<path/to/yaml config file>`.
 
 [1] Note that counter cell isn't supported by Scylla.
