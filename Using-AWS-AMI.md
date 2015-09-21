@@ -16,8 +16,11 @@
 1. Step 5: Modify security group
     1. Open port 9042 (for cql)
     1. Open port 10000 (for http api)
-    1. open port 7000 (for inter-node communication)
-    1. open port 7199 (make cassandra-stress fail on JMX quickly, otherwise you will see a long delay before benchmark starts)
+    1. Open port 7000 (for inter-node communication)
+    1. Open port 7199 (make cassandra-stress fail on JMX quickly, otherwise you will see a long delay before benchmark starts)
+    1. Open port 40882 (for JMX communication)
+
+
 
 
 ### Some helpful cmds
