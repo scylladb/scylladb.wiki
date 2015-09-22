@@ -44,7 +44,7 @@ curl --silent -X GET --header "Accept: application/json" "http://`hostname`:1000
 
 * To check if there is any cql (port 9042) or cql traffic (9160)
 
-`sudo  tshark -i eth0 -f "tcp and port 9042 or port 9160"`
+`sudo  tshark -i eth0 -f "tcp and (port 9042 or port 9160)"`
 
 * To start / stop scylla server
 ```
