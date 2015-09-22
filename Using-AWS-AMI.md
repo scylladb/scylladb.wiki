@@ -102,10 +102,10 @@ exit 0
 
 ### To build an ami
 
-1. under the same root directory
+1. under the same root directory from  scylladb repos
     1. clone scylla (and all its sub projects)
     1. clone scylla-jmx
-    1. clone scylla-tools with an appropriate branch
+    1. clone cassandra with an appropriate branch
 1. cd scylla
 1. copy dist/ami/variables.json.example dist/ami/variables.json
 1. edit dist/ami/variables.json and fill in the appropriate info 
