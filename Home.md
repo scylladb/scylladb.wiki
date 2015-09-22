@@ -1,10 +1,10 @@
-# Urchin
+# Scylla
 
-Welcome to the Urchin wiki!
+Welcome to the Scylla wiki!
 
 **User Documentation**
 
-* [[Urchin and Cassandra Differences|Urchin-and-Cassandra-Differences]]
+* [[Scylla and Cassandra Differences|Scylla-and-Cassandra-Differences]]
 
 **Developer Documentation**
 
