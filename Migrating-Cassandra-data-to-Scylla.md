@@ -1,0 +1,16 @@
+Requirements for migration
+-----
+* Scylla supports SSTable version ka (should be the version used in C* versions 2.1.8 and 2.1.9). If your database uses an older version of sstable, consider doing an upgrade (TBD: Is downgrade possible?).
+* Counter cell is currently not supported by Scylla, so make sure that a column family being migrated doesn't use counter cell. Scylla will not refuse to boot when loading a column family with counter cell, but reading and writing operations will fail (read may even crash Scylla because of an assert triggered in the parser).
+* Leveled and DataTiered compaction strategies are currently not supported, so Scylla will fallback to Size-Tiered strategy. That should no longer be an issue after Scylla supports all compaction strategies.
+
+Recommendation for migration
+-----
+* Run Cassandra before migration because there may be a need for commitlog replay. Shut the instance down right after the boot process was completed.
+* Make sure Cassandra is not running because partially written SSTables may be copied.
+
+Steps for migration
+-----
+1) Copy content of Cassandra data directory to /var/lib/scylla/data, the default data directory for Scylla.
+2) Content of Cassandra commitlog directory can be ignored.
+3) Copy the content of Cassandra config file (cassandra.yaml) to /var/lib/scylla/conf/scylla.yaml.
