@@ -110,3 +110,38 @@ exit 0
 1. copy dist/ami/variables.json.example dist/ami/variables.json
 1. edit dist/ami/variables.json and fill in the appropriate info 
 1. ./dist/ami/build_ami.sh
+
+
+#### Checklist after a cluster is started
+
+1. Start scylla cluster according to https://github.com/scylladb/scylla/wiki/Using-AWS-AMI
+
+1. Login into one of the node in the cluster just started
+
+  `$ ssh -i your_key.pem.txt  node_public_ip`
+
+1.  Check scylla-server and scylla-jmx process start correctly
+
+  `$ ps aux|grep -E 'scylla | jmx'`
+
+   to check Scylla and JMX process are started.
+
+   If the instance has >= 8 cpus, you should see
+   `--cpuset 1-7 --smp 7`
+   parameter for scylla. N is the number of cpus - 1.
+
+1. Check the number of live nodes equals the number of nodes you started
+
+  `$ curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo`
+
+1. Check nodetool works
+
+  `$ nodetool -p 7199 info`
+
+1. Check c-s works
+
+  `$ cassandra-stress write n=100000 -node node_ip`
+
+1. Check cqlsh works
+
+  `$ cqlsh node_ip -e "select * from system.local;"`
