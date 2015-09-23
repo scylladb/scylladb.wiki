@@ -6,7 +6,7 @@ Requirements for migration
 
 * Leveled and DataTiered compaction strategies are currently not supported, so Scylla will fallback to Size-Tiered strategy. That should no longer be an issue after Scylla supports all compaction strategies.
 
-Recommendation for migration
+Recommendations for migration
 -----
 * Run Cassandra before migration because there may be a need for commitlog replay. Shut the instance down right after the boot process was completed.
 
