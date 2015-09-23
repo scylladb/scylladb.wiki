@@ -10,7 +10,7 @@ Recommendation for migration
 -----
 * Run Cassandra before migration because there may be a need for commitlog replay. Shut the instance down right after the boot process was completed.
 
-* Make sure Cassandra is not running because partially written SSTables may be copied.
+* Make sure Cassandra is not running during migration because partially written SSTables may be copied.
 
 Steps for migration
 -----
