@@ -1,4 +1,4 @@
-Requirements for migration
+Requirements/Details for migration
 -----
 * Scylla supports SSTable version ka (should be the version used in C* versions 2.1.8 and 2.1.9). If your database uses an older version of sstable, consider doing an upgrade (TBD: Is downgrade possible?).
 
