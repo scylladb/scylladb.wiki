@@ -7,9 +7,8 @@
 1. Step 3: Configure Instance Details  
     1.  Number of instances : 3
     1.  Advanced Details, User data   
-`    --clustername sl`  
+`    --clustername scylla`  
 `    --totalnodes 3`  
-`    --version community`  
 1. Step 4: Add Storage
     1. Add New Volumne: /dev/sdb
     1. Add New Volumne: /dev/sdc
