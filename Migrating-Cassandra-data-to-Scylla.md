@@ -2,7 +2,7 @@ Requirements for migration
 -----
 * Scylla supports SSTable version ka (should be the version used in C* versions 2.1.8 and 2.1.9). If your database uses an older version of sstable, consider doing an upgrade (TBD: Is downgrade possible?).
 
-* Counter cell is currently not supported by Scylla, so make sure that a column family being migrated doesn't use counter cell. Scylla will not refuse to boot when loading a column family with counter cell, but reading and writing operations will fail (read may even crash Scylla because of an assert triggered in the SSTable parser).
+* Counter cell is currently not supported by Scylla, so make sure that a column family being migrated doesn't use counter cell. Scylla will not refuse to boot when loading a column family with counter cell, but reading and writing operations on it will fail (read may even crash Scylla because of an assert triggered in the SSTable parser).
 
 * Leveled and DataTiered compaction strategies are currently not supported, so Scylla will fallback to Size-Tiered strategy. That should no longer be an issue after Scylla supports all compaction strategies.
 
