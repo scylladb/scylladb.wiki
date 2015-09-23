@@ -14,8 +14,8 @@ Recommendation for migration
 
 Steps for migration
 -----
-1) Copy content of Cassandra data directory to /var/lib/scylla/data, the default data directory for Scylla.
+* Copy content of Cassandra data directory to /var/lib/scylla/data, the default data directory for Scylla.
 
-2) Content of Cassandra commitlog directory can be ignored.
+* Content of Cassandra commitlog directory can be ignored.
 
-3) Copy the content of Cassandra config file (cassandra.yaml) to /var/lib/scylla/conf/scylla.yaml.
+* Copy the content of Cassandra config file (cassandra.yaml) to /var/lib/scylla/conf/scylla.yaml.
