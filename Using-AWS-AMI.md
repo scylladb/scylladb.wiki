@@ -26,7 +26,7 @@
 * To check what nodes are live, you can run this cmd on all the nodes
 
 ```
-curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo
+curl --silent -X GET "http://`hostname`:10000/gossiper/endpoint/live/";echo
 ```
 
 * To check important node config
@@ -37,9 +37,8 @@ sudo cat /var/lib/scylla/conf/scylla.yaml|grep -E 'seeds|rpc_address|listen_addr
 
 * To get the tokens of the cluster
 
-```
-curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/storage_service/tokens";echo
-```
+`curl --silent -X GET  "http://`hostname`:10000/storage_service/tokens";echo`
+
 
 * To check if there is any cql (port 9042) or cql traffic (9160)
 
@@ -83,7 +82,7 @@ done
 get_output() {
     echo "=================================  node status: $IPS"
     for IP in $IPS; do
-        curl --silent -X GET --header "Accept: application/json" "http://${IP}:10000/gossiper/endpoint/live/";echo
+        curl --silent -X GET "http://${IP}:10000/gossiper/endpoint/live/";echo
     done;
     echo "=================================  perf status"
     echo "type,      total ops,    op/s,    pk/s,   row/s,    mean,     med,     .95,     .99,    .999,     max,   time,   stderr, errors,  gc: #,  max ms,  sum ms,  sdv ms,      mb"
