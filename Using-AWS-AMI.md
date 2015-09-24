@@ -130,9 +130,7 @@ exit 0
 
 1. Check the number of live nodes equals the number of nodes you started
 
-```
-curl --silent -X GET --header "Accept: application/json" "http://`hostname`:10000/gossiper/endpoint/live/";echo
-```
+   `curl --silent -X GET  "http://`hostname`:10000/gossiper/endpoint/live/";echo`
 
 1. Check nodetool works
 
