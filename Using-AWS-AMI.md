@@ -28,6 +28,12 @@
 ```
 curl -X GET "http://`hostname`:10000/gossiper/endpoint/live/";echo
 ```
+* To check the heart beat version of a node:
+
+```
+IP=$(curl --silent http://169.254.169.254/latest/meta-data/local-ipv4)
+curl --silent -X GET  "http://${IP}:10000/gossiper/heart_beat_version/${IP}";echo
+```
 
 * To check important node config
 
