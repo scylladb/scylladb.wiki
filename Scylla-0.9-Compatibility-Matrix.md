@@ -134,8 +134,8 @@
 | CREATE INDEX | | NA
 | CREATE TRIGGER | | NA
 | DROP INDEX | | NA
-| DROP KEYSPACE | | Yes
-| DROP TABLE | | Yes
+| DROP KEYSPACE | | NA
+| DROP TABLE | | NA
 | DROP TRIGGER | | NA
 | DROP TYPE | | NA
 | DROP USER | | NA
@@ -146,7 +146,7 @@
 | LIST USERS | | NA
 | REVOKE | | NA
 | SELECT | | Yes
-| TRUNCATE | | Yes
+| TRUNCATE | | NA
 | UPDATE | | Yes
 | USE | | Yes
 
