@@ -24,6 +24,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [cassandra-lucene-index](https://github.com/Stratio/cassandra-lucene-index) a plugin for Apache Cassandra that extends its index functionality to provide near real time search such as ElasticSearch or Solr
 * [migration tool for Apache Cassandra](https://github.com/Contrast-Security-OSS/cassandra-migration)
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
+* [cyanite](cyanite.io) timeseries data storage service. Use UDT
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
