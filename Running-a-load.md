@@ -1,10 +1,10 @@
-* Run Urchin, in the Urchin source directory:
+* Run Scylla, in the Scylla source directory:
 
 ```bash
 rm -r tmp
 mkdir tmp
-ninja build/release/seastar
-build/release/seastar --datadir tmp --commitlog-directory tmp --seed-provider-parameters seeds=127.0.0.1 --smp 1
+ninja build/release/scylla
+build/release/scylla --datadir tmp --commitlog-directory tmp --seed-provider-parameters seeds=127.0.0.1 --smp 1
 ```
 
 * Run cassandra-stress. It is available from the Java Cassandra directory (after compilation), in tools/bin/cassandra-stress.
