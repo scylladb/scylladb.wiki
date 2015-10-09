@@ -1,4 +1,4 @@
-Urchin build dependencies for Fedora:
+Scylla build dependencies for Fedora:
 
 ```
 sudo yum install antlr3 antlr3-C++-devel thrift-devel lz4-devel snappy-devel zlib-devel libubsan libasan
