@@ -1,5 +1,3 @@
-## [RELEASE] Scylla 0.10 Beta 
-
 Scylla is  an open source, Cassandra-compatible NoSQL database, with [superior](http://www.scylladb.com/technology/cassandra-vs-scylla-benchmark-2/) [performance](http://www.scylladb.com/technology/cassandra-vs-scylla-benchmark-cluster-1/) and consistent low latency
 
 This version is an incremental improvement release on the [beta series](http://www.scylladb.com/technology/status/), focus on stability, bug fix and latency improvements. 
