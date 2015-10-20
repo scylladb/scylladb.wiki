@@ -2,6 +2,10 @@
 
 Welcome to the Scylla wiki!
 
+**Releases**
+
+* [[RELEASE Scylla 0.10 Beta]]
+
 **User Documentation**
 
 * [[Scylla and Cassandra Differences|Scylla-and-Cassandra-Differences]]
