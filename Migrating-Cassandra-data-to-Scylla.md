@@ -4,7 +4,7 @@ Requirements/Details for migration
 
 * Counter cell is currently not supported by Scylla, so make sure that a column family being migrated doesn't use counter cell. Scylla will not refuse to boot when loading a column family with counter cell, but reading and writing operations on it will fail (read may even crash Scylla because of an assert triggered in the SSTable parser).
 
-* Leveled and Data-Tiered compaction strategies are currently not supported, so Scylla will fallback to Size-Tiered strategy. This should no longer be an issue after Scylla supports all compaction strategies.
+* Data-Tiered compaction strategy is currently not supported, so Scylla will fallback to Size-Tiered strategy. Scylla currently supports Size-tiered and Leveled compaction strategies. This should no longer be an issue after Scylla supports all compaction strategies.
 
 Recommendations for migration
 -----
