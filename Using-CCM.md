@@ -46,6 +46,10 @@ Stop+Remove
 
 `ccm remove`
 
+To check the cluster status
+
+`nodetool -p 7100 status`
+
 ### Additional good to know
 
 1. To add additional command line options use --jvm_arg (you can use more then one)
@@ -56,4 +60,3 @@ cm start --jvm_arg='--default-log-level' --jvm_arg='trace'
 this will set the default logging
 
 ```
-
