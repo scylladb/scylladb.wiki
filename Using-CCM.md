@@ -16,7 +16,7 @@ sudo easy_install psutil PyAML cassandra-driver
 * download scylla-jmx in parallel to scylla directory, compile it with mvn install
 * download scylla-tools-java and compile it (ant)
 * create a resources directory `<scylla-dir>/resources`
-* create a soft link from scylla-tools-java diretory into resources `ln -s < scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
+* create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
 
 ### Usage
 
@@ -24,11 +24,13 @@ In the shell executing urchin-ccm commands execute `source urchin_env.sh`
 
 Create cluster
 
-`ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<urchin-dir>`
+`ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<scylla-dir>`
 
-* install_dir - urchin_dir - release version will be used
-* install_dir - urchin_dir/build/release - release version will be used
-* install_dir - urchin_dir/build/debug - debug version will be used
+The install_dir option helps you to choose which scylla binary to use:
+
+* install_dir - scylla_dir - release version will be used
+* install_dir - scylla_dir/build/release - release version will be used
+* install_dir - scylla_dir/build/debug - debug version will be used
 
 **Please note the tool requires urchin-jmx (compiled), it assumes it is parallel to the urchin-dir named urchin-jmx**
 
