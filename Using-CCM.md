@@ -32,7 +32,7 @@ The install_dir option helps you to choose which scylla binary to use:
 * install_dir - scylla_dir/build/release - release version will be used
 * install_dir - scylla_dir/build/debug - debug version will be used
 
-**Please note the tool requires urchin-jmx (compiled), it assumes it is parallel to the urchin-dir named urchin-jmx**
+**Please note the tool requires scylla-jmx (compiled), it assumes it is parallel to the scylla-dir named scylla-jmx**
 
 Start cluster
 
