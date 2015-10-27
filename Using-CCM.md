@@ -13,10 +13,10 @@ sudo easy_install psutil PyAML cassandra-driver
 
 ### Prepare urchin dir 
 
-* download urchin-jmx in parallel to urchin directory, compile it with mvn install
-* download cloudius cassandra repo and compile it (ant)
-* create a resources directory `<urchin-dir>/resources`
-* create a soft link from cassandra diretory into resources `ln -s <cassandra-dir> <urchin-dir>/resources/cassandra`
+* download scylla-jmx in parallel to scylla directory, compile it with mvn install
+* download scylla-tools-java and compile it (ant)
+* create a resources directory `<scylla-dir>/resources`
+* create a soft link from scylla-tools-java diretory into resources `ln -s < scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
 
 ### Usage
 
@@ -54,5 +54,4 @@ cm start --jvm_arg='--default-log-level' --jvm_arg='trace'
 this will set the default logging
 
 ```
-
 
