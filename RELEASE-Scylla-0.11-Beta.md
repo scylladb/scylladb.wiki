@@ -2,7 +2,7 @@ The Scylla team is pleased to announce the release of Scylla version 0.11
 
 Scylla is  an open source, Cassandra-compatible NoSQL database, with [superior](http://www.scylladb.com/technology/cassandra-vs-scylla-benchmark-2/) [performance](http://www.scylladb.com/technology/cassandra-vs-scylla-benchmark-cluster-1/) and consistent low latency
 
-This version is an incremental improvement release on the [beta series](http://www.scylladb.com/technology/status/), focus on stability, bug fix and latency improvements. 
+This version is an incremental improvement release on the [beta series](http://www.scylladb.com/technology/status/), focus on stability and bug fix. 
 Some of the noteworthy additions are:
 
 Some of the noteworthy additions are:
