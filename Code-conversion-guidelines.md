@@ -1,7 +1,7 @@
 # Administrative
 
  * It's recommended to start with a copy of the Java code and convert it line by line.
- * The C* code we will convert from currently is http://git-wip-us.apache.org/repos/asf/cassandra.git bf599fb5b062cbcc652da78b7d699e7a01b949ad
+ * The C* code we will convert from currently is http://git-wip-us.apache.org/repos/asf/cassandra.git bf599fb5b062cbcc652da78b7d699e7a01b949ad (from trunk, five months before 2.2.0-beta1, around the time 2.0.12 and 2.1.3 were released)
  * It is mandatory to keep the Apache License header, and add a "Modified by Cloudius Systems" (or your own name if you prefer).  This is required by the Apache license.
  * As usual, add a "Copyright 2015 Cloudius Systems" line. Happy new year!
 
