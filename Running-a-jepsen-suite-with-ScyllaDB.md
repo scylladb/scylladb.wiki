@@ -26,7 +26,7 @@ The AMI is based on a Ubuntu14.04 image.
 4. Run the test (e.g. `lein test :batch` or `lein test :only cassandra.batch-test/batch-halves-decommission`).
 
 ### How do I change the scylla executable?
-If one wants to change the scylla executable to be tested he/she has to copy it into `/usr/bin/` directory in each container above.
+If one wants to change the scylla executable to be tested he/she has to copy it into `/usr/bin/` directory in each container mentioned above.
 
 ### How to rebuild scylla on Debian?
 There is a ready building environment set in n2 container.
