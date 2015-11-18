@@ -25,6 +25,19 @@ The AMI is based on a Ubuntu14.04 image.
 3. `cd /home/ubuntu/scylla-jepsen/jepsen/cassandra`
 4. Run the test (e.g. `lein test :batch` or `lein test :only cassandra.batch-test/batch-halves-decommission`).
 
+### Where are the test logs?
+When the test is running:
+
+1. jepsen prints the test log on stodout.
+2. scylla's log in /var/lib/scylla/system.log in each container.
+
+When the test is complete:
+
+jepsen stores all relevant logs in `/home/ubuntu/scylla-jepsen/jepsen/cassandra/store/`.
+
+### If scylla crashed where do I find a `core` file?
+`core` files are going to be stored in /tmp/cores/ directory on each container. 
+
 ### How do I change the scylla executable?
 If one wants to change the scylla executable to be tested he/she has to copy it into `/usr/bin/` directory in each container mentioned above.
 
