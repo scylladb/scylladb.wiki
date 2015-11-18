@@ -13,13 +13,13 @@ _Jepsen works by setting up the data store under test on 5 different hosts (typi
 * These are also names of the hosts jepsen is going to use.
 * Each Debian instance above has a `root` user with a password `root`
 
-### What do we have right now?
+## What do we have right now?
 We have a ported Cassandra jepsen clone ( https://github.com/riptano/jepsen.git) that works with ScyllaDB ( https://github.com/vladzcloudius/jepsen.git, branch: scylladb-jepsen-1).
 
 There is also an Amazon AMI with the whole environment set up and ready for running: ami-997161f8 in the Oregon TZ.
 The AMI is based on a Ubuntu14.04 image.
 
-## How can I quickly run the test?
+### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-997161f8 AMI in the Oregon TZ.
 2. Login into the newly created instance with `ubuntu` user.
 3. `cd /home/ubuntu/scylla-jepsen/jepsen/cassandra`
