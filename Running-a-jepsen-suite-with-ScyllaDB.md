@@ -1,4 +1,4 @@
-### What is jepsen
+## What is jepsen
 Jepsen is a testing suite that checks how a distributed system behaves in different networking conditions like networking failures, Node crashes, etc.
 From [here](http://lucidworks.com/blog/2014/12/10/call-maybe-solrcloud-jepsen-flaky-networks/):
 
@@ -16,8 +16,23 @@ _Jepsen works by setting up the data store under test on 5 different hosts (typi
 ### What do we have right now?
 We have a ported Cassandra jepsen clone ( https://github.com/riptano/jepsen.git) that works with ScyllaDB ( https://github.com/vladzcloudius/jepsen.git, branch: scylladb-jepsen-1).
 
-There is also an Amazon AMI with the whole environment set up and ready for running: ami-997161f8 at Oregon TZ.
+There is also an Amazon AMI with the whole environment set up and ready for running: ami-997161f8 in the Oregon TZ.
 The AMI is based on a Ubuntu14.04 image.
 
-### How can I quickly run the test?
-1. Create a
+## How can I quickly run the test?
+1. Create a c3.8xlarge instance from ami-997161f8 AMI in the Oregon TZ.
+2. Login into the newly created instance with `ubuntu` user.
+3. `cd /home/ubuntu/scylla-jepsen/jepsen/cassandra`
+4. Run the test (e.g. `lein test :batch` or `lein test :only cassandra.batch-test/batch-halves-decommission`).
+
+### How do I change the scylla executable?
+If one wants to change the scylla executable to be tested he/she has to copy it into `/usr/bin/` directory in each container above.
+
+### How to rebuild scylla on Debian?
+There is a ready building environment set in n2 container.
+
+1. Login into n2 container: `ssh n2`, enter "root" as a password.
+2. `cd /root/urchin`
+3. Get the needed scyllaDB source you need and build it:
+   `ninja build/release/scylla`
+4. Copy the built executable to `/usr/bin/` after the build is done.
