@@ -33,6 +33,6 @@ There is a ready building environment set in n2 container.
 
 1. Login into n2 container: `ssh n2`, enter "root" as a password.
 2. `cd /root/urchin`
-3. Get the needed scyllaDB source you need and build it:
+3. Checkout the required scyllaDB version/branch/tag and build it:
    `ninja build/release/scylla`
 4. Copy the built executable to `/usr/bin/` after the build is done.
