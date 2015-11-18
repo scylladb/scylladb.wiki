@@ -16,11 +16,11 @@ _Jepsen works by setting up the data store under test on 5 different hosts (typi
 ## What do we have right now?
 We have a ported Cassandra jepsen clone ( https://github.com/riptano/jepsen.git) that works with ScyllaDB ( https://github.com/vladzcloudius/jepsen.git, branch: scylladb-jepsen-1).
 
-There is also an Amazon AMI with the whole environment set up and ready for running: ami-997161f8 in the Oregon TZ.
+There is also an Amazon AMI with the whole environment set up and ready for running:  in the Oregon TZ.
 The AMI is based on a Ubuntu14.04 image.
 
 ### How can I quickly run the test?
-1. Create a c3.8xlarge instance from ami-997161f8 AMI in the Oregon TZ.
+1. Create a c3.8xlarge instance from  AMI in the Oregon TZ.
 2. Login into the newly created instance with `ubuntu` user.
 3. `cd /home/ubuntu/scylla-jepsen/jepsen/cassandra`
 4. Run the test (e.g. `lein test :batch` or `lein test :only cassandra.batch-test/batch-halves-decommission`).
