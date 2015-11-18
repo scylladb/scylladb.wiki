@@ -133,3 +133,4 @@ Since the actual operation is async, killing the nodetool will not stop the repa
 7. [[http://wiki.apache.org/cassandra/ArchitectureAntiEntropy]]
 8. [[https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/service/StorageServiceMBean.java#L288]]
 9. [[https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/service/StorageServiceMBean.java#L294]]
+10. [[https://issues.apache.org/jira/browse/CASSANDRA-193]] - the discussion in 2009 before the repair feature was added to Cassandra. Contains several interesting alternatives to Cassandra's current repair design.
