@@ -27,14 +27,20 @@ Operation which are not listed below are currently not available
 |info||Y|
 |cfhistograms||Y|
 |cfstats||Y|
+|clearsnapshot||Y|
+|compact||Y|
+|decommission||Y|
 |describecluster||Y|
 |describering||Y|
 |disablegossip||Y|
 |enablegossip||Y|
-|getendpoints||Y|
+|flush||Y|
 |gossipinfo||Y|
 |help||Y|
 |move||Y|
 |netstats||Y|
-|ring||Y| 
+|refresh||Y|
+|repair||Y|
+|ring||Y|
+|status||Y|
 Options which are not mentioned are available.
