@@ -23,25 +23,18 @@ Operation which are not listed below are currently not available
 
 | Operation | Option | Scylla Support | Comments
 |-----------|--------|----------------|----------
-|tpstats|||Y|
-|info|||Y|
-|cfhistograms|||Y|
-|cfstats|||Y|
-|describecluster|||Y|
-|describering|||Y|
-|disablegossip|||Y|
-|enablegossip|||Y|
-|getendpoints|||Y|
-|gossipinfo|||Y|
-|help|||Y|
-|move|||Y|
-|netstats|||Y|
-|proxyhistograms|||Y|
-|ring|||Y|
-|status|||Y|
-|statusbinary|||Y|
-|statusgossip|||Y|
-|statushandoff|||Y|
-|statusthrift|||Y|
-|version|||Y| 
+|tpstats||Y|
+|info||Y|
+|cfhistograms||Y|
+|cfstats||Y|
+|describecluster||Y|
+|describering||Y|
+|disablegossip||Y|
+|enablegossip||Y|
+|getendpoints||Y|
+|gossipinfo||Y|
+|help||Y|
+|move||Y|
+|netstats||Y|
+|ring||Y| 
 Options which are not mentioned are available.
