@@ -21,26 +21,33 @@ All options are supported:
 
 Operation which are not listed below are currently not available
 
-| Operation | Option | Scylla Support | Comments
-|-----------|--------|----------------|----------
-|tpstats||Y|
-|info||Y|
-|cfhistograms||Y|
-|cfstats||Y|
-|clearsnapshot||Y|
-|compact||Y|
-|decommission||Y|
-|describecluster||Y|
-|describering||Y|
-|disablegossip||Y|
-|enablegossip||Y|
-|flush||Y|
-|gossipinfo||Y|
-|help||Y|
-|move||Y|
-|netstats||Y|
-|refresh||Y|
-|repair||Y|
-|ring||Y|
-|status||Y|
+| Operation | Option | Scylla Support | From Version |Comments
+|-----------|--------|----------------|--------------|----------
+|tpstats||Y|||
+|info||Y|||
+|cfhistograms||Y|0.11||
+|cfstats||Y|||
+|clearsnapshot||Y|||
+|compact||Y|||
+|decommission||Y|||
+|describecluster||Y|||
+|describering||Y|||
+|disablegossip||Y|||
+|enablegossip||Y|||
+|flush||Y|||
+|getendpoints||Y|||
+|gossipinfo||Y|||
+|help||Y|||
+|move||Y|||
+|netstats||Y|||
+|proxyhistograms||Y|||
+|refresh||Y|||
+|repair||Y|||
+|ring||Y|||
+|status||Y|||
+|statusbinary||Y|||
+|statusgossip||Y|||
+|statushandoff||Y|||
+|statusthrift||Y|||
+|version||Y|||
 Options which are not mentioned are available.
