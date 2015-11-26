@@ -4,7 +4,7 @@ This document describes the supported nodetool commands and output, note that du
 
 ## cfhistograms
 Provides statistics about a table that could be used to plot a frequency function.
-`
+```
 keyspace1/standard1 histograms
 Percentile  SSTables     Write Latency      Read Latency    Partition Size        Cell Count
                               (micros)          (micros)           (bytes)                  
@@ -15,7 +15,7 @@ Percentile  SSTables     Write Latency      Read Latency    Partition Size      
 99%             0.00           9887.00              0.00                 0                 0
 Min             0.00           2300.00              0.00                 0                 0
 Max             0.00        2346799.00              0.00                 0                 0
-`
+```
 ##cfstats
 Provides statistics about tables.
 
