@@ -18,7 +18,48 @@ Max             0.00        2346799.00              0.00                 0      
 ```
 ##cfstats
 Provides statistics about tables.
+```
+Keyspace: keyspace1
+	Read Count: 0
+	Read Latency: NaN ms.
+	Write Count: 429645
+	Write Latency: 0.0065865237579862445 ms.
+	Pending Flushes: 0
+		Table: standard1
+		SSTable count: 0
+		SSTables in each level: [		Space used (live): 0
+		Space used (total): 0
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 355729408
+		SSTable Compression Ratio: 0.0
+		Number of keys (estimate): 0
+		Memtable cell count: 404170
+		Memtable data size: 342737129
+		Memtable off heap memory used: 355729408
+		Memtable switch count: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 429645
+		Local write latency: 0.007 ms
+		Pending flushes: 0
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 0
+		Bloom filter off heap memory used: 0
+		Index summary off heap memory used: 0
+		Compression metadata off heap memory used: 0
+		Compacted partition minimum bytes: 0
+		Compacted partition maximum bytes: 0
+		Compacted partition mean bytes: 0
+		Average live cells per slice (last five minutes): 0.0
+		Maximum live cells per slice (last five minutes): 0.0
+		Average tombstones per slice (last five minutes): 0.0
+		Maximum tombstones per slice (last five minutes): 0.0
 
+----------------
+.......
+.....
+```
 ##clearsnapshot
 Removes one or more snapshots.
 
