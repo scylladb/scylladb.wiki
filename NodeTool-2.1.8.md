@@ -71,8 +71,24 @@ Deactivates a node by streaming its data to another node.
 
 ##describecluster
 Provide the name
+```
+Cluster Information:
+	Name: CassandraCluster
+	Snitch: org.apache.cassandra.locator.SimpleSnitch
+	Partitioner: org.apache.cassandra.dht.Murmur3Partitioner
+	Schema versions:
+		10.149.143.36: [c846d9a9-2bf5-3b04-a326-c518968ead7f]
 
-##describering	
+```
+##describering _keyspace_
+```
+Schema Version:c846d9a9-2bf5-3b04-a326-c518968ead7f
+TokenRange: 
+	{"end_token":"","start_token":"","endpoint_details":[{"datacenter":"datacenter1","host":"10.149.143.36","rack":"rack1"}],"endpoints":["10.149.143.36"],"rpc_endpoints":["10.149.143.36"]}
+	{"end_token":"","start_token":"","endpoint_details":[{"datacenter":"datacenter1","host":"10.158.134.89","rack":"rack1"}],"endpoints":["10.158.134.89"],"rpc_endpoints":["Value(10.158.134.89,3)"]}
+	{"end_token":"","start_token":"","endpoint_details":[{"datacenter":"datacenter1","host":"10.149.143.36","rack":"rack1"}],"endpoints":["10.149.143.36"],"rpc_endpoints":["10.149.143.36"]}
+	{"end_token":"","start_token":"","endpoint_details":[{"datacenter":"datacenter1","host":"10.149.143.36","rack":"rack1"}],"endpoints":["10.149.143.36"],"rpc_endpoints":["10.149.143.36"]}
+```
 
 ##disablegossip
 Disables the gossip protocol.
@@ -90,10 +106,37 @@ Provides the gossip information for the cluster.
 
 ##info
 Provides node information
-
+```
+ID                     : d5c9b6fa-702a-44e2-be96-2e08f376d6f7
+Gossip active          : true
+Thrift active          : false
+Native Transport active: true
+Load                   : 221.44 KB
+Generation No          : 1448195630
+Uptime (seconds)       : 3024
+Heap Memory (MB)       : 398.33 / 13419.00
+Off Heap Memory (MB)   : 341.63
+Data Center            : datacenter1
+Rack                   : rack1
+Exceptions             : 0
+Key Cache              : entries 0, size 0 bytes, capacity 0 bytes, 0 hits, 0 requests, 0.000 recent hit rate, 0 save period in seconds
+Row Cache              : entries 11, size 11 bytes, capacity 2.02 MB, 591 hits, 680 requests, 0.869 recent hit rate, 0 save period in seconds
+Counter Cache          : entries 0, size 0 bytes, capacity 0 bytes, 0 hits, 0 requests, 0.000 recent hit rate, 0 save period in seconds
+Token                  : (invoke with -T/--tokens to see all 512 tokens)
+```
 ##netstats
 Provides network information about the host.
-
+```
+Mode: NORMAL
+Not sending any streams.
+Read Repair Statistics:
+Attempted: 10
+Mismatch (Blocking): 0
+Mismatch (Background): 0
+Pool Name                    Active   Pending      Completed
+Commands                        n/a         0           6459
+Responses                       n/a         0           2988
+```
 ##refresh
 Loads newly placed SSTables onto the system without a restart.
 
@@ -102,3 +145,25 @@ Repairs one or more tables.
 
 ##ring
 Provides node status and information about the ring.
+```
+Datacenter: datacenter1
+==========
+Address        Rack        Status State   Load            Owns                Token                                       
+                                                                              3235011295660847148                         
+10.158.134.89  rack1       Up     Normal  226770          ?                   5814024176193311729                         
+10.149.143.36  rack1       Up     Normal  226756          ?                   3547879923707442398                         
+10.158.134.89  rack1       Up     Normal  226770          ?                   -4538640785541824867                        
+10.158.134.89  rack1       Up     Normal  226770          ?                   9207030900594355020                         
+10.158.134.89  rack1       Up     Normal  226770          ?                   -5179793519300242259                        
+10.149.143.36  rack1       Up     Normal  226756          ?                   4487440605876152831                         
+10.149.143.36  rack1       Up     Normal  226756          ?                   5953645436436481254                         
+..........
+..........                     
+10.149.143.36  rack1       Up     Normal  226756          ?                   3235011295660847148                         
+
+  Warning: "nodetool ring" is used to output all the tokens of a node.
+  To view status related info of a node use "nodetool status" instead.
+
+
+  Note: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless
+```
