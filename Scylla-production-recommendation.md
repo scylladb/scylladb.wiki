@@ -40,7 +40,19 @@ done
 **TBD**
 
 ## Networking
-**TBD**
+
+1) Disable irqbalance: `sudo pkill irqbalance`.
+2) Bind all NIC's HW queues to CPU0:
+```
+for irq in `cat  /proc/interrupts | grep <networking iface name> | cut -d":" -f1`
+do
+    echo "Binding IRQ $irq to CPU0"
+    echo 1 > /proc/irq/$irq/smp_affinity
+done
+```
+3) Enable RPS and bind RPS queues to CPUs other than CPU0. Spread them as equally as possible. If hyper-threading is enabled than CPU0 sibling CPU should also be excluded. 
+
+`posix_net_conf.sh` script does all that.
 
 ### Interrupts
 **TBD**
