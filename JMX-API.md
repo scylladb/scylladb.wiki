@@ -20,6 +20,10 @@ By default the the JMX would connect to a node on the localhost on port 10000.
 
 The jmx API uses the system properties to set the IP address and Port of the API it connect to. To change the ip address use the apiaddress property (e.g. -Dapiaddress=1.1.1.1) To change the port use the apiport (e.g. -Dapiport=10001)
 
+The jmx API would try to use scylla configuration file to find the ip and port in the following locations:
+* In the command line -Dapiconfig=_file-name_
+* From the environment variable $SCYLLA_CONF/scylla.yaml
+* From the environment variable $SCYLLA_HOME/conf/scylla.yaml
 
 # 1.0 Solution Description
 For the first phase, the management will be based on a RESTFull API and a java proxy.
