@@ -64,6 +64,46 @@ Keyspace: keyspace1
 .......
 .....
 ```
+### Fields explenation
+|Field| meaning|
+|-----|--------|
+|Keyspace||
+|Read Count||
+|Read Latency||
+|Write Count||
+|Write Latency||
+|Pending Flushes||
+|Table||
+|SSTable count||
+|SSTables in each level||
+|Space used (total)||
+|Space used by snapshots (total)||
+|Off heap memory used (total)||
+|SSTable Compression Ratio||
+|Number of keys (estimate)||
+|Memtable cell count||
+|Memtable data size||
+|Memtable off heap memory used||
+|Memtable switch count||
+|Local read count||
+|Local read latency||
+|Local write count||
+|Local write latency||
+|Pending flushes||
+|Bloom filter false positives||
+|Bloom filter false ratio||
+|Bloom filter space used||
+|Bloom filter off heap memory used||
+|Index summary off heap memory used||
+|Compression metadata off heap memory used||
+|Compacted partition minimum bytes||
+|Compacted partition maximum bytes||
+|Compacted partition mean bytes||
+|Average live cells per slice (last five minutes)||
+|Maximum live cells per slice (last five minutes)||
+|Average tombstones per slice (last five minutes)||
+|Maximum tombstones per slice (last five minutes)||
+
 ##clearsnapshot
 Removes one or more snapshots.
 
