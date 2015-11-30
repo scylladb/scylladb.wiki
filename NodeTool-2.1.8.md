@@ -67,15 +67,15 @@ Keyspace: keyspace1
 ### Fields explenation
 |Field| meaning|
 |-----|--------|
-|Keyspace||
-|Read Count||
-|Read Latency||
-|Write Count||
-|Write Latency||
-|Pending Flushes||
-|Table||
-|SSTable count||
-|SSTables in each level||
+|Keyspace|The keyspace name|
+|Read Count|The total number of reads count since boot|
+|Read Latency|The average read latency|
+|Write Count|The total number of writes since boot|
+|Write Latency|The average read latency|
+|Pending Flushes|Number of flushes that start but did not finish yet|
+|Table| table (column family) name|
+|SSTable count|The number of live sstable|
+|SSTables in each level|In leveled compaction report the number of sstables and size per level|
 |Space used (total)||
 |Space used by snapshots (total)||
 |Off heap memory used (total)||
