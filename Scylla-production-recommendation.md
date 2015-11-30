@@ -6,6 +6,7 @@ The following items need to be set:
 - CPU pinning
 - Networking
 - Interrupts
+
 Out of all of the above, setting the file system to XFS is mandatory. Scylla will not work as expected without it. The rest will improve performance, in particular on virtual environment.
 For a recommended EC2 setting, check Scylla [setup script](https://github.com/scylladb/scylla/blob/master/dist/ami/files/scylla-setup.sh), the code snippet below are taken from it, or just [use the AMI](http://www.scylladb.com/download/#run-scylla-on-ec2)
 
@@ -42,6 +43,7 @@ done
 ## Networking
 
 1) Disable irqbalance: `sudo pkill irqbalance`.
+
 2) Bind all NIC's HW queues to CPU0:
 ```
 for irq in `cat  /proc/interrupts | grep <networking iface name> | cut -d":" -f1`
