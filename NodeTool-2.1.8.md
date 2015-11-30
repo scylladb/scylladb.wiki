@@ -74,12 +74,13 @@ Keyspace: keyspace1
 |Read Latency|The average read latency|
 |Write Count|The total number of writes since boot|
 |Write Latency|The average read latency|
-|Pending Flushes|Number of flushes that start but did not finish yet|
+|Pending Flushes|Number of flushes that start but did not finished yet|
 |Table| table (column family) name|
 |SSTable count|The number of live sstable|
 |SSTables in each level|In leveled compaction report the number of sstables and size per level|
-|Space used (total)||
-|Space used by snapshots (total)||
+|Space used (live)|The disk space of the live sstables|
+|Space used (total)|The disk space of all sstables|
+|Space used by snapshots (total)|The space on disk used by snapshots|
 |Off heap memory used (total)||
 |SSTable Compression Ratio||
 |Number of keys (estimate)||
