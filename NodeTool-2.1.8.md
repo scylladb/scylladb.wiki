@@ -26,41 +26,43 @@ If the optional keyspace is provided, only tables from that keyspace will be pro
 Keyspace: keyspace1
 	Read Count: 0
 	Read Latency: NaN ms.
-	Write Count: 429645
-	Write Latency: 0.0065865237579862445 ms.
+	Write Count: 41656
+	Write Latency: 0.016199467063568274 ms.
 	Pending Flushes: 0
 		Table: standard1
-		SSTable count: 0
-		SSTables in each level: [		Space used (live): 0
-		Space used (total): 0
+		SSTable count: 17
+		SSTables in each level: [ ]
+		Space used (live): 28331544
+		Space used (total): 38060888
 		Space used by snapshots (total): 0
-		Off heap memory used (total): 355729408
+		Off heap memory used (total): 5505072
 		SSTable Compression Ratio: 0.0
-		Number of keys (estimate): 0
-		Memtable cell count: 404170
-		Memtable data size: 342737129
-		Memtable off heap memory used: 355729408
+		Number of keys (estimate): 26829
+		Memtable cell count: 4868
+		Memtable data size: 4128083
+		Memtable off heap memory used: 4980736
 		Memtable switch count: 0
 		Local read count: 0
 		Local read latency: NaN ms
-		Local write count: 429645
-		Local write latency: 0.007 ms
+		Local write count: 41656
+		Local write latency: 0.014 ms
 		Pending flushes: 0
 		Bloom filter false positives: 0
 		Bloom filter false ratio: 0.00000
 		Bloom filter space used: 0
-		Bloom filter off heap memory used: 0
+		Bloom filter off heap memory used: 524336
 		Index summary off heap memory used: 0
 		Compression metadata off heap memory used: 0
-		Compacted partition minimum bytes: 0
-		Compacted partition maximum bytes: 0
-		Compacted partition mean bytes: 0
+		Compacted partition minimum bytes: 259
+		Compacted partition maximum bytes: 310
+		Compacted partition mean bytes: 310
 		Average live cells per slice (last five minutes): 0.0
 		Maximum live cells per slice (last five minutes): 0.0
 		Average tombstones per slice (last five minutes): 0.0
 		Maximum tombstones per slice (last five minutes): 0.0
 
 ----------------
+
 .......
 .....
 ```
