@@ -16,8 +16,12 @@ Percentile  SSTables     Write Latency      Read Latency    Partition Size      
 Min             0.00           2300.00              0.00                 0                 0
 Max             0.00        2346799.00              0.00                 0                 0
 ```
-##cfstats
-Provides statistics about tables.
+##cfstats [_keyspace_]
+Provides statistics about tables per keyspace.
+If the optional keyspace is provided, only tables from that keyspace will be provided.
+
+### An output example of the command
+
 ```
 Keyspace: keyspace1
 	Read Count: 0
