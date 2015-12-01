@@ -1,4 +1,8 @@
 The following are good practice for Scylla production deployment.
+
+- Scylla is [cpu intensive](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that). Do not run additional CPU intensive on the same server as Scylla.
+
+### Setting Sculla server for production
 The following items need to be set:
 - Disk RAID
 - File System - to XFS
@@ -7,7 +11,7 @@ The following items need to be set:
 - Networking
 - Interrupts
 
-Out of all of the above, setting the file system to XFS is mandatory. Scylla will not work as expected without it. The rest will improve performance, in particular on virtual environment.
+Out of all of the above, setting the file system to XFS is the most important and mandatory for production. Scylla will significantly slow down without it. The rest will improve performance, in particular on virtual environment.
 For a recommended EC2 setting, check Scylla [setup script](https://github.com/scylladb/scylla/blob/master/dist/ami/files/scylla-setup.sh), the code snippet below are taken from it, or just [use the AMI](http://www.scylladb.com/download/#run-scylla-on-ec2)
 
 ## Set RAID and XFS
