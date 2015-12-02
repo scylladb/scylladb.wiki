@@ -1,8 +1,8 @@
-The following are good practice for Scylla production deployment.
+The following are good practices for Scylla production deployment.
 
-- Scylla is [cpu intensive](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that). Do not run additional CPU intensive on the same server as Scylla.
+- Scylla is [CPU intensive](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that). Do not run additional CPU intensive tasks on the same server/cores as Scylla.
 
-### Setting Sculla server for production
+### Setting Scylla server for production
 The following items need to be set:
 - Disk RAID
 - File System - to XFS
@@ -12,7 +12,7 @@ The following items need to be set:
 - Interrupts
 
 Out of all of the above, setting the file system to XFS is the most important and mandatory for production. Scylla will significantly slow down without it. The rest will improve performance, in particular on virtual environment.
-For a recommended EC2 setting, check Scylla [setup script](https://github.com/scylladb/scylla/blob/master/dist/ami/files/scylla-setup.sh), the code snippet below are taken from it, or just [use the AMI](http://www.scylladb.com/download/#run-scylla-on-ec2)
+For a recommended EC2 setting, check Scylla [setup script](https://github.com/scylladb/scylla/blob/master/dist/ami/files/scylla-setup.sh), the code snippets below are taken from it, or just [use the AMI](http://www.scylladb.com/download/#run-scylla-on-ec2)
 
 ## Set RAID and XFS
 ```
@@ -30,8 +30,8 @@ Where
 - *DISKS*  is a string of "/dev/x /dev/y /dev/z"
 
 ## OS configuration
-- Open file limit was increased: ```sudo ulimit -n 1000000```
-- Set 128 huge pages
+- increase the open file limit: ```sudo ulimit -n 1000000```
+- enable huge pages
 ```
 NR_HUGEPAGES=128
 mount -t hugetlbfs -o pagesize=2097152 none /mnt/huge
@@ -43,8 +43,8 @@ done
 
 ## CPU pinning
 
-In general scyllaDB should not share CPUs with any CPU consuming process. In addition on AWS
-we recommend to pin all NIC IRQs to CPU0 (due to the same reason). As a result scyllaDB should be prevented from running on CPU0 and its hyper-threading siblings. To ensure that give scylladb the following additional parameter:
+In general Scylla should not share CPUs with any CPU consuming process. In addition on AWS
+we recommend to pin all NIC IRQs to CPU0 (due to the same reason). As a result Scylla should be prevented from running on CPU0 and its hyper-threading siblings. To ensure that give Scylla the following additional parameter:
 ```
 --cpuset `hwloc-calc all ~core:0`
 ```
