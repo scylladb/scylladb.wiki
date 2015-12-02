@@ -46,7 +46,8 @@ done
 
 ## Networking
 
-1) Disable irqbalance: `sudo pkill irqbalance`.
+In EC2 environment:
+1) Prevent irqbalance from moving your NICs IRQs.
 
 2) Bind all NIC's HW queues to CPU0:
 ```
@@ -56,7 +57,17 @@ do
     echo 1 > /proc/irq/$irq/smp_affinity
 done
 ```
-3) Enable RPS and bind RPS queues to CPUs other than CPU0. Spread them as equally as possible. If hyper-threading is enabled than CPU0 sibling CPU should also be excluded. 
+3) Enable RPS and bind RPS queues to CPUs other than CPU0 and its hyper-threading siblings.
+```
+xps_queues_count=`ls -1 /sys/class/net/$IFACE/queues/*/xps_cpus | wc -l`
+for mask in `hwloc-distrib --restrict $(hwloc-calc all ~core:0) $rps_queues_count`
+do
+    set_one_mask "/sys/class/net/$IFACE/queues/rx-$i/rps_cpus" $mask
+    i=$(( i + 1 ))
+done
+``` 
+4) Setup XPS
+
 
 `posix_net_conf.sh` script does all that.
 
