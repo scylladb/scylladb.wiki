@@ -42,11 +42,15 @@ done
 ```
 
 ## CPU pinning
-**TBD**
+
+In general scyllaDB should not share CPUs with any CPU consuming process. In addition on AWS
+we recommend to pin all NIC IRQs to CPU0 (due to the same reason). As a result scyllaDB should be prevented from running on CPU0 and its hyper-threading siblings. To ensure that give scylladb the following additional parameter:
+`--cpuset `hwloc-calc all ~core:0``
 
 ## Networking
 
-In EC2 environment:
+### On AWS:
+
 1) Prevent irqbalance from moving your NICs IRQs.
 
 2) Bind all NIC's HW queues to CPU0:
@@ -58,18 +62,15 @@ do
 done
 ```
 3) Enable RPS and bind RPS queues to CPUs other than CPU0 and its hyper-threading siblings.
-```
-xps_queues_count=`ls -1 /sys/class/net/$IFACE/queues/*/xps_cpus | wc -l`
-for mask in `hwloc-distrib --restrict $(hwloc-calc all ~core:0) $rps_queues_count`
-do
-    set_one_mask "/sys/class/net/$IFACE/queues/rx-$i/rps_cpus" $mask
-    i=$(( i + 1 ))
-done
-``` 
-4) Setup XPS
-
+4) Enable XPS and distribute all XPS queues among all available CPUs.
 
 `posix_net_conf.sh` script does all that.
+
+### On bare metal setups with multi-queue NICs
+
+1) Prevent irqbalance from moving your NICs IRQs.
+2) Bind NIC's IRQs each to a separate CPU.
+3) Enable XPS exactly the same way as `posix_net_conf.sh` does. 
 
 ### Interrupts
 **TBD**
