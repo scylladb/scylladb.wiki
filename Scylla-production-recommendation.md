@@ -77,13 +77,14 @@ done
 
 2) Bind each NIC's IRQ to a separate CPU.
 
-3) Enable XPS exactly the same way as [posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) does. 
+3) Enable XPS exactly the same way as for AWS above. 
 
 4) Set higher values for a maximum open network sockets number and TCP SYN backlog:
 ```
 echo 4096 > /proc/sys/net/core/somaxconn
 echo 4096 > /proc/sys/net/ipv4/tcp_max_syn_backlog
 ``` 
+[posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) script with `-mq` parameter does all that.
 
 ### Interrupts
 **TBD**
