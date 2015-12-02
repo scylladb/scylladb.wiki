@@ -77,6 +77,12 @@ done
 
 3) Enable XPS exactly the same way as [posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) does. 
 
+4) Set higher values for a maximum open network sockets number and TCP SYN backlog:
+```
+echo 4096 > /proc/sys/net/core/somaxconn
+echo 4096 > /proc/sys/net/ipv4/tcp_max_syn_backlog
+``` 
+
 ### Interrupts
 **TBD**
 
