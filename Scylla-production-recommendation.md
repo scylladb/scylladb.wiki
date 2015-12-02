@@ -45,7 +45,9 @@ done
 
 In general scyllaDB should not share CPUs with any CPU consuming process. In addition on AWS
 we recommend to pin all NIC IRQs to CPU0 (due to the same reason). As a result scyllaDB should be prevented from running on CPU0 and its hyper-threading siblings. To ensure that give scylladb the following additional parameter:
-`--cpuset `hwloc-calc all ~core:0``
+```
+--cpuset `hwloc-calc all ~core:0`
+```
 
 ## Networking
 
