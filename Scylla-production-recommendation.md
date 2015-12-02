@@ -79,7 +79,7 @@ done
 
 3) Enable XPS exactly the same way as for AWS above. 
 
-4) Set higher values for a maximum open network sockets number and TCP SYN backlog:
+4) Set higher values for a listen() socket backlog and for unacknowledged pending connections backlog:
 ```
 echo 4096 > /proc/sys/net/core/somaxconn
 echo 4096 > /proc/sys/net/ipv4/tcp_max_syn_backlog
