@@ -64,6 +64,7 @@ do
 done
 ```
 3) Enable RPS and bind RPS queues to CPUs other than CPU0 and its hyper-threading siblings.
+
 4) Enable XPS and distribute all XPS queues among all available CPUs.
 
 `posix_net_conf.sh` script does all that.
