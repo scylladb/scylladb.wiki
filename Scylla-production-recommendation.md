@@ -49,6 +49,8 @@ we recommend to pin all NIC IRQs to CPU0 (due to the same reason). As a result s
 --cpuset `hwloc-calc all ~core:0`
 ```
 
+Note that using `taskset` with Scylla will not be effective due to https://github.com/scylladb/seastar/issues/56
+
 ## Networking
 
 ### On AWS:
