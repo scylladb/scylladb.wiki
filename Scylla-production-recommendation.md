@@ -67,7 +67,7 @@ done
 
 4) Enable XPS and distribute all XPS queues among all available CPUs.
 
-`posix_net_conf.sh` script does all that.
+[posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) script does all that.
 
 ### On bare metal setups with multi-queue NICs
 
@@ -75,7 +75,7 @@ done
 
 2) Bind each NIC's IRQ to a separate CPU.
 
-3) Enable XPS exactly the same way as `posix_net_conf.sh` does. 
+3) Enable XPS exactly the same way as [posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) does. 
 
 ### Interrupts
 **TBD**
