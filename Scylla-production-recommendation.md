@@ -72,7 +72,9 @@ done
 ### On bare metal setups with multi-queue NICs
 
 1) Prevent irqbalance from moving your NICs IRQs.
+
 2) Bind NIC's IRQs each to a separate CPU.
+
 3) Enable XPS exactly the same way as `posix_net_conf.sh` does. 
 
 ### Interrupts
