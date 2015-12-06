@@ -214,3 +214,12 @@ Address        Rack        Status State   Load            Owns                To
 
   Note: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless
 ```
+
+##snapshot [-cf <cfname>, --column-famiy <cfname>] [-kc <kclist>, --kc-list <kclist>, -t <tag>]
+Take a snapshot of the system. Snapshots can be global, on keyspace level or on column family level.
+```
+nodetool snapshot 
+Requested creating snapshot(s) for [all keyspaces] with snapshot name [1449391097594]
+Snapshot directory: 1449391097594
+```
+When using the command without any parameters it would create a snapshot of all keyspaces and all column family 
