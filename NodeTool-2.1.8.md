@@ -81,11 +81,11 @@ Keyspace: keyspace1
 |Space used (live)|The disk space of the live sstables|
 |Space used (total)|The disk space of all sstables|
 |Space used by snapshots (total)|The space on disk used by snapshots|
-|Off heap memory used (total)||
+|Off heap memory used (total)| The memory used by memtable, bloom filter, index summary and compression metadata|
 |SSTable Compression Ratio||
-|Number of keys (estimate)||
-|Memtable cell count||
-|Memtable data size||
+|Number of keys (estimate)|The estimated row count (based on the estimated histogram)|
+|Memtable cell count|memtable column count|
+|Memtable data size|Used space of lived memetable|
 |Memtable off heap memory used||
 |Memtable switch count||
 |Local read count||
