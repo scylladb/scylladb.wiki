@@ -22,7 +22,7 @@ For a recommended EC2 setting, check Scylla [setup script](https://github.com/sc
     echo "DEVICE $DISKS" > /etc/mdadm.conf
     mdadm --detail --scan >> /etc/mdadm.conf
     UUID=`blkid /dev/md0 | awk '{print $2}'`
-    echo "$UUID /var/lib/scylla xfs noatime,discard 0 0" >> /etc/fstab
+    echo "$UUID /var/lib/scylla xfs noatime 0 0" >> /etc/fstab
     mount /var/lib/scylla
 ```
 Where 
@@ -85,7 +85,3 @@ echo 4096 > /proc/sys/net/core/somaxconn
 echo 4096 > /proc/sys/net/ipv4/tcp_max_syn_backlog
 ``` 
 [posix_net_conf.sh](https://github.com/scylladb/seastar/blob/master/scripts/posix_net_conf.sh) script with `-mq` parameter does all that.
-
-### Interrupts
-**TBD**
-
