@@ -86,7 +86,7 @@ Keyspace: keyspace1
 |Number of keys (estimate)|The estimated row count (based on the estimated histogram)|
 |Memtable cell count|memtable column count|
 |Memtable data size|Used space of lived memetable|
-|Memtable off heap memory used||
+|Memtable off heap memory used|Memory taken by all memtable. In syclla, all memory is off heap|
 |Memtable switch count||
 |Local read count||
 |Local read latency||
