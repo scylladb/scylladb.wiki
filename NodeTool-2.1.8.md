@@ -87,17 +87,17 @@ Keyspace: keyspace1
 |Memtable cell count|memtable column count|
 |Memtable data size|Used space of lived memetable|
 |Memtable off heap memory used|Memory taken by all memtable. In syclla, all memory is off heap|
-|Memtable switch count||
-|Local read count||
-|Local read latency||
-|Local write count||
-|Local write latency||
-|Pending flushes||
-|Bloom filter false positives||
-|Bloom filter false ratio||
-|Bloom filter space used||
-|Bloom filter off heap memory used||
-|Index summary off heap memory used||
+|Memtable switch count|The number sstable was switched (flushed)|
+|Local read count|Number of read operations|
+|Local read latency|Mean read operation time|
+|Local write count|Number of write operation|
+|Local write latency|Mean write operation time|
+|Pending flushes|Number of sstables waiting to be flushed|
+|Bloom filter false positives|Number of false positive made by the bloom filter|
+|Bloom filter false ratio|The ratio between the false positive and overall attempts|
+|Bloom filter space used|Memory taken by the bloom filter|
+|Bloom filter off heap memory used|In scylla all memory is off heap|
+|Index summary off heap memory used|Memory taken by the Index summary|
 |Compression metadata off heap memory used||
 |Compacted partition minimum bytes||
 |Compacted partition maximum bytes||
