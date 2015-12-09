@@ -42,7 +42,7 @@ Operation which are not listed below are currently not available
 |help||Y|||
 |move||Y|||
 |netstats||Y|0.11||
-|proxyhistograms||Y|||
+|proxyhistograms||Y|0.13||
 |refresh||Y|||
 |repair||Y|0.11||
 |ring||Y|0.11||
@@ -53,5 +53,6 @@ Operation which are not listed below are currently not available
 |statusthrift||Y|0.11||
 |version||Y|0.11||
 |snapshot||Y|0.13||
+|gcstats||Y|0.13|Reflect only the JMX proxy|
 |listsnapshots|||||
 Options which are not mentioned are unavailable.
