@@ -27,7 +27,7 @@ Operation which are not listed below are currently not available
 |info||Y|0.11||
 |cfhistograms||Y|0.11||
 |cfstats||Y|0.11||
-|clearsnapshot||Y|0.11||
+|clearsnapshot||Y|||
 |compact||Y|||
 |decommission||Y|||
 |describecluster||Y|0.11||
@@ -37,8 +37,8 @@ Operation which are not listed below are currently not available
 |enablegossip||Y|0.11||
 |enablethrift||Y|0.11||
 |flush||Y|0.11||
-|getendpoints||Y|||
-|gossipinfo||Y|||
+|getendpoints||Y||0.13|
+|gossipinfo||Y||0.13|
 |help||Y|||
 |move||Y|||
 |netstats||Y|0.11||
@@ -52,4 +52,6 @@ Operation which are not listed below are currently not available
 |statushandoff||Y|0.11||
 |statusthrift||Y|0.11||
 |version||Y|0.11||
-Options which are not mentioned are available.
+|snapshot||Y|0.13||
+|listsnapshots|||||
+Options which are not mentioned are unavailable.
