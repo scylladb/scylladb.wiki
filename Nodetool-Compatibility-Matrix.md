@@ -37,8 +37,8 @@ Operation which are not listed below are currently not available
 |enablegossip||Y|0.11||
 |enablethrift||Y|0.11||
 |flush||Y|0.11||
-|getendpoints||Y||0.13|
-|gossipinfo||Y||0.13|
+|getendpoints||Y|0.13||
+|gossipinfo||Y|0.13||
 |help||Y|||
 |move||Y|||
 |netstats||Y|0.11||
