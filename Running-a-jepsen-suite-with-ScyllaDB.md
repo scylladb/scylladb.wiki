@@ -27,15 +27,13 @@ Before each test jepsen does the following:
    2. Cleans the `data` and `commitlog` directories.
 2. Starts the ScyllaDB server on each Node (`/root/scylla-run.sh`).
 3. Starts the scylla-jmx on each Node (`service scylla-jmx start`).
-4. Then the test goes as explained [here](https://github.com/aphyr/jepsen#design-overview):
+4. Then the test goes as explained at [jepsen::design-overview](https://github.com/aphyr/jepsen#design-overview):
    1. 5 `Clients` are started. 
-   2. Clients start to query a `Generator` for the next operation and execute it.
+   2. `Clients` start to query a `Generator` for the next operation and execute it.
 5. Finally the `Checker` verifies that the test went as expected.
 
-
-
-`Worker` threads 
-
+There are a few templates for `Generators`. See [jepsen.generator](
+https://github.com/aphyr/jepsen/blob/master/jepsen/src/jepsen/generator.clj) for more details.
 
 ### Tests we have so far
 Jepsen tests are arranged into several (possibly intersecting) sets. For cassandra these are:
@@ -50,7 +48,7 @@ Jepsen tests are arranged into several (possibly intersecting) sets. For cassand
 8. counter
 9. clock
 
-ScyllaDB currently doesn't support steady (because of lwt), mv, lwt and counter groups.
+ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and `counter` groups.
 
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
