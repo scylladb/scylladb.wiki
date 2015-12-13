@@ -22,7 +22,19 @@ The AMI is based on a Ubuntu14.04 image.
 ### How jepsen test goes?
 Before each test jepsen does the following:
 
-1. Cleans up the environment on each Node.
+1. Cleans up the environment on each Node (`/root/wipe.sh`):
+   1. Stops `scylla` if runs (`killall scylla`).
+   2. Cleans the `data` and `commitlog` directories.
+2. Starts the ScyllaDB server on each Node (`/root/scylla-run.sh`).
+3. Starts the scylla-jmx on each Node (`service scylla-jmx start`).
+4. Then the test goes as explained [here](https://github.com/aphyr/jepsen#design-overview):
+   1. 5 `Clients` are started. 
+   2. Clients start to query a `Generator` for the next operation and execute it.
+5. Finally the `Checker` verifies that the test went as expected.
+
+
+
+`Worker` threads 
 
 
 ### Tests we have so far
