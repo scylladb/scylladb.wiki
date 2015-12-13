@@ -19,6 +19,27 @@ We have a ported Cassandra jepsen clone ( https://github.com/riptano/jepsen.git)
 There is also an Amazon AMI with the whole environment set up and ready for running: ami-6e77670f in the Oregon TZ.
 The AMI is based on a Ubuntu14.04 image.
 
+### How jepsen test goes?
+Before each test jepsen does the following:
+
+1. Cleans up the environment on each Node.
+
+
+### Tests we have so far
+Jepsen tests are arranged into several (possibly intersecting) sets. For cassandra these are:
+
+1. steady
+2. map
+3. set
+4. mv (for "materialized views")
+5. batch
+6. lwt (for "light weight transactions")
+7. decommission
+8. counter
+9. clock
+
+ScyllaDB currently doesn't support steady (because of lwt), mv, lwt and counter groups.
+
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
 2. Login into the newly created instance with `ubuntu` user.
