@@ -1,0 +1,43 @@
+To save time and increase the likelihoods of a solution, please follow the following guides lines when reporting a Scylla problem.
+## Information to include in your mail
+- software version `rpm -qa` (CentOS/ Fedora / RHEL) `dpkg` (Ubuntu)
+- Systems logs: `journalctl`
+- Scylla Configuration file `/var/lib/scylla/conf/scylla.yaml`
+- Disk capacity `df -k`
+- Netstat `netstat`
+- Generated a UUID, ```$ export report_uuid==`uuidgen` ``` (this uuid will be use later to upload the core dump file)
+
+Or run the [this script](https://gist.github.com/tzach/03e23eb56b64e1f143c8) which does all of the above, and upload the compressed result to s3.
+
+## Core Dump
+When Scylla fails, it should create a core dump which can later be used to debug the issue.
+
+### systemd
+To find if there are coredumps file, use `coredumpctl`
+If Scylla restart from some reason and there is not core dump file, make sure you set the OS to [generate core dumps](http://www.scylladb.com/doc/admin/#os-configuration). Note that you will need a spare disk space which is larger than than Scylla RAM.
+
+Core dump file location is define in
+`/etc/systemd/coredump.conf.d/custom.conf`
+
+### No systemd
+Core dump file location is define in `/proc/sys/kernel/core_pattern`
+
+If files are still not written, it night be that Automatic Bug Reporting Tool (ABRT) is running and all core dumps are pipelined right to it.
+Check `/proc/sys/kernel/core_pattern` file, and if it have something like `|/usr/libexec/abrt-hook-ccpp %s %c %p %u %g %t %h %e 636f726500` replace it with just `core`.
+
+
+### Send the core dump
+The dump file can be very large.
+Make sure to zip it with `xz` or similar:
+`xz -z core.21692`
+
+You can than upload the compress file to any service which allow scylladb support to download it from, or use our dedicate s3 bucket:
+```
+$ curl --request PUT --upload-file "yourfile" "scylladb-users-upload.s3.amazonaws.com/$report_uuid/yourfile"
+```
+(where report-uuid is the uuid you generated earlier)
+This method have a 5GB limit size per file, of you core file is bigger, split it using
+```
+split -b 1GB core.19644.xz
+```
+and upload the files one by one using the same method above, and the same uuid.
