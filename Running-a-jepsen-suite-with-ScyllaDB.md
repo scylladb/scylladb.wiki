@@ -51,8 +51,12 @@ Jepsen tests are arranged into several (possibly intersecting) sets. For cassand
 ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and `counter` groups.
 
 ### Currently implemented (cassandra) `Clients`:
-1. [CasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lwt.clj#L42)
-2. 
+1. [CasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lwt.clj#L42): uses atomic operations we currently do not support.
+2. [BatchSetClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/batch.clj#L39):
+   1. Creates 2 tables (`a` and `b`) with 2 columns each with SimpleStrategy and RF 3.
+   2. `add` invokes an atomic batch of two `INSERT`s - one into `a` and one into `b`; with CL `QUORUM`.
+   3. `read` performs `SELECT` from both tables with CL `ALL`.
+3. [CQLMapClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/collections/map.clj#L36)
 
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
