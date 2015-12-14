@@ -50,7 +50,7 @@ Jepsen tests are arranged into several (possibly intersecting) sets. For cassand
 
 ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and `counter` groups.
 
-`Clients` we have now:
+### Currently implemented (cassandra) `Clients`:
 1. [CasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lwt.clj#L42)
 2. 
 
