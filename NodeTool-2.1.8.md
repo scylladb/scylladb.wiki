@@ -223,3 +223,25 @@ Requested creating snapshot(s) for [all keyspaces] with snapshot name [144939109
 Snapshot directory: 1449391097594
 ```
 When using the command without any parameters it would create a snapshot of all keyspaces and all column family 
+
+##status [keyspace]
+Print the cluster information for a single or all keypsaces 
+```
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  127.0.0.1  394.97 MB  256     48.7%             292a6c7f-2063-484c-b54d-9015216f1750  rack1
+UN  127.0.0.2  151.07 MB  256     51.3%             102b6ecd-2081-4073-8172-bf818c35e27b  rack1
+```
+|Field| meaning|
+|-----|--------|
+|Datacenter||
+|status||
+|address||
+|load||
+|tokens||
+|Owns||
+|Host ID||
+|Rack||
