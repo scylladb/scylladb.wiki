@@ -72,8 +72,11 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
    4. Checker, given a set of `add` operations followed by a final `read`, verifies that every successfully added element is present in the `read`, and that the `read` contains only elements for which an `add` was attempted.
 
 5. [CQLCounterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/counter.clj#L37).
+
 6. [LwwCasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lww.clj#L36).
+
 7. [MVMapClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/mv.clj#L42).
+
 8. [ConsistencyDelayClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/mv.clj#L143).
 
 ### How can I quickly run the test?
