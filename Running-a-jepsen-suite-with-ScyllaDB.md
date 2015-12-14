@@ -87,11 +87,14 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
 5. [flexible-partitioner](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L70).
 
 ### `Nemesis` modes
-1. noop.
-2. partitioner: Responds to a :start operation by cutting network links as defined by (grudge nodes), and responds to :stop by healing the network.
-3. partition-halves: Responds to a :start operation by cutting the network into two halves--first nodes together and in the smaller half--and a :stop operation by repairing the network.
-4. clock-scrambler: Randomizes the system clock of all nodes within a window of a given size.
-5. node-start-stopper: Takes a targeting function which, given a list of nodes, returns a single node or collection of nodes to affect, and two functions `(start! test node)` invoked on nemesis start, and `(stop! test node)` invoked on nemesis stop. Returns a nemesis which responds to :start and :stop by running the start! and stop! fns on each of the given nodes. During `start!` and `stop!`, binds the `jepsen.control` session to the given node, so you can just call `(c/exec  ...)`.
+1. `noop`.
+2. `partitioner`: Responds to a :start operation by cutting network links as defined by (grudge nodes), and responds to `stop` by healing the network. The supported options of links cutting are:
+   1. `bridge` - cuts the network in half, but preserves a node in the middle which has uninterrupted bidirectional connectivity to both components.
+   2. `split-one` - cuts a given Node from the rest.
+   3. `complete-grudge` - cuts a given set of the Nodes from the rest.
+3. `partition-halves`: Responds to a :start operation by cutting the network into two halves--first nodes together and in the smaller half--and a :stop operation by repairing the network.
+4. `clock-scrambler`: Randomizes the system clock of all nodes within a window of a given size.
+5. `node-start-stopper`: Takes a targeting function which, given a list of nodes, returns a single node or collection of nodes to affect, and two functions `(start! test node)` invoked on nemesis start, and `(stop! test node)` invoked on nemesis stop. Returns a nemesis which responds to :start and :stop by running the start! and stop! fns on each of the given nodes. During `start!` and `stop!`, binds the `jepsen.control` session to the given node, so you can just call `(c/exec  ...)`.
 
   Re-selects a fresh node (or nodes) for each start--if targeter returns nil,
   skips the start. The return values from the start and stop fns will become
