@@ -52,15 +52,18 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
 
 ### Currently implemented (cassandra) `Clients`:
 1. [CasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lwt.clj#L42): uses atomic operations we currently do not support.
+
 2. [BatchSetClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/batch.clj#L39):
    1. Creates 2 tables (`a` and `b`) with 2 columns each [int(PK), int] with SimpleStrategy and RF 3.
    2. `add` invokes an atomic batch of two `INSERT`s - one into `a` and one into `b`; with CL `QUORUM`.
    3. `read` performs a `SELECT *` command from both tables with CL `ALL` and verifies that sorted sets of read values are the same. 
    4. Checker, given a set of `add` operations followed by a final `read`, verifies that every successfully added element is present in the `read`, and that the `read` contains only elements for which an `add` was attempted.
+
 3. [CQLMapClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/collections/map.clj#L36):
    1. Creates a table with 2 columns [int(PK), map[int->int]].
-   2. `add` adds a new mapping { N : N } to the element with id 0. CL is an external parameter.
+   2. `add` adds a new mapping { N : N } to the element with id 0, where N is an incremental integer value. CL is an external parameter.
    3. `read` performs `SELECT * WHERE id=0` command and pushes the map's values into the sorted set. 
+   4. Checker, given a set of `add` operations followed by a final `read`, verifies that every successfully added element is present in the `read`, and that the `read` contains only elements for which an `add` was attempted.
 
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
