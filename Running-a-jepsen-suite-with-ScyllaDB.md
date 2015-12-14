@@ -63,7 +63,18 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
    1. Creates a table with 2 columns [int(PK), map[int->int]].
    2. `add` adds a new mapping { N : N } to the element with id 0, where N is an incremental integer value. CL is an external parameter.
    3. `read` performs `SELECT * WHERE id=0` command and pushes the map's values into the sorted set. 
+   4. Checker, given a set of `add` operations followed by a final `read`, verifies that every successfully added element is present in the `read`, and that the `read` contains only elements for which an `add` was attempted. In this test a sorted set of a map values from (3) above will be verified.
+
+4. [CQLSetClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/collections/set.clj#L36):
+   1. Creates a table with 2 columns [int(PK), set[int]].
+   2. `add` adds a new value N to the element with id 0, where N is an incremental integer value. CL is an external parameter.
+   3. `read` performs `SELECT * WHERE id=0` command. 
    4. Checker, given a set of `add` operations followed by a final `read`, verifies that every successfully added element is present in the `read`, and that the `read` contains only elements for which an `add` was attempted.
+
+5. [CQLCounterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/counter.clj#L37).
+6. [LwwCasRegisterClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/lww.clj#L36).
+7. [MVMapClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/mv.clj#L42).
+8. [ConsistencyDelayClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/mv.clj#L143).
 
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
