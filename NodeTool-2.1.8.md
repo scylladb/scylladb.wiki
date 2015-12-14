@@ -237,11 +237,14 @@ UN  127.0.0.2  151.07 MB  256     51.3%             102b6ecd-2081-4073-8172-bf81
 ```
 |Field| meaning|
 |-----|--------|
-|Datacenter||
-|status||
-|address||
-|load||
-|tokens||
-|Owns||
-|Host ID||
-|Rack||
+|Datacenter|The data center the information is from|
+|status|U for up or D for down|
+|state|(N)ormal, (L)eaving, (J)oining or (M)oving|
+|address|The node ip address|
+|load|The size on disk the scylla data takes|
+|tokens|The number of tokens per node|
+|Owns|Percentage of data owned by the node multiply by replication factor *|
+|Host ID|The host network ID|
+|Rack|The rack|
+
+* Ownership information is meaningful when a keyspace is used
