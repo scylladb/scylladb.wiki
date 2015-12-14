@@ -1,6 +1,6 @@
 ## Building and Uploading the Docker Image
 
-In the ``scylla.git``r repository, run the following commands:
+In the ``scylla.git`` repository, run the following commands:
 
 ```
 cd dist/docker
