@@ -79,6 +79,26 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
 
 8. [ConsistencyDelayClient](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/mv.clj#L143).
 
+### Currently implemented `Conductors`
+1. [bootstrapper](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L11).
+2. [decommissioner](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L29).
+3. [replayer](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L45) - our `nodetool` doesn't support it yet.
+4. [flush-and-compacter](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L56).
+5. [flexible-partitioner](https://github.com/riptano/jepsen/blob/cassandra/cassandra/src/cassandra/conductors.clj#L70).
+
+### `Nemesis` modes
+1. noop.
+2. partitioner: Responds to a :start operation by cutting network links as defined by (grudge nodes), and responds to :stop by healing the network.
+3. partition-halves: Responds to a :start operation by cutting the network into two halves--first nodes together and in the smaller half--and a :stop operation by repairing the network.
+4. clock-scrambler: Randomizes the system clock of all nodes within a window of a given size.
+5. node-start-stopper: Takes a targeting function which, given a list of nodes, returns a single node or collection of nodes to affect, and two functions `(start! test node)` invoked on nemesis start, and `(stop! test node)` invoked on nemesis stop. Returns a nemesis which responds to :start and :stop by running the start! and stop! fns on each of the given nodes. During `start!` and `stop!`, binds the `jepsen.control` session to the given node, so you can just call `(c/exec  ...)`.
+
+  Re-selects a fresh node (or nodes) for each start--if targeter returns nil,
+  skips the start. The return values from the start and stop fns will become
+  the :values of the returned :info operations from the nemesis, e.g.:
+
+      `{:value {:n1 [:killed \"java\"]}}`
+
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
 2. Login into the newly created instance with `ubuntu` user.
