@@ -3,7 +3,7 @@ The Scylla team is pleased to announce the release of Scylla version 0.13
 Scylla is an open source, Cassandra-compatible NoSQL database, with superior performance and consistent low latency
 This version is an incremental improvement release on the beta series, focus on stability and bug fix. Some of the noteworthy additions are:
 
-* Add and remove node procedures are now supported with: nodetool move, nodetool decommission, nodetool removenode
+* Add and remove node procedures are now supported with: nodetool decommission, nodetool removenode
 * Additional nodetool operations: nodetool getendpoints, gossipinfo
 * Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx). 
 Full list of scylla, scylla-jmx contributions below.
