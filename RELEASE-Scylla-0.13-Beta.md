@@ -13,8 +13,8 @@ Downloads binary distributions or launch EC2 AMI : http://www.scylladb.com/downl
 Please [let us know](https://github.com/scylladb/scylla/issues) if you encounter any problem. 
 
 #### Known issues 
-* scylla-jmx will not connect to scylla process when installing scylla from packages. 
-To bypass this issue,  update scylla listen port to the line starting with `ADDR=`
+* scylla-jmx will not connect to scylla process when installing scylla from packages and updating scylla listen address.
+To bypass this issue,  update scylla listen address to the line starting with `ADDR=`
 in file `/etc/sysconfig/scylla-jmx`, and restart the service with 
 ```sudo service scylla-jmx restart```.
 The problem does not exist when using the scylla AMI
