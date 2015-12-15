@@ -5,20 +5,18 @@ This version is an incremental improvement release on the beta series, focus on 
 
 * Add and remove node procedures are now supported with: nodetool move, nodetool decommission, nodetool removenode
 * Additional nodetool operations: nodetool getendpoints, gossipinfo
-* Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx)
+* Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx). 
 Full list of scylla, scylla-jmx contributions below.
 
 Downloads binary distributions or launch EC2 AMI : http://www.scylladb.com/download/ 
 
-Please let us know[6] if you encounter any problem. 
+Please [let us know](https://github.com/scylladb/scylla/issues) if you encounter any problem. 
 
 #### Known issues 
 * scylla-jmx will not connect to scylla process when installing scylla from packages. 
-To bypass this issue,  update scylla listen port to the line starting with
-ADDR=
-in file /etc/sysconfig/scylla-jmx, and restart the service with 
-sudo service scylla-jmx restart.
-
+To bypass this issue,  update scylla listen port to the line starting with `ADDR=`
+in file `/etc/sysconfig/scylla-jmx`, and restart the service with 
+```sudo service scylla-jmx restart```.
 The problem does not exist when using the scylla AMI
 More on this issue [here](https://github.com/scylladb/scylla-jmx/issues/16) and [here](https://github.com/scylladb/scylla-jmx/issues/17)
 
