@@ -4,7 +4,6 @@ Scylla is an open source, Cassandra-compatible NoSQL database, with superior per
 
 This version is an incremental improvement release on the beta series, focus on stability and bug fix. Some of the noteworthy additions are:
 
-Some of the noteworthy additions are:
 * query result [paging](https://datastax.github.io/java-driver/2.1.8/features/paging/)
 * nodetool: netstats, describering
 * Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx)
