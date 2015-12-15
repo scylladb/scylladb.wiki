@@ -184,6 +184,10 @@ Pool Name                    Active   Pending      Completed
 Commands                        n/a         0           6459
 Responses                       n/a         0           2988
 ```
+##move <new token>
+This command moves a node from one token to another. It can be used only with a single token per node and not with vnodes.
+The new token must be an unused token by any of the nodes.
+You can use the nodetool ring command to check the tokens.
 ##refresh
 Loads newly placed SSTables onto the system without a restart.
 
