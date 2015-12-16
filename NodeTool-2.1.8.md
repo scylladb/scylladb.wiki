@@ -188,6 +188,9 @@ Responses                       n/a         0           2988
 This command moves a node from one token to another. It can be used only with a single token per node and not with vnodes.
 The new token must be an unused token by any of the nodes.
 You can use the nodetool ring command to check the tokens.
+
+##rebuild <src-dc-name>
+Rebuild data by streaming from other nodes (similarly to bootstrap)
 ##refresh
 Loads newly placed SSTables onto the system without a restart.
 
