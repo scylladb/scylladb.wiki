@@ -113,6 +113,15 @@ Removes one or more snapshots.
 ##compact
 Forces a major compaction on one or more tables.
 
+
+##compactionhistory
+Print history of compaction
+``
+Compaction History: 
+id                                       keyspace_name      columnfamily_name            compacted_at              bytes_in       bytes_out      rows_merged
+3f45d200-a3fa-11e5-bb28-000000000001     system             local                        1450273090336             816            690            
+3f4583e0-a3fa-11e5-9dc2-000000000000     system             peers                        1450273090334             20             20 
+``
 ##decommission
 Deactivates a node by streaming its data to another node.
 
