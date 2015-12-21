@@ -2,7 +2,7 @@
 The nodetool is a command line utility that uses the JMX API to query a node and perform actions on it.
 This document describes the supported nodetool commands and output, note that due to the different implementation, there could be some minor changes between Scylla and Cassandra.
 
-## cfhistograms
+## cfhistograms <keyspace> <column-family>
 Provides statistics about a table that could be used to plot a frequency function.
 ```
 keyspace1/standard1 histograms
@@ -16,6 +16,13 @@ Percentile  SSTables     Write Latency      Read Latency    Partition Size      
 Min             0.00           2300.00              0.00                 0                 0
 Max             0.00        2346799.00              0.00                 0                 0
 ```
+|Field| meaning|
+|-----|--------|
+|SSTables|Number of sstable per read|
+|Write Latency|Write latency|
+|Read Latency|Read latency|
+|Partition Size|Estimated row size|
+|Cell Count|Estimated column count|
 ##cfstats [_keyspace_]
 Provides statistics about tables per keyspace.
 If the optional keyspace is provided, only tables from that keyspace will be provided.
