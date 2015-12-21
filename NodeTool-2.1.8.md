@@ -140,9 +140,15 @@ Cluster Information:
 	Snitch: org.apache.cassandra.locator.SimpleSnitch
 	Partitioner: org.apache.cassandra.dht.Murmur3Partitioner
 	Schema versions:
-		10.149.143.36: [c846d9a9-2bf5-3b04-a326-c518968ead7f]
+		c846d9a9-2bf5-3b04-a326-c518968ead7f: [10.149.143.36]
 
 ```
+|Field| meaning|
+|-----|--------|
+|Name|The cluster name|
+|Snitch|The name of the snitch being used|
+|Partitioner|The name of the Partitioner being used|
+|schema versions|for each of the schema version a list of the node with that version|
 ##describering _keyspace_
 ```
 Schema Version:c846d9a9-2bf5-3b04-a326-c518968ead7f
