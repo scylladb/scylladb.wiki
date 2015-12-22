@@ -48,7 +48,7 @@ Stop+Remove
 
 To check the cluster status
 
-`nodetool -p 7100 status`
+`<scylla-tools-java>/bin/nodetool -p 7100 status`
 
 ### Additional good to know
 
