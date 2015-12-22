@@ -34,7 +34,7 @@ The install_dir option helps you to choose which scylla binary to use:
 
 **Please note the tool requires scylla-jmx (compiled), it assumes it is parallel to the scylla-dir named scylla-jmx**
 
-> Note that Scylla's storage for the created cluster will be in `$HOME/.ccm/<cluster-name>`. In that directory, there is a subdirectory for each node (named node1, node2, etc.). Among other things, the log files are also in that directory - e.g., `$HOME/.ccm/<cluster-name>/node1/logs/system.log`.
+> Note that Scylla's storage for the created cluster will be in a hidden directory in your home directory, `$HOME/.ccm/<cluster-name>`. In that directory, there is a subdirectory for each node (named node1, node2, etc.). Among other things, the log files are also in that directory - e.g., `$HOME/.ccm/<cluster-name>/node1/logs/system.log`.
 
 Start cluster
 
@@ -44,7 +44,7 @@ List clusters
 
 `ccm list`
 
-Stop+Remove
+Stop+Remove (also removes all the data and logs of this cluster)
 
 `ccm remove`
 
