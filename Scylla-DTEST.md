@@ -13,6 +13,7 @@ Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CC
 2. `nosetests -v simple_no_driver_test.py`
 
 To run towards cassandra / debug / release you can either update the env CASSANDRA_DIR or do the following
+
 1. `export CASSANDRA_DIR=<scylla-dir>` or <BR> `export CASSANDRA_DIR=<scylla_dir>/build/release` or <BR> `export CASSANDRA_DIR=<scylla-dir>/build/debug`
 2. `nosetests -v simple_no_driver_test.py`
 
