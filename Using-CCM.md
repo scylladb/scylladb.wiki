@@ -20,7 +20,7 @@ sudo dnf install python-psutil python-yaml python-cassandra-driver
 
 ### Usage
 
-In the shell executing scylla-ccm commands execute `source scylla_ccm_env.sh`
+In the shell you plan to execute scylla-ccm commands, ```cd``` to the scylla-ccm directory, and run `source scylla_ccm_env.sh`. This will set various environment variables (including PATH), so you don't need to stay in that directory later.
 
 Create cluster
 
