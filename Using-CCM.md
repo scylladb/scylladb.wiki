@@ -11,7 +11,7 @@
 sudo dnf install python-psutil python-yaml python-cassandra-driver
 ```
 
-### Prepare urchin dir 
+### Prepare scylla dir 
 
 * download scylla-jmx in parallel to scylla directory, compile it with mvn install
 * download scylla-tools-java and compile it (ant)
@@ -20,11 +20,11 @@ sudo dnf install python-psutil python-yaml python-cassandra-driver
 
 ### Usage
 
-In the shell executing urchin-ccm commands execute `source urchin_env.sh`
+In the shell executing scylla-ccm commands execute `source scylla_ccm_env.sh`
 
 Create cluster
 
-`ccm create <cluster-name> --urchin --vnodes -n <number of nodes> --install-dir=<scylla-dir>`
+`ccm create <cluster-name> --scylla --vnodes -n <number of nodes> --install-dir=<scylla-dir>`
 
 The install_dir option helps you to choose which scylla binary to use:
 
