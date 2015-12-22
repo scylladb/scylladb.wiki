@@ -13,7 +13,7 @@ sudo dnf install python-psutil python-yaml python-cassandra-driver
 
 ### Prepare scylla dir 
 
-* download scylla-jmx in parallel to scylla directory, compile it with mvn install
+* download scylla-jmx (```git clone git@github.com:scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it with ```mvn install```
 * download scylla-tools-java and compile it (ant)
 * create a resources directory `<scylla-dir>/resources`
 * create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
