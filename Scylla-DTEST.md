@@ -1,8 +1,8 @@
 ### Install
 
-* Install and configure urchin-ccm
-* PreInstall requirements https://github.com/cloudius-systems/urchin-dtest#prerequisites
-* Checkout https://github.com/cloudius-systems/urchin-dtest
+* Install and configure scylla-ccm
+* PreInstall other requirements https://github.com/cloudius-systems/scylla-dtest#prerequisites
+* Checkout https://github.com/cloudius-systems/scylla-dtest
 
 ### Prepare urchin dir 
 
@@ -10,7 +10,7 @@ Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CC
 
 ### Usage
 
-1. `export CASSANDRA_DIR=<urchin-dir>` or <BR> `export CASSANDRA_DIR=<urchin_dir>/build/release` or <BR> `export CASSANDRA_DIR=<urchin-dir>/build/debug`
+1. `export CASSANDRA_DIR=<scylla-dir>` or <BR> `export CASSANDRA_DIR=<scylla_dir>/build/release` or <BR> `export CASSANDRA_DIR=<scylla-dir>/build/debug`
 2. `nosetests -v simple_no_driver_test.py`
 
 ### Additional good to know
