@@ -10,7 +10,9 @@ Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CC
 
 ### Usage
 1. cd to <scylla-dtest> and `source scylla_dtest_env.sh`.
+
 > This
+
 2. `nosetests -v simple_no_driver_test.py`
 
 To run towards cassandra / debug / release you can either update the env CASSANDRA_DIR or do the following
