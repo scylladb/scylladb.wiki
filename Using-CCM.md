@@ -1,9 +1,8 @@
 ### Install
 
-* Install requirements https://github.com/cloudius-systems/urchin-ccm#requirements
+* Install requirements https://github.com/cloudius-systems/scylla-ccm#requirements
 * Install cassandra python driver http://datastax.github.io/python-driver/installation.html
-* Checkout https://github.com/cloudius-systems/urchin-ccm
-* Update urchin_env.sh
+* Checkout https://github.com/cloudius-systems/scylla-ccm
 
 **Fedora:**
 
