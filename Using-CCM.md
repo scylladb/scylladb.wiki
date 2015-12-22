@@ -3,7 +3,7 @@
 * Install requirements https://github.com/cloudius-systems/scylla-ccm#requirements
 * Install cassandra python driver http://datastax.github.io/python-driver/installation.html
 * In some cases using the cassandra 3 python driver has proven problematic - please install version 2.7.2 (```pip install -I cassandra-driver==2.7.2```)
-* git clone git@github.com:cloudius-systems/scylla-ccm.git
+* ```git clone git@github.com:cloudius-systems/scylla-ccm.git```
 
 **Fedora:**
 
