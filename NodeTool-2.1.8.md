@@ -172,7 +172,45 @@ Flushes one or more tables from the memtable.
 
 ##gossipinfo
 Provides the gossip information for the cluster.
-
+```
+/127.0.0.2
+  generation:1451207605
+  heartbeat:21
+  LOAD:24823
+  NET_VERSION:0
+  HOST_ID:f6180d07-caeb-49dc-896d-dc109903123f
+  SCHEMA:59adb24e-f3cd-3e02-97f0-5b395827453f
+  RELEASE_VERSION:2.1.8
+  STATUS:NORMAL,961454230243343707
+  RPC_ADDRESS:127.0.0.2
+  RACK:rack1
+  DC:datacenter1
+/127.0.0.1
+  generation:1451207601
+  heartbeat:25
+  LOAD:12646
+  NET_VERSION:0
+  HOST_ID:a51ac17e-d886-4ae4-af8a-485380d995f0
+  SCHEMA:59adb24e-f3cd-3e02-97f0-5b395827453f
+  RELEASE_VERSION:2.1.8
+  STATUS:NORMAL,974300876456542556
+  RPC_ADDRESS:127.0.0.1
+  RACK:rack1
+  DC:datacenter1
+```
+|Field| meaning|
+|-----|--------|
+||generation||
+|heartbeat||
+|LOAD||
+|NET_VERSION||
+|HOST_ID||
+|SCHEMA||
+|RELEASE_VERSION||
+|STATUS||
+|RPC_ADDRESS||
+|RACK||
+|DC||
 ##info
 Provides node information
 ```
