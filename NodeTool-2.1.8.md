@@ -200,8 +200,8 @@ Provides the gossip information for the cluster.
 ```
 |Field| meaning|
 |-----|--------|
-||generation||
-|heartbeat||
+|generation||
+|heartbeat|heart beat version|
 |LOAD||
 |NET_VERSION||
 |HOST_ID||
