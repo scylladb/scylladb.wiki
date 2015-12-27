@@ -211,8 +211,8 @@ Provides the gossip information for the cluster.
 |RPC_ADDRESS||
 |RACK||
 |DC||
-##info
-Provides node information
+##info [-T]
+Provides node information, with the -T flag all tokens will be displayed
 ```
 ID                     : d5c9b6fa-702a-44e2-be96-2e08f376d6f7
 Gossip active          : true
@@ -231,6 +231,9 @@ Row Cache              : entries 11, size 11 bytes, capacity 2.02 MB, 591 hits, 
 Counter Cache          : entries 0, size 0 bytes, capacity 0 bytes, 0 hits, 0 requests, 0.000 recent hit rate, 0 save period in seconds
 Token                  : (invoke with -T/--tokens to see all 512 tokens)
 ```
+|Field| meaning|
+|-----|--------|
+
 ##netstats
 Provides network information about the host.
 ```
