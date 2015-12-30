@@ -238,14 +238,17 @@ Token                  : (invoke with -T/--tokens to see all 512 tokens)
 Provides network information about the host.
 ```
 Mode: NORMAL
-Not sending any streams.
+Bootstrap 331955a0-aeff-11e5-895c-000000000000
+    /127.0.0.2
+        Sending 1 files, 140724545317112 bytes total. Already sent 0 files, 0 bytes total
 Read Repair Statistics:
-Attempted: 10
+Attempted: 6
 Mismatch (Blocking): 0
 Mismatch (Background): 0
 Pool Name                    Active   Pending      Completed
-Commands                        n/a         0           6459
-Responses                       n/a         0           2988
+Commands                        n/a         0            121
+Responses                       n/a         0             64
+
 ```
 ##move < new token >
 This command moves a node from one token to another. It can be used only with a single token per node and not with vnodes.
