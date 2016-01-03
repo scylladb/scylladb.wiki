@@ -28,8 +28,8 @@ Operation which are not listed below are currently not available
 |cfhistograms||Y|0.11||
 |cfstats||Y|0.11||
 |clearsnapshot||Y|||
-|compact||Y|||
-|decommission||Y|||
+|compact||Y|0.14||
+|decommission||Y|0.14||
 |describecluster||Y|0.11||
 |describering||Y|0.11||
 |disablegossip||Y|0.11||
@@ -40,7 +40,7 @@ Operation which are not listed below are currently not available
 |getendpoints||Y|0.13||
 |gossipinfo||Y|0.13||
 |help||Y|||
-|move||Y|||
+|move||Y|0.14||
 |netstats||Y|0.11||
 |proxyhistograms||Y|0.13||
 |refresh||Y|||
