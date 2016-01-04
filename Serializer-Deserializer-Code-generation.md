@@ -24,7 +24,8 @@ class gossip_digest {
     inet_address endpoint;
     // the following line demonstrate default value
     int32_t generation = 1;
-    int32_t max_version = 0;
+    // the following line demonstrate a getter/setter function
+    int32_t max_version() = 0;
 }
 
 class gossip_digest_ack {
