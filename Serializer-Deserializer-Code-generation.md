@@ -11,14 +11,25 @@ Use namespace when applicable.
 
 Forward slashes comments are ignored until the end of the line.
 ```
+namespace utils {
+// This is a comment example
+final class UUID {
+    int64_t most_sig_bits;
+    int64_t least_sig_bits;
+}
+}
+
 namespace gms {
 class gossip_digest {
-inet_address _endpoint;
-int32_t _generation;
-int32_t _max_version;
+    inet_address endpoint;
+    // the following line demonstrate default value
+    int32_t generation = 1;
+    int32_t max_version = 0;
 }
 
 class gossip_digest_ack {
+    std::vector<gossip_digest> digests;
+    std::map<inet_address, gms::endpoint_state> map;
 }
 }
 
