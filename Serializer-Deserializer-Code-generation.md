@@ -20,20 +20,38 @@ final class UUID {
 }
 
 namespace gms {
+//an enum example
+enum class application_state;
+
+class versioned_value {
+// getter and setter as public member
+    int version;
+    sstring value;
+}
+
+class heart_beat_state {
+//getter as function
+    int32_t get_generation();
+//default value example
+    int32_t get_heart_beat_version() = 1;
+}
+
+class endpoint_state {
+    heart_beat_state get_heart_beat_state();
+    std::map<application_state, versioned_value> get_application_state_map();
+}
+
 class gossip_digest {
-    inet_address endpoint;
-    // the following line demonstrate default value
-    int32_t generation = 1;
-    // the following line demonstrate a getter/setter function
-    int32_t max_version() = 0;
+    inet_address get_endpoint();
+    int32_t get_generation();
+    int32_t get_max_version();
 }
 
 class gossip_digest_ack {
-    std::vector<gossip_digest> digests;
-    std::map<inet_address, gms::endpoint_state> map;
+    std::vector<gossip_digest> digests();
+    std::map<inet_address, gms::endpoint_state> get_endpoint_state_map();
 }
 }
-
 ```
 
 #Components
