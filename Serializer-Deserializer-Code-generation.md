@@ -9,11 +9,20 @@ The schema we use similar to c++ schema.
 Use class or struct similar to the object you need the serializer for.
 Use namespace when applicable.
 
+##keywords
+* class/struct - a class or a struct like C++
+  class/struct can have final or stub marker
+* namespace - has the same C++ meaning
+* enum class - has the same C++ meaning
+* final modifier for class - when a class mark as final it will not contain a size parameter. Note that final class cannot be extended by future version, so use with care
+* stub class - when a class is mark as stub, it means that no code will be generated for this class and it is only there as a documentation.
+
+##IDL example
 Forward slashes comments are ignored until the end of the line.
 ```
 namespace utils {
-// This is a comment example
-final class UUID {
+// An example of a stub class
+class UUID stub {
     int64_t most_sig_bits;
     int64_t least_sig_bits;
 }
@@ -23,7 +32,8 @@ namespace gms {
 //an enum example
 enum class application_state;
 
-class versioned_value {
+// example of final class
+class versioned_value final {
 // getter and setter as public member
     int version;
     sstring value;
