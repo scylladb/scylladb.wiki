@@ -3,8 +3,7 @@ The Scylla team is pleased to announce the release of Scylla version 0.14
 Scylla is an open source, Cassandra-compatible NoSQL database, with superior performance and consistent low latency
 This version is an incremental improvement release on the beta series, focus on stability and bug fix. Some of the noteworthy updates are:
 * Scylla does not consume [100% CPU when idle anymore](https://github.com/scylladb/scylla/issues/417)
-* By default, Scylla [will not run without XFS](https://github.com/scylladb/scylla/issues/658). Use "--developer-mode true" option to bypass this mechanism to run without XFS. 
-Note that running in developer mode (without XFS) will result in inferior performance. The Docker image always use developer-mode.
+* By default, Scylla [will not run without XFS](https://github.com/scylladb/scylla/issues/658). Use ```--developer-mode true``` option to bypass this mechanism to run without XFS. Note that running in developer mode (without XFS) will result in inferior performance. The Docker image always use developer-mode.
 * CQL: TRUNCATE TABLE alias for TRUNCATE
 A full list of contributions below
 
