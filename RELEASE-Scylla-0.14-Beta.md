@@ -7,7 +7,8 @@ This version is an incremental improvement release on the beta series, focus on 
 * CQL: TRUNCATE TABLE alias for TRUNCATE
 A full list of contributions below
 
-Scylla 0.14 is available as a binary distribution or Amazon EC2 AMI from the [Scylla download page](http://www.scylladb.com/download/).  If you have any questions about the new release, please post to the [scylladb-users](https://groups.google.com/d/forum/scylladb-users) mailing list.
+Get started with Scylla 0.14 [here](http://localhost:4000/doc/#getting-started)
+If you have any questions about the new release, please post to the [scylladb-users](https://groups.google.com/d/forum/scylladb-users) mailing list.
 
 Scylla Contributions
 
