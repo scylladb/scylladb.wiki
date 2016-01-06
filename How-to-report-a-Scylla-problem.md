@@ -11,17 +11,15 @@ Or run the [this script](https://gist.github.com/tzach/03e23eb56b64e1f143c8) whi
 
 ## Core Dump
 When Scylla fails, it should create a core dump which can later be used to debug the issue.
+Starting from scylla 0.14 coredumps are written to `/var/lib/scylla/coredump`
 
 ### systemd
-To find if there are coredumps file, use `coredumpctl`
 If Scylla restart from some reason and there is not core dump file, make sure you set the OS to [generate core dumps](http://www.scylladb.com/doc/admin/#os-configuration). Note that you will need a spare disk space which is larger than than Scylla RAM.
 
 Core dump file location is define in
 `/etc/systemd/coredump.conf.d/custom.conf`
 
 ### No systemd
-Core dump file location is define in `/proc/sys/kernel/core_pattern`
-
 If files are still not written, it night be that Automatic Bug Reporting Tool (ABRT) is running and all core dumps are pipelined right to it.
 Check `/proc/sys/kernel/core_pattern` file, and if it have something like `|/usr/libexec/abrt-hook-ccpp %s %c %p %u %g %t %h %e 636f726500` replace it with just `core`.
 
