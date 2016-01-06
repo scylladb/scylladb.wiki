@@ -7,7 +7,8 @@ This version is an incremental improvement release on the beta series, focus on 
 * CQL: TRUNCATE TABLE alias for TRUNCATE
 A full list of contributions below
 
-Get started with Scylla 0.14 [here](http://localhost:4000/doc/#getting-started)
+Get started with Scylla 0.14 [here](http://localhost:4000/doc/#getting-started).
+
 If you have any questions about the new release, please post to the [scylladb-users](https://groups.google.com/d/forum/scylladb-users) mailing list.
 
 Scylla Contributions
