@@ -16,6 +16,7 @@ Use namespace when applicable.
 * enum class - has the same C++ meaning
 * final modifier for class - when a class mark as final it will not contain a size parameter. Note that final class cannot be extended by future version, so use with care
 * stub class - when a class is mark as stub, it means that no code will be generated for this class and it is only there as a documentation.
+* version attributes - mark with [[version id ]] mark that a field is available from a specific version
 
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
@@ -54,7 +55,8 @@ class endpoint_state {
 class gossip_digest {
     inet_address get_endpoint();
     int32_t get_generation();
-    int32_t get_max_version();
+//mark that a field was added on a specific version
+    int32_t get_max_version() [[version 0.14.2]];
 }
 
 class gossip_digest_ack {
