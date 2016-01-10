@@ -27,8 +27,12 @@ namespace ns_name { declarations }
 
 ###class/struct
 `
-class-key  { member-specification }
+class-key  final stub { member-specification }
 `
+* class-key: one of class or struct.
+* final: when a class mark as final, it means it can not be extended and there is no need serialize its size, use with care.
+* stub: when a class is mark as stub, it means no code will generate for it and it is added for documentation only.
+* member-specification: list of access specifiers, and public member accessor.
 
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
