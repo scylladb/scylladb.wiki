@@ -34,9 +34,9 @@
 | |  Three | Yes
 | |  Quorum | Yes
 | | All | Yes
-| |  Local One | NA
-| |  Local Qurum | NA
-| |  Each quorum | NA
+| |  Local One | Yes
+| |  Local Qurum | Yes
+| |  Each quorum | Yes
 | | SERIAL | NA
 | | LOCAL_SERIAL | NA
 | row / key cache || NC (see [here](http://www.scylladb.com/technology/memory/#the-scylla-row-cache) for more) |
