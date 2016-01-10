@@ -143,7 +143,7 @@
 | DROP USER | | NA
 | GRANT | | NA
 | INSERT | | Yes
-| |  Prepared Statements | Yes
+| Prepared Statements | | Yes
 | LIST PERMISSIONS | | NA
 | LIST USERS | | NA
 | REVOKE | | NA
