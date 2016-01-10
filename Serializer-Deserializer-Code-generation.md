@@ -17,6 +17,15 @@ Use namespace when applicable.
 * final modifier for class - when a class mark as final it will not contain a size parameter. Note that final class cannot be extended by future version, so use with care
 * stub class - when a class is mark as stub, it means that no code will be generated for this class and it is only there as a documentation.
 * version attributes - mark with [[version id ]] mark that a field is available from a specific version
+##Syntax
+###Namespace
+```
+namespace ns_name { declarations }
+```
+###class/struct
+`
+class-key  { member-specification }
+`
 
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
