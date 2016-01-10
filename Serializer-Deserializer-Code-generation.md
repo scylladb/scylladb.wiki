@@ -44,7 +44,7 @@ class-key  final stub { member-specification }
 `type member-access attributes(optional) default-value(optional);`
 * type: Any valid type, note that there should be a serializer for the type, but deceleration order is not mandatory
 *member-access: is the way the member can be access. If the member is public it can be the name it self. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
-*attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [[ version version-number]] would mark that the specific member was added in the given version number.
+*attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [ [ version version-number] ] would mark that the specific member was added in the given version number.
 
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
@@ -84,7 +84,7 @@ class gossip_digest {
     inet_address get_endpoint();
     int32_t get_generation();
 //mark that a field was added on a specific version
-    int32_t get_max_version() [[version 0.14.2]];
+    int32_t get_max_version() [ [version 0.14.2] ];
 }
 
 class gossip_digest_ack {
