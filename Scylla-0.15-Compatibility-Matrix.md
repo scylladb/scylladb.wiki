@@ -102,13 +102,17 @@
 | | static column  | Yes
 | CREATE TABLE Att| | Yes
 | | comment | Yes
-| | read_repair_chance | NA
-| | dclocal_read_repair_chance | NA
-| | gc_grace_seconds | NA
-| | bloom_filter_fp_chance | NA
+| | read_repair_chance | Yes
+| | dclocal_read_repair_chance | Yes
+| | gc_grace_seconds | Yes
+| | bloom_filter_fp_chance | Yes
 | | compaction | Yes (see below) 
 | | compression | Yes (see below)
-| | caching	| NA
+| | caching	| NA (ignored)
+| | max_index_interval | Yes
+| | min_index_interval | Yes
+| | memtable_flush_period_in_ms | NA (ignored)
+| | speculative_retry | NA
 | | default_time_to_live | Yes
 | CREATE TABLE compaction 
 | | enabled  | Yes
