@@ -47,7 +47,7 @@ class-key  class-name final(optional) stub(optional) { member-specification }
 ###class member
 `type member-access attributes(optional) default-value(optional);`
 * type: Any valid C++ type, following the C++ notation. note that there should be a serializer for the type, but deceleration order is not mandatory
-* member-access: is the way the member can be access. If the member is public it can be the name it self. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
+* member-access: is the way the member can be access. If the member is public it can be the name itself. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
 * attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [ [ version version-number] ] would mark that the specific member was added in the given version number.
 
 ##IDL example
