@@ -26,6 +26,7 @@ namespace ns_name { namespace-body }
 ```
 * ns_name: either a previously unused identifier, in which case this is original-namespace-definition or the name of a namespace, in which case this is extension-namespace-definition
 * namespace-body: possibly empty sequence of declarations of any kind (including class and struct definitions as well as nested namespaces)
+
 ###class/struct
 `
 class-key  class-name final(optional) stub(optional) { member-specification }
@@ -37,14 +38,15 @@ class-key  class-name final(optional) stub(optional) { member-specification }
 * member-specification: list of access specifiers, and public member accessor see class member below.
 
 ###enum
-`enum-key enum-base { enumerator-list(optional) }`
+`enum-key identifier enum-base { enumerator-list(optional) }`
 * enum-key: only enum class is supported
-* enum-base: 	colon (:), followed by a type-specifier-seq that names an integral type
+* identifier: the name of the enumeration that's being declared.
+* enum-base: colon (:), followed by a type-specifier-seq that names an integral type (see the C++ standard for the full list of all possible integral types).
 * enumerator-list: comma-separated list of enumerator definitions, each of which is either simply an identifier, which becomes the name of the enumerator, or an identifier with an initializer: identifier = constexpr. 
 
 ###class member
 `type member-access attributes(optional) default-value(optional);`
-* type: Any valid type, note that there should be a serializer for the type, but deceleration order is not mandatory
+*type: Any valid type, note that there should be a serializer for the type, but deceleration order is not mandatory
 *member-access: is the way the member can be access. If the member is public it can be the name it self. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
 *attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [ [ version version-number] ] would mark that the specific member was added in the given version number.
 
