@@ -34,6 +34,11 @@ class-key  final stub { member-specification }
 * stub: when a class is mark as stub, it means no code will generate for it and it is added for documentation only.
 * member-specification: list of access specifiers, and public member accessor.
 
+###enum
+`enum-key enum-base { enumerator-list(optional) }`
+* enum-key: only enum class is supported
+* enum-base: 	colon (:), followed by a type-specifier-seq that names an integral type
+* enumerator-list: comma-separated list of enumerator definitions, each of which is either simply an identifier, which becomes the name of the enumerator, or an identifier with an initializer: identifier = constexpr. 
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
 ```
