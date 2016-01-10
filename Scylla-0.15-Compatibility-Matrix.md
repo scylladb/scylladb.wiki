@@ -13,7 +13,7 @@
 | Configuration (cassandra.yaml) | 2.1.8 | More below |
 | Log | NC |
 | Gossip and internal streaming | NC |
-| SSL | NA |
+| SSL | NC |
 
 
 ### Tools
