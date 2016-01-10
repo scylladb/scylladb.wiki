@@ -22,15 +22,17 @@ Use namespace when applicable.
 
 ###Namespace
 ```
-namespace ns_name { declarations }
+namespace ns_name { namespace-body }
 ```
-
+* ns_name: either a previously unused identifier, in which case this is original-namespace-definition or the name of a namespace, in which case this is extension-namespace-definition
+* namespace-body: possibly empty sequence of declarations of any kind (including class and struct definitions as well as nested namespaces)
 ###class/struct
 `
-class-key  final stub { member-specification }
+class-key  class-name final(optional) stub(optional) { member-specification }
 `
 * class-key: one of class or struct.
-* final: when a class mark as final, it means it can not be extended and there is no need serialize its size, use with care.
+* class-name: the name of the class that's being defined. optionally followed by keyword final, optionally followed by keyword stub
+* final: when a class mark as final, it means it can not be extended and there is no need to serialize its size, use with care.
 * stub: when a class is mark as stub, it means no code will generate for it and it is added for documentation only.
 * member-specification: list of access specifiers, and public member accessor see class member below.
 
