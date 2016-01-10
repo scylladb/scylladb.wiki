@@ -63,9 +63,9 @@
 | | CollatingOrderPreservingPartitioner | NA |
 | Protocol options |
 | | Compression | NA |
-| Encryption | | Yes |
-| Authentication | | Yes |
-| Authorization | | Yes |
+| | Encryption | Yes |
+| | Authentication | Yes |
+| | Authorization | Yes |
 | vNode Enable | | Yes, default |
 | vNode Disable | | NA |
 | Lightweight transactions | | NA |
