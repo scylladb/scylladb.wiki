@@ -4,7 +4,7 @@ Scylla is an open source, Cassandra-compatible NoSQL database, with superior per
 This version is an incremental improvement release on the beta series, focus on stability and bug fixes. 
 
 Some of the noteworthy updates are:
-* Scylla Repair is now available with nodetool repair, including -dc and -hosts options. --parallel, --inc, --pr, --st options are not yet  supported. The default repair is parallel.
+* Scylla Repair is now available with nodetool repair, including -pr (primary range) -dc and -hosts options. --parallel, --inc, --st options are not yet  supported. The default repair is parallel.
 * Scylla backup and restore is now available with nodetool snapshot and refresh
 * Move to latest release of  seastar[6] and scylla-jmx[7] 
 * Full list of contributions below
