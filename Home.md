@@ -11,7 +11,7 @@ Welcome to the Scylla wiki!
 
 **User Documentation**
 
-* [[Scylla and Cassandra Differences|Scylla-and-Cassandra-Differences]]
+* [[Scylla-0.15-Compatibility-Matrix]]
 
 **Developer Documentation**
 
