@@ -42,7 +42,8 @@ class-key  class-name final(optional) stub(optional) { member-specification }
 * enum-key: only enum class is supported
 * identifier: the name of the enumeration that's being declared.
 * enum-base: colon (:), followed by a type-specifier-seq that names an integral type (see the C++ standard for the full list of all possible integral types).
-* enumerator-list: comma-separated list of enumerator definitions, each of which is either simply an identifier, which becomes the name of the enumerator, or an identifier with an initializer: identifier = constexpr. 
+* enumerator-list: comma-separated list of enumerator definitions, each of which is either simply an identifier, which becomes the name of the enumerator, or an identifier with an initializer: identifier = integral value.
+Note that though C++ allows constexpr as an initialize value, it makes the documentation less readable, hence is not permitted.
 
 ###class member
 `type member-access attributes(optional) default-value(optional);`
