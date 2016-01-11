@@ -114,7 +114,7 @@
 | | max_index_interval | Yes
 | | min_index_interval | Yes
 | | memtable_flush_period_in_ms | NA (ignored)
-| | speculative_retry | `ALWAYS` only
+| | speculative_retry | `ALWAYS`, `NONE`
 | | default_time_to_live | Yes
 | | populate_io_cache_on_flush | NA
 | CREATE TABLE compaction 
