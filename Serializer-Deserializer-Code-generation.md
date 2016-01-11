@@ -29,14 +29,14 @@ namespace ns_name { namespace-body }
 
 ###class/struct
 `
-class-key  class-name final(optional) stub(optional) { member-specification }
+class-key  class-name final(optional) stub(optional) { member-specification } ;(optional)
 `
 * class-key: one of class or struct.
 * class-name: the name of the class that's being defined. optionally followed by keyword final, optionally followed by keyword stub
 * final: when a class mark as final, it means it can not be extended and there is no need to serialize its size, use with care.
 * stub: when a class is mark as stub, it means no code will generate for it and it is added for documentation only.
 * member-specification: list of access specifiers, and public member accessor see class member below.
-
+* to be compatible with C++ a class definition can be followed by a semicolon.
 ###enum
 `enum-key identifier enum-base { enumerator-list(optional) }`
 * enum-key: only enum class is supported
