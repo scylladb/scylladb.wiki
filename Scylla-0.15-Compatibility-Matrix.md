@@ -164,3 +164,9 @@
 
 ### Nodetool
 [Nodetool Support Status](https://github.com/scylladb/scylla/wiki/Nodetool-Compatibility-Matrix)
+
+## CQL binary protocol
+
+* ``REGISTER`` is not supported.
+* ``AUTHENTICATE`` and ``AUTH_RESPONSE`` is not supported.
+* Compression is not supported.
