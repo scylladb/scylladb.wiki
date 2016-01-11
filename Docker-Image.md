@@ -8,6 +8,4 @@ cd dist/docker
 docker build -t scylladb/scylla:$version .
 docker login
 docker push scylladb/scylla:$version
-docker tag scylladb/scylla:$version scylladb/scylla:latest
-docker push scylladb/scylla:latest
 ```
