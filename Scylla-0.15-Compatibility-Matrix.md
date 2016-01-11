@@ -72,6 +72,8 @@
 | Triggers | | NA |
 |  Batch Requests | | Yes (not including conditional updates) |
 |  Counters | | NA |
+| User Define Types | | NA |
+| User Define Functions | | NA |
 | Time to live (TTL) | | Yes |
 | Repair | |  
 | | sequential | NA |
