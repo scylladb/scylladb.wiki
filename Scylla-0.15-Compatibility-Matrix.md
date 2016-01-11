@@ -116,6 +116,7 @@
 | | memtable_flush_period_in_ms | NA (ignored)
 | | speculative_retry | NA
 | | default_time_to_live | Yes
+| | populate_io_cache_on_flush | NA
 | CREATE TABLE compaction 
 | | enabled  | Yes
 | | tombstone_threshold  | NA
