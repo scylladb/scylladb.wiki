@@ -120,16 +120,37 @@
 | | replicate_on_write | NA
 | | speculative_retry | `ALWAYS`, `NONE`
 | CREATE TABLE compaction 
-| | enabled  | Yes
-| | tombstone_threshold  | NA
-| | tombstone_compaction_interval  | NA
-| | unchecked_tombstone_compaction  | NA
-| | min_sstable_size  | NA
-| | min_threshold  | NA
-| | max_threshold  | NA
-| | bucket_low  | NA
-| | bucket_high  | NA
+| | SizeTieredCompactionStrategy (STCS) | Yes
+| | LeveledCompactionStrategy (LCS) | Yes
+| | DateTieredCompactionStrategy (DTCS) | NA
+| STCS Atts
+| | bucket_high | NA
+| | bucket_low | NA
+| | cold_reads_to_omit | NA
+| | enabled | NA
+| | max_threshold | NA
+| | min_threshold | NA
+| | min_sstable_size | NA
+| | tombstone_compaction_interval | NA
+| | tombstone_threshold | NA
+| | unchecked_tombstone_compaction | NA
+| LCS Atts
+| | Compaction Subproperties | NA
+| | enabled | NA
 | | sstable_size_in_mb | NA
+| | tombstone_compaction_interval | NA
+| | tombstone_threshold | NA
+| | unchecked_tombstone_compaction | NA
+| DTCS Atts
+| | base_time_seconds | NA
+| | enabled | NA
+| | max_sstable_age_days | NA
+| | max_threshold | NA
+| | min_threshold | NA
+| | timestamp_resolution | NA
+| | tombstone_compaction_interval | NA
+| | tombstone_threshold | NA
+| | unchecked_tombstone_compaction | NA
 | CREATE TABLE compression
 | | sstable_compression LZ4Compressor | Yes
 | | sstable_compression SnappyCompressor | Yes
