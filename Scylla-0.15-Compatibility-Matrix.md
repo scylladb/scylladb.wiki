@@ -103,20 +103,22 @@
 | | clustering order  | Yes
 | | static column  | Yes
 | CREATE TABLE Att| | Yes
-| | comment | Yes
-| | read_repair_chance | Yes
-| | dclocal_read_repair_chance | Yes
-| | gc_grace_seconds | Yes
 | | bloom_filter_fp_chance | Yes
-| | compaction | Yes (see below) 
-| | compression | Yes (see below)
 | | caching	| NA (ignored)
-| | max_index_interval | Yes
-| | min_index_interval | Yes
-| | memtable_flush_period_in_ms | NA (ignored)
-| | speculative_retry | `ALWAYS`, `NONE`
+| | comment | Yes
+| | compaction | Yes (see below)
+| | compression | Yes (see below)
+| | dclocal_read_repair_chance | Yes
 | | default_time_to_live | Yes
+| | gc_grace_seconds | Yes
+| | index_interval | NA
+| | max_index_interval | Yes
+| | memtable_flush_period_in_ms | NA (ignored)
+| | min_index_interval | Yes
 | | populate_io_cache_on_flush | NA
+| | read_repair_chance | Yes
+| | replicate_on_write | NA
+| | speculative_retry | `ALWAYS`, `NONE`
 | CREATE TABLE compaction 
 | | enabled  | Yes
 | | tombstone_threshold  | NA
