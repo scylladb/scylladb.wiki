@@ -17,7 +17,7 @@ Use namespace when applicable.
 * final modifier for class - when a class mark as final it will not contain a size parameter. Note that final class cannot be extended by future version, so use with care
 * stub class - when a class is mark as stub, it means that no code will be generated for this class and it is only there as a documentation.
 * version attributes - mark with [[version id ]] mark that a field is available from a specific version
-
+* template - A template class definition like C++
 ##Syntax
 
 ###Namespace
@@ -51,6 +51,10 @@ Note that though C++ allows constexpr as an initialize value, it makes the docum
 * member-access: is the way the member can be access. If the member is public it can be the name itself. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
 * attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [ [ version version-number] ] would mark that the specific member was added in the given version number.
 
+###template
+`template < parameter-list > class-declaration`
+* parameter-list - a non-empty comma-separated list of the template parameters. 
+* class-decleration - (See class section) The class name declared become a template name.
 ##IDL example
 Forward slashes comments are ignored until the end of the line.
 ```
