@@ -1,0 +1,101 @@
+# Creating a release
+
+### Create a new branch in scylla-pkg
+   1. pull scyll,scylla-jmx,scylla-tools-java repos according to this branch
+
+### Build packages
+   1. Run scylla-pkg task on jenkins with the branch name (this will launch)
+   1. A scylla-submit that will run a build with the branch info
+   1. A scylla-rpm that will package fedora for fedora22 
+       1. Will upload RPMs to s3://.../rpm/unstable/fedora/<branch>/<build>
+       1. Will start a scylla-rpm-test that will sanity test the rpms
+          1. If they pass sanity test they will be copied to s3://.../rpm/unstable/fedora/<branch>/latest
+   1. A scylla-centos-rpm that will package for centos7
+       1. Will upload RPMs to s3://.../rpm/unstable/centos/<branch>/<build>
+       1. Will start a scylla-centos-rpm-test that will sanity test the rpms
+          1. If they pass sanity test they will be copied to s3://.../rpm/unstable/centos/<branch>/latest
+   1. A scylla-ubuntu-deb that will package for ubuntu14.04
+       1. Will upload DEBs to s3://.../deb/unstable/ubuntu/<branch>/<build>
+       1. Will start a scylla-ubuntu-deb-test that will sanity test the debs
+          1. If they pass sanity test they will be copied to s3://.../rpm/unstable/ubuntu/<branch>/latest
+   1. A urchin-dtest that will run all dtests on the specific branch/tag
+
+### Create a test AMI 
+   * Create a private branch starting from the branch of the release:
+   * Update scripts/scylla_install_pkg - referencing to the specific centos build
+```
+diff --git a/scripts/scylla_install_pkg b/scripts/scylla_install_pkg
+index 10149ed..3f7bdf6 100755
+--- a/scripts/scylla_install_pkg
++++ b/scripts/scylla_install_pkg
+@@ -40,7 +40,8 @@ else
+     if [ "$ID" = "fedora" ]; then
+         curl https://s3.amazonaws.com/downloads.scylladb.com/rpm/fedora/scylla.repo > /etc/yum.repos.d/scylla.repo
+     elif [ "$ID" = "centos" ] || [ "$ID" = "rhel" ]; then
+-        curl https://s3.amazonaws.com/downloads.scylladb.com/rpm/centos/scylla.repo > /etc/yum.repos.d/scylla.repo
++        curl https://s3.amazonaws.com/downloads.scylladb.com/rpm/unstable/centos/branch-0.16/56/scylla.repo > /etc/yum.repos.d/scylla.repo
++#        curl https://s3.amazonaws.com/downloads.scylladb.com/rpm/centos/scylla.repo > /etc/yum.repos.d/scylla.repo
+        yum install -y epel-release
+     else
+         echo "Unsupported distribution"
+``` 
+   * Update scripts/scylla_install_pkg - referencing to the specific centos build
+   * push to seastar-dev
+   * start a scylla-ami build referncing the specific branch on seastar-dev
+   * Once the AMI is built scylla-ami-test will be launched to sanity test it
+
+###  Promote packages to latest 
+
+* Promoting Fedora:
+```
+# backup
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/fedora/22/ s3://downloads.scylladb.com/rpm/fedora/22_backup/ --recursive
+
+# promote
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/fedora/<branch>/<build>/22/ s3://downloads.scylladb.com/rpm/fedora/22/ --recursive
+```   
+
+* Promoting Centos:
+```
+# backup
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/7_backup/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/centos/7/ s3://downloads.scylladb.com/rpm/centos/7_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7_backup/ --recursive
+
+# promote
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/7/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/7/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/scylla/7/ s3://downloads.scylladb.com/rpm/centos/7/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/3rdparty/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ --recursive
+
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/7Server/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/7Server/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/centos/7/ s3://downloads.scylladb.com/rpm/centos/7Server/ --recursive
+
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7Server/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7Server/ --recursive
+```
+
+* Promoting Ubuntu:
+```
+# backup
+aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/trusty/ s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
+
+# promote
+aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
+```
+
+* Sanity test promoted items:
+   1. Launch scylla-rpm-test with fedora repo info
+   1. Lanuch scylla-centos-rpm-test with centos repo info
+   1. Launch scylla-ubuntu-deb-test with ubuntu repo info
+* Launch an AMI build with branch specific info
+      1. This will test the AMI after creation
+
+You are done
