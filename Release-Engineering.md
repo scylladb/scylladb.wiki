@@ -98,4 +98,16 @@ aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists
 * Launch an AMI build with branch specific info
       1. This will test the AMI after creation
 
+### Build and publish the Docker image
+
+In the ``scylla.git`` repository, run the following commands:
+
+```
+export version=<version> # e.g. 0.13.1
+cd dist/docker
+docker build -t scylladb/scylla:$version .
+docker login
+docker push scylladb/scylla:$version
+```
+
 You are done
