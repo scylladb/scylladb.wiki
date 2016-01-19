@@ -110,3 +110,13 @@ class gossip_digest_ack {
 Components that need to use a serializer, include this file.
 3. serializer_impl.hh include the inline function implementation with includes to the object definitions.
 The auto-generated source files include this file.
+
+###generated files
+
+####per file.idl.hh file
+4. file.dist.hh file - contains the forward deceleration of the classes in use and of the function.
+5. file.dist.impl.hh file - contain the serialize and deserialize implementation for each class.
+
+###global generated file
+6. serializer.dist.hh file - contains include to all generated .dist.hh files it is included by serializer.hh
+7 serializer.dist.impl.hh - contains include to all the generated .dist.impl.hh files it is included by serializer_impl.hh
