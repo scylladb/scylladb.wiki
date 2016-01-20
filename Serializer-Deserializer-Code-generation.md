@@ -69,7 +69,10 @@ class UUID stub {
 
 namespace gms {
 //an enum example
-enum class application_state;
+enum class application_state:int {STATUS = 0,
+        LOAD,
+        SCHEMA,
+        DC};
 
 // example of final class
 class versioned_value final {
