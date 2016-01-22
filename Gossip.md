@@ -197,7 +197,7 @@ In the above example, if the remote is dead after timestamp 1s, 1.2s, 1.5s, 1.8s
 
 #### 2) update
 
-`gossiper.notify_failure_detector()` is called  when remote node tell local node some new information about other nodes, i.e., ACK message's callback  and  ACK2 message's callback. In `gossiper::notify_failure_detector`, if remote node tells local node that a endpoint's 1) generation is newer or 2) generation is the same but heart beat version is newer, then local node will update the endpoint's timestamp by calling `endpoint_state::update_timestamp()` and call `failure_detector::report(endpoint)` to update failure detector's arriavl sample. 
+`gossiper.notify_failure_detector()` is called  when remote node tell local node some new information about other nodes, i.e., ACK message's callback  and  ACK2 message's callback. In `gossiper::notify_failure_detector`, if remote node tells local node that a endpoint's 1) generation is newer or 2) generation is the same but heart beat version is newer, then local node will update the endpoint's timestamp by calling `endpoint_state::update_timestamp()` and call `failure_detector::report(endpoint)` to update failure detector's arrival sample. 
 
 ```C++
 void failure_detector::report(inet_address ep) {
