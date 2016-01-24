@@ -3,6 +3,13 @@ The serializer code generation uses a schema to create a serialize and deseriali
 It support schema upgrade with the condition that fields can only be added.
 
 When adding a field a default value can be given to it in case it was not present due to an interaction with an older version.
+#Adding a serializer/deserializer to current class
+The code generator creates a serializer and deserializer function for an object. It is based on an existing object.
+To add a serializer do the following:
+1.Make your object/s ready for serializiation 
+1. when serializing an object you need to have a getter method for each field need serializing or that the field will be public. There is also need for a constructor that gets all the fields, when adding it make sure it uses a move operator when applicable.
+2. Add an idl file under the idl directory. It should contain the classes struct and enum your object needs. If your object needs some general object, like ip_address, check before adding, it might be already there.
+3. Add the idl file to the idls list in configure.py
 
 #Schema
 The schema we use similar to c++ schema.
