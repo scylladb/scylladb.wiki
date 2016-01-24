@@ -9,16 +9,17 @@ To add a serializer do the following:
 
 1. Make your object/s ready for serializiation  when serializing an object you need to have the following:
  * a getter method for each field need serializing or that the field will be public.
- * A constructor that gets all the fields, when adding it make sure it uses a move operator when applicable.
+ * A constructor that gets all the fields in order specified by idl, when adding it make sure it uses a move operator when applicable.
  * Nested class are currently not supported - take the deceleration out of the class and replace it with `using`
 2. Add an idl file under the idl directory. It should contain the classes struct and enum your object needs. If your object needs some general object, like ip_address, check before adding, it might be already there.
 3. Add the idl file to the idls list in configure.py
 4. Add a specific implementation to messaging_serivce
 
 #Schema
-The schema we use similar to c++ schema.
-Use class or struct similar to the object you need the serializer for.
-Use namespace when applicable.
+* The schema we use similar to c++ schema.
+* Use class or struct similar to the object you need the serializer for.
+* Use namespace when applicable.
+* Since idl compiler does not have c++ type deduction capability always specify full type names.
 
 ##keywords
 * class/struct - a class or a struct like C++
