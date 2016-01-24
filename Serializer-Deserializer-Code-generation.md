@@ -8,7 +8,7 @@ The code generator creates a serializer and deserializer function for an object.
 To add a serializer do the following:
 
 1. Make your object/s ready for serializiation 
-1. when serializing an object you need to have a getter method for each field need serializing or that the field will be public. There is also need for a constructor that gets all the fields, when adding it make sure it uses a move operator when applicable.
+a. when serializing an object you need to have a getter method for each field need serializing or that the field will be public. There is also need for a constructor that gets all the fields, when adding it make sure it uses a move operator when applicable.
 2. Add an idl file under the idl directory. It should contain the classes struct and enum your object needs. If your object needs some general object, like ip_address, check before adding, it might be already there.
 3. Add the idl file to the idls list in configure.py
 
