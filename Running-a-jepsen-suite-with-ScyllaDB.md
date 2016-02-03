@@ -27,10 +27,11 @@ Before each test jepsen does the following:
    2. Cleans the `data` and `commitlog` directories.
 2. Starts the ScyllaDB server on each Node (`/root/scylla-run.sh`).
 3. Starts the scylla-jmx on each Node (`service scylla-jmx start`).
-4. Then the test goes as explained at [jepsen::design-overview](https://github.com/aphyr/jepsen#design-overview):
+4. Start a `sidekick` background process if requested (e.g. `cassandra-stress`).  
+5. Then the test goes as explained at [jepsen::design-overview](https://github.com/aphyr/jepsen#design-overview):
    1. 5 `Clients` are started. 
    2. `Clients` start to query a `Generator` for the next operation and execute it.
-5. Finally the `Checker` verifies that the test went as expected.
+6. Finally the `Checker` verifies that the test went as expected.
 
 There are a few templates for `Generators`. See [jepsen.generator](
 https://github.com/aphyr/jepsen/blob/master/jepsen/src/jepsen/generator.clj) for more details.
