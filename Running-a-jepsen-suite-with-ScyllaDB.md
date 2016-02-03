@@ -47,6 +47,8 @@ Jepsen tests are arranged into several (possibly intersecting) sets. For cassand
 7. **decommission**
 8. counter
 9. **clock**
+10. **bootstrap**
+11. **slow-network**
 
 Items in bold are supported by ScyllaDB.
 ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and `counter` groups.
