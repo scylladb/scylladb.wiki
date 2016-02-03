@@ -39,15 +39,16 @@ https://github.com/aphyr/jepsen/blob/master/jepsen/src/jepsen/generator.clj) for
 Jepsen tests are arranged into several (possibly intersecting) sets. For cassandra these are:
 
 1. steady
-2. map
-3. set
+2. **map**
+3. **set**
 4. mv (for "materialized views")
-5. batch
+5. **batch**
 6. lwt (for "light weight transactions")
-7. decommission
+7. **decommission**
 8. counter
-9. clock
+9. **clock**
 
+Items in bold are supported by ScyllaDB.
 ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and `counter` groups.
 
 ### Currently implemented (cassandra) `Clients`:
