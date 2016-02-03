@@ -105,6 +105,11 @@ ScyllaDB currently doesn't support `steady` (because of `lwt`), `mv`, `lwt` and 
 
       `{:value {:n1 [:killed \"java\"]}}`
 
+#### `Nemesis` `Net` protocols
+1. `iptables`: partitions the cluster by cutting down the traffic between two nodes using iptables rules.
+2. `tc-slow-net`: partitions the cluster by imposing delays between two given nodes using `tc netem delay` and `tc filter` rules.
+3. `tc-drop-packets`: partitions the cluster by imposing delays between two given nodes using `tc netem loss` and `tc filter` rules.
+
 ### How can I quickly run the test?
 1. Create a c3.8xlarge instance from ami-6e77670f AMI in the Oregon TZ.
 2. Login into the newly created instance with `ubuntu` user.
