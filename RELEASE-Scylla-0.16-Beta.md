@@ -11,7 +11,7 @@ Some of the noteworthy updates are:
 - Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx)
 Full list of scylla, scylla-jmx contributions below.
 
-**Get started** with Scylla 0.15 [here](http://www.scylladb.com/doc/#getting-started).
+**Get started** with Scylla 0.16 [here](http://www.scylladb.com/doc/#getting-started).
 
 If you have any questions about the new release, please post to the [scylladb-users](https://groups.google.com/d/forum/scylladb-users) mailing list.
 
