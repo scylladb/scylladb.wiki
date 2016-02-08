@@ -4,7 +4,7 @@ Scylla is an open source, Cassandra-compatible NoSQL database, with superior per
 
 Some of the noteworthy updates are:
 - Support for incremental backups
-- Support for nodetool stop for compaction
+- Support for nodetool stop compaction
 
 - Move to latest release of  [seastar](https://github.com/scylladb/seastar) and [scylla-jmx](https://github.com/scylladb/scylla-jmx)
 Full list of scylla, scylla-jmx contributions below.
