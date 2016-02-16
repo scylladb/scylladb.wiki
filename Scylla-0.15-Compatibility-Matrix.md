@@ -102,6 +102,7 @@
 | | composite partition key  | Yes
 | | clustering order  | Yes
 | | static column  | Yes
+| | static sets | [NA](#559)
 | CREATE TABLE Att| | Yes
 | | bloom_filter_fp_chance | Yes
 | | caching	| NA (ignored)
