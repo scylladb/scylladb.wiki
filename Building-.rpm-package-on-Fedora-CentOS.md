@@ -1,5 +1,3 @@
-# Building .rpm on Fedora/CentOS
-
 To build .rpm, run
 ```
 ./dist/redhat/build_rpm.sh
@@ -14,3 +12,4 @@ On CentOS, there are 3rd party dependency packages. By default build_rpm.sh down
 
 The RPM will be store at ./build/rpms on Fedora, ./build/rpmbuild/RPMS on CentOS.
 
+Note: To build .rpm for RHEL7, you'll need to build .rpm on CentOS7. The build script does not compatible with RHEL7.
