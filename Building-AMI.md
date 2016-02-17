@@ -13,6 +13,9 @@ Create dist/ami/variables.json with following format, specify AMI variables:
 ```
 
 ### Build AMI from locally built rpm
+If you want to make AMI with modified scylla source code, this is what you want.
+Please be sure everything is committed, RPM build script drops uncommitted files.
+
 To build AMI from locally built rpm, run
 ```
 ./dist/ami/build_ami.sh --localrpm --unstable
