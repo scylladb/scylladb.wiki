@@ -1,5 +1,5 @@
 ### Prerequire
-Building environment need to be CentOS7.
+CentOS7 - AMI build script only works on CentOS7.
 
 ### AMI variables
 Create dist/ami/variables.json with following format, specify AMI variables:
