@@ -1,3 +1,5 @@
+Please be sure everything is committed, the build script drops uncommitted files.
+
 To build .rpm, run
 ```
 ./dist/redhat/build_rpm.sh
