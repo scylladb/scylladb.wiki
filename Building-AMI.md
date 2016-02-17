@@ -1,2 +1,31 @@
-* Prerequire
-CentOS 7 instance
+### Prerequire
+Building environment need to be CentOS7.
+
+### AMI variables
+Create dist/ami/variables.json with following format, specify AMI variables:
+```
+{
+    "access_key": "xxx",
+    "secret_key": "xxx",
+    "subnet_id": "subnet-xxx",
+    "security_group_id": "sg-xxx"
+}
+```
+
+### Build AMI from locally built rpm
+To build AMI from locally built rpm, run
+```
+./dist/ami/build_ami.sh --localrpm --unstable
+```
+Since build script skips building rpm when it's already exists on dist/ami/files/, please rm dist/ami/files/scylla-server.x86_64.rpm when you want to build AMI with new rpm.
+
+### Build AMI from yum repository
+To build AMI from unstable yum repository, run
+```
+./dist/ami/build_ami.sh --unstable
+```
+
+To build AMI from release yum repository, run
+```
+./dist/ami/build_ami.sh
+```
