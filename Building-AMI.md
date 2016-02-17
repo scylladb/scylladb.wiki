@@ -8,9 +8,14 @@ Create dist/ami/variables.json with following format, specify AMI variables:
     "access_key": "xxx",
     "secret_key": "xxx",
     "subnet_id": "subnet-xxx",
-    "security_group_id": "sg-xxx"
+    "security_group_id": "sg-xxx",
+    "region": "us-east-1",
+    "associate_public_ip_address": "true",
+    "instance_type": "c4.xlarge"
 }
 ```
+
+You can use dist/ami/variables.json.example as template.
 
 ### Build AMI from locally built rpm
 If you want to make AMI with modified scylla source code, this is what you want.
