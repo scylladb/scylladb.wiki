@@ -26,23 +26,17 @@ Asias He (16):
       streaming: Send mutations on all shards
       locator: Do not generate wrap-around ranges
 
-Avi Kivity (20):
+Avi Kivity (14):
       Merge seastar upstream
-      Merge "Introduce scylla-ami-setup.service, fix bugs" from Takuya
       Update scylla-ami submodule
       Merge seastar upstream
       Merge seastar upstream
-      Merge "streaming refactor" from Asias
-      Merge "standalone tcp connection for streaming" from Asias
       mutation_partition: fix use of boost::intrusive::set<>::comp()
-      Merge "Move last bits to IDL serializer and get rid of old one" from Gleb
-      Merge "Sstable cleanup fixes" from Tomasz
       Merge seastar upstream
       Merge seastar upstream
       row_cache: reindent
       build: support for alternative versions of libsystemd pkgconfig
       Revert "streaming: Send mutations on all shards"
-      Merge "Serialize keys in a form independent of in-memory representation" from Tomasz
       Merge seastar upstream
       Update scylla-ami submodule
       build: require boost > 1.55
