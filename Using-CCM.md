@@ -8,7 +8,7 @@
 **Fedora:**
 
 ```
-sudo dnf install python-psutil python-yaml python-cassandra-driver
+sudo dnf install Cython python-psutil python-yaml python-cassandra-driver
 ```
 
 ### Prepare scylla dir 
