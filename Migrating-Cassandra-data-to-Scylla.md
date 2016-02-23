@@ -8,7 +8,7 @@ Requirements/Details for migration
 
 Recommendations for migration
 -----
-* Run Cassandra before migration because there may be a need for commitlog replay. Shut the instance down right after the boot process was completed.
+* Run Cassandra before migration because there may be a need for commitlog replay. It's also recommended using 'nodetool flush'. After that, your data is ready for migration.
 
 * Make sure Cassandra is not running during migration because partially written SSTable(s) may be copied.
 
