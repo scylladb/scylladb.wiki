@@ -29,7 +29,13 @@ Run ScyllaTop like so (here I assume you are in the directory where scylla is in
 ```
 $ ./tools/scyllatop/scyllatop.py
 ```
-You can use `scyllatop.py -l` to list the available metrics, which you can specify on the command line. If you specify no metrics, ScyllaTop will try to display all the metrics it can find. 
+You can use `scyllatop.py -l` to list the available metrics, which you can specify on the command line. Metric specifications are regular-expressions, so this will display all cpu-nice metrics:
+
+```
+$ ./tools/scyllatop/scyllatop.py nice
+```
+
+If you specify no metrics, ScyllaTop will try to display all the metrics it can find.
 
 ### Troubleshooting
 If something doens't work, have a look at the `scyllatop.log` file in you working directory, it might contain a clue.
