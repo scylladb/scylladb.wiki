@@ -9,13 +9,15 @@ ScyllaTop then connects to `collectd` and presents its metrics to the user (this
 ### Configuring `collectd`
 
 First, you need a running `collectd` service. This `collectd` service must be configured to use the `collectd` `unixsock` plugin. In `collectd`'s configuration file (on fedora: `/etc/collectd.conf`) uncomment the `LoadPlugin` line for `unixsock` so that it reads:
-    LoadPlugin unixsock
+```
+LoadPlugin unixsock
+```
 
 Later in the file you will find a commented-out configuration for this plugin. Uncomment it so that it looks something like this
 
 ```
 <Plugin unixsock>
-    SocketFile "/usr/var/run/collectd-unixsock"
+    SocketFile "/var/run/collectd-unixsock"
     SocketGroup "wheel"
     SocketPerms "0660"
     DeleteSocket false
