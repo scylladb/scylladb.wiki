@@ -74,6 +74,24 @@ sudo service influxdb restart
 
 ## Update Scylla CollectD client
 
+### Proxy events from Collectd proxy (rel 0.19 and newer)
+Starting from Scylla rel 0.19, by default Scylla write collectd metrics to a local collectd server, which is required to for scylla-top.
+To also write to an external server, like Grafana, you need to set collectd as a proxy. 
+
+Edit /etc/collectd.conf to include the following network configuration: 
+
+```
+LoadPlugin network
+
+<Plugin "network">
+  Listen "127.0.0.1" "25826"
+  Server "remote-ip" "25826"
+  Forward true
+</Plugin>
+```
+Make sure to keep other elements of the file as is.
+
+### Writing directly from Scylla (rel 0.18 and older)
 ```
 sudo vi /etc/sysconfig/scylla-server
 ```
@@ -89,6 +107,8 @@ sudo service scylla-server stop
 sudo service scylla-server start
 sudo service scylla-jmx start
 ```
+
+## Update Grafana
 
 Go to the monitoring box public_ip:3000
 and add influx db as data source:
