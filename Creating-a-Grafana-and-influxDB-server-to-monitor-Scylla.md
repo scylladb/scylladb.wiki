@@ -1,13 +1,12 @@
-Instructions below create a Grafana+Influx DB monitoring on the **same server as Scylla**
+Instructions below create a Grafana+Influx or Scylla monitoring 
 
-For production system, you should install Grafana+Influx DB on a different box and use the IP address, not 127.0.0.1
-
-## install collectd
+## Monitoring Box
+### install collectd
 ```
 sudo yum -y install collectd
 ```
 
-## Install Grafana
+### Install Grafana
 source: http://docs.grafana.org/installation/rpm/
 
 ```
@@ -31,7 +30,7 @@ sudo yum install grafana
 sudo service grafana-server start
 ```
 
-## Install influxdb
+### Install influxdb
 source: https://docs.influxdata.com/influxdb/v0.9/introduction/installation/
 
 ```
@@ -59,6 +58,7 @@ sudo vi /etc/influxdb/influxdb.conf
 ```
 
 update collectd section:
+**Use the monitoring box IP instead of 127.0.01** below
 
 ```
 [collectd]
