@@ -21,38 +21,40 @@ All options are supported:
 
 Operation which are not listed below are currently not available
 
-| Operation | Option | Scylla Support | From Version |Comments
-|-----------|--------|----------------|--------------|----------
-|tpstats||Y|0.11||
-|info||Y|0.11||
-|cfhistograms||Y|0.11||
-|cfstats||Y|0.11||
-|clearsnapshot||Y|||
-|compact||Y|0.14||
-|decommission||Y|0.14||
-|describecluster||Y|0.11||
-|describering||Y|0.11||
-|disablegossip||Y|0.11||
-|disablethrift||Y|0.11||
-|enablegossip||Y|0.11||
-|enablethrift||Y|0.11||
-|flush||Y|0.11||
-|getendpoints||Y|0.13||
-|gossipinfo||Y|0.13||
-|help||Y|||
-|move||Y|0.14||
-|netstats||Y|0.11||
-|proxyhistograms||Y|0.13||
-|refresh||Y|||
-|repair||Y|0.11||
-|ring||Y|0.11||
-|status||Y|0.11||
-|statusbinary||Y|0.11||
-|statusgossip||Y|0.11||
-|statushandoff||Y|0.11||
-|statusthrift||Y|0.11||
-|version||Y|0.11||
-|snapshot||Y|0.13||
-|gcstats||Y|0.13|Reflect only the JMX proxy|
-|listsnapshots|||||
-Options which are not mentioned are unavailable.
+| Operation | Option | From Version |Comments
+|-----------|--------|--------------|----------
+|cfhistograms||0.11||
+|cfstats||0.11||
+|cleanup||0.17||
+|clearsnapshot||0.11||
+|compact||0.18||
+|decommission||0.17||
+|describecluster||0.11||
+|describering||0.11||
+|disablegossip||0.11||
+|disablethrift||0.11||
+|drain||0.17||
+|enablegossip||0.11||
+|enablethrift||0.11||
+|flush||0.11||
+|gcstats||0.13|Reflect only the JMX proxy|
+|getendpoints||0.11||
+|gossipinfo||0.13||
+|help||0.11||
+|info||0.11||
+|move||0.14||
+|netstats||0.11||
+|proxyhistograms||0.13||
+|rebuild||0.17||
+|refresh||0.17||
+|removenode||0.17||
+|repair||0.11||
+|ring||0.11||
+|snapshot||0.13||
+|status||0.11||
+|statusbinary||0.11||
+|statusgossip||0.11||
+|statushandoff||0.11||
+|statusthrift||0.11||
+|tpstats||0.11||
+|version||0.11||
