@@ -53,6 +53,8 @@ Operation which are not listed below are currently not available
 |snapshot||0.13||
 |status||0.11||
 |statusbinary||0.11||
+|compactionhistory||0.17||
+|compactionstats||0.17||
 |statusgossip||0.11||
 |statushandoff||0.11||
 |statusthrift||0.11||
