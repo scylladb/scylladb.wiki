@@ -81,7 +81,7 @@
 | | Incremental | NA |
 | Backup / Restore
 | | Snapshot | Yes |
-| | Inc backup | No |
+| | Incremental backup | Yes |
 | | Restore | | Yes  |
 
 ### CQL
