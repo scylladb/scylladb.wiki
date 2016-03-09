@@ -124,20 +124,20 @@
 | | LeveledCompactionStrategy (LCS) | Yes
 | | DateTieredCompactionStrategy (DTCS) | NA
 | STCS Atts
-| | bucket_high | NA
-| | bucket_low | NA
-| | cold_reads_to_omit | NA
+| | bucket_high | Yes
+| | bucket_low | Yes
+| | cold_reads_to_omit | Yes
 | | enabled | NA
-| | max_threshold | NA
-| | min_threshold | NA
-| | min_sstable_size | NA
+| | max_threshold | Yes
+| | min_threshold |  Yes
+| | min_sstable_size | Yes
 | | tombstone_compaction_interval | NA
 | | tombstone_threshold | NA
 | | unchecked_tombstone_compaction | NA
 | LCS Atts
 | | Compaction Subproperties | NA
 | | enabled | NA
-| | sstable_size_in_mb | NA
+| | sstable_size_in_mb | NA (Hard-coded to 160 MB)
 | | tombstone_compaction_interval | NA
 | | tombstone_threshold | NA
 | | unchecked_tombstone_compaction | NA
