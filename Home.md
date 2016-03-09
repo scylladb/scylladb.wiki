@@ -15,7 +15,7 @@ Welcome to the Scylla wiki!
 
 **User Documentation**
 
-* [[Scylla-0.15-Compatibility-Matrix]]
+* [[Scylla-Compatibility-Matrix]]
 * [[COllectd]]
 
 **Developer Documentation**
