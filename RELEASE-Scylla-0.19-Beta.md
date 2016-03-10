@@ -4,6 +4,9 @@ Scylla is an open source, Cassandra-compatible NoSQL database, with superior per
 
 Noteworthy updates are:
 
+- **iotune** a new program which run once as part of Scylla installation, analyze Scylla data drive and extract optimal values for the number of io queues and max io requests.
+The results are written to /etc/scylla.d/io.conf for Scylla to use.
+
 - **Enable rolling upgrade** with formal specification of internal protocols. Starting from rel 0.19 and forward, all internal protocols, between nodes and to the disk, are defined by an IDL specification. This have two advantages:
 
   1. Make backward compatibility between Scylla version easier to define, implement and test. 
