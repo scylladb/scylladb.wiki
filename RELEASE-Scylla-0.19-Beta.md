@@ -2,15 +2,14 @@ The Scylla team is pleased to announce the release of Scylla version 0.19
 
 Scylla is an open source, Cassandra-compatible NoSQL database, with superior performance and consistent low latency. This version is an incremental improvement release on the beta series, focus on stability and bug fixes.
 
-Some of the noteworthy updates are:
+Noteworthy updates are:
 - **scylla_setup**
 A new installation script walk you through all the parts of Scylla setup, including
 disk, networking, ntp, and other OS configuration.
 Just install scylla packages and run scylla_setup
 Run scylla_setup -h for more
 
-- **Enable rolling upgrade** with formal specification of internal protocols
-From rel 0.19 and forward, all internal protocols, between nodes and to the disk, are defined by an IDL specification. This have two advantages:
+- **Enable rolling upgrade** with formal specification of internal protocols. Starting from rel 0.19 and forward, all internal protocols, between nodes and to the disk, are defined by an IDL specification. This have two advantages:
 
   1. Make backward compatibility between Scylla version easier to define, implement and test. 
    With the new specification, we can now guarantee internal communication will not be break unintentionally by    upgrades, allowing users to safely execute rolling upgrade of Scylla releases.
