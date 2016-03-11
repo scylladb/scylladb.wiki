@@ -1,3 +1,13 @@
+# Preparing for a release
+
+1. For a release, pick explicit git commit IDs for all three repositories: https://github.com/scylladb/scylla, https://github.com/scylladb/scylla-jmx, and https://github.com/scylladb/scylla-tools-java)
+
+2. Build packages for these commit IDs.
+
+3. If all packages are fine, these commit IDs are turned into git release tags.
+
+4. If something has to be fixed in the release, we restart from (1).
+
 # Creating a release
 
 ### Create a new branch in scylla-pkg
