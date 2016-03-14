@@ -8,7 +8,7 @@ _Why is this important? This is important because networks are unreliable. It’
 
 _Jepsen works by setting up the data store under test on 5 different hosts (typically Linux Containers on a single host for simplicity). It creates a client, for the data store under test, pointing to each of the 5 nodes to send requests. It also creates special client(s) called a “Nemesis” which instead of talking to a data store, wreak havoc in the cluster by, for example, cutting links between nodes using iptables. Then it proceeds to make requests concurrently against different nodes while alternately partitioning and healing the network. At the end of the test run, it heals the cluster, waits for the cluster to recover and then verifies whether the intermediate and final state of the system is as expected. It’s actually more complicated but this is enough for the purposes of this discussion._
 
-### Cool! So how this actually works?
+### Cool! So how does this actually work?
 * The classic jepsen setup (like ours) has 5 Debian containers: _n1, n2, n3, n4 and n5_.
 * These are also names of the hosts jepsen is going to use.
 * Each Debian instance above has a `root` user with a password `root`
@@ -19,11 +19,11 @@ We have a ported Cassandra jepsen clone ( https://github.com/riptano/jepsen.git)
 There is also an Amazon AMI with the whole environment set up and ready for running: ami-6e77670f in the Oregon TZ.
 The AMI is based on a Ubuntu14.04 image.
 
-### How jepsen test goes?
+### How do jepsen tests go?
 Before each test jepsen does the following:
 
 1. Cleans up the environment on each Node (`/root/wipe.sh`):
-   1. Stops `scylla` if runs (`killall scylla`).
+   1. Stops `scylla` if it is running (`killall scylla`).
    2. Cleans the `data` and `commitlog` directories.
 2. Starts the ScyllaDB server on each Node (`/root/scylla-run.sh`).
 3. Starts the scylla-jmx on each Node (`service scylla-jmx start`).
