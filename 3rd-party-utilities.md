@@ -25,6 +25,7 @@ A page of utilities integrated with Cassandra, and should work as is with Urchin
 * [migration tool for Apache Cassandra](https://github.com/Contrast-Security-OSS/cassandra-migration)
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
 * [cyanite](cyanite.io) timeseries data storage service. Use UDT
+* [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
 
 This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
 
