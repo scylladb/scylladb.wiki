@@ -1,14 +1,14 @@
 ### Install
 
 * Install requirements https://github.com/cloudius-systems/scylla-ccm#requirements
-* Install cassandra python driver http://datastax.github.io/python-driver/installation.html
-* In some cases using the cassandra 3 python driver has proven problematic - please install version 2.7.2 (```pip install -I cassandra-driver==2.7.2```)
+* Install an appropriate version of the Cassandra Python driver. Currently, too old or too new versions will not work correctly, so install specifically version 2.7.2: To do this, first remove your distribution's version, if any (`rpm -e python-cassandra-driver`) and then install version 2.7.2 with ```pip install -I cassandra-driver==2.7.2```.
+  The first step (removing your distribution's version) is important, so that when you upgrade your distribution, it doesn't revert you to the wrong version of the package.
 * Download scylla-ccm: ```git clone git@github.com:cloudius-systems/scylla-ccm.git```
 
 **Fedora:**
 
 ```
-sudo dnf install Cython python-psutil python-yaml python-cassandra-driver
+sudo dnf install Cython python-psutil python-yaml
 ```
 
 ### Prepare scylla dir 
