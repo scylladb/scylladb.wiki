@@ -1,4 +1,6 @@
-A page of utilities integrated with Cassandra, and should work as is with Urchin
+A page of utilities integrated with Cassandra
+Not all the tools in this list will work with Scylla yet.
+
 * NodeTool
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
 * [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
