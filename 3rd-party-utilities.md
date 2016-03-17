@@ -1,14 +1,28 @@
-A page of utilities integrated with Cassandra
-Not all the tools in this list will work with Scylla yet.
+List of utilities and 3rd party integrated with Cassandra
 
-* NodeTool
+### Worked with Scylla, tested by the Scylla team
+* cqlsj
+* nodeTool
+* sstable2json
+* Spark
+
+### Known to work with Scylla
+* [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
+
+### Known not to work with Scylla yet
+* [cyanite](cyanite.io) timeseries data storage service. Use UDT
+* [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
+* [Hector](https://github.com/hector-client/hector) - no CQL support
+* [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C* - no CQL support
+
+### Not tested with Scylla
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
 * [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
 * OpCenter
 * [sstableloader](http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsBulkloader_t.html)
 * [sstablescrub](http://www.datastax.com/documentation/cassandra/1.2/cassandra/tools/toolsSSTableScrub_t.html
 )
-* sstable2json / json2sstable
+* json2sstable
 * sstableupgrade
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
@@ -26,19 +40,5 @@ Not all the tools in this list will work with Scylla yet.
 * [cassandra-lucene-index](https://github.com/Stratio/cassandra-lucene-index) a plugin for Apache Cassandra that extends its index functionality to provide near real time search such as ElasticSearch or Solr
 * [migration tool for Apache Cassandra](https://github.com/Contrast-Security-OSS/cassandra-migration)
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
-* [cyanite](cyanite.io) timeseries data storage service. Use UDT
-* [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
-
-This list does NOT contains tools which integrated with C* but are more then utility, such as Spark, KairosDB etc
-
-## Drivers
-* [Netflix/astyanax](https://github.com/Netflix/astyanax)
-* [Datastax Java driver](https://github.com/datastax/java-driver)
-* [Hector](https://github.com/hector-client/hector) (no CQL support)
-
-## Apps
-
-* [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C*
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
-* [Cyanite](http://cyanite.io/index.html) Graphite backend that scales using C*
 * [Kong](https://getkong.org/) API management
