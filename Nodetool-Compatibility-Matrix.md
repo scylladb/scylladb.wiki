@@ -28,6 +28,8 @@ Operation which are not listed below are currently not available
 |cleanup||0.17||
 |clearsnapshot||0.11||
 |compact||0.18||
+|compactionhistory||0.17||
+|compactionstats||0.17||
 |decommission||0.17||
 |describecluster||0.11||
 |describering||0.11||
@@ -39,9 +41,11 @@ Operation which are not listed below are currently not available
 |flush||0.11||
 |gcstats||0.13|Reflect only the JMX proxy|
 |getendpoints||0.11||
+|getlogginglevels||0.17||
 |gossipinfo||0.13||
 |help||0.11||
 |info||0.11||
+|listsnapshots||0.17||
 |move||0.14||
 |netstats||0.11||
 |proxyhistograms||0.13||
@@ -50,13 +54,13 @@ Operation which are not listed below are currently not available
 |removenode||0.17||
 |repair||0.11||
 |ring||0.11||
+|setlogginglevel||0.17||
 |snapshot||0.13||
 |status||0.11||
 |statusbinary||0.11||
-|compactionhistory||0.17||
-|compactionstats||0.17||
 |statusgossip||0.11||
 |statushandoff||0.11||
 |statusthrift||0.11||
+|stop||0.19||
 |tpstats||0.11||
 |version||0.11||
