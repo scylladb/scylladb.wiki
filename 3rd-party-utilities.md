@@ -42,3 +42,4 @@ List of utilities and 3rd party integrated with Cassandra
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
 * [Kong](https://getkong.org/) API management
+* [cassieq](https://github.com/paradoxical-io/cassieq) A distributed queue built off cassandra
