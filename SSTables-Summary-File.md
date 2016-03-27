@@ -24,3 +24,5 @@ struct summary_la {
     char last_key[last_key_size];
 };
 ```
+
+Note that while most integers stored in the SSTable files are encoded in big-endian order (a.k.a. "network order", least significant byte last), the items in the `positions` array are exceptional in that they are stored in little-endian order (`le32` above). Actually, Cassandra stores them in the machine's *native* order, which might be different on different machine (making sstables not interoperable between them!) but on modern machines, this native order is little endian. 
