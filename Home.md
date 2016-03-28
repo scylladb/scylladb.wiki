@@ -3,6 +3,7 @@
 Welcome to the Scylla wiki!
 
 **Releases**
+* [[RELEASE Scylla 1.0 RC2]]
 * [[RELEASE Scylla 0.19 Beta]]
 * [[RELEASE Scylla 0.18 Beta]]
 * [[RELEASE Scylla 0.17 Beta]]
