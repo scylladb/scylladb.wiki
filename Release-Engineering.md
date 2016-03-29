@@ -120,7 +120,7 @@ docker build -t scylladb/scylla:$version .
 # Publish image:
 docker login
 docker push scylladb/scylla:$version
-# Propote to latest:
+# Promote to latest:
 docker tag scylladb/scylla:$version scylladb/scylla:latest
 docker push scylladb/scylla:latest
 ```
