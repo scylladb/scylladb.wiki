@@ -29,4 +29,8 @@ KEEP_TEST_DIR=true PRINT_DEBUG=true DEBUG=true nosetests -v -s
 nosetests -v <file>.py:<class>.<test>
 ```
 
+3. To change Scylla CPU and memory configuration:
 
+```
+export SCYLLA_EXT_OPTS="--smp 2 -- memory 1G"
+```
