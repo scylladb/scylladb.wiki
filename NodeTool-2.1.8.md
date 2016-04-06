@@ -16,8 +16,8 @@ Percentile  SSTables     Write Latency      Read Latency    Partition Size      
 Min             0.00           2300.00              0.00                 0                 0
 Max             0.00        2346799.00              0.00                 0                 0
 ```
-|Field| meaning|
-|-----|--------|
+|Field| meaning|test|
+|-----|--------|----|
 |SSTables|Number of sstable per read|
 |Write Latency|Write latency|
 |Read Latency|Read latency|
