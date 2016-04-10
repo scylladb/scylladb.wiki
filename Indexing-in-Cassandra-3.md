@@ -26,8 +26,16 @@ SASI attaches to each sstable its own index file (and hence the name of this met
 
 # Distributed Indexing
 
-In Local Indexing above, we only held on each node an index of the data it holds. Conversely, in **Distributed Indexing** we distribute the whole index over 
+In Local Indexing above, we only held on each node an index of the data it holds. Conversely, in **Distributed Indexing** we distribute the whole index over the cluster, using Cassandra's normal distribution scheme - namely that when we are looking for a certain value of a column, we can know (using the token ring) which of the nodes hold it.
 
 ## Materialized Views
+
+Often a distributed **index** will only list partition keys matching a column value (although Lucene, for example, does support general "payloads" in the inverted index), but Cassandra's implementation, 
+[Materialized Views](http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views), basically builds a new table (a regular distributed Cassandra table) with the indexed column as a partition key, and the user's choice of data as values.
+
+People have been doing this, creating additional tables containing other "views" into the same data (and calling them "Materialized Views") for a long time. The new feature in Cassandra 3.0 is how to do this in the server without application support, 
+[automatically, safely and efficiently](http://www.slideshare.net/carlyeks/cassandra-materialized-views). In other words, the application just updates the base table, and the additional materialized-view tables gets updated automatically as needed. Ensuring correctness and atomicity (the materialized views are updated together with the tables) makes updates to a table with materialized views significantly slower than normal updates, although Cassandra docs claim its performance is still acceptable. Reads, however, are just regular fast reads (as opposed to secondary index), and both read and write operations are scalable.
+
+Materialized Views do not have the sophisticated Lucene-inspired query features of SASI.
 
 # CQL Syntax for indexing
