@@ -9,6 +9,7 @@ On the other hand, the benefit of this approach is fairly efficient to _modify_ 
 
 ## Secondary Index
 See also [[Secondary Indexing]]
+
 This is the classic indexing method of Cassandra, [introduced in Cassandra 0.7](http://www.datastax.com/dev/blog/whats-new-cassandra-07-secondary-indexes). The index for each indexed column is stored in a hidden, local (not distributed across the cluster) column family, whose partition key is the indexed column, and the value is the list of partition keys in the main index with this column value.
 
 ## SASI
