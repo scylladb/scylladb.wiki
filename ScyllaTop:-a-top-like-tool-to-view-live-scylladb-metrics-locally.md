@@ -9,7 +9,9 @@ ScyllaTop depends on `scylla` reporting these metrics to [collectd](http://colle
 ### Configuring `collectd`
 
 First, you need a running `collectd` service. This `collectd` service must be configured to use the `collectd` `unixsock` plugin. In `collectd`'s configuration file (on fedora: `/etc/collectd.conf`) uncomment the `LoadPlugin` line for `unixsock` so that it reads:
-```LoadPlugin unixsock
+
+```
+LoadPlugin unixsock
 ```
 
 Later in the file you will find a commented-out configuration for this plugin. Uncomment it so that it looks something like this
