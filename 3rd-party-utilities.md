@@ -8,6 +8,8 @@ List of utilities and 3rd party integrated with Cassandra
 
 ### Known to work with Scylla
 * [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
+* [DataStax DevCenter](http://www.datastax.com/what-we-offer/products-services/devcenter)
+  (without [compression](CQL binary compression #416))
 
 ### Known not to work with Scylla yet
 * [cyanite](cyanite.io) timeseries data storage service. Use UDT
