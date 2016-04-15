@@ -9,6 +9,7 @@
 
 ```
 sudo dnf install Cython python-psutil python-yaml libev libev-devel
+sudo pip install -I cassandra-driver==2.7.2
 ```
 
 ### Prepare scylla dir 
