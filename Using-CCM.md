@@ -8,7 +8,7 @@
 **Fedora:**
 
 ```
-sudo dnf install Cython python-psutil python-yaml
+sudo dnf install Cython python-psutil python-yaml libev libev-devel
 ```
 
 ### Prepare scylla dir 
