@@ -12,6 +12,7 @@ List of utilities and 3rd party integrated with Cassandra
   (without [compression](CQL binary compression #416))
 
 ### Known not to work with Scylla yet
+* [prestodb](https://prestodb.io/)
 * [cyanite](cyanite.io) timeseries data storage service. Use UDT
 * [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
 * [Hector](https://github.com/hector-client/hector) - no CQL support
