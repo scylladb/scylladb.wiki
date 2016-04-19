@@ -20,7 +20,6 @@ Welcome to the Scylla wiki!
 **User Documentation**
 
 * [[Scylla-Compatibility-Matrix]]
-* [[COllectd]]
 
 **Developer Documentation**
 
