@@ -7,6 +7,8 @@ The two indexing methods "**secondary index**" and "**SASI**" share a common des
 
 On the other hand, the benefit of this approach is fairly efficient to _modify_ to the index.
 
+Proponents of Local Indexing note that it is not necessarily inefficient for **low cardinality** data, i.e., a column for which there is a low number of different values and therefore each query yields a very large number of matching partitions. In that case, to get just the first N results (in token order), we don't need to to all nodes, but rather need to start only in the vnode which holds the lowest tokens, and only go to the next vnodes if we need more results. But for high-cardinality data (where each query yields only a few results), it is indeed inefficient, because we need to query on all nodes (and in Scylla, on all shards) even though most of them will find nothing.
+
 ## Secondary Index
 See also [[Secondary Indexing]]
 
