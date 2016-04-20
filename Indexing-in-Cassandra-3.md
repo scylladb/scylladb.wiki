@@ -29,7 +29,11 @@ SASI attaches to each sstable its own immutable index file (and hence the name o
 
 In Local Indexing above, we only held on each node an index of the data it holds. Conversely, in **Distributed Indexing** we distribute the whole index over the cluster, using Cassandra's normal distribution scheme - namely that when we are looking for a certain value of a column, we can know (using the token ring) which of the nodes hold it.
 
+
+
 ## Materialized Views
+
+Cassandra's "Materialized Views" feature was developed in https://issues.apache.org/jira/browse/CASSANDRA-6477 and explained in http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views.
 
 Often a distributed **index** will only list partition keys matching a column value (although Lucene, for example, does support general "payloads" in the inverted index), but Cassandra's implementation, 
 [Materialized Views](http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views), basically builds a new table (a regular distributed Cassandra table) with the indexed column as a partition key, and the user's choice of data as values.
