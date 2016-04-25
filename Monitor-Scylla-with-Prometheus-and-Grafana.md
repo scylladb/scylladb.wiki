@@ -38,6 +38,7 @@ cd collectd_exporter
 make
 ./collectd_exporter -collectd.listen-address=":25826"
 ```
+(run this as a service for production)
 
 Done. To Validate, direct your browser to the server address, port 9103 path /metrics.
 For example: `http://100.100.100.100:9103/metrics`
