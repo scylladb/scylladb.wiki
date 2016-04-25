@@ -3,7 +3,7 @@ You might use [scylla-monitoring](https://github.com/scylladb/scylla-monitoring)
 
 ### Do Scylla generate metrics?
 * Login to scylla box, install wireshark 
-```sudo yum install wrireshark```
+```sudo yum install wireshark```
 * Use tshark (the CLI version) to look for collect metrics:
 ```tshark -i eth0 -f "dst port 25826"```
 * If you see metrics,  Scylla generate metrics, and you can jump to the next step.
