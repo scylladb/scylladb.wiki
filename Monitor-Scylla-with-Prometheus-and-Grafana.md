@@ -19,7 +19,7 @@ Update `/etc/collectd.d/scylla.conf` as proxy
 ```
 <Plugin network>
         Listen "127.0.0.1" "25826"
-        Server "127.0.0.1" 65534"
+        Server "127.0.0.1" "65534"
         Forward true
 </Plugin>
 ```
