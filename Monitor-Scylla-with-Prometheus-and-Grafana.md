@@ -36,7 +36,7 @@ Second we need to start collectd_exporter
 git clone https://github.com/prometheus/collectd_exporter
 cd collectd_exporter
 make
-./collectd_exporter -collectd.listen-address=":25826"
+./collectd_exporter -collectd.listen-address=":65534"
 ```
 (run this as a service for production)
 
