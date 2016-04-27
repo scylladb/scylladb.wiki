@@ -30,7 +30,7 @@ LoadPlugin interface
         IgnoreSelected false
 </Plugin>
 <Plugin interface>
-        Interface "eth0"
+        Interface "(eth|int)0"
         IgnoreSelected false
 </Plugin>
 
