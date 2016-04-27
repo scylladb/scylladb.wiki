@@ -17,11 +17,23 @@ collectd_exporter act as collectd server, and expose the metrics as http server 
 first, we need the local collectd server to forward metrics to collectd_exporter.
 Update `/etc/collectd.d/scylla.conf` as proxy
 ```
+LoadPlugin network
+LoadPlugin disk
+LoadPlugin interface
 <Plugin network>
         Listen "127.0.0.1" "25826"
         Server "127.0.0.1" "65534"
         Forward true
 </Plugin>
+<Plugin disk>
+        Disk "/^([hs]d[a-f]|md)[0-9]?$/"
+        IgnoreSelected false
+</Plugin>
+<Plugin interface>
+        Interface "eth0"
+        IgnoreSelected false
+</Plugin>
+
 ```
 and restart collectd
 
