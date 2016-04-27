@@ -124,5 +124,15 @@ docker push scylladb/scylla:$version
 docker tag scylladb/scylla:$version scylladb/scylla:latest
 docker push scylladb/scylla:latest
 ```
+### Links to artifacts for scylladb.com/download
+
+```
+
+aws s3 ls s3://downloads.scylladb.com/deb/ubuntu/ --recursive | grep "deb$" | grep <date> | awk '{print "http://s3.amazonaws.com/downloads.scylladb.com/"$NF}'
+aws s3 ls s3://downloads.scylladb.com/deb/ubuntu/ --recursive | grep "deb$" | grep thrift | awk '{print "http://s3.amazonaws.com/downloads.scylladb.com/"$NF}'
+
+
+aws s3 ls s3://downloads.scylladb.com/rpm/fedora/ --recursive | grep <date> | awk '{print "http://s3.amazonaws.com/downloads.scylladb.com/"$NF}'
+```
 
 You are done
