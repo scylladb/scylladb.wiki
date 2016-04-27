@@ -2,7 +2,7 @@
 
 Scylla monitor stops to collect metrics.
 The issue is due to high CPU usage
-![graph](https://drive.google.com/open?id=0B31zex0uwQIacDA2dmRRMzFuNGc)
+[https://drive.google.com/open?id=0B31zex0uwQIacDA2dmRRMzFuNGc](Graph)
 
 ### Debug steps
 Run top command 
