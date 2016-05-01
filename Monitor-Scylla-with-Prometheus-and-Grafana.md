@@ -20,6 +20,7 @@ Update `/etc/collectd.d/scylla.conf` as proxy
 LoadPlugin network
 LoadPlugin disk
 LoadPlugin interface
+LoadPlugin unixsock
 <Plugin network>
         Listen "127.0.0.1" "25826"
         Server "127.0.0.1" "65534"
@@ -33,7 +34,10 @@ LoadPlugin interface
         Interface "(eth|int)0"
         IgnoreSelected false
 </Plugin>
-
+<Plugin unixsock>
+	SocketFile "/var/run/collectd-unixsock"
+	SocketPerms "0666"
+</Plugin>
 ```
 and restart collectd
 
