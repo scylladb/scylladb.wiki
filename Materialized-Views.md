@@ -1,5 +1,8 @@
 # Introduction
+In Cassandra, one can normally 
 "Materialized Views" in one of the three indexing options supported in Cassandra 3 (see are short survey [here](Indexing in Cassandra 3)).
+
+Cassandra's two other indexing options ("Secondary Indexing" and "SASI") are "local indexes", in the sense 
 
 Cassandra's "Materialized Views" feature was developed in https://issues.apache.org/jira/browse/CASSANDRA-6477 and explained in http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views.
 
