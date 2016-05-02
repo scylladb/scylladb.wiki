@@ -1,5 +1,5 @@
 # Introduction
-"Materialized Views" in one of the three indexing options supported in Cassandra 3 (see [here](Indexing in Cassandra 3)).
+"Materialized Views" in one of the three indexing options supported in Cassandra 3 (see are short survey [here](Indexing in Cassandra 3)).
 
 Cassandra's "Materialized Views" feature was developed in https://issues.apache.org/jira/browse/CASSANDRA-6477 and explained in http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views.
 
