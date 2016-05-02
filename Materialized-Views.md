@@ -1,6 +1,5 @@
 # Introduction
-In Cassandra, one can normally 
-"Materialized Views" in one of the three indexing options supported in Cassandra 3 (see are short survey [here](Indexing in Cassandra 3)).
+In Cassandra, data is divided into partitions, which can be found by a partition key. Sometimes, the application needs to find a partition - or partitions - by the value of another column. Doing this efficiently (without scanning all the partitions) requires _indexing_. **Materialized Views**, which we cover here, is one of the three indexing options supported in Cassandra 3 (see are short survey [here](Indexing in Cassandra 3)).
 
 Cassandra's two other indexing options ("Secondary Indexing" and "SASI") are "local indexes", in the sense 
 
