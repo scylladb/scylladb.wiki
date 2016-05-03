@@ -87,4 +87,26 @@ SELECT * FROM building_by_city;
         Taipei |                     Taipei 101 |  2004 |    449
 ```
 
+This view contains all the columns in the base tables because of the `SELECT *` we used to define the view. We can create a view which selects only _some_ of the columns in the original table. For example,
+
+```
+CREATE MATERIALIZED VIEW building_by_city2 AS
+SELECT meters FROM buildings
+WHERE city IS NOT NULL 
+PRIMARY KEY(city, name);
+
+SELECT * FROM building_by_city2;
+ city          | name                           | meters
+---------------+--------------------------------+--------
+ New York City |              Chrysler Building |    283
+ New York City |          Empire State Building |    381
+ New York City |             World Trade Center |    417
+      Shanghai | Shangai World Financial Center |    487
+       Chicago |                    Sears Tower |    442
+         Dubai |                   Burj Khalifa |    828
+        Taipei |                     Taipei 101 |    449
+```
+
+Unsurprisingly, the new view contains the key columns (city and name), but the only additional column selected is "meters" - the "built" column in the base table is not copied to the new view.
+
 # How it works
