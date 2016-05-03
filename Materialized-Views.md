@@ -109,4 +109,11 @@ SELECT * FROM building_by_city2;
 
 Unsurprisingly, the new view contains the key columns (city and name), but the only additional column selected is "meters" - the "built" column in the base table is not copied to the new view.
 
+As we already mentioned, the materialized view tables are maintained automatically when the base table changes. For example, if we add another building to the base table:
+```
+INSERT INTO buildings (name, city, built, meters)
+       VALUES ('Bank of Manhattan Trust Building', 'New York City', 1930, 255);
+```
+the base table, and both views we created of it, are modified automatically:
+
 # How it works
