@@ -115,5 +115,29 @@ INSERT INTO buildings (name, city, built, meters)
        VALUES ('Bank of Manhattan Trust Building', 'New York City', 1930, 255);
 ```
 the base table, and both views we created of it, are modified automatically:
-
+```
+SELECT * FROM buildings WHERE name='Bank of Manhattan Trust Building'; 
+ name                             | built | city          | meters
+----------------------------------+-------+---------------+--------
+ Bank of Manhattan Trust Building |  1930 | New York City |    255
+```
+```
+SELECT * FROM building_by_city WHERE city='New York City';
+ city          | name                             | built | meters
+---------------+----------------------------------+-------+--------
+ New York City | Bank of Manhattan Trust Building |  1930 |    255
+ New York City |                Chrysler Building |  1930 |    283
+ New York City |            Empire State Building |  1931 |    381
+ New York City |               World Trade Center |  1972 |    417
+```
+```
+SELECT * FROM building_by_city2 WHERE city='New York City';
+ city          | name                             | meters
+---------------+----------------------------------+--------
+ New York City | Bank of Manhattan Trust Building |    255
+ New York City |                Chrysler Building |    283
+ New York City |            Empire State Building |    381
+ New York City |               World Trade Center |    417
+```
+Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
 # How it works
