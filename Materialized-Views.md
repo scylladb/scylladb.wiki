@@ -58,8 +58,33 @@ SELECT * FROM buildings;
 Now, from this "base table", let's ask Cassandra to automatically maintain a second table, a _materialized view_, for finding buildings by city. The new table will have the city as the partition key but this cannot be the entire key for each record (a building), because we can have multiple buildings in the same city - in the above example, multiple buildings in New York. So we will have _city, name_ as the primary key of the new materialized-view table - city is the partition key, and name a clustering key:
 
 ```
+CREATE MATERIALIZED VIEW building_by_city AS
+SELECT * FROM buildings
+WHERE city IS NOT NULL 
+PRIMARY KEY(city, name);
 ```
 
-One might observe that in this example data (city, built), or even just (built) could also have also served as a key because it also uniquely determines a building in this data set. However, Cassandra has no way to guarantee that this remains so as more data is added. The only key which is guaranteed to be unique - and remain unique as additional data is added - is the original table's key. So as a rule, in a materialized view, all the components of the original primary key of the table MUST also appear in the materialized-view's key. The materialized-view key can also have additional (currently in Cassandra 3, at most one) components that did not appear in the base table's key, like we used "city" in this example.
+One might observe that in this example data (city, built), or even just (built) could also have also served as a key because it also uniquely determines a building in this data set. However, Cassandra has no way to guarantee that this remains so as more data is added. The only key which is guaranteed to be unique - and remain unique as additional data is added - is the original table's key. In fact, as a rule, in a materialized view all the components of the original primary key of the table MUST also appear in the materialized-view's key. The materialized-view key can also have additional (currently in Cassandra 3, at most one) components that did not appear in the base table's key, like we used "city" in this example.
+
+The `WHERE city IS NOT NULL` filter ensures if a building includes a null value for "city", it would not be added to the new table, because doing so would be illegal (Cassandra does not allow a key component - either partition or clustering key - to be null). Adding this filter is mandatory, if you don't, Cassandra will refuse to create the materialized view:
+```
+CREATE MATERIALIZED VIEW building_by_city AS SELECT * FROM buildings PRIMARY KEY(city, name);
+InvalidRequest: code=2200 [Invalid query] message="Primary key column 'city' is required to be filtered by 'IS NOT NULL'"
+```
+
+As expected, the new table looks like this:
+```
+SELECT * FROM building_by_city;
+
+ city          | name                           | built | meters
+---------------+--------------------------------+-------+--------
+ New York City |              Chrysler Building |  1930 |    283
+ New York City |          Empire State Building |  1931 |    381
+ New York City |             World Trade Center |  1972 |    417
+      Shanghai | Shangai World Financial Center |  2008 |    487
+       Chicago |                    Sears Tower |  1974 |    442
+         Dubai |                   Burj Khalifa |  2010 |    828
+        Taipei |                     Taipei 101 |  2004 |    449
+```
 
 # How it works
