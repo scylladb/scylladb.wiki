@@ -42,6 +42,17 @@ INSERT INTO buildings (name, city, built, meters)
 
 The table looks like this:
 ```
+SELECT * FROM buildings;
+
+ name                           | built | city          | meters
+--------------------------------+-------+---------------+--------
+              Chrysler Building |  1930 | New York City |    283
+                   Burj Khalifa |  2010 |         Dubai |    828
+             World Trade Center |  1972 | New York City |    417
+ Shangai World Financial Center |  2008 |      Shanghai |    487
+                    Sears Tower |  1974 |       Chicago |    442
+          Empire State Building |  1931 | New York City |    381
+                     Taipei 101 |  2004 |        Taipei |    449
 ```
 
 # How it works
