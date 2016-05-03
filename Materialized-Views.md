@@ -10,5 +10,29 @@ People have been doing this - creating additional tables containing other "views
 Cassandra's "Materialized Views" feature was developed in https://issues.apache.org/jira/browse/CASSANDRA-6477 and explained in http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views.
 
 # Example
+Let's look at a table of buildings, the key being the building's name, and additional column is each building's location, date of building, and height in meters:
+
+`
+CREATE TABLE buildings (
+    name text,
+    city text,
+    built int,
+    meters int,
+    PRIMARY KEY (name)
+);
+`
+
+Let's insert into this list a few buildings which each held title of tallest building in the world when built:
+`
+INSERT INTO buildings (name, city, built, meters) VALUES ('Burj Khalifa', 'Dubai', 2010, 828);
+INSERT INTO buildings (name, city, built, meters) VALUES ('Shangai World Financial Center', 'Shanghai', 2008, 487);
+INSERT INTO buildings (name, city, built, meters) VALUES ('Taipei 101', 'Taipei', 2004, 449);
+INSERT INTO buildings (name, city, built, meters) VALUES ('Sears Tower', 'Chicago', 1974, 442);
+INSERT INTO buildings (name, city, built, meters) VALUES ('World Trade Center', 'New York City', 1972, 417);
+INSERT INTO buildings (name, city, built, meters)
+        VALUES ('Empire State Building', 'New York City', 1931, 381);
+INSERT INTO buildings (name, city, built, meters)
+        VALUES ('Chrysler Building', 'New York City', 1930, 283);
+`
 
 # How it works
