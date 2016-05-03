@@ -24,15 +24,20 @@ CREATE TABLE buildings (
 
 Let's insert into this list a few buildings which each held title of tallest building in the world when built:
 ```
-INSERT INTO buildings (name, city, built, meters) VALUES ('Burj Khalifa', 'Dubai', 2010, 828);
-INSERT INTO buildings (name, city, built, meters) VALUES ('Shangai World Financial Center', 'Shanghai', 2008, 487);
-INSERT INTO buildings (name, city, built, meters) VALUES ('Taipei 101', 'Taipei', 2004, 449);
-INSERT INTO buildings (name, city, built, meters) VALUES ('Sears Tower', 'Chicago', 1974, 442);
-INSERT INTO buildings (name, city, built, meters) VALUES ('World Trade Center', 'New York City', 1972, 417);
 INSERT INTO buildings (name, city, built, meters)
-        VALUES ('Empire State Building', 'New York City', 1931, 381);
+       VALUES ('Burj Khalifa', 'Dubai', 2010, 828);
 INSERT INTO buildings (name, city, built, meters)
-        VALUES ('Chrysler Building', 'New York City', 1930, 283);
+       VALUES ('Shangai World Financial Center', 'Shanghai', 2008, 487);
+INSERT INTO buildings (name, city, built, meters)
+       VALUES ('Taipei 101', 'Taipei', 2004, 449);
+INSERT INTO buildings (name, city, built, meters) 
+       VALUES ('Sears Tower', 'Chicago', 1974, 442);
+INSERT INTO buildings (name, city, built, meters)
+       VALUES ('World Trade Center', 'New York City', 1972, 417);
+INSERT INTO buildings (name, city, built, meters)
+       VALUES ('Empire State Building', 'New York City', 1931, 381);
+INSERT INTO buildings (name, city, built, meters)
+       VALUES ('Chrysler Building', 'New York City', 1930, 283);
 ```
 
 # How it works
