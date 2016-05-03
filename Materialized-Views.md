@@ -40,4 +40,8 @@ INSERT INTO buildings (name, city, built, meters)
        VALUES ('Chrysler Building', 'New York City', 1930, 283);
 ```
 
+The table looks like this:
+```
+```
+
 # How it works
