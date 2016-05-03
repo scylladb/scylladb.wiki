@@ -55,4 +55,8 @@ SELECT * FROM buildings;
                      Taipei 101 |  2004 |        Taipei |    449
 ```
 
+Now, let's build a second table (a _materialized view_) for searching buildings by city. The new table will have the city as the partition key but this cannot be the entire key for each entry (a building), because we can have multiple buildings in the same city (in the above example, multiple buildings in New York). So we will have (city, name) as the primary key of the new materialized-view table - city is the partition key, and name a clustering key.
+
+One might observe that in this example data (city, built), or even just (built) could also have also served as a key because it also uniquely determines a building in this data set. However, Cassandra has no way to guarantee that this remains so as more data is added. The only key which is guaranteed to be unique - and remain unique as addditional data is added - is the original table's key. So as a rule, in a materialized view, all the components of the original primary key of the table must also appear in the materialized-view's key. The materialized-view key can also have 
+
 # How it works
