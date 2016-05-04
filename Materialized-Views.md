@@ -143,7 +143,7 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 # How it works
 ## Read
 ## Write
-When an update (mutation) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
+When an update (or insertion or deletion) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
 
 The consistency level requested by the client on the base table update is respected, e.g. if QUORUM is required and RF=3, the coordinator will acknowledge a successful write only if it receives 2 acks from base table replicas. The consistency guarantee is weaker for the view tables. In the above example, we only have the guarantee that the view will be updated eventually on at least 2 view replicas out of 3. At the time the coordinator receives 2 acks from base table replicas, we are not sure that the view has been updated on at least 2 replicas.
 
@@ -159,7 +159,11 @@ Cassandra does this using the following steps. The reason for some of these step
     > Because this combination of events is considered very unlikely, and the coordinator batchlog is expensive, this option is **off** by default.
 
 2. The coordinator sends the mutation to all base replicas and waits for as many acknowledgment(s) as requested by Consistency Level.
+
 3. Each base replica acquires a local lock on the partition to be inserted/updated/deleted in the base table.
+
+    > This lock is fairly expensive, but necessary to ensure consistent update of the view table in case of several concurrent updates to the same row of the base table: Consider that the two updates set column C (the new column being indexed by the view) to two different values, V1 and V2, and that before the updates, C's value was Vold. Both updates may remove from the view the old row with Vold, one will add a row with V1 and the second will add a row with V2, and we end up with two rows, with the two different values, instead of just one row with the last value. The local lock solves this problem, ensuring atomic read-modify-write to the view table: First the row with Vold is deleted and a new one with V1 is created, and then the row with V1 is deleted and a new one with V2 is created.
+
 4. Each base replica performs a local read on the partition of the base table.
 5. Each base replica creates a local batchlog with two statements on the view table: The first deletes the entry with the old value (as read in step 4), and the second adds an entry with the new value (also requires the read from step 4).
 6. Each base replica executes the batchlog asynchronously. For each statement in the batchlog, it is executed against one paired view replica (explained below) using CL = ONE.
