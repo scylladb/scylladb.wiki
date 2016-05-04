@@ -141,3 +141,6 @@ SELECT * FROM building_by_city2 WHERE city='New York City';
 ```
 Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
 # How it works
+## Read
+## Update
+Writing to the base table
