@@ -165,17 +165,20 @@ Cassandra does this using the following steps. The reason for some of these step
     > This lock is fairly expensive, but necessary to ensure consistent update of the view table in case of several concurrent updates to the same row of the base table: Consider that the two updates set column C (the new column being indexed by the view) to two different values, V1 and V2, and that before the updates, C's value was Vold. Both updates may remove from the view the old row with Vold, one will add a row with V1 and the second will add a row with V2, and we end up with two rows, with the two different values, instead of just one row with the last value. The local lock solves this problem, ensuring atomic read-modify-write to the view table: First the row with Vold is deleted and a new one with V1 is created, and then the row with V1 is deleted and a new one with V2 is created.
 
 4. Each base replica performs a local read on the partition of the base table.
+
 5. Each base replica creates a local batchlog with two statements on the view table: The first deletes the entry with the old value (as read in step 4), and the second adds an entry with the new value (also requires the read from step 4).
-6. Each base replica executes the batchlog asynchronously. For each statement in the batchlog, it is executed against one paired view replica (explained below) using CL = ONE.
+
+6. Each base replica executes this local batchlog asynchronously. For each statement in the batchlog, it is executed against just one paired view replica.
+
+    > The update of the view replica is asynchronous, i.e., the base replica does not block and wait for an acknowledgment from the paired view replica before updating the base table. The local batchlog is used to guarantee that even in case of error (e.g., the view replica is temporarily down, or the base replica restarts) the update to the paired view replica is eventually done.
+
 7. Each base replica applies the mutation on the base table locally.
 8. Each base replica releases the local lock on the partition of the base table.
 9. If the local mutation is successful, each replica sends an acknowledgment back to the coordinator.
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
 11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
 
-### Local lock
 ### Paired view replica
-### Local batchlog
 
 # Known issues
 TODO: Consistency; Performance;
