@@ -153,8 +153,10 @@ Cassandra does this using the following steps. The reason for some of these step
 (TODO: the following is from http://www.doanduyhai.com/blog/?p=1930 . verify in code)
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
-     hello
-     hello
+
+    > hello
+    > hello
+
 2. The coordinator sends the mutation to all base replicas and waits for as many acknowledgment(s) as requested by Consistency Level.
 3. Each base replica acquires a local lock on the partition to be inserted/updated/deleted in the base table.
 4. Each base replica performs a local read on the partition of the base table.
