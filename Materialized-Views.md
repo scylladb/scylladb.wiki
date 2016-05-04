@@ -143,29 +143,31 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 # How it works
 ## Read
 ## Write
-When an update (mutation) is done on a column family which has materialized views, we need to update the base table, and also the view tables. TODO: explain the consistency expected.
+When an update (mutation) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
+
+The consistency level requested by the client on the base table update is respected, e.g. if QUORUM is required and RF=3, the coordinator will acknowledge a successful write only if it receives 2 acks from base table replicas. The consistency guarantee is weaker for the view tables. In the above example, we only have the guarantee that the view will be updated eventually on at least 2 view replicas out of 3. At the time the coordinator receives 2 acks from base table replicas, we are not sure that the view has been updated on at least 2 replicas.
 
 When a mutation request is sent to a coordinator node for a column family which has materialized views, we need to update the data in the base table on several nodes (known as _base replicas_), and for each view also update the view data, held on several other nodes (_view replicas_).
 
-Cassandra does this using the following steps. The reason for some of these steps is explained in more details below:
+Cassandra does this using the following steps. The reason for some of these steps is not self-evident, and is explained in more details below:
 (TODO: the following is from http://www.doanduyhai.com/blog/?p=1930 . verify in code)
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
-2. The coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
-3. each replica is acquiring a local lock on the partition to be
-inserted/updated/deleted in the base table
-4. each replica is performing a local read on the partition of the base table
-5. each replica creates a local batchlog with the following statements:
-    DELETE FROM user_by_country WHERE country = ‘old_value’
-    INSERT INTO user_by_country(country, id, …) VALUES(‘FR’, 1, …)
-6. each replica executes the batchlog asynchronously. For each statement in the batchlog, it is executed against a paired view replica (explained later below) using CL = ONE
-7. each replica applies the mutation on the base table locally
-8. each replica releases the local lock on the partition of the base table
-9. If the local mutation is successful, each replica sends an acknowledgement back to the coordinator
-10. if as many acknowledgement(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful
-11. optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgements are received by the coordinator, the coordinator-level batchlog is removed
+2. The coordinator sends the mutation to all base replicas and waits for as many acknowledgment(s) as requested by Consistency Level.
+3. Each base replica acquires a local lock on the partition to be inserted/updated/deleted in the base table.
+4. Each base replica performs a local read on the partition of the base table.
+5. Each base replica creates a local batchlog with two statements on the view table: The first deletes the entry with the old value (as read in step 4), and the second adds an entry with the new value (also requires the read from step 4).
+6. Each base replica executes the batchlog asynchronously. For each statement in the batchlog, it is executed against one paired view replica (explained below) using CL = ONE.
+7. Each base replica applies the mutation on the base table locally.
+8. Each base replica releases the local lock on the partition of the base table.
+9. If the local mutation is successful, each replica sends an acknowledgment back to the coordinator.
+10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
+11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
 
-### Batchlog
+### Coordinator Batchlog
+### Local lock
+### Paired view replica
+### Local batchlog
 
 # Known issues
 TODO: Consistency; Performance;
