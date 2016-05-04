@@ -146,6 +146,7 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 TODO: explain the consistency expected.
 
 According to http://www.doanduyhai.com/blog/?p=1930 updating data in the base table and its materialized views involves the following steps: (TODO: verify in code)
+
 1. If the system property cassandra.mv_enable_coordinator_batchlog is set, the coordinator will create a batchlog for the operation
 2. the coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
 3. each replica is acquiring a local lock on the partition to be
