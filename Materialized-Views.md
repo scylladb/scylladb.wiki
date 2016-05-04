@@ -144,3 +144,6 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 ## Read
 ## Update
 Writing to the base table
+
+# Known issues
+TODO: Consistency; Performance;
