@@ -142,14 +142,16 @@ SELECT * FROM building_by_city2 WHERE city='New York City';
 Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
 # How it works
 ## Read
-## Update
-TODO: explain the consistency expected.
+## Write
+When an update (mutation) is done on a column family which has materialized views, we need to update the base table, and also the view tables. TODO: explain the consistency expected.
 
-When a mutation request is sent to a coordinator node for a column family which has materialized views, the following steps are taken, to update the base table and its views:
+When a mutation request is sent to a coordinator node for a column family which has materialized views, we need to update the data in the base table on several nodes (known as _base replicas_), and for each view also update the view data, held on several other nodes (_view replicas_).
+
+Cassandra does this using the following steps. The reason for some of these steps is explained in more details below:
 (TODO: the following is from http://www.doanduyhai.com/blog/?p=1930 . verify in code)
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
-2. the coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
+2. The coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
 3. each replica is acquiring a local lock on the partition to be
 inserted/updated/deleted in the base table
 4. each replica is performing a local read on the partition of the base table
