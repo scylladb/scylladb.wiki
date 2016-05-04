@@ -181,6 +181,23 @@ Cassandra does this using the following steps. The reason for some of these step
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
 11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
 
+## Repair
+TODO: known problems that cannot be repaired? (as stated by Benedict) note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
+
+Since materialized views are separate tables, they can be repaired separately from the base table.
+When the base table is repaired, the view will also be updated because Cassandra has a mutation-based repair (repair that goes through the write path, instead of directly streaming sstables).
+
+Similar statements can be made on read-repair: read-repair happens separately on views, but read-repair of the base table may also modify the views. Similarly hint replay on the base table will trigger updates to the views as well.
+
+## Other operations
+TODO: talk about adding a new materialized view to an existing table - when does it happen?
+
+Materialized views are ordinary tables, and their properties (such as compaction, compression, etc.) can be tuned with the "ALTER MATERIALIZED VIEW" command.
+
+Cassandra refuses to drop a column from a base table if that column is used by a materialized view - even if this column is not part of the view's key. Cassandra also forbids dropping the base table - you must drop all of its materialized views first.
+
+One can can add a new column to the base table, its initial value will be set to null in associated views (TODO: how does Cassandra know to add this column to a view? Just if SELECT * was used?)
+
 # Performance
 
 ## Write
@@ -198,6 +215,7 @@ Interestingly, the _latency_ of updates does not increase with the number of mat
 It is not surprising that denormalization comes at a cost, and the good news is that the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
 
 ## Read
+
 
 # TODO:
 Known issues - consistency, performance, etc;
