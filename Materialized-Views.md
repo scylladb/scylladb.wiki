@@ -141,6 +141,8 @@ SELECT * FROM building_by_city2 WHERE city='New York City';
 ```
 Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
 # How it works
+Each of the materialized views creates a separate table. Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. The view tables are distributed in the cluster in the normal Cassandra way. The view tables are created in the same keyspace as the base table, and in particular have the same replication factor (we'll use this fact to set up a pairing between base-table replicas and view-table replicas).
+
 ## Read
 ## Write
 When an update (or insertion or deletion) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
@@ -149,10 +151,7 @@ The consistency level requested by the client on the base table update is respec
 
 When a mutation request is sent to a coordinator node for a column family which has materialized views, we need to update the data in the base table on several nodes (known as _base replicas_), and for each view also update the view data, held on several other nodes (_view replicas_).
 
-TODO: Am I correct that the number of base replicas and view replicas must be the same? write that.
-
 Cassandra does this using the following steps. The reason for some of these steps is not self-evident, and is explained in more details below:
-(TODO: the following is from http://www.doanduyhai.com/blog/?p=1930 . verify in code)
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
 
@@ -172,7 +171,7 @@ Cassandra does this using the following steps. The reason for some of these step
 
 6. Each base replica executes this local batchlog asynchronously. For each statement in the batchlog, it is executed against just one paired view replica.
 
-    > Each of the base replicas is paired with one view replica, as determined in the Java code by the ViewUtils.getViewNaturalEndpoint() function. The pairing is straightforward - the first base replica (in ring order) is paired with the first view replica, the the second base replica is paired with the second view replica, and so on.
+    > Each of the base replicas is paired with one view replica, as determined in the Java code by the ViewUtils.getViewNaturalEndpoint() function. The pairing is straightforward - the first base replica (in ring order) is paired with the first view replica, the the second base replica is paired with the second view replica, and so on. This pairing is possible because the base table and view table are in the same keyspace, so they have the same replication factor.
     > 
     > The update of the view replica is asynchronous, i.e., the base replica does not block and wait for an acknowledgment from the paired view replica before updating the base table. The local batchlog is used to guarantee that even in case of error (e.g., the view replica is temporarily down, or the base replica restarts) the update to the paired view replica is eventually done.
 
@@ -184,3 +183,7 @@ Cassandra does this using the following steps. The reason for some of these step
 
 # Known issues
 TODO: Consistency; Performance;
+
+# TODO:
+creating mv on existing table;
+repair; read repair; etc.
