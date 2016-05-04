@@ -154,14 +154,9 @@ Cassandra does this using the following steps. The reason for some of these step
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
 
-    > This extra batchlog helps in a rare edge case: 
-    > oordinator receives update, starts sending to base replicas
-coordinator sends update to one base replica
-base replica receives the update and starts to process
-coordinator dies before update is sent to any other base replica
-base replica sends update to view replica through async local batch
-base replica dies and cannot be brought back up
-view replica processes update
+    > This batchlog helps in a rare edge case: Imagine that the coordinator starts sending an update to base replicas, succesfully sends the update to only one base replica and then the coordinator dies before it sent the update to any other replica. The one base replica that received the update sends the update to the paired view replica, and then the base replica dies too. The view replica processes the update, but no living base replica contains this update.
+    >
+    > Because this combination of events is considered very unlikely, and the coordinator batchlog is expensive, this option is **off** by default.
 
 2. The coordinator sends the mutation to all base replicas and waits for as many acknowledgment(s) as requested by Consistency Level.
 3. Each base replica acquires a local lock on the partition to be inserted/updated/deleted in the base table.
