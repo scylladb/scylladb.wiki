@@ -145,9 +145,10 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 ## Update
 TODO: explain the consistency expected.
 
-According to http://www.doanduyhai.com/blog/?p=1930 updating data in the base table and its materialized views involves the following steps: (TODO: verify in code)
+When a mutation request is sent to a coordinator node for a column family which has materialized views, the following steps are taken, to update the base table and its views:
+(TODO: the following is from http://www.doanduyhai.com/blog/?p=1930 . verify in code)
 
-1. If the system property cassandra.mv_enable_coordinator_batchlog is set, the coordinator will create a batchlog for the operation
+1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
 2. the coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
 3. each replica is acquiring a local lock on the partition to be
 inserted/updated/deleted in the base table
@@ -161,6 +162,8 @@ inserted/updated/deleted in the base table
 9. If the local mutation is successful, each replica sends an acknowledgement back to the coordinator
 10. if as many acknowledgement(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful
 11. optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgements are received by the coordinator, the coordinator-level batchlog is removed
+
+### Batchlog
 
 # Known issues
 TODO: Consistency; Performance;
