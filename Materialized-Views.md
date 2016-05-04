@@ -143,7 +143,23 @@ Note the new data, the Bank of Manhattan Trust Building (today known as the Trum
 # How it works
 ## Read
 ## Update
-Writing to the base table
+TODO: explain the consistency expected.
+
+According to http://www.doanduyhai.com/blog/?p=1930 updating data in the base table and its materialized views involves the following steps: (TODO: verify in code)
+1. If the system property cassandra.mv_enable_coordinator_batchlog is set, the coordinator will create a batchlog for the operation
+2. the coordinator sends the mutation to all replicas and will wait for as many acknowledgement(s) as requested by Consistency Level
+3. each replica is acquiring a local lock on the partition to be
+inserted/updated/deleted in the base table
+4. each replica is performing a local read on the partition of the base table
+5. each replica creates a local batchlog with the following statements:
+    DELETE FROM user_by_country WHERE country = ‘old_value’
+    INSERT INTO user_by_country(country, id, …) VALUES(‘FR’, 1, …)
+6. each replica executes the batchlog asynchronously. For each statement in the batchlog, it is executed against a paired view replica (explained later below) using CL = ONE
+7. each replica applies the mutation on the base table locally
+8. each replica releases the local lock on the partition of the base table
+9. If the local mutation is successful, each replica sends an acknowledgement back to the coordinator
+10. if as many acknowledgement(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful
+11. optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgements are received by the coordinator, the coordinator-level batchlog is removed
 
 # Known issues
 TODO: Consistency; Performance;
