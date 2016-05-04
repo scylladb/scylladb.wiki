@@ -181,9 +181,23 @@ Cassandra does this using the following steps. The reason for some of these step
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
 11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
 
-# Known issues
-TODO: Consistency; Performance;
+# Performance
+
+## Write
+Adding materialized views to a table slows down updates, because of the following additional steps:
+
+* Local lock on base table partition
+* Local read-before-write of base table partition
+* Updating, with local batchlog, of the view table
+* Optionally, coordinator batchlog
+
+In practice, the biggest performance hit comes from the read-before-write, which also hurts latency because it happens synchronously, i.e., before the update is considered successfully (while other parts, like updating the view table, happen asynchronously).
+
+However, it is unsurprising that denormalization comes at a cost, and the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
+
+## Read
 
 # TODO:
+Known issues - consistency, performance, etc;
 creating mv on existing table;
 repair; read repair; etc.
