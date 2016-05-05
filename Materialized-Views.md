@@ -174,6 +174,8 @@ Cassandra does this using the following steps. The reason for some of these step
 3. Each base replica acquires a local lock on the partition to be inserted/updated/deleted in the base table.
 
     > This lock is fairly expensive, but necessary to ensure consistent update of the view table in case of several concurrent updates to the same row of the base table: Consider that the two updates set column C (the new column being indexed by the view) to two different values, V1 and V2, and that before the updates, C's value was Vold. Both updates may remove from the view the old row with Vold, one will add a row with V1 and the second will add a row with V2, and we end up with two rows, with the two different values, instead of just one row with the last value. The local lock solves this problem, ensuring atomic read-modify-write to the view table: First the row with Vold is deleted and a new one with V1 is created, and then the row with V1 is deleted and a new one with V2 is created.
+    >
+    > Note that a lock on a row necessary, not a lock on the whole partition. Nevertheless, Cassandra currently locks the entire partition. See https://issues.apache.org/jira/browse/CASSANDRA-10307.
 
 4. Each base replica performs a local read on the partition of the base table.
 
@@ -196,12 +198,12 @@ Cassandra does this using the following steps. The reason for some of these step
 11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
 
 ## Repair
-TODO: known problems that cannot be repaired? (as stated by Benedict) note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
+TODO: known problems that cannot be repaired? (as stated by Benedict on the ScyllaDB bug tracker) note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
 
 Since materialized views are separate tables, they can be repaired separately from the base table.
 When the base table is repaired, the view will also be updated because Cassandra has a mutation-based repair (repair that goes through the write path, instead of directly streaming sstables).
 
-Similar statements can be made on read-repair: read-repair happens separately on views, but read-repair of the base table may also modify the views. Similarly hint replay on the base table will trigger updates to the views as well.
+Similar statements can be made on read-repair: read-repair happens separately on views (it will not repair the base table), but read-repair of the base table may also modify the views. Similarly hint replay on the base table will trigger updates to the views as well.
 
 ## Other operations
 Materialized views are ordinary tables, and their properties (such as compaction, compression, etc.) can be tuned with the "ALTER MATERIALIZED VIEW" command.
@@ -244,6 +246,3 @@ However, trying to use this low-cardinality column as a partition key in a mater
 
 ## Benchmark
 [mvbench](https://github.com/tjake/mvbench) is an example benchmark for materialized views.
-
-# TODO:
-Known issues - consistency, performance, etc; See comments from Benedict in ScyllaDB bug tracker
