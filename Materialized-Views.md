@@ -240,5 +240,8 @@ In particular, it's a known faux-pas to have a partition key with low cardinalit
 It us usually _fine_ to have a non-key column with low cardinality, e.g., consider data where each row is a person, and there is a column for the person's gender - which only has two different values ('male' or 'female'). 
 However, trying to use this low-cardinality column as a partition key in a materialized view is not fine: if one tries to create a materialized view with the gender column as the partition key, all the data will be put in just two partitions (one partition listing all the males, one partition listing all the females) which would be extremely inefficient, and the storage and load is unbalanced (all the data is on a small set of nodes and the rest have no data from this table).
 
+## Benchmark
+[mvbench](https://github.com/tjake/mvbench) is an example benchmark for materialized views.
+
 # TODO:
-Known issues - consistency, performance, etc;
+Known issues - consistency, performance, etc; See comments from Benedict in ScyllaDB bug tracker
