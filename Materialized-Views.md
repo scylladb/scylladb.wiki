@@ -152,6 +152,8 @@ InvalidRequest: code=2200 [Invalid query] message="Cannot directly modify a mate
 Each of the materialized views creates a separate table. Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. The view tables are distributed in the cluster in the normal Cassandra way. The view tables are created in the same keyspace as the base table, and in particular have the same replication factor (we'll use this fact to set up a pairing between base-table replicas and view-table replicas).
 
 ## Read
+Reading from a materialized view, or from the base table, is just a normal read from a table.-
+
 ## Write
 When an update (or insertion or deletion) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
 
@@ -229,6 +231,7 @@ Interestingly, the _latency_ of updates does not increase with the number of mat
 It is not surprising that denormalization comes at a cost, and the good news is that the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
 
 ## Read
+Reading from a materialized view, or from the base table, is just a normal read from a table, and incurs no additional overheads.
 
 ## Data cardinality
 Because materialized views are implemented as ordinary Cassandra tables, all the regular data-modeling caveats that apply to tables also apply to views.
