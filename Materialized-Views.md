@@ -198,6 +198,10 @@ Cassandra refuses to drop a column from a base table if that column is used by a
 
 One can can add a new column to the base table, its initial value will be set to null in associated views (TODO: how does Cassandra know to add this column to a view? Just if SELECT * was used?)
 
+## Shadowable tombstone
+
+This looks like a very important issue. See last section of http://www.doanduyhai.com/blog/?p=1930 and https://issues.apache.org/jira/browse/CASSANDRA-10261
+
 # Performance
 
 ## Write
