@@ -228,8 +228,12 @@ It is not surprising that denormalization comes at a cost, and the good news is 
 
 ## Read
 
+## Data cardinality
+Because materialized views are implemented as ordinary Cassandra tables, all the regular data-modeling caveats that apply to tables also apply to views.
+
+In particular, it's a known faux-pas to have a partition key with low cardinality - i.e., with very few different values, or where a significant percentage of the partitions have the same value for the key.
+It us usually _fine_ to have a non-key column with low cardinality, e.g., consider data where each row is a person, and there is a column for the person's gender - which only has two different values ('male' or 'female'). 
+However, trying to use this low-cardinality column as a partition key in a materialized view is not fine: if one tries to create a materialized view with the gender column as the partition key, all the data will be put in just two partitions (one partition listing all the males, one partition listing all the females) which would be extremely inefficient, and the storage and load is unbalanced (all the data is on a small set of nodes and the rest have no data from this table).
 
 # TODO:
 Known issues - consistency, performance, etc;
-creating mv on existing table;
-repair; read repair; etc.
