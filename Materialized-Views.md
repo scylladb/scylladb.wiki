@@ -175,6 +175,8 @@ Cassandra does this using the following steps. The reason for some of these step
 
 5. Each base replica creates a local batchlog with two statements on the view table: The first deletes the entry with the old value (as read in step 4), and the second adds an entry with the new value (also requires the read from step 4).
 
+    > Note that when the mutation is a deletion, there might actually be several "old values" that need to be deleted from the view table: A mutation deleting a single partition with multiple rows in the base table, might result in multiple separate deletions in the view table. 
+
 6. Each base replica executes this local batchlog asynchronously. For each statement in the batchlog, it is executed against just one paired view replica.
 
     > Each of the base replicas is paired with one view replica, as determined in the Java code by the ViewUtils.getViewNaturalEndpoint() function. The pairing is straightforward - the first base replica (in ring order) is paired with the first view replica, the the second base replica is paired with the second view replica, and so on. This pairing is possible because the base table and view table are in the same keyspace, so they have the same replication factor.
