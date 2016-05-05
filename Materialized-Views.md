@@ -234,6 +234,8 @@ Interestingly, the _latency_ of updates does not increase with the number of mat
 
 It is not surprising that denormalization comes at a cost, and the good news is that the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
 
+Most of the write overheads described above occur because we support modifications to existing rows, which necessitates the read-before-write, the locks, etc. If we knew that a specific base-table only allows adding new data, not modifying data, we could avoid all this overhead - see [CASSANDA-9779](https://issues.apache.org/jira/browse/CASSANDRA-9779). However, it's not clear how commonly applications could lmake due with this restriction. Obviously, many can't.
+
 ## Read
 Reading from a materialized view, or from the base table, is just a normal read from a table, and incurs no additional overheads.
 
