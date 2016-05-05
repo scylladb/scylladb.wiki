@@ -140,6 +140,12 @@ SELECT * FROM building_by_city2 WHERE city='New York City';
  New York City |               World Trade Center |    417
 ```
 Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
+
+Although internally, each materialized view is a separate table, it is not allowed to modify a view directly:
+```
+delete from building_by_city where city='Taipei';
+InvalidRequest: code=2200 [Invalid query] message="Cannot directly modify a materialized view"
+```
 # How it works
 Each of the materialized views creates a separate table. Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. The view tables are distributed in the cluster in the normal Cassandra way. The view tables are created in the same keyspace as the base table, and in particular have the same replication factor (we'll use this fact to set up a pairing between base-table replicas and view-table replicas).
 
