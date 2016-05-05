@@ -198,9 +198,9 @@ When the base table is repaired, the view will also be updated because Cassandra
 Similar statements can be made on read-repair: read-repair happens separately on views, but read-repair of the base table may also modify the views. Similarly hint replay on the base table will trigger updates to the views as well.
 
 ## Other operations
-TODO: talk about adding a new materialized view to an existing table - when does it happen?
-
 Materialized views are ordinary tables, and their properties (such as compaction, compression, etc.) can be tuned with the "ALTER MATERIALIZED VIEW" command.
+
+It is allowed to create a materialized view for an already populated base table. In that case, a background operation is started to populate the materialized view. While this happens, there will be a period during which queries against the materialized view may not return all results. When the build is complete, the system.built_materializedviews table on each node will be updated with the view’s name.
 
 Cassandra refuses to drop a column from a base table if that column is used by a materialized view - even if this column is not part of the view's key. Cassandra also forbids dropping the base table - you must drop all of its materialized views first.
 
