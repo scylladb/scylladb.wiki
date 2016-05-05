@@ -202,9 +202,9 @@ Materialized views are ordinary tables, and their properties (such as compaction
 
 It is allowed to create a materialized view for an already populated base table. In that case, a background operation is started to populate the materialized view. While this happens, there will be a period during which queries against the materialized view may not return all results. When the build is complete, the system.built_materializedviews table on each node will be updated with the view’s name.
 
-Cassandra refuses to drop a column from a base table if that column is used by a materialized view - even if this column is not part of the view's key. Cassandra also forbids dropping the base table - you must drop all of its materialized views first.
+Cassandra refuses to drop a column from a base table if that column is used by a materialized view - even if this column is not part of the view's key (TODO: http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views claims the opposite, so which is true?). Cassandra also forbids dropping the base table - you must drop all of its materialized views first.
 
-One can can add a new column to the base table, its initial value will be set to null in associated views (TODO: how does Cassandra know to add this column to a view? Just if SELECT * was used?)
+One can can add a new column to the base table. If there is a materialized view with a "SELECT *", the added column will be added to the materialized view's columns (the initial value of all these columns will be missing, i.e., null). 
 
 ## Shadowable tombstone
 
