@@ -187,7 +187,7 @@ Cassandra does this using the following steps. The reason for some of these step
     > 
     > The update of the view replica is asynchronous, i.e., the base replica does not block and wait for an acknowledgment from the paired view replica before updating the base table. The local batchlog is used to guarantee that even in case of error (e.g., the view replica is temporarily down, or the base replica restarts) the update to the paired view replica is eventually done.
     >
-    > Because the view update is asynchronous, the view may not be updated when the client receives an acknowledgment of the write to the base table. However, the delay is usually small, and Cassandra has metrics to measure this delay (see [10323](https://issues.apache.org/jira/browse/CASSANDRA-10323)).
+    > Because the view update is asynchronous, the view may not be updated when the client receives an acknowledgment of the write to the base table. However, the delay is usually small, and Cassandra has metrics to measure this delay (see [CASSANDRA-10323](https://issues.apache.org/jira/browse/CASSANDRA-10323)).
 
 7. Each base replica applies the mutation on the base table locally.
 8. Each base replica releases the local lock on the partition of the base table.
