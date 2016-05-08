@@ -109,7 +109,7 @@ SELECT * FROM building_by_city2;
         Taipei |                     Taipei 101 |    449
 ```
 
-Unsurprisingly, the new view contains the key columns (city and name), but the only additional column selected is "meters" - the "built" column in the base table is not copied to the new view.
+Unsurprisingly, the new view contains the key columns (city and name), but the only additional column selected is "meters": the "built" column in the base table is not copied to the new view because it was not selected.
 
 Attempting to use more complex SELECT statements, WHERE filters or aggregates to create materialized views is currently not supported, or only partially supported. See for example [CASSANDRA-9664](https://issues.apache.org/jira/browse/CASSANDRA-9664), [CASSANDRA-10368](https://issues.apache.org/jira/browse/CASSANDRA-10368), [CASSANDRA-9778](https://issues.apache.org/jira/browse/CASSANDRA-9778)
 
