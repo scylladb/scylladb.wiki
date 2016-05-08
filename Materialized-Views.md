@@ -204,7 +204,7 @@ This section is about how the algorithm above is organized in the actual Cassand
 
 A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for handling a single materialized view. A large chunk of the materialized-views code is in this class.
 
-A `ViewManager` object which holds a list of `View`s. The most important  
+A `ViewManager` object which holds a list of `View`s. The most important methods are `pushViewReplicaUpdates()` and `updatesAffectView()`, described below.
 
 A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
  1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
@@ -214,10 +214,14 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  5. The base data is written to the memtables [STEP 7]
  6. The locks are release [STEP 8]
 
-StorageProxy.mutateMV called in ViewManager.pushViewReplicaUpdates
-View.getTemporalRowSet called in ViewManager.pushViewReplicaUpdates
+`ViewManager.pushViewReplicaUpdates()` described above takes a base mutation in the `PartitionUpdate` form (TODO: I didn't quite understand how PartitionUpdate relates to our own data structures). It:
+ 1. First calls `View.getTemporalSet()` to convert the update into a set of `TemporalRow`. A `TemporalRow` includes both the existing (persisted) values and the updated values. The existing values are read locally.
+ 2. It then uses `View.createMutations()` to create the necessary mutations on the view (deleting old rows, adding the new one).
+ 3. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the given view mutations, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
 
-TemporalRow
+isBuilding
+
+where is the step 1?
 
 Other minor source code appearance of views:
 
