@@ -212,7 +212,7 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  3. We write the data to the commitlog.
  4. If the mutation touches a materialized view (as checked in 1), we call `ViewManager.pushViewReplicaUpdates()` to send the update to the view replica [STEP 4,5,6]
  5. The base data is written to the memtables [STEP 7]
- 6. The locks are release [STEP 8]
+ 6. The locks are released [STEP 8]
 
 `ViewManager.pushViewReplicaUpdates()` described above takes a base mutation in the `PartitionUpdate` form (apparently in Cassandra a Mutation can mutate multiple partitions, and a PartitionUpdate is a mutation of a single partition). This method:
  1. First calls `View.getTemporalSet()` to convert the update into a set of `TemporalRow`. A `TemporalRow` includes both the existing (persisted) values and the updated values. The existing values are read locally.
