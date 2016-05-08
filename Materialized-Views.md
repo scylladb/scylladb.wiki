@@ -177,7 +177,7 @@ Cassandra does this using the following steps:
 
     > This lock is fairly expensive, but necessary to ensure consistent update of the view table in case of several concurrent updates to the same row of the base table: Consider that the two updates set column C (the new column being indexed by the view) to two different values, V1 and V2, and that before the updates, C's value was Vold. Both updates may remove from the view the old row with Vold, one will add a row with V1 and the second will add a row with V2, and we end up with two rows, with the two different values, instead of just one row with the last value. The local lock solves this problem, ensuring atomic read-modify-write to the view table: First the row with Vold is deleted and a new one with V1 is created, and then the row with V1 is deleted and a new one with V2 is created.
     >
-    > Note that a lock on a row is necessary, not a lock on the whole partition. Nevertheless, Cassandra currently locks the entire partition. See https://issues.apache.org/jira/browse/CASSANDRA-10307.
+    > Note that a lock on a row is necessary, not a lock on the whole partition. Nevertheless, Cassandra currently locks the entire partition. See [CASSANDRA-10307](https://issues.apache.org/jira/browse/CASSANDRA-10307).
 
 4. Each base replica performs a local read on the partition of the base table.
 
