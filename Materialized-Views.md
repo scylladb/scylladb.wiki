@@ -155,7 +155,7 @@ Each of the materialized views is a separate table. The view tables are distribu
 
 Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. 
 
-The consistency level requested by the client applies as usual to the base base table. For example, if QUORUM is required and RF=3, the coordinator will acknowledge a successful write only if it receives 2 acks from base table replicas. However, the consistency we guarantee for view tables is weaker: In the above example, we only guarantee that the view will be updated _eventually_ on at least 2 view replicas (out of 3). In other words, at the time the coordinator receives 2 acks from base table replicas, and considers the write to have succeeded, the view may not have been updated yet. But we have made sure that it will be, eventually.
+The consistency level requested by the client applies as usual to the base table. For example, if QUORUM is required and RF=3, the coordinator will acknowledge a successful write only if it receives 2 acks from base table replicas. However, the consistency we guarantee for view tables is weaker: In the above example, we only guarantee that the view will be updated _eventually_ on at least 2 view replicas (out of 3). In other words, at the time the coordinator receives 2 acks from base table replicas, and considers the write to have succeeded, the view may not have been updated yet. But we have made sure that it will be, eventually.
 
 ## Read
 Reading from a materialized view, or from the base table, is just a normal read from a table.
