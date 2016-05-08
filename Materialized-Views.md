@@ -202,9 +202,9 @@ Cassandra does this using the following steps:
 ## In source code
 This section is about how the algorithm above is organized in the actual Cassandra source code.
 
-A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for updating a view table given a mutation 
+A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for handling a single materialized view. A large chunk of the materialized-views code is in this class.
 
-A `ViewManager` object which lists all the `View`s ... 
+A `ViewManager` object which holds a list of `View`s. The most important  
 
 A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
  1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
@@ -213,6 +213,11 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  4. If the mutation touches a materialized view (as checked in 1), we call `ViewManager.pushViewReplicaUpdates()` to send the update to the view replica [STEP 4,5,6]
  5. The base data is written to the memtables [STEP 7]
  6. The locks are release [STEP 8]
+
+StorageProxy.mutateMV called in ViewManager.pushViewReplicaUpdates
+View.getTemporalRowSet called in ViewManager.pushViewReplicaUpdates
+
+TemporalRow
 
 Other minor source code appearance of views:
 
