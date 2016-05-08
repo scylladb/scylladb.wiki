@@ -24,7 +24,7 @@ CREATE TABLE buildings (
 );
 ```
 
-Let's insert into this list a few buildings which each held title of tallest building in the world when built:
+Let's insert a few famous builds into this list. Each of the buildings in this example held the title of tallest-building-in-the-world when it was built:
 ```
 INSERT INTO buildings (name, city, built, meters)
        VALUES ('Burj Khalifa', 'Dubai', 2010, 828);
