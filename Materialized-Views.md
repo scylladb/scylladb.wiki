@@ -197,7 +197,7 @@ Cassandra does this using the following steps:
 8. Each base replica releases the local lock on the partition of the base table.
 9. If the local mutation is successful, each replica sends an acknowledgment back to the coordinator.
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
-11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
+11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if enough acknowledgments were received by the coordinator, the coordinator-level batchlog is removed
 
 ## In source code
 This section is about how the algorithm above is organized in the actual Cassandra source code.
