@@ -89,7 +89,7 @@ SELECT * FROM building_by_city;
         Taipei |                     Taipei 101 |  2004 |    449
 ```
 
-This view contains all the columns in the base tables because of the `SELECT *` we used to define the view. We can create a view which selects only _some_ of the columns in the original table. For example,
+This view contains all the columns in the base table because of the `SELECT *` command we used to define the view. We can create a view which selects only _some_ of the columns in the original table. For example,
 
 ```
 CREATE MATERIALIZED VIEW building_by_city2 AS
