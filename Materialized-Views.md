@@ -163,7 +163,9 @@ Reading from a materialized view, or from the base table, is just a normal read 
 ## Write
 When an update (or insertion or deletion) is done on a base table which has materialized views, we need to update the base table, and also the view tables. Each partition in the base table is replicated on several nodes (known as _base replicas_), and an entry in the view table is also held on several (different) nodes (_view replicas_).
 
-Cassandra does this using the following steps. The reason for some of these steps is not self-evident, and is explained in more details below:
+> In Cassandra code, a `Keyspace` holds a `ViewManager` object which lists all the `View`s 
+
+Cassandra does this using the following steps:
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
 
