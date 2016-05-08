@@ -14,7 +14,7 @@ Cassandra's "Materialized Views" feature was developed in [CASSANDRA-6477](https
 # Example
 Let's look at a table of buildings: the key is the building's name, and additional columns are each building's location, date of building, and height in meters:
 
-```
+```sql
 CREATE TABLE buildings (
     name text,
     city text,
@@ -25,7 +25,7 @@ CREATE TABLE buildings (
 ```
 
 Let's insert a few famous builds into this list. Each of the buildings in this example held the title of tallest-building-in-the-world when it was built:
-```
+```sql
 INSERT INTO buildings (name, city, built, meters)
        VALUES ('Burj Khalifa', 'Dubai', 2010, 828);
 INSERT INTO buildings (name, city, built, meters)
