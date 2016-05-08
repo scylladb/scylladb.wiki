@@ -3,7 +3,7 @@ In Cassandra, data is divided into partitions, which can be found by a partition
 
 Cassandra's two other indexing options ("Secondary Indexing" and "SASI") are "local indexes", in the sense that each Cassandra node indexes the data it holds. The biggest problem with local indexes is scalability: When a search is expected to yield just one (or few) partitions, we need to send it to all the nodes because we cannot know which one might hold the data (the location of the data is determined by the partition key, which we don't know, not the column value we are searching). 
 
-So, "Materialized Views" is not a local index, but rather a global index: There is one big index which is distributed to the different nodes using the normal Cassandra distribution scheme. Writes becomes more complicated (because writing to a partition now needs to modify an index partition which is likely on a different node) but reading is more scalable.
+So, "Materialized Views" is not a local index, but rather a global index: There is one big index which is distributed to the different nodes using the normal Cassandra distribution scheme. Writes becomes more complicated (the data, and the index entry, will usually be on different nodes) but reading is more scalable.
 
 "Materialized Views" is more than just an index: It doesn't just list partition keys matching a column value, but also lists a subset of columns from that partition. In essence, Materialized Views basically builds a new table (a regular distributed Cassandra table) with the indexed column as a partition key, and the user's choice of data as values.
 
