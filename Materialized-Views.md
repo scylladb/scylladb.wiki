@@ -260,7 +260,7 @@ Adding materialized views to a table slows down updates, because of the followin
 
 In practice, the biggest performance hit comes from the read-before-write, which also hurts latency because it happens synchronously, i.e., before the update is considered successfully (while other parts, like updating the view table, happen asynchronously).
 
-Interestingly, the _latency_ of updates does not increase with the number of materialized views on the same base table, because we need to just one read even if we have many materialized views. However, the total throughput of the cluster will be hurt, because although the view table updates are asynchronous, we need to send a separate one (to different nodes) for each view.
+Interestingly, the _latency_ of updates does not increase with the number of materialized views on the same base table, because we only need to read the current values once, even if we have many materialized views. However, the total throughput of the cluster will be hurt because although the view table updates are asynchronous, we need to send a separate one (to different nodes) for each view.
 
 It is not surprising that denormalization comes at a cost, and the good news is that the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
 
