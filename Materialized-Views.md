@@ -151,10 +151,12 @@ DELETE FROM building_by_city WHERE city='Taipei';
 InvalidRequest: code=2200 [Invalid query] message="Cannot directly modify a materialized view"
 ```
 # How it works
-Each of the materialized views creates a separate table. Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. The view tables are distributed in the cluster in the normal Cassandra way. The view tables are created in the same keyspace as the base table, and in particular have the same replication factor (we'll use this fact to set up a pairing between base-table replicas and view-table replicas).
+Each of the materialized views is a separate table. The view tables are distributed across the cluster in the normal Cassandra way. The view tables are created in the same keyspace as the base table, and in particular have the same replication factor (we'll use this fact below to set up a pairing between base-table replicas and view-table replicas).
+
+Cassandra ensures, in a manner we explain below, that updates to the base table also cause updates to each of the views tables. 
 
 ## Read
-Reading from a materialized view, or from the base table, is just a normal read from a table.-
+Reading from a materialized view, or from the base table, is just a normal read from a table.
 
 ## Write
 When an update (or insertion or deletion) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
