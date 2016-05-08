@@ -57,9 +57,9 @@ SELECT * FROM buildings;
                      Taipei 101 |  2004 |        Taipei |    449
 ```
 
-Now, from this "base table", let's ask Cassandra to automatically maintain a second table, a _materialized view_, for finding buildings by city. The new table will have the city as the partition key but this cannot be the entire key for each record (a building), because we can have multiple buildings in the same city - in the above example, multiple buildings in New York. So we will have _city, name_ as the primary key of the new materialized-view table - city is the partition key, and name a clustering key:
+Now, from this "base table", let's ask Cassandra to automatically maintain a second table, a _materialized view_, for finding buildings by city. The new table will have the city as the partition key. But the city cannot be the entire key for each record (a building), because we can have multiple buildings in the same city - in the above example we have multiple buildings in New York. So we will have _(city, name)_ as the primary key of the new materialized-view table: _city_ is the partition key, and _name_ is a clustering key:
 
-```
+``` sql
 CREATE MATERIALIZED VIEW building_by_city AS
 SELECT * FROM buildings
 WHERE city IS NOT NULL 
