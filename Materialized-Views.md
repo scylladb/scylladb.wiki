@@ -12,7 +12,7 @@ People have been doing this - creating additional tables containing other "views
 Cassandra's "Materialized Views" feature was developed in [CASSANDRA-6477](https://issues.apache.org/jira/browse/CASSANDRA-6477) and explained in [this blog entry](http://www.datastax.com/dev/blog/new-in-cassandra-3-0-materialized-views) and in the [design document](https://docs.google.com/document/d/1sK96wsE3uwFqzrLQju_spya6rOTxojOKR9N7W-rPwdw/edit). Another good explanation of materialized views can be found in [this blog entry](http://www.doanduyhai.com/blog/?p=1930).
 
 # Example
-Let's look at a table of buildings, the key being the building's name, and additional column is each building's location, date of building, and height in meters:
+Let's look at a table of buildings: the key is the building's name, and additional columns are each building's location, date of building, and height in meters:
 
 ```
 CREATE TABLE buildings (
