@@ -214,7 +214,9 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  5. The base data is written to the memtables [STEP 7]
  6. The locks are release [STEP 8]
 
-TODO: also ColumnFamilyStre
+Other minor source code appearance of views:
+
+A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operations also to the view CFs.
 
 
 ## Repair
