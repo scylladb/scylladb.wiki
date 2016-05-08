@@ -214,15 +214,14 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  5. The base data is written to the memtables [STEP 7]
  6. The locks are release [STEP 8]
 
-`ViewManager.pushViewReplicaUpdates()` described above takes a base mutation in the `PartitionUpdate` form (TODO: I didn't quite understand how PartitionUpdate relates to our own data structures). It:
+`ViewManager.pushViewReplicaUpdates()` described above takes a base mutation in the `PartitionUpdate` form (apparently in Cassandra a Mutation can mutate multiple partitions, and a PartitionUpdate is a mutation of a single partition). This method:
  1. First calls `View.getTemporalSet()` to convert the update into a set of `TemporalRow`. A `TemporalRow` includes both the existing (persisted) values and the updated values. The existing values are read locally.
  2. It then uses `View.createMutations()` to create the necessary mutations on the view (deleting old rows, adding the new one).
  3. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the given view mutations, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
 
 The `ViewBuilder` class is responsible for building the view tables for an existing base table. It uses some of the functions mentioned previously, like `View.createMutations()`, passing them an `isBuilding=true` option which tells those functions that we only need to create the new view partitions - and not delete any old values (because there are none).
 
-
-where is the step 1?
+I couldn't find a code which implements STEP 1 - the coordinator batch log. `Keyspace.apply()` calls `ViewManager.updatesAffectView()` (note the placement of the letter "s"), but always with the parameter coordinatorBatchLog so the cassandra.mv_enable_coordinator_batchlog setting seems to be ignored... I don't see any other place where this option makes any difference (!?).
 
 Other minor source code appearance of views:
 
