@@ -163,8 +163,6 @@ Reading from a materialized view, or from the base table, is just a normal read 
 ## Write
 When an update (or insertion or deletion) is done on a base table which has materialized views, we need to update the base table, and also the view tables. Each partition in the base table is replicated on several nodes (known as _base replicas_), and an entry in the view table is also held on several (different) nodes (_view replicas_).
 
-> In Cassandra code, a `Keyspace` holds a `ViewManager` object which lists all the `View`s 
-
 Cassandra does this using the following steps:
 
 1. If the system property `cassandra.mv_enable_coordinator_batchlog` is set, the coordinator will create a batchlog for the operation.
@@ -200,6 +198,24 @@ Cassandra does this using the following steps:
 9. If the local mutation is successful, each replica sends an acknowledgment back to the coordinator.
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
 11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if a QUORUM of acknowledgments are received by the coordinator, the coordinator-level batchlog is removed
+
+## In source code
+This section is about how the algorithm above is organized in the actual Cassandra source code.
+
+A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for updating a view table given a mutation 
+
+A `ViewManager` object which lists all the `View`s ... 
+
+A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
+ 1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
+ 2. If it does, we try to take a lock on the mutated partition for each of the base table(s). These are simple in-memory locks [STEP 3]
+ 3. We write the data to the commitlog.
+ 4. If the mutation touches a materialized view (as checked in 1), we call `ViewManager.pushViewReplicaUpdates()` to send the update to the view replica [STEP 4,5,6]
+ 5. The base data is written to the memtables [STEP 7]
+ 6. The locks are release [STEP 8]
+
+TODO: also ColumnFamilyStre
+
 
 ## Repair
 TODO: known problems that cannot be repaired? (as stated by Benedict on the ScyllaDB bug tracker. See also https://issues.apache.org/jira/browse/CASSANDRA-10346 that is related to data loss - all copies of a particular partition are lost, perhaps because CL is too low). Note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
