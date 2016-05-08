@@ -147,7 +147,7 @@ Note that the new data, the Bank of Manhattan Trust Building (today known as the
 
 Although internally each materialized view is a separate table, a user is not allowed to modify a view directly:
 ```
-delete from building_by_city where city='Taipei';
+DELETE FROM building_by_city WHERE city='Taipei';
 InvalidRequest: code=2200 [Invalid query] message="Cannot directly modify a materialized view"
 ```
 # How it works
