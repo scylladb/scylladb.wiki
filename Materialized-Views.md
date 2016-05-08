@@ -204,7 +204,7 @@ This section is about how the algorithm above is organized in the actual Cassand
 
 A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for handling a single materialized view. A large chunk of the materialized-views code is in this class.
 
-A `ViewManager` object which holds a list of `View`s. The most important methods are `pushViewReplicaUpdates()` and `updatesAffectView()`, described below.
+A `ViewManager` object holds a list of `View`s. The most important methods are `pushViewReplicaUpdates()` and `updatesAffectView()`, described below.
 
 A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
  1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
