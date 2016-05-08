@@ -161,9 +161,7 @@ The consistency level requested by the client applies as usual to the base base 
 Reading from a materialized view, or from the base table, is just a normal read from a table.
 
 ## Write
-When an update (or insertion or deletion) is done on a column family which has materialized views, we need to update the base table, and also the view tables.
-
-When a mutation request is sent to a coordinator node for a column family which has materialized views, we need to update the data in the base table on several nodes (known as _base replicas_), and for each view also update the view data, held on several other nodes (_view replicas_).
+When an update (or insertion or deletion) is done on a base table which has materialized views, we need to update the base table, and also the view tables. Each partition in the base table is replicated on several nodes (known as _base replicas_), and an entry in the view table is also held on several (different) nodes (_view replicas_).
 
 Cassandra does this using the following steps. The reason for some of these steps is not self-evident, and is explained in more details below:
 
