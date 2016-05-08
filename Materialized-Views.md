@@ -219,14 +219,14 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
  2. It then uses `View.createMutations()` to create the necessary mutations on the view (deleting old rows, adding the new one).
  3. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the given view mutations, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
 
-isBuilding
+The `ViewBuilder` class is responsible for building the view tables for an existing base table. It uses some of the functions mentioned previously, like `View.createMutations()`, passing them an `isBuilding=true` option which tells those functions that we only need to create the new view partitions - and not delete any old values (because there are none).
+
 
 where is the step 1?
 
 Other minor source code appearance of views:
 
 A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operations also to the view CFs.
-
 
 ## Repair
 TODO: known problems that cannot be repaired? (as stated by Benedict on the ScyllaDB bug tracker. See also https://issues.apache.org/jira/browse/CASSANDRA-10346 that is related to data loss - all copies of a particular partition are lost, perhaps because CL is too low). Note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
