@@ -264,7 +264,7 @@ Interestingly, the _latency_ of updates does not increase with the number of mat
 
 It is not surprising that denormalization comes at a cost, and the good news is that the cost of this server-implemented materialized views is lower than client-implemented denormalized tables - because a client-side implementation would need to do the same operations (like read-before-write) over the network. Not to mention that it is much more convenient.
 
-Most of the write overheads described above occur because we support modifications to existing rows, which necessitates the read-before-write, the locks, etc. If we knew that a specific base-table only allows adding new data, not modifying data, we could avoid all this overhead - see [CASSANDA-9779](https://issues.apache.org/jira/browse/CASSANDRA-9779). However, it's not clear how commonly applications could lmake due with this restriction. Obviously, many can't.
+Most of the write overheads described above occur because we support modifications to existing rows, which necessitates the read-before-write, the locks, etc. If we knew that a specific base-table only allows adding new data, not modifying data, we could avoid all this overhead - see [CASSANDA-9779](https://issues.apache.org/jira/browse/CASSANDRA-9779). However, it's not clear how commonly applications could make due with this restriction. Obviously, many can't.
 
 ## Read
 Reading from a materialized view, or from the base table, is just a normal read from a table, and incurs no additional overheads.
@@ -272,7 +272,7 @@ Reading from a materialized view, or from the base table, is just a normal read 
 ## Data cardinality
 Because materialized views are implemented as ordinary Cassandra tables, all the regular data-modeling caveats that apply to tables also apply to views.
 
-In particular, it's a known faux-pas to have a partition key with low cardinality - i.e., with very few different values, or where a significant percentage of the partitions have the same value for the key.
+For example, it is a known faux-pas to have a partition key with low cardinality - i.e., very few different keys, or where a significant percentage of the partitions have the same value for the key.
 It us usually _fine_ to have a non-key column with low cardinality, e.g., consider data where each row is a person, and there is a column for the person's gender - which only has two different values ('male' or 'female'). 
 However, trying to use this low-cardinality column as a partition key in a materialized view is not fine: if one tries to create a materialized view with the gender column as the partition key, all the data will be put in just two partitions (one partition listing all the males, one partition listing all the females) which would be extremely inefficient, and the storage and load is unbalanced (all the data is on a small set of nodes and the rest have no data from this table).
 
