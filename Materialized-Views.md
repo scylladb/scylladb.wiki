@@ -143,9 +143,9 @@ SELECT * FROM building_by_city2 WHERE city='New York City';
  New York City |            Empire State Building |    381
  New York City |               World Trade Center |    417
 ```
-Note the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
+Note that the new data, the Bank of Manhattan Trust Building (today known as the Trump Building), appears in all the views.
 
-Although internally, each materialized view is a separate table, it is not allowed to modify a view directly:
+Although internally each materialized view is a separate table, a user is not allowed to modify a view directly:
 ```
 delete from building_by_city where city='Taipei';
 InvalidRequest: code=2200 [Invalid query] message="Cannot directly modify a materialized view"
