@@ -237,12 +237,12 @@ A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operation
 ## Consistency errors
 As we already explained above, writes to the base table have the desired consistency level - i.e., a write does not return successfully before a required number of base table replicas have been persistently modified. The write to the view table will be _eventually_ consistent: The guarantee is that eventually, the required number of view replicas will have been modified.
 
-In particular, the following are problems which our algorithm is required to provably avoid:
+In particular, our algorithm is required to provably avoid the following conditions:
  1. The base table was written to, but the view will never be updated.
  2. Two concurrent updates cause two different view replicas have two different rows (see [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910). Repair will eventually bring both rows to each view replica, rather than choosing the correct one.
 
-Additionally, we require (? TODO: why?) that the algorithm also avoids the following inconsistency:
- 3. An unsuccessful update did not update the base table, but did manage to update the view.
+Additionally, we require (TODO: why?) that the algorithm also avoids a new kind of inconsistency:
+ 3. An unsuccessful update did not update the base table, but did update the view on at least one view replica (from there it can reach all of them via repairs).
 
 The common thing about all three potential problems is that a repair process - on either the base or view tables - cannot fix them.
 
