@@ -199,7 +199,10 @@ Cassandra does this using the following steps:
 8. Each base replica releases the local lock on the partition of the base table.
 9. If the local mutation is successful, each replica sends an acknowledgment back to the coordinator.
 10. If as many acknowledgment(s) as Consistency Level are received by the coordinator, the client is acknowledged that the mutation is successful.
-11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if enough acknowledgments were received by the coordinator, the coordinator-level batchlog is removed
+11. Optionally, if the system property cassandra.mv_enable_coordinator_batchlog is set and if QUORUM acknowledgments were received by the coordinator, the coordinator-level batchlog is removed
+
+    > Note that we need to use here QUORUM - not the user chosen Consistency Level. The reason is described [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910) but it is arguably out of date and incorrect (it describes an algorithm where every base replica sends to every mv replica). TODO: understand.
+    > Also TODO: figure out if this is actually in the code (I couldn't find it).
 
 ## In source code
 This section is about how the algorithm above is organized in the actual Cassandra source code.
@@ -223,7 +226,7 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
 
 The `ViewBuilder` class is responsible for building the view tables for an existing base table. It uses some of the functions mentioned previously, like `View.createMutations()`, passing them an `isBuilding=true` option which tells those functions that we only need to create the new view partitions - and not delete any old values (because there are none).
 
-TODO: I couldn't find a code which implements STEP 1 - the coordinator batch log. `Keyspace.apply()` calls `ViewManager.updatesAffectView()` (note the placement of the letter "s"), but always with the parameter coordinatorBatchLog so the cassandra.mv_enable_coordinator_batchlog setting seems to be ignored... I don't see any other place where this option makes any difference (!?).
+TODO: I couldn't find a code which implements STEP 1 and 11 - the coordinator batch log. `Keyspace.apply()` calls `ViewManager.updatesAffectView()` (note the placement of the letter "s"), but always with the parameter coordinatorBatchLog so the cassandra.mv_enable_coordinator_batchlog setting seems to be ignored... I don't see any other place where this option makes any difference (!?).
 
 TODO: mention which parts of the code read the materialized view syntax.
 
