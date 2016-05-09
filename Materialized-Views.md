@@ -234,17 +234,22 @@ Other minor source code appearance of views:
 
 A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operations also to the view CFs.
 
-## Consistency errors
-As we already explained above, writes to the base table have the desired consistency level - i.e., a write does not return successfully before a required number of base table replicas have been persistently modified. The write to the view table will be _eventually_ consistent: The guarantee is that eventually, the required number of view replicas will have been modified.
+## Consistency guarantees
+Writing to a base table which has a materialized view, with consistency level CL, we want to make the following three guarantees:
 
-In particular, our algorithm is required to provably avoid the following conditions:
- 1. The base table was written to, but the view will never be updated.
- 2. Two concurrent updates cause two different view replicas have two different rows (see [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910). Repair will eventually bring both rows to each view replica, rather than choosing the correct one.
+1. The write to the base table has the desired consistency level.
 
-Additionally, we require (TODO: why?) that the algorithm also avoids a new kind of inconsistency:
- 3. An unsuccessful update did not update the base table, but did update the view on at least one view replica (from there it can reach all of them via repairs).
+    > In other words, the write does not return successfully before CL base table replicas have been persistently modified.
 
-The common thing about all three potential problems is that a repair process - on either the base or view tables - cannot fix them.
+2. The write to the view table will be _eventually_ consistent.
+
+    > In other words, while the write does not have to wait for CL view replicas to contain the update, it does need to wait until we can ensure that eventually, CL view replicas will have the new value. In particular, we need to ensure that we can never lose a view update, but also that updates race, eventually the view replicas will contain the same row, which also matches that in the base table (and not, for example, two rows matching two different values).
+
+3. A view cannot contain data not in the base table. More accurately, if data can be found in one a view replica (from there it could reach others via repair), then eventually it should exist in the base table too.
+
+    > For successful writes, guarantee 1 and 2 already ensure that the update will appear in both base and view tables. So guarantee 3 is relevant to failed writes.
+
+TODO: for guarantee 2, talk about the two concurrent updates issue how the lock solves it on one coordinator but what happens on two can repair bring both rows to each replica? See  [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910)
 
 CONTINUE HERE: scenarios: 1. loss of coordinator and one base replica, 2. coodinator and base replica are the same machine (smart driver) - Shlomi's solution. 3. data loss (CASSANDRA-10346). Do we also have a problem that does not involve data loss?
 
