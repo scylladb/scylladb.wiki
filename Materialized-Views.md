@@ -234,8 +234,24 @@ Other minor source code appearance of views:
 
 A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operations also to the view CFs.
 
+## Consistency errors
+As we already explained above, writes to the base table have the desired consistency level - i.e., a write does not return successfully before a required number of base table replicas have been persistently modified. The write to the view table will be _eventually_ consistent: The guarantee is that eventually, the required number of view replicas will have been modified.
+
+In particular, the following are problems which our algorithm is required to provably avoid:
+ 1. The base table was written to, but the view will never be updated.
+ 2. Two concurrent updates cause two different view replicas have two different rows (see [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910). Repair will eventually bring both rows to each view replica, rather than choosing the correct one.
+
+Additionally, we require (? TODO: why?) that the algorithm also avoids the following inconsistency:
+ 3. An unsuccessful update did not update the base table, but did manage to update the view.
+
+The common thing about all three potential problems is that a repair process - on either the base or view tables - cannot fix them.
+
+CONTINUE HERE: scenarios: 1. loss of coordinator and one base replica, 2. coodinator and base replica are the same machine (smart driver) - Shlomi's solution. 3. data loss (CASSANDRA-10346). Do we also have a problem that does not involve data loss?
+
+TODO: more problems that cannot be repaired? (as stated by Benedict on the ScyllaDB bug tracker. See also https://issues.apache.org/jira/browse/CASSANDRA-10346 that is related to data loss - all copies of a particular partition are lost, perhaps because CL is too low). 
+
 ## Repair
-TODO: known problems that cannot be repaired? (as stated by Benedict on the ScyllaDB bug tracker. See also https://issues.apache.org/jira/browse/CASSANDRA-10346 that is related to data loss - all copies of a particular partition are lost, perhaps because CL is too low). Note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
+Note that the explanation below doesn't actually prove that a repair of the base fixes real problems in the view - just that it _modifies_ the view.
 
 Since materialized views are separate tables, they can be repaired separately from the base table.
 When the base table is repaired, the view will also be updated because Cassandra has a mutation-based repair (repair that goes through the write path, instead of directly streaming sstables). Apparently (see end of http://www.datastax.com/dev/blog/understanding-materialized-views) The same mode is used also for bootstrapping new nodes and for SSTable loading (? TODO: understand).
