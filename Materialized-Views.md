@@ -171,7 +171,7 @@ Cassandra does this using the following steps:
 
     > This batchlog helps in a rare edge case: Imagine that the coordinator starts sending an update to base replicas, succesfully sends the update to only one base replica and then the coordinator dies before it sent the update to any other replica. The one base replica that received the update sends the update to the paired view replica, and then the base replica dies too. The view replica processes the update, but no living base replica contains this update.
     >
-    > Because this combination of events is considered very unlikely, and the coordinator batchlog is expensive, this option is **off** by default.
+    > Because this combination of events is considered very unlikely, and the coordinator batchlog is expensive, this option is **off** by default. See discussion in [CASSANDRA-10230](https://issues.apache.org/jira/browse/CASSANDRA-10230)
 
 2. The coordinator sends the mutation to all base replicas and waits for as many acknowledgment(s) as requested by Consistency Level.
 
@@ -255,11 +255,11 @@ Let's look at several scenarios which clarify how these three guarantees shaped 
 
 2. Concurrent update: Imagine that starting with a row c=1, a base replica gets two updates concurrently: c=2 and c=3. If done concurrently, both updates may read the same value of c=1, and thus delete the view partition c=1, and then add two separate partitions: c=2 and c=3. This situation will never be resolved (guarantee 2 mandates that eventually, we'll have just one of these rows - the one with the latest timestamp, because that is what the base table will keep). The solution is to use a local lock on the base replica, to ensure that the two updates to the same row happen in sequence, leaving only one live view row at the end - with highest timestamp. Note that the concurrent updates may arrive in different order to different base replicas (e.g., when coming from different coordinators) but that is also not a problem. This issue was first presented [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910)
 
-3. Concurrent update, redux: However, there is still a hole in the above description. The scheme works well if one base replica eventually sees both concurrent updates. But what if none of the base replicas get both updates? Consider a failure scenario where one base replica gets the c=2 update, a second base replica gets the c=3, and then both updates fail. At this point, both view replicas will have a tombstone for the row c=1, but one replica will have a row c=2 while the other has a row c=3. This different will never be reconciled (repair of the view table will put both rows in the view table...). **TODO**
+3. Concurrent update, redux: However, there is still a hole in the above description. The scheme works well if one base replica eventually sees both concurrent updates. But what if none of the base replicas get both updates? Consider a failure scenario where one base replica gets the c=2 update, a second base replica gets the c=3, and then both updates fail. At this point, both view replicas will have a tombstone for the row c=1, but one replica will have a row c=2 while the other has a row c=3. This different will never be reconciled (repair of the view table will put both rows in the view table...). **TODO: I think this issue is unresolved?**
 
 *. shadowable tombstones?
+* https://github.com/scylladb/scylla/issues/1141#issuecomment-210044118
 
-TODO: for guarantee 2, talk about the two concurrent updates issue how the lock solves it on one coordinator but what happens on two can repair bring both rows to each replica? See 
 
 CONTINUE HERE: scenarios: 1. loss of coordinator and one base replica, 2. coodinator and base replica are the same machine (smart driver) - Shlomi's solution. 3. data loss (CASSANDRA-10346). Do we also have a problem that does not involve data loss?
 
