@@ -251,7 +251,10 @@ Writing to a base table which has a materialized view, with consistency level CL
 
 Let's look at several scenarios which clarify how these three guarantees shaped the update algorithm described above:
 
-One scenario where guarantee 2 is might be violated is a missed view update:  a right 
+1. Lost view update: Each base replica needs to 1. update its content and 2. send a modification to the paired view replica. If a base replica managed to update its content but the view update failed (the base replica rebooted, or the view replica lost connectivity.), we'll miss one copy of the updated view, and violate guarantee 2. To ensure that that the view update cannot be lost, we have a batchlog in the base replicate: Before updating the base table, it writes its intent to send to the view replica.
+
+2. Concurrent update: Imagine that starting with a row c=1, a base replica gets two updates concurrently: c=2 and c=3. If done concurrently, both updates may read the same value of c=1, and thus delete the view partition c=1, and then add two partitions: c=2 and c=3. This situation will never be resolved. The solution was to usea local lock to ensure that the two updates to the same row happen in sequence, leaving only one live view row at the end.
+
 
 
 TODO: for guarantee 2, talk about the two concurrent updates issue how the lock solves it on one coordinator but what happens on two can repair bring both rows to each replica? See  [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910)
