@@ -249,7 +249,10 @@ Writing to a base table which has a materialized view, with consistency level CL
 
     > For successful writes, guarantee 1 and 2 already ensure that the update will appear in both base and view tables. So guarantee 3 is relevant to failed writes.
 
-Let's look at what these three guarantees mean for the update algorithm described above.
+Let's look at several scenarios which clarify how these three guarantees shaped the update algorithm described above:
+
+One scenario where guarantee 2 is might be violated is a missed view update:  a right 
+
 
 TODO: for guarantee 2, talk about the two concurrent updates issue how the lock solves it on one coordinator but what happens on two can repair bring both rows to each replica? See  [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910)
 
