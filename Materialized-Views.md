@@ -243,11 +243,13 @@ Writing to a base table which has a materialized view, with consistency level CL
 
 2. The write to the view table will be _eventually_ consistent.
 
-    > In other words, while the write does not have to wait for CL view replicas to contain the update, it does need to wait until we can ensure that eventually, CL view replicas will have the new value. In particular, we need to ensure that we can never lose a view update, but also that updates race, eventually the view replicas will contain the same row, which also matches that in the base table (and not, for example, two rows matching two different values).
+    > In other words, while the write does not have to wait for CL view replicas to contain the update, it does need to wait until we can ensure that eventually, CL view replicas will have the new value. We need to ensure that we can never lose a view update, but also that if updates to the same column race, eventually the view replicas will contain the same row, which also matches that in the base table (and not, for example, two rows matching two different values).
 
 3. A view cannot contain data not in the base table. More accurately, if data can be found in one a view replica (from there it could reach others via repair), then eventually it should exist in the base table too.
 
     > For successful writes, guarantee 1 and 2 already ensure that the update will appear in both base and view tables. So guarantee 3 is relevant to failed writes.
+
+Let's look at what these three guarantees mean for the update algorithm described above.
 
 TODO: for guarantee 2, talk about the two concurrent updates issue how the lock solves it on one coordinator but what happens on two can repair bring both rows to each replica? See  [here](https://issues.apache.org/jira/browse/CASSANDRA-6477?focusedCommentId=14630910&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-14630910)
 
