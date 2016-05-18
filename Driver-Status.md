@@ -7,6 +7,7 @@ Table below present the current (Jan 2016) status of driver testing.
 Driver | version | status | comments
 -------|---------|--------|----------
 [Java Driver](https://github.com/datastax/java-driver) | 2.1.x | works |  
+[Java Driver](https://github.com/datastax/java-driver) | 3.0.x | works | 
 [Python Driver](https://github.com/datastax/python-driver) |  cassandra-driver (3.0.0a3) ,cassandra-pylib (0.0.0) | works
 [csharp-driver](https://github.com/datastax/csharp-driver) | 2.1 | should work, not fully tested yet
 [ruby-driver](https://github.com/datastax/ruby-driver) | v1.0.0-beta.3.| should work, not fully tested yet
@@ -15,4 +16,3 @@ Driver | version | status | comments
 [php-driver ](https://github.com/datastax/php-driver) | v1.1.0 | Works | [how to install](https://github.com/scylladb/scylla/wiki/Installing-the-DataStax-PHP-driver)
 [Astyanax](https://github.com/Netflix/astyanax) | Not supported | Do not support Cassandra 2.1 or CQL
 [Hector](https://github.com/hector-client/hector) | Not supported | Do not support Cassandra 2.1 or CQL | project no longer active
-
