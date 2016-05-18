@@ -23,14 +23,14 @@ Please be sure everything is committed, RPM build script drops uncommitted files
 
 To build AMI from locally built rpm, run
 ```
-./dist/ami/build_ami.sh --localrpm --unstable
+./dist/ami/build_ami.sh --localrpm
 ```
 Since build script skips building rpm when it's already exists on dist/ami/files/, please rm dist/ami/files/scylla-server.x86_64.rpm when you want to build AMI with new rpm.
 
 ### Build AMI from yum repository
 To build AMI from unstable yum repository, run
 ```
-./dist/ami/build_ami.sh --unstable
+./dist/ami/build_ami.sh --repo http://downloads.scylladb.com.s3.amazonaws.com/rpm/unstable/centos/master/latest/scylla.repo
 ```
 
 To build AMI from release yum repository, run
