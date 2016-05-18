@@ -226,7 +226,8 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
 
 The `ViewBuilder` class is responsible for building the view tables for an existing base table. It uses some of the functions mentioned previously, like `View.createMutations()`, passing them an `isBuilding=true` option which tells those functions that we only need to create the new view partitions - and not delete any old values (because there are none).
 
-The `CreateViewStatement`, `AlterViewStatement` and `DropViewStatement` objects are create from parsing a CQL statement to create, alter or drop (respectively) a materialized view. `CreateViewStatement` checks its parameters, creates a new `ViewDefinition` object holding the parameters of the view (keyspace, view table, base table, select statement, etc.), and calls `MigrationManager.announceNewView()` to announce this new view to all nodes.
+Code in `Parser.g` parses the CQL statements to create, alter or drop materialized views. This creates a `CreateViewStatement`, `AlterViewStatement` or `DropViewStatement` objects, respectively.
+`CreateViewStatement` checks its parameters, creates a new `ViewDefinition` object holding the parameters of the view (keyspace, view table, base table, select statement, etc.), and calls `MigrationManager.announceNewView()` to announce this new view to all nodes.
 
 TODO: I couldn't find a code which implements STEP 1 and 11 - the coordinator batch log. `Keyspace.apply()` calls `ViewManager.updatesAffectView()` (note the placement of the letter "s"), but always with the parameter coordinatorBatchLog so the cassandra.mv_enable_coordinator_batchlog setting seems to be ignored... I don't see any other place where this option makes any difference (!?).
 
