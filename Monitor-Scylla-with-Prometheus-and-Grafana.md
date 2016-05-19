@@ -48,13 +48,14 @@ sudo service collectd restart
 
 Second we need to start collectd_exporter
 
+1. install and run docker-engine ( [on CentOS](https://docs.docker.com/engine/installation/linux/centos/))
+
+2. run 
 ```
-git clone https://github.com/prometheus/collectd_exporter
-cd collectd_exporter
-make
-./collectd_exporter -collectd.listen-address=":65534"
+docker pull prom/collectd-exporter
+docker run -d -p 9103:9103 prom/collectd-exporter
 ```
-(run this as a service for production)
+(source: https://github.com/prometheus/collectd_exporter)
 
 Done. To Validate, direct your browser to the server address, port 9103 path /metrics.
 For example: `http://100.100.100.100:9103/metrics`
