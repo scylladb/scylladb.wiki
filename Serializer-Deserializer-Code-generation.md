@@ -2,7 +2,7 @@
 The serializer code generation uses a schema to create a serialize and deserialize function.
 It support schema upgrade with the condition that fields can only be added.
 
-When adding a field a default value can be given to it in case it was not present due to an interaction with an older version.
+When adding a field a default value can be given to it in case it was not present due to an interaction with an older version (in this case the field will also be marked with a version attribute).
 #Adding a serializer/deserializer to current class
 The code generator creates a serializer and deserializer function for an object. It is based on an existing object.
 To add a serializer do the following:
@@ -94,23 +94,23 @@ class versioned_value final {
     sstring value;
 }
 
-class heart_beat_state {
-//getter as function
-    int32_t get_generation();
-//default value example
-    int32_t get_heart_beat_version() = 1;
-}
-
-class endpoint_state {
-    heart_beat_state get_heart_beat_state();
-    std::map<application_state, versioned_value> get_application_state_map();
-}
-
 class gossip_digest {
     inet_address get_endpoint();
     int32_t get_generation();
 //mark that a field was added on a specific version
     int32_t get_max_version() [ [version 0.14.2] ];
+}
+
+class heart_beat_state {
+//getter as function
+    int32_t get_generation();
+//default value example
+    int32_t get_heart_beat_version() [ [version 0.14.2] ] = 1;
+}
+
+class endpoint_state {
+    heart_beat_state get_heart_beat_state();
+    std::map<application_state, versioned_value> get_application_state_map();
 }
 
 class gossip_digest_ack {
