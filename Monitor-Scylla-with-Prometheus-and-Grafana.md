@@ -21,18 +21,19 @@ LoadPlugin network
 LoadPlugin disk
 LoadPlugin interface
 LoadPlugin unixsock
+LoadPlugin df
 <Plugin network>
         Listen "127.0.0.1" "25826"
         Server "127.0.0.1" "65534"
         Forward true
 </Plugin>
 <Plugin disk>
-        Disk "/^([hs]d[a-f]|md)[0-9]?$/"
-        IgnoreSelected false
 </Plugin>
 <Plugin interface>
-        Interface "(eth|int)0"
-        IgnoreSelected false
+</Plugin>
+<Plugin "df">
+  FSType "xfs"
+  IgnoreSelected false
 </Plugin>
 <Plugin unixsock>
 	SocketFile "/var/run/collectd-unixsock"
@@ -48,12 +49,17 @@ sudo service collectd restart
 
 Second we need to start collectd_exporter
 
-1. install and run docker-engine ( [on CentOS](https://docs.docker.com/engine/installation/linux/centos/))
+1. download collectd_exporter
+```wget https://github.com/prometheus/collectd_exporter/releases/download/0.2.0/collectd_exporter-0.2.0.linux-amd64.tar.gz```
 
+2. extract
+```
+gunzip collectd_exporter-0.2.0.linux-amd64.tar.gz
+tar -xvf collectd_exporter-0.2.0.linux-amd64.tar
+```
 2. run 
 ```
-docker pull prom/collectd-exporter
-docker run -d -p 9103:9103 prom/collectd-exporter
+./collectd_exporter -collectd.listen-address="0.0.0.0:65534"
 ```
 (source: https://github.com/prometheus/collectd_exporter)
 
