@@ -57,9 +57,9 @@ index 10149ed..3f7bdf6 100755
 ###  Promote packages to latest 
 
 Three params need to be changed: 
-1. ```<scylladb-X.X> --> scylladb-1.1```
-1. ```<branch> --> branch-1.1```
-1. ```<build> --> 8```
+ 1. ```<scylladb-X.X> --> scylladb-1.1```
+ 1. ```<branch> --> branch-1.1```
+ 1. ```<build> --> 8```
 
 * Promoting Fedora:
 ```
