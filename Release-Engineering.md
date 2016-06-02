@@ -56,39 +56,44 @@ index 10149ed..3f7bdf6 100755
 
 ###  Promote packages to latest 
 
+Three params need to be changed:
+- scylladb version
+- branch
+- build
+
 * Promoting Fedora:
 ```
 # backup
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/fedora/22/ s3://downloads.scylladb.com/rpm/fedora/22_backup/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/ s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22_backup/ --recursive
 
 # promote
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/22/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/fedora/<branch>/<build>/22/ s3://downloads.scylladb.com/rpm/fedora/22/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/fedora/<branch>/<build>/22/ s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/ --recursive
 ```   
 
 * Promoting Centos:
 ```
 # backup
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/7_backup/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/centos/7/ s3://downloads.scylladb.com/rpm/centos/7_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7_backup/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7_backup/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7_backup/ --recursive
 
 # promote
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/7/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/7/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/scylla/7/ s3://downloads.scylladb.com/rpm/centos/7/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/3rdparty/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/scylla/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/3rdparty/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ --recursive
 
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/7Server/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/7Server/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/centos/7/ s3://downloads.scylladb.com/rpm/centos/7Server/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/noarch/repodata/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/x86_64/repodata/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/ --recursive
 
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/7Server/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/7Server/ --recursive
+aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7Server/ --recursive
+aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7Server/ --recursive
 ```
 
 * Promoting Ubuntu:
