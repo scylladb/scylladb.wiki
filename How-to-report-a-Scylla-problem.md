@@ -39,3 +39,7 @@ This method have a 5GB limit size per file. If your core file is bigger, split i
 split -b 1GB core.19644.xz
 ```
 and upload the files one by one using the same method above, and the same uuid.
+
+### Download the report
+(private)
+https://github.com/scylladb/scylla-enterprise/wiki/How-download-a-reported-a-Scylla-problem
