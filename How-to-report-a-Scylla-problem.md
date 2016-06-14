@@ -5,7 +5,7 @@ To save time and increase the likelihoods of a solution, please follow the follo
 - Scylla Configuration file `/var/lib/scylla/conf/scylla.yaml`
 - Disk capacity `df -k`
 - Netstat `netstat`
-- Generated a UUID, ```$ export report_uuid==`uuidgen` ``` (this uuid will be use later to upload the core dump file)
+- Generated a UUID, ```$ export report_uuid=`uuidgen` ``` (this uuid will be use later to upload the core dump file)
 
 Or run the [this script](https://gist.github.com/tzach/03e23eb56b64e1f143c8) which does all of the above, and upload the compressed result to s3.
 
