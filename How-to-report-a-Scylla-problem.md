@@ -34,7 +34,7 @@ You can than upload the compress file to any service which allow scylladb suppor
 $ curl --request PUT --upload-file "yourfile" "scylladb-users-upload.s3.amazonaws.com/$report_uuid/yourfile"
 ```
 (where report-uuid is the uuid you generated earlier)
-This method have a 5GB limit size per file, of you core file is bigger, split it using
+This method have a 5GB limit size per file. If your core file is bigger, split it using
 ```
 split -b 1GB core.19644.xz
 ```
