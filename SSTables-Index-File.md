@@ -50,10 +50,11 @@ The number of segments, `num_segments`, is always bigger than 1: For one segment
 
 Note that the `promoted_index_length` is not actually needed to deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and does use this size when it needs to efficiently skip an index_entry.
 
-CONTINUE HERE: how the segments are determined
+TODO: how the segments are determined (and which code)
 
-TODO: why deletion time?
+TODO: deletion time type? why deletion time?
 
 ## Implementation in Cassandra:
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
 The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
+The method DatabaseDescriptor.getColumnIndexSize() returns the configured segments size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
