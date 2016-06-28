@@ -1,1 +1,1 @@
-The sstable _index file_ provides a way to efficiently locate a specific sstable row in the [SSTables Data File]
+The sstable _index file_ provides a way to efficiently locate a specific sstable row in the [[SSTables Data File]]
