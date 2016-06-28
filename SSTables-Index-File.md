@@ -46,9 +46,9 @@ struct index_info {
 }
 ```
 
-A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block relative to the beginning of the row in the data file, and `width` is the length of the block.
+A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block relative to the beginning of the row in the data file, and `width` is the length of the block (there is no guarantee that all blocks have exactly the same length).
 
-The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place. There is no guarantee, or requirement, that all blocks have exactly the same length, and they usually won't.
+The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place. 
 
 Interestingly, the `promoted_index_length` field is not necessary for deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and it uses this length field when it needs to efficiently skip an index_entry.
 
