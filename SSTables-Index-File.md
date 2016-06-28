@@ -44,6 +44,8 @@ struct index_info {
 
 A promoted index for a row divides the row into segments of roughly 64 KB in size, each summarized by an `index_info` structure: `first_name` and `last_name` are the names of the first and last columns in that segment, `offset` is the start of the segment (TODO: relative to what?) and `width` is the length of the segment.
 
+Note that the `promoted_index_length` is not actually needed to deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index. Having this number in the file is important when an index_entry is to be skipped, and the promoted index can be skipped in one step.
+
 CONTINUE HERE: how the segments are determined
 
 ## Implementation in Cassandra:
