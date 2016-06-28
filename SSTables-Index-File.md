@@ -25,5 +25,27 @@ For an extremely long row (in CQL nomenclature, a partition with many rows), whe
 
 The reason for the name "promoted index" is that originally it started as a separately stored row index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), it was "promoted" to live inside the sstable index file, reducing the number of seeks required to find a given column.
 
+The structure of the promoted index (when promoted_index_length != 0) is as follows:
+
+```c
+struct promoted_index {
+   ? deletion_time;
+   be32 num_infos;
+   index_info infos[num_infos];
+}
+
+struct index_info {
+   ? first_name; // size and string?
+   ? last_name;
+   be64 offset;
+   be64 width;
+}
+```
+
+A promoted index for a row divides the row into segments of roughly 64 KB in size, each summarized by an `index_info` structure: `first_name` and `last_name` are the names of the first and last columns in that segment, `offset` is the start of the segment (TODO: relative to what?) and `width` is the length of the segment.
+
+CONTINUE HERE: how the segments are determined
+
 ## Implementation in Cassandra:
-In Cassandra (version 2), **RowIndexEntry** holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass **RowIndexEntry.IndexedEntry** is one which additionally holds a promoted index (i.e., a sample of columns in that row).
+In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
+The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>`.
