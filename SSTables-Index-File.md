@@ -55,8 +55,10 @@ Interestingly, the `promoted_index_length` field is not necessary for deserializ
 The `deletion_time` structure is explained in [[SSTables Data File]] about sstable rows. It is simply a copy of the row's `deletion_time` - either LIVE or a row tombstone. We need this copy inside the index, because normally the `deletion_time` of an sstable row appears in its very beginning of the row (in the data file), but with the promoted index we intend to skip directly to the middle of a very large row, so we don't want to need to also read the beginning of the row just to read its row tombstone.
 
 ## Implementation in Cassandra:
-In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
+In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this promoted index.
+
 The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
+
 The method `DatabaseDescriptor.getColumnIndexSize()` returns the configured block size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
 
 The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index. It iterates through the content of the row, cells and range tombstones, ending a block and moving to the next block if the block is over the desired size (`DatabaseDescriptor.getColumnIndexSize()`). The desired block size is only an approximate goal, and there is no harm if we go over it - in particular the code has a special-case when the entire block is filled with range tombstones, Cassandra lets it grow even more so it does contains cells.
