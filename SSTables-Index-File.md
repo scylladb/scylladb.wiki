@@ -29,7 +29,7 @@ The structure of the promoted index (when promoted_index_length != 0) is as foll
 
 ```c
 struct promoted_index {
-   ? deletion_time;
+   struct deletion_time deletion_time;
    be32 num_blocks;
    index_info infos[num_blocks];
 }
@@ -50,7 +50,7 @@ The number of blocks, `num_blocks`, is always bigger than 1: For one block, the 
 
 Interestingly, the `promoted_index_length` field is not necessary for deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and it uses this length field when it needs to efficiently skip an index_entry.
 
-TODO: deletion time type? why deletion time?
+The `deletion_time` structure is explained in [[SSTables Data File]] about sstable rows. It is simply a copy of the row's `deletion_time` - either LIVE or a row tombstone. We need this copy inside the index, because normally the `deletion_time` of an sstable row appears in its very beginning, but with the promoted index we intend to skip to the middle of a very large row, so we don't want to need to also read the beginning of the row just to find the row tombstone.
 
 ## Implementation in Cassandra:
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
