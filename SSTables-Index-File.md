@@ -23,7 +23,7 @@ struct index_entry {
 The `key` is the sstable row's key, and `position` is the position in the data file of that row.
 For an extremely long row (in CQL nomenclature, a partition with many rows), when we need to find a specific range of columns, just finding the beginning of the row is not efficient enough. So the "promoted index" was added, which samples the row at `column_index_size_in_kb` (by default, 64 KB) chunks and gives the column name range for each chunk.
 
-The reason for the name "promoted index" is that originally it started as a separately stored row index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), it was "promoted" to live inside the sstable index file, reducing the number of seeks required to find a given column.
+The reason for the strange name "promoted index" is that it originally started as a separately stored row index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), it was "promoted" to live inside the sstable index file, reducing the number of seeks required to find a given column.
 
 The structure of the promoted index (when promoted_index_length != 0) is as follows:
 
@@ -46,17 +46,17 @@ struct index_info {
 
 A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block relative to the beginning of the row in the data file, and `width` is the length of the block.
 
-The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place.
+The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place. There is no guarantee, or requirement, that all blocks have exactly the same length, and they usually won't.
 
-Note that the `promoted_index_length` is not actually needed to deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and does use this size when it needs to efficiently skip an index_entry.
-
-TODO: how the blocks are determined (and which code)
+Interestingly, the `promoted_index_length` field is not necessary for deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and it uses this length field when it needs to efficiently skip an index_entry.
 
 TODO: deletion time type? why deletion time?
 
 ## Implementation in Cassandra:
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
 The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
-The method DatabaseDescriptor.getColumnIndexSize() returns the configured block size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
+The method `DatabaseDescriptor.getColumnIndexSize()` returns the configured block size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
 
-The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index. It iterates through the content of the row, 
+The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index. It iterates through the content of the row, cells and range tombstones, ending a block and moving to the next block if the block is over the desired size (`DatabaseDescriptor.getColumnIndexSize()`). The desired block size is only an approximate goal, and there is no harm if we go over it - in particular the code has a special-case when the entire block is filled with range tombstones, Cassandra lets it grow even more so it does contains cells.
+
+TODO: talk about the code to *use* the promoted index.
