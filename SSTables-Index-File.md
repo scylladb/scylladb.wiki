@@ -24,3 +24,6 @@ The `key` is the sstable row's key, and `position` is the position in the data f
 For an extremely long row (in CQL nomenclature, a partition with many rows), when we need to find a specific range of columns, just finding the beginning of the row is not efficient enough. So the "promoted index" was added, which samples the row at `column_index_size_in_kb` (by default, 64 KB) chunks and gives the column name range for each chunk.
 
 The reason for the name "promoted index" is that originally it started as a separately stored row index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), it was "promoted" to live inside the sstable index file, reducing the number of seeks required to find a given column.
+
+## Implementation in Cassandra:
+In Cassandra (version 2), **RowIndexEntry** holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass **RowIndexEntry.IndexedEntry** is one which additionally holds a promoted index (i.e., a sample of columns in that row).
