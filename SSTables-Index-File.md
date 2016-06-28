@@ -30,8 +30,8 @@ The structure of the promoted index (when promoted_index_length != 0) is as foll
 ```c
 struct promoted_index {
    ? deletion_time;
-   be32 num_segments;
-   index_info infos[num_segments];
+   be32 num_blocks;
+   index_info infos[num_blocks];
 }
 
 struct index_info {
@@ -44,17 +44,19 @@ struct index_info {
 }
 ```
 
-A promoted index for a row divides the row into segments of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that segment, respectively. `offset` is the start of the segment (TODO: relative to what?) and `width` is the length of the segment.
+A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block (TODO: relative to what? I think relative to the beginning of the index_entry, but the code in ColumnIndex doesn't seem to agree???) and `width` is the length of the block.
 
-The number of segments, `num_segments`, is always bigger than 1: For one segment, the promoted index is pointless and would not be written in the first place.
+The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place.
 
 Note that the `promoted_index_length` is not actually needed to deserializing the promoted_index - the deserializer just checks if it is 0 (and no promoted_index follows) or non-zero (and a promoted_index follows). Nevertheless, Cassandra does write a correct promoted_index_length, which is the size in bytes of the to-be-serialized promoted_index, and does use this size when it needs to efficiently skip an index_entry.
 
-TODO: how the segments are determined (and which code)
+TODO: how the blocks are determined (and which code)
 
 TODO: deletion time type? why deletion time?
 
 ## Implementation in Cassandra:
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
 The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
-The method DatabaseDescriptor.getColumnIndexSize() returns the configured segments size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
+The method DatabaseDescriptor.getColumnIndexSize() returns the configured block size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
+
+The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index.
