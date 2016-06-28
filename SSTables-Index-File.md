@@ -59,4 +59,4 @@ The method `DatabaseDescriptor.getColumnIndexSize()` returns the configured bloc
 
 The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index. It iterates through the content of the row, cells and range tombstones, ending a block and moving to the next block if the block is over the desired size (`DatabaseDescriptor.getColumnIndexSize()`). The desired block size is only an approximate goal, and there is no harm if we go over it - in particular the code has a special-case when the entire block is filled with range tombstones, Cassandra lets it grow even more so it does contains cells.
 
-TODO: talk about the code to *use* the promoted index.
+The code which _uses_ the promoted index during reads is in `IndexedSliceReader`. This code knows it needs to read just a slice (a range) of columns, and can use the index to skip parts of a very long sstable row, instead of reading it all. This code is fairly complex, as it also handles various complications like multiple slices and iterating in reverse.
