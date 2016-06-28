@@ -12,8 +12,10 @@ struct index_file {
 }
 
 struct index_entry {
-    ? key
+    be16 key_length;
+    char key[key_length];
     be64 position;
-    ? promoted_index
+    be32 promoted_index_length;
+    char promoted_index[promoted_index_length];
 }
 ```
