@@ -35,14 +35,16 @@ struct promoted_index {
 }
 
 struct index_info {
-   ? first_name; // size and string?
-   ? last_name;
+   be16 start_name_length;
+   char start_name[start_name_length];
+   be16 end_name_length;
+   char end_name[end_name_length];
    be64 offset;
    be64 width;
 }
 ```
 
-A promoted index for a row divides the row into segments of roughly 64 KB in size, each summarized by an `index_info` structure: `first_name` and `last_name` are the names of the first and last columns in that segment, `offset` is the start of the segment (TODO: relative to what?) and `width` is the length of the segment.
+A promoted index for a row divides the row into segments of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that segment, respectively. `offset` is the start of the segment (TODO: relative to what?) and `width` is the length of the segment.
 
 The number of segments, `num_segments`, is always bigger than 1: For one segment, the promoted index is pointless and would not be written in the first place.
 
@@ -54,4 +56,4 @@ TODO: why deletion time?
 
 ## Implementation in Cassandra:
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this 
-The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>`.
+The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
