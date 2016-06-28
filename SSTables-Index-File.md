@@ -44,7 +44,7 @@ struct index_info {
 }
 ```
 
-A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block (TODO: relative to what? I think relative to the beginning of the index_entry, but the code in ColumnIndex doesn't seem to agree???) and `width` is the length of the block.
+A promoted index for a row divides the row into blocks of roughly 64 KB in size, each summarized by an `index_info` structure: `start_name` and `end_name` are the names of the first and last columns in that block, respectively. `offset` is the start of the block relative to the beginning of the row in the data file, and `width` is the length of the block.
 
 The number of blocks, `num_blocks`, is always bigger than 1: For one block, the promoted index is pointless and would not be written in the first place.
 
@@ -59,4 +59,4 @@ In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class
 The promoted index, also known as a "columns index", is a `List<IndexHelper.IndexInfo>` (i.e. `IndexHelper.IndexInfo` holds one `index_info`).
 The method DatabaseDescriptor.getColumnIndexSize() returns the configured block size in bytes (taken from the `column_index_size_in_kb` configuration option, defaulting to 64 KB).
 
-The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index.
+The code building the promoted index is `SSTableWriter` which uses the class `ColumnIndex` to actually build the promoted index. It iterates through the content of the row, 
