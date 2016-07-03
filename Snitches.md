@@ -6,7 +6,7 @@
 
 For instance, if 
 
- ** Node1 is located in DC1, Rack1
+ - Node1 is located in DC1, Rack1
  * Node2 is located in DC1, Rack2
  * Node3 is located in DC2, Rack1
  * Node4 is located in DC1, Rack1
