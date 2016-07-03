@@ -4,7 +4,7 @@
 * Evaluates the _distance_ between a group of Nodes to a given Node. _Distance_ is a metric that may be evaluated differently for different snitch types or/and when a _dynamic snitching_ is enabled. Without a _dynamic snitching_ it's evaluated based on the location in same DC/Rack as the Node we evaluate a distance to. 
 
 For instance, if 
-  * Node1 is located in DC1, Rack1
-  * Node
+     * Node1 is located in DC1, Rack1
+     * Node
 
 * Enforces using _local IPs_ for connection between two Nodes in the same Data Centre.
