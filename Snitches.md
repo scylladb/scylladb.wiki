@@ -5,7 +5,7 @@
 
 For instance, if 
 
-     * Node1 is located in DC1, Rack1
-     * Node
+      * Node1 is located in DC1, Rack1
+      * Node
 
 * Enforces using _local IPs_ for connection between two Nodes in the same Data Centre.
