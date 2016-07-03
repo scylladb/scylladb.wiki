@@ -6,10 +6,10 @@
 
 For instance, if 
 
-      ** Node1 is located in DC1, Rack1
-      * Node2 is located in DC1, Rack2
-      * Node3 is located in DC2, Rack1
-      * Node4 is located in DC1, Rack1
+ * Node1 is located in DC1, Rack1
+* Node2 is located in DC1, Rack2
+* Node3 is located in DC2, Rack1
+* Node4 is located in DC1, Rack1
 
 Then, if we sort nodes by their distance to Node1, will be ordered as follows (from the closest to furthest):
 Node1, Node4, Node2, Node3
