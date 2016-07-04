@@ -30,4 +30,4 @@ SimpleSnitch is a really the most simple simple snitch one can imagine. It would
 ### RackInferringSnitch
 RackInferringSnitch would bind Nodes to DCs and Racks according to their Broadcast IPs:
 
-If Node1 has a Broadcast IP `192.168.100.200`, then its DC will be `'168'` and Rack - `'100'.
+If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'168'` and Rack `'100'`.
