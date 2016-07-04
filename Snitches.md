@@ -35,4 +35,23 @@ If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'16
 ### GossipingPropertyFileSnitch
 While a SimpleSnitch and a RackInferringSnitch are snitches to play with when you do your first steps with ScyllaDB, GossipingPropertyFileSnitch is the first snitch recommended to be used in a production setups. It allows you to explicitly define which DC and Rack a specific Node belongs to. 
 
-This snitch reads its configuration from a `cassandra-rackdc.properties`
+This snitch reads its configuration from a `cassandra-rackdc.properties` file that will be looked in a `$SCYLLA_CONF` or in a `$SCYLLA_HOME/conf` directories.
+
+Here is an example `cassandra-rackdc.properties` file:
+```
+#
+# cassandra-rackdc.properties
+#
+# The lines may include white spaces at the beginning and the end.
+# The rack and data center names may also include white spaces.
+# All trailing and leading white spaces will be trimmed.
+#  
+# dc=my_data_center
+# rack=my_rack
+# prefer_local=<false | true>
+#
+#
+prefer_local=true 
+dc=my_data_center 
+rack=my_rack  
+```
