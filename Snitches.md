@@ -16,3 +16,6 @@ For instance, if
 
 Then, if we sort nodes by their distance to Node1, they will be ordered as follows (from the closest to the furthest):
 Node1, Node4, Node2, Node3
+
+Right now we support the following snitch types:
+* SimpleSnitch
