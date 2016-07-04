@@ -23,3 +23,5 @@ Node1, Node4, Node2, Node3
 * GossipingPropertyFileSnitch
 * Ec2Snitch
 * Ec2MultiRegionSnitch
+
+### SimpleSnitch
