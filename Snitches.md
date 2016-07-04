@@ -1,3 +1,4 @@
+## What is Snitch?
 `Snitch` is a ScyllaDB component that performs the following tasks:
 
 * Provides a translation from a Node's IP to the Data Centre (DC) and Rack it belongs to.
@@ -7,7 +8,7 @@
 _Distance_ is a metric that may be evaluated differently for different snitch types or/and when a _dynamic snitching_ is enabled. Without a _dynamic snitching_ it's evaluated based on the location in the same DC/Rack as the Node we evaluate a distance to. 
 
 
-For instance, if 
+#### For instance 
 
  * Node1 is located in DC1, Rack1
  * Node2 is located in DC1, Rack2
@@ -51,7 +52,7 @@ Lines beginning with `#` symbol will be ignored
 * `prefer_local` allowed values are `true` and `false` (case sensitive). It defines if a local IP (Listen IP) is going to be used for communication with the Nodes in the same DC.
 * `dc` and `rack` may have any string as a value and they will be used as a Data Centre and a Rack names for this Node.
 
-For instance
+#### For instance
 Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
 Node2: Broadcast Address `192.168.0.23`, Listen Address `10.4.0.2`, dc=`'dc1'`, rack=`'rack2'`
 
