@@ -39,19 +39,14 @@ This snitch reads its configuration from a `cassandra-rackdc.properties` file th
 
 Here is an example `cassandra-rackdc.properties` file:
 ```
-#
-# cassandra-rackdc.properties
-#
-# The lines may include white spaces at the beginning and the end.
-# The rack and data center names may also include white spaces.
-# All trailing and leading white spaces will be trimmed.
-#  
-# dc=my_data_center
-# rack=my_rack
-# prefer_local=<false | true>
-#
-#
 prefer_local=true 
 dc=my_data_center 
 rack=my_rack  
 ```
+The lines may include white spaces at the beginning and the end. 
+The rack and data center names may also include white spaces.
+All trailing and leading white spaces will be trimmed.
+Lines beginning with `#` symbol will be ignored
+
+* `prefer_local` allowed values are `true` and `false` (case sensitive).
+* `dc` and `rack` may have any string as a value. 
