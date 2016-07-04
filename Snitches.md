@@ -53,8 +53,8 @@ Lines beginning with `#` symbol will be ignored
 * `dc` and `rack` may have any string as a value and they will be used as a Data Centre and a Rack names for this Node.
 
 #### For instance
-Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
-Node2: Broadcast Address `192.168.0.23`, Listen Address `10.4.0.2`, dc=`'dc1'`, rack=`'rack2'`
+* Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
+* Node2: Broadcast Address `192.168.0.23`, Listen Address `10.4.0.2`, dc=`'dc1'`, rack=`'rack2'`
 
 If Node1's property file has `prefer_local=false`, then when it needs to communicate with Node2 it will connect to `192.168.0.23`. Otherwise, if its property file has `prefer_local=true` then it'll connect to `10.4.0.2`.
 
