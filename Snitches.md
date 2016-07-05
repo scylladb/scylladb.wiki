@@ -61,5 +61,7 @@ If Node1's property file has `prefer_local=false`, then when it needs to communi
 In addition, this snitch will reload the configuration every 60 seconds.
 
 ### Ec2Snitch
-Ec2Snitch is a basic snitch that reads its configuration from Amazon's EC2 registry services.
+**Ec2Snitch** is a basic snitch that reads its configuration from Amazon's EC2 registry services.
 Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a `cassandra-rackdc.properties` file. The only configuration property it would use from it is an optional `dc_suffix` property. Any other properties will be ignored. 
+
+**Ec2Snitch** uses a region name a Data Centre name and an availability zone as a name of a Rack.
