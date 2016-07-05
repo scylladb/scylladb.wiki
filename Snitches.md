@@ -69,3 +69,10 @@ Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a
 #### For example
 * If a Node is in a us-west-1 region, then it's DC=`'us-west'` and Rack=`'1'`.
 * If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`.
+
+### Ec2MultiRegionSnitch
+This snitch is just like an **Ec2Snitch** but it will also set the Broadcast Address and Broadcast Rpc Address of the Node to the Nodes public IP. 
+
+This would allow Nodes from other zones to communicate with this Node regardless of what is configured in the Node's .yaml configuration file for `broadcast_address` and `broadcast_rpc_address` keys.
+
+**Ec2MultiRegionSnitch** also unconditionally imposes the "use local" policy on a Node (similarly to **GossipingPropertyFileSnitch** when `prefer_local` is set to `true`).
