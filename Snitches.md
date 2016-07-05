@@ -26,7 +26,7 @@ Node1, Node4, Node2, Node3
 * Ec2MultiRegionSnitch
 
 ### SimpleSnitch
-**SimpleSnitch** is a really the most simple simple snitch one can imagine. It would bind all Nodes to the same Rack ('rack1') and DC ('datacenter1'). 
+**SimpleSnitch** is a really the most simple snitch one can imagine. It would bind all Nodes to the same Rack ('rack1') and DC ('datacenter1'). 
 
 ### RackInferringSnitch
 **RackInferringSnitch** would bind Nodes to DCs and Racks according to their Broadcast IPs:
