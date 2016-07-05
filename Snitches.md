@@ -65,3 +65,7 @@ In addition, this snitch will reload the configuration every 60 seconds.
 Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a `cassandra-rackdc.properties` file. The only configuration property it would use from it is an optional `dc_suffix` property. Any other properties will be ignored. 
 
 **Ec2Snitch** uses a region name a Data Centre name and an availability zone as a name of a Rack.
+
+#### For example
+If a Node is in a us-west-1 region, then it's DC=`'us-west'` and Rack=`'1'`.
+If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`.
