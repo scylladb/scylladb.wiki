@@ -1,7 +1,7 @@
 ## What is Snitch?
 `Snitch` is a ScyllaDB component that performs the following tasks:
 
-* Provides a translation from a Node's IP to the Data Centre (DC) and Rack it belongs to.
+* Provides a translation from a Node's IP to a Data Centre (DC) and a Rack it belongs to.
 * Evaluates the _distance_ (see below) between a group of Nodes to a given Node.
 * Enforces using _local IPs_ for connection between two Nodes in the same Data Centre.
 
@@ -26,26 +26,26 @@ Node1, Node4, Node2, Node3
 * Ec2MultiRegionSnitch
 
 ### SimpleSnitch
-SimpleSnitch is a really the most simple simple snitch one can imagine. It would bind all Nodes to the same Rack ('rack1') and DC ('datacenter1'). 
+**SimpleSnitch** is a really the most simple simple snitch one can imagine. It would bind all Nodes to the same Rack ('rack1') and DC ('datacenter1'). 
 
 ### RackInferringSnitch
-RackInferringSnitch would bind Nodes to DCs and Racks according to their Broadcast IPs:
+**RackInferringSnitch** would bind Nodes to DCs and Racks according to their Broadcast IPs:
 
 If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'168'` and Rack `'100'`.
 
 ### GossipingPropertyFileSnitch
-While a SimpleSnitch and a RackInferringSnitch are snitches to play with when you do your first steps with ScyllaDB, GossipingPropertyFileSnitch is the first snitch recommended to be used in a production setups. It allows you to explicitly define which DC and Rack a specific Node belongs to. 
+While a **SimpleSnitch** and a **RackInferringSnitch** are snitches to play with when you do your first steps with ScyllaDB, **GossipingPropertyFileSnitch** is the first snitch recommended to be used in a production installations. It allows you to explicitly define which DC and Rack a specific Node belongs to. 
 
 This snitch reads its configuration from a `cassandra-rackdc.properties` file that will be looked in a `$SCYLLA_CONF` or in a `$SCYLLA_HOME/conf` directories.
 
-Here is an example `cassandra-rackdc.properties` file:
+Here is an example of a `cassandra-rackdc.properties` file:
 ```
 prefer_local=true 
 dc=my_data_center 
 rack=my_rack  
 ```
 The lines may include white spaces at the beginning and the end. 
-The rack and data center names may also include white spaces.
+The `rack` and `dc` values may also include white spaces.
 All trailing and leading white spaces will be trimmed.
 Lines beginning with `#` symbol will be ignored
 
@@ -56,7 +56,7 @@ Lines beginning with `#` symbol will be ignored
 * Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
 * Node2: Broadcast Address `192.168.0.23`, Listen Address `10.4.0.2`, dc=`'dc1'`, rack=`'rack2'`
 
-If Node1's property file has `prefer_local=false`, then when it needs to communicate with Node2 it will connect to `192.168.0.23`. Otherwise, if its property file has `prefer_local=true` then it'll connect to `10.4.0.2`.
+If Node1's property file has `prefer_local=false` (or if this property is missing), then when it needs to communicate with Node2 it will connect to `192.168.0.23`. Otherwise, if its property file has `prefer_local=true` then it'll connect to `10.4.0.2`.
 
 In addition, this snitch will reload the configuration every 60 seconds.
 
@@ -71,8 +71,8 @@ Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a
 * If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`.
 
 ### Ec2MultiRegionSnitch
-This snitch is just like an **Ec2Snitch** but it will also set the Broadcast Address and Broadcast Rpc Address of the Node to the Nodes public IP. 
+This snitch is just like an **Ec2Snitch** but it will also set the Broadcast Address and Broadcast Rpc Address of a Node to the Node's public IP. 
 
 This would allow Nodes from other zones to communicate with this Node regardless of what is configured in the Node's .yaml configuration file for `broadcast_address` and `broadcast_rpc_address` keys.
 
-**Ec2MultiRegionSnitch** also unconditionally imposes the "use local" policy on a Node (similarly to **GossipingPropertyFileSnitch** when `prefer_local` is set to `true`).
+**Ec2MultiRegionSnitch** also unconditionally imposes the "prefer local" policy on a Node (similarly to **GossipingPropertyFileSnitch** when `prefer_local` is set to `true`).
