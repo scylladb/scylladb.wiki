@@ -9,7 +9,6 @@ _Distance_ is a metric that may be evaluated differently for different snitch ty
 
 
 #### For example 
-
  * Node1 is located in DC1, Rack1
  * Node2 is located in DC1, Rack2
  * Node3 is located in DC2, Rack1
@@ -30,7 +29,6 @@ Node1, Node4, Node2, Node3
 
 ### RackInferringSnitch
 **RackInferringSnitch** would bind Nodes to DCs and Racks according to their Broadcast IPs:
-
 #### For example
 If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'168'` and Rack `'100'`.
 
