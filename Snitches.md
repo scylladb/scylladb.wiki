@@ -44,11 +44,11 @@ dc=my_data_center
 rack=my_rack  
 ```
 The lines may include white spaces at the beginning and the end. 
-The `rack` and `dc` values may also include white spaces.
-All trailing and leading white spaces will be trimmed.
+The `rack` and `dc` values may also include white spaces
+All trailing and leading white spaces will be trimmed
 Lines beginning with `#` symbol will be ignored
 
-* (optional) `prefer_local` allowed values are `true` and `false` (case sensitive). It defines if a local IP (Listen IP) is going to be used for communication with the Nodes in the same DC.
+* (optional) `prefer_local` allowed values are `true` and `false` (case sensitive). It defines if a local IP (Listen IP) is going to be used for communication with the Nodes in the same DC
 * `dc` and `rack` may have any string as a value and they will be used as a Data Centre and a Rack names for this Node
 
 #### For example
@@ -63,15 +63,15 @@ In addition, this snitch will reload the configuration every 60 seconds
 **Ec2Snitch** is a basic snitch that reads its configuration from Amazon's EC2 registry services.
 Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a `cassandra-rackdc.properties` file. The only configuration property it would use from it is an optional `dc_suffix` property. Any other properties will be ignored 
 
-**Ec2Snitch** uses a region name a Data Centre name and an availability zone as a name of a Rack.
+**Ec2Snitch** uses a region name a Data Centre name and an availability zone as a name of a Rack
 
 #### For example
 * If a Node is in a us-west-1 region, then it's DC=`'us-west'` and Rack=`'1'`.
-* If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`.
+* If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`
 
 ### Ec2MultiRegionSnitch
 This snitch is just like an **Ec2Snitch** but it will also set the Broadcast Address and Broadcast Rpc Address of a Node to the Node's public IP 
 
 This would allow Nodes from other zones to communicate with this Node regardless of what is configured in the Node's .yaml configuration file for `broadcast_address` and `broadcast_rpc_address` keys
 
-**Ec2MultiRegionSnitch** also unconditionally imposes the "prefer local" policy on a Node (similarly to **GossipingPropertyFileSnitch** when `prefer_local` is set to `true`).
+**Ec2MultiRegionSnitch** also unconditionally imposes the "prefer local" policy on a Node (similarly to **GossipingPropertyFileSnitch** when `prefer_local` is set to `true`)
