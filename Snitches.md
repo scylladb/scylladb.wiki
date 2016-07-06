@@ -8,7 +8,7 @@
 _Distance_ is a metric that may be evaluated differently for different snitch types or/and when a _dynamic snitching_ is enabled. Without a _dynamic snitching_ it's evaluated based on the location in the same DC/Rack as the Node we evaluate a distance to. 
 
 
-#### For instance 
+#### For example 
 
  * Node1 is located in DC1, Rack1
  * Node2 is located in DC1, Rack2
