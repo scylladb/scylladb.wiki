@@ -8,7 +8,7 @@
 _Distance_ is a metric that may be evaluated differently for different snitch types or/and when a _dynamic snitching_ is enabled. Without a _dynamic snitching_ it's evaluated based on the location in the same DC/Rack as the Node we evaluate a distance to
 
 
-#### For example 
+#### For Example 
  * Node1 is located in DC1, Rack1
  * Node2 is located in DC1, Rack2
  * Node3 is located in DC2, Rack1
@@ -29,7 +29,7 @@ Node1, Node4, Node2, Node3
 
 ### RackInferringSnitch
 **RackInferringSnitch** would bind Nodes to DCs and Racks according to their Broadcast IPs:
-#### For example
+#### For Example
 If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'168'` and Rack `'100'`
 
 ### GossipingPropertyFileSnitch
@@ -37,7 +37,8 @@ While a **SimpleSnitch** and a **RackInferringSnitch** are snitches to play with
 
 This snitch reads its configuration from a `cassandra-rackdc.properties` file that will be looked in a `$SCYLLA_CONF` or in a `$SCYLLA_HOME/conf` directories
 
-Here is an example of a `cassandra-rackdc.properties` file:
+#### For Example
+`cassandra-rackdc.properties` file:
 ```
 prefer_local=true 
 dc=my_data_center 
@@ -51,7 +52,7 @@ Lines beginning with `#` symbol will be ignored
 * (optional) `prefer_local` allowed values are `true` and `false` (case sensitive). It defines if a local IP (Listen IP) is going to be used for communication with the Nodes in the same DC
 * `dc` and `rack` may have any string as a value and they will be used as a Data Center and a Rack names for this Node
 
-#### For example
+#### For Example
 * Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
 * Node2: Broadcast Address `192.168.0.23`, Listen Address `10.4.0.2`, dc=`'dc1'`, rack=`'rack2'`
 
@@ -65,7 +66,7 @@ Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a
 
 **Ec2Snitch** uses a region name a Data Center name and an availability zone as a name of a Rack
 
-#### For example
+#### For Example
 * If a Node is in a us-west-1 region, then it's DC=`'us-west'` and Rack=`'1'`.
 * If in addition `dc_suffix`=-my-zone, then DC=`'us-west-my-zone'`
 
