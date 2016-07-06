@@ -31,6 +31,7 @@ Node1, Node4, Node2, Node3
 ### RackInferringSnitch
 **RackInferringSnitch** would bind Nodes to DCs and Racks according to their Broadcast IPs:
 
+#### For example
 If Node1 has a Broadcast IP `192.168.100.200`, then it would belong to a DC `'168'` and Rack `'100'`.
 
 ### GossipingPropertyFileSnitch
