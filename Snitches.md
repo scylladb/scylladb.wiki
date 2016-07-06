@@ -1,9 +1,9 @@
 ## What is Snitch?
 `Snitch` is a ScyllaDB component that performs the following tasks:
 
-* Provides a translation from a Node's IP to a Data Centre (DC) and a Rack it belongs to
+* Provides a translation from a Node's IP to a Data Center (DC) and a Rack it belongs to
 * Evaluates the _distance_ (see below) between a group of Nodes to a given Node
-* Enforces using _local IPs_ for connection between two Nodes in the same Data Centre
+* Enforces using _local IPs_ for connection between two Nodes in the same Data Center
 
 _Distance_ is a metric that may be evaluated differently for different snitch types or/and when a _dynamic snitching_ is enabled. Without a _dynamic snitching_ it's evaluated based on the location in the same DC/Rack as the Node we evaluate a distance to
 
@@ -49,7 +49,7 @@ All trailing and leading white spaces will be trimmed
 Lines beginning with `#` symbol will be ignored
 
 * (optional) `prefer_local` allowed values are `true` and `false` (case sensitive). It defines if a local IP (Listen IP) is going to be used for communication with the Nodes in the same DC
-* `dc` and `rack` may have any string as a value and they will be used as a Data Centre and a Rack names for this Node
+* `dc` and `rack` may have any string as a value and they will be used as a Data Center and a Rack names for this Node
 
 #### For example
 * Node1: Broadcast Address `192.168.0.22`, Listen Address `10.4.0.1`, dc=`'dc1'`, rack=`'rack1'`
@@ -63,7 +63,7 @@ In addition, this snitch will reload the configuration every 60 seconds
 **Ec2Snitch** is a basic snitch that reads its configuration from Amazon's EC2 registry services.
 Similarly to a **GossipingPropertyFileSnitch** it reads its configuration from a `cassandra-rackdc.properties` file. The only configuration property it would use from it is an optional `dc_suffix` property. Any other properties will be ignored 
 
-**Ec2Snitch** uses a region name a Data Centre name and an availability zone as a name of a Rack
+**Ec2Snitch** uses a region name a Data Center name and an availability zone as a name of a Rack
 
 #### For example
 * If a Node is in a us-west-1 region, then it's DC=`'us-west'` and Rack=`'1'`.
