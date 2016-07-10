@@ -1,7 +1,7 @@
 ## What is Snitch?
 `Snitch` is a ScyllaDB component that performs the following tasks:
 
-* Provides a translation from a Node's IP to a Data Center (DC) and a Rack it belongs to
+* Provides a translation from a Node's IP to a Data Center (DC) and a Rack that it belongs to
 * Evaluates the _distance_ (see below) between a group of Nodes to a given Node
 * Enforces using _local IPs_ for connection between two Nodes in the same Data Center
 
