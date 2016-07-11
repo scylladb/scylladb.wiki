@@ -54,6 +54,9 @@ Interestingly, the `promoted_index_length` field is not necessary for deserializ
 
 The `deletion_time` structure is explained in [[SSTables Data File]] about sstable rows. It is simply a copy of the row's `deletion_time` - either LIVE or a row tombstone. We need this copy inside the index, because normally the `deletion_time` of an sstable row appears in its very beginning of the row (in the data file), but with the promoted index we intend to skip directly to the middle of a very large row, so we don't want to need to also read the beginning of the row just to read its row tombstone.
 
+## More about tombstones
+While the `deletion_file` field in the promoted index solves the issue of deletion of an entire sstable row, what about range tombstones? A large one may need to be repeated in multiple blocks? TODO: check that Cassandra does this.
+
 ## Implementation in Cassandra
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this promoted index.
 
