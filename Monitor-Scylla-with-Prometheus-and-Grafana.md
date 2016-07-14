@@ -39,7 +39,7 @@ LoadPlugin processes
 	SocketPerms "0666"
 </Plugin>
 <Plugin processes>
-    ProcessMatch "scylla"
+    Process "scylla"
 </Plugin>
 ```
 and restart collectd
