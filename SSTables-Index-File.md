@@ -68,5 +68,7 @@ The code building the promoted index is `SSTableWriter` which uses the class `Co
 
 The code which _uses_ the promoted index during reads is in `IndexedSliceReader`. This code knows it needs to read just a slice (a range) of columns, and can use the index to skip parts of a very long sstable row, instead of reading it all. This code is fairly complex, as it also handles various complications like multiple slices and iterating in reverse.
 
+The code which actually reads the index entry from disk (and expands the serialized promoted index into a list of `IndexInfo` objects) is in `SSTableReader`. Cassandra has a *key cache* (see [this blog entry](http://www.datastax.com/dev/blog/maximizing-cache-benefit-with-cassandra)) which holds some of the previously read `RowIndexEntry` objects - and this includes the entire promoted index of that key, already parsed in IndexInfo objects. This key caching makes sense if the key cache can be bigger than the row cache, or for paging through a large partition. Caching the already-parsed objects also makes it possible to do a binary search on the promoted index.
+
 ## Notes
 For truely huge sstable rows that we want to read tiny parts of, even the promoted index is not efficient enough, because the promoted index (and therefore the row index entry) can grow very large, and we need to read it and deserialize it all. Cassandra 3, with its different sstable format, introduced a different technique for skipping in very long rows - see [CASSANDRA-11206](https://issues.apache.org/jira/browse/CASSANDRA-11206). 
