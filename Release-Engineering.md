@@ -11,7 +11,8 @@
 # Creating a release
 
 ### Create a new branch in scylla-pkg
-   1. pull scyll,scylla-jmx,scylla-tools-java repos according to this branch
+   1. verify that all the following repos have a branch: scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm (if not ...)
+   1. pull scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm repos according to this branch
 
 ### Build packages
    1. Run scylla-pkg task on jenkins with the branch name (this will launch)
