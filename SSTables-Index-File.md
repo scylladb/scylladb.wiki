@@ -76,6 +76,8 @@ In the Cassandra code, this logic happens in `ColumnIndex.add(OnDiskAtom column)
 
 2. If we are starting a new block, the function tombstoneTracker.writeOpenedMarker() is called. This function knows from the tombstone tracker which tombstones are still "open" at this point, and writes those at the beginning of the new block. The writeOpenedMarker() also includes code to avoid writing a tombstone if it is "superseded" by another (supersedes means more recent and covers a bigger range).
 
+3. Note that the original range tombstone - not just its intersection with the block - is written in each block. This means that a reader which reads the entire partition (not just one block) no longer sees the invariant that range tombstones and cells are ordered in increasing column (beginning column, for range tombstone) order - some range tombstone may a second time out-of-order. Hopefully this doesn't break anything, but we need to consider this issue carefully.
+
 Step 1 (the tracker) might not be necessary in our implementation if our in-memory data structure provides an efficient way to figure out which of the partition's range tombstones intersects with a given point (the beginning of the block). 
 
 ## Notes
