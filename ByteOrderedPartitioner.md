@@ -46,7 +46,9 @@ The query result shows it is ordered as expected.
 BOP is not recommended because:
 
 1) load balance issue
+
 BOP uses the byte array of the partition key to decided which node to store the partition. Normally, the partition key itself is not distributed evenly, so the data will not be distributed evenly on nodes. As a result, some nodes will host more data than others. In theory, administrators can modify the tokens of the nodes manually to get better data distribution. In practice, it needs moving node tokens according to the actual workload, it is hard to do so and imposes extra maintenance work. With multiple tables in a cluster, it is possible that different tables have different partition keys and different data distribution. It makes it even harder to modify the tokens to balance all the tables.
 
 2) hot spot issue
+
 When applications write a block of data with sequential of partition keys, it is likely all the data is hosted by one node, hot spot will be generated.
