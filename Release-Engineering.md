@@ -11,8 +11,13 @@
 # Creating a release
 
 ### Create a new branch in scylla-pkg
-   1. verify that all the following repos have a branch: scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm (if not ...)
+   1. verify that all the following repos have a branch: scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm (if not branch of master - given that the tests passed...)
    1. pull scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm repos according to this branch
+   1. commit to scylla-pkg all the repos (that are submodules of scylla-pkg)
+
+   ** We are currently missing branches for scylla-artifacts-tests, scylla-cluster-tests - need to add those as well **
+
+   If a branch already exists then you need to checkout the branch in scylla-pkg and then for each submodule (scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm) pull the changes as well and then commit the update for the submodules
 
 ### Build packages
    1. Run scylla-pkg task on jenkins with the branch name (this will launch)
