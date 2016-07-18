@@ -3,8 +3,8 @@ ByteOrderedPartitioner (BOP) is a legacy partitioner. BOP is added to Scylla onl
 The following is an example of how partition key is ordered with ByteOrderedPartitioner in Scylla:
 
 ```
-create keysapce ks with replication = {'class':'SimpleStrategy', 'replication_factor':1};
-create table ks.cf (a text primary key, b int);
+create KEYSPACE ks WITH replication = {'class':'SimpleStrategy', 'replication_factor':1};
+create TABLE ks.cf (a text primary key, b int);
 insert into ks.cf (a, b) values ('c1', 0);
 insert into ks.cf (a, b) values ('a1', 0);
 insert into ks.cf (a, b) values ('b1', 0);
