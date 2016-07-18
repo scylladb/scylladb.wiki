@@ -54,9 +54,6 @@ Interestingly, the `promoted_index_length` field is not necessary for deserializ
 
 The `deletion_time` structure is explained in [[SSTables Data File]] about sstable rows. It is simply a copy of the row's `deletion_time` - either LIVE or a row tombstone. We need this copy inside the index, because normally the `deletion_time` of an sstable row appears in its very beginning of the row (in the data file), but with the promoted index we intend to skip directly to the middle of a very large row, so we don't want to need to also read the beginning of the row just to read its row tombstone.
 
-## More about tombstones
-While the `deletion_file` field in the promoted index solves the issue of deletion of an entire sstable row, what about range tombstones? A large one may need to be repeated in multiple blocks? TODO: check that Cassandra does this.
-
 ## Implementation in Cassandra
 In Cassandra (version 2), `RowIndexEntry` holds one index_entry. This base class comes with no promoted index (i.e, promoted_index_length==0), and the ambiguously-named subclass `RowIndexEntry.IndexedEntry` is one which additionally holds a promoted index (i.e., a sample of columns in that row). Code in the `RowIndexEntry` class serializes and deserializes this promoted index.
 
@@ -69,6 +66,18 @@ The code building the promoted index is `SSTableWriter` which uses the class `Co
 The code which _uses_ the promoted index during reads is in `IndexedSliceReader`. This code knows it needs to read just a slice (a range) of columns, and can use the index to skip parts of a very long sstable row, instead of reading it all. This code is fairly complex, as it also handles various complications like multiple slices and iterating in reverse.
 
 The code which actually reads the index entry from disk (and expands the serialized promoted index into a list of `IndexInfo` objects) is in `SSTableReader`. Cassandra has a *key cache* (see [this blog entry](http://www.datastax.com/dev/blog/maximizing-cache-benefit-with-cassandra)) which holds some of the previously read `RowIndexEntry` objects - and this includes the entire promoted index of that key, already parsed in IndexInfo objects. This key caching makes sense if the key cache can be bigger than the row cache, or for paging through a large partition. Caching the already-parsed objects also makes it possible to do a binary search on the promoted index.
+
+## More about tombstones
+The fact that we have a `deletion_file` field in the promoted index makes it unnecessary to write a copy of this tombstone to every block of the partition. However, **range tombstones** may still apply to more than one block: For example a range tombstone may cover a large range of cql rows which end up written to multiple consecutive indexed blocks. Because the promoted index adds the ability to read only one of these blocks without reading the ones before it, we need to write in the beginning of each block all the range tombstones which still apply at the beginning of this block, i.e., the range tombstones which are still "open" at the beginning of the block.
+
+In the Cassandra code, this logic happens in `ColumnIndex.add(OnDiskAtom column)`:
+
+1. It uses a `RangeTombstone.Tracker` object to process the cells and range-tombstone beginnings it sees in name order, and track which range tombstones are still "open" at every point: A range tombstone is still "open" if 
+
+If we are in the beginning of a new block, the function tombstoneTracker.writeOpenedMarker() is called. This function knows which tombstones are still "open" at this point (the column we reached are still below their end), 
+
+solves the issue of deletion of an entire sstable row, what about range tombstones? A large one may need to be repeated in multiple blocks? TODO: check that Cassandra does this.
+
 
 ## Notes
 For truely huge sstable rows that we want to read tiny parts of, even the promoted index is not efficient enough, because the promoted index (and therefore the row index entry) can grow very large, and we need to read it and deserialize it all. Cassandra 3, with its different sstable format, introduced a different technique for skipping in very long rows - see [CASSANDRA-11206](https://issues.apache.org/jira/browse/CASSANDRA-11206). 
