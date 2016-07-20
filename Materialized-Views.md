@@ -231,8 +231,6 @@ Code in `Parser.g` parses the CQL statements to create, alter or drop materializ
 
 TODO: I couldn't find a code which implements STEP 1 and 11 - the coordinator batch log. `Keyspace.apply()` calls `ViewManager.updatesAffectView()` (note the placement of the letter "s"), but always with the parameter coordinatorBatchLog so the cassandra.mv_enable_coordinator_batchlog setting seems to be ignored... I don't see any other place where this option makes any difference (!?).
 
-TODO: mention which parts of the code read the materialized view syntax.
-
 Other minor source code appearance of views:
 
 A `ColumnFamilyStore` also refers to a `ViewManager` and forwards some operations also to the view CFs.
