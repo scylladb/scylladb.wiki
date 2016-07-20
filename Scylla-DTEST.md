@@ -1,6 +1,6 @@
 ### Install
 
-* Install and configure scylla-ccm
+* Install and configure [scylla-ccm](https://github.com/cloudius-systems/scylla-ccm)
 * PreInstall other requirements https://github.com/cloudius-systems/scylla-dtest#prerequisites
 * Checkout https://github.com/cloudius-systems/scylla-dtest
 
