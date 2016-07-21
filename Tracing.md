@@ -27,6 +27,7 @@ Tracing session: 227aff60-4f21-11e6-8835-000000000000
                                                    Done processing - preparing a result [1] | 2016-07-21 11:57:21.238962 | 127.0.0.2 |            628
                                                                            Request complete | 2016-07-21 11:57:21.238639 | 127.0.0.2 |            639
 ```
+Note how `source elapsed` starts from zero on `127.0.0.1` when execution gets there.
 
 The raw tracing data looks as follows:
 ```
