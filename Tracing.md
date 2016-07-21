@@ -1,61 +1,6 @@
 ### Motivation
 Tracing is a ScyllaDB tool that is meant to help debugging and analysing the internal flows in the server. One example of such a flow is a CQL request processing. 
 
-### How traces are stored?
-Traces are stored in a `system_traces` keyspace for 24 hours, which consists of 2 tables with replication factor of 2:
-```
-CREATE TABLE system_traces.events (
-    session_id uuid,
-    event_id timeuuid,
-    activity text,
-    source inet,
-    source_elapsed int,
-    thread text,
-    PRIMARY KEY (session_id, event_id)
-)
-
-CREATE TABLE system_traces.sessions (
-    session_id uuid PRIMARY KEY,
-    client inet,
-    command text,
-    coordinator inet,
-    duration int,
-    parameters map<text, text>,
-    request text,
-    started_at timestamp
-)
-```
-Traces are created in a context of a `tracing session`. For instance, if we trace an `INSERT` CQL command, a tracing session with a unique ID (`session_id` column in the tables above) will be created and all trace points hit during the execution will be stored in a context of this session. And this defines the format in which tracing data is stored: 
-* `sessions` table contains a single raw for each tracing session
-* `events` table contains a single raw for each trace point.
-
-If we need trace points for a specific session we may query `events` table for this session's ID (see examples below).
-
-#### Descriptions of columns
-`events` columns are quite straight forward. The most interesting among them are:
-
-* session_id: ID of a session this trace
-* event_id: ID of this specific trace entry
-* activity: a trace message
-* source: address of a Node where the trace entry has been created
-* source_elapsed: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples below)
-* thread: currently this contains a number of a shard on which this trace point has been taken
-
-
-`sessions` columns are:
-
-* session_id: ID of this tracing session
-* command: currently this may only have a "QUERY" value
-* client: address of a Client that has sent this query
-* coordinator: address of a coordinator that received this query from a Client
-* duration: the total duration of this tracing session 
-* parameters: this map contains string pairs that describe the query which may include:
-   * query string
-   * consistency level
-   * etc.
-* request: a short string describing the current query, like "Execute CQL3 query"
-* started_at: is a timestamp taken when tracing session has began
-
 ### How to enable?
 #### cqlsh
 Users of a `cqlsh` may enable Tracing with `TRACING ON|OFF` command:
@@ -119,3 +64,59 @@ For instance, if we want to trace 0.01% or all queries in the cluster we shell s
 ```
 $ nodetool settraceprobability 0.0001
 ```
+
+### How traces are stored?
+Traces are stored in a `system_traces` keyspace for 24 hours, which consists of 2 tables with replication factor of 2:
+```
+CREATE TABLE system_traces.events (
+    session_id uuid,
+    event_id timeuuid,
+    activity text,
+    source inet,
+    source_elapsed int,
+    thread text,
+    PRIMARY KEY (session_id, event_id)
+)
+
+CREATE TABLE system_traces.sessions (
+    session_id uuid PRIMARY KEY,
+    client inet,
+    command text,
+    coordinator inet,
+    duration int,
+    parameters map<text, text>,
+    request text,
+    started_at timestamp
+)
+```
+Traces are created in a context of a `tracing session`. For instance, if we trace an `INSERT` CQL command, a tracing session with a unique ID (`session_id` column in the tables above) will be created and all trace points hit during the execution will be stored in a context of this session. And this defines the format in which tracing data is stored: 
+* `sessions` table contains a single raw for each tracing session
+* `events` table contains a single raw for each trace point.
+
+If we need trace points for a specific session we may query `events` table for this session's ID (see examples below).
+
+#### Descriptions of columns
+`events` columns are quite straight forward. The most interesting among them are:
+
+* session_id: ID of a session this trace
+* event_id: ID of this specific trace entry
+* activity: a trace message
+* source: address of a Node where the trace entry has been created
+* source_elapsed: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples below)
+* thread: currently this contains a number of a shard on which this trace point has been taken
+
+
+`sessions` columns are:
+
+* session_id: ID of this tracing session
+* command: currently this may only have a "QUERY" value
+* client: address of a Client that has sent this query
+* coordinator: address of a coordinator that received this query from a Client
+* duration: the total duration of this tracing session 
+* parameters: this map contains string pairs that describe the query which may include:
+   * query string
+   * consistency level
+   * etc.
+* request: a short string describing the current query, like "Execute CQL3 query"
+* started_at: is a timestamp taken when tracing session has began
+
