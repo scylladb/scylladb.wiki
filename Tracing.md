@@ -90,10 +90,10 @@ CREATE TABLE system_traces.sessions (
 )
 ```
 Traces are created in a context of a `tracing session`. For instance, if we trace an `INSERT` CQL command, a tracing session with a unique ID (`session_id` column in the tables above) will be created and all trace points hit during the execution will be stored in a context of this session. And this defines the format in which tracing data is stored: 
-* `sessions` table contains a single raw for each tracing session
-* `events` table contains a single raw for each trace point.
+* `sessions` table contains a single row for each tracing session
+* `events` table contains a single row for each trace point.
 
-If we need trace points for a specific session we may query `events` table for this session's ID (see examples below).
+If we need trace points for a specific session we may query `events` table for this session's ID (see examples above).
 
 #### Descriptions of columns
 `events` columns are quite straight forward. The most interesting among them are:
@@ -102,7 +102,7 @@ If we need trace points for a specific session we may query `events` table for t
 * event_id: ID of this specific trace entry
 * activity: a trace message
 * source: address of a Node where the trace entry has been created
-* source_elapsed: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples below)
+* source_elapsed: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples above)
 * thread: currently this contains a number of a shard on which this trace point has been taken
 
 
