@@ -42,22 +42,19 @@ If we need trace points for a specific session we may query `events` table for t
 * thread: currently this contains a number of a shard on which this trace point has been taken
 
 
-sessions columns are:
+`sessions` columns are:
 
-    command: it's a string representing an enum value from the following enum set: {NONE, QUERY, REPAIR}.
-    client: address of a Client that has sent this query.
-    coordinator: address of a coordinator that received this query from a Client.
-    duration: the total duration of this tracing session from a begin() call till the session object destruction.
-    parameters: this map contains string pairs that describe the query which may include:
-        query string
-        consistency level
-        etc.
-    request: is another field with a controversal name - it's not a query string as one could suggest - it's a short string describing the current query, like "Execute CQL3 query".
-    started_at: is a timestamp taken when begin() is called.
-
-
-
-
+* session_id: ID of this tracing session
+* command: currently this may only have a "QUERY" value
+* client: address of a Client that has sent this query
+* coordinator: address of a coordinator that received this query from a Client
+* duration: the total duration of this tracing session 
+* parameters: this map contains string pairs that describe the query which may include:
+   * query string
+   * consistency level
+   * etc.
+* request: a short string describing the current query, like "Execute CQL3 query"
+* started_at: is a timestamp taken when tracing session has began
 
 ### How to enable?
 #### cqlsh
@@ -86,4 +83,31 @@ Tracing session: 227aff60-4f21-11e6-8835-000000000000
                                                                            Request complete | 2016-07-21 11:57:21.238639 | 127.0.0.2 |            639
 ```
 
+The raw tracing data looks as follows:
+```
+cqlsh> select * from system_traces.sessions  where session_id=227aff60-4f21-11e6-8835-000000000000;
 
+ session_id                           | client    | command | coordinator | duration | parameters                                                                                                                                                                                                                       | request            | started_at
+--------------------------------------+-----------+---------+-------------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------+---------------------------------
+ 227aff60-4f21-11e6-8835-000000000000 | 127.0.0.1 |   QUERY |   127.0.0.2 |      639 | {'consistency_level': 'ONE', 'page_size': '100', 'query': 'INSERT into keyspace1.standard1  (key, "C0") VALUES (0x12345679, bigintAsBlob(123456));', 'serial_consistency_level': 'SERIAL', 'user_timestamp': '1469091441238107'} | Execute CQL3 query | 2016-07-21 08:57:21.238000+0000
+
+(1 rows)
+cqlsh> select * from system_traces.events  where session_id=227aff60-4f21-11e6-8835-000000000000;
+
+ session_id                           | event_id                             | activity                                                                               | source    | source_elapsed | thread
+--------------------------------------+--------------------------------------+----------------------------------------------------------------------------------------+-----------+----------------+--------
+ 227aff60-4f21-11e6-8835-000000000000 | 227b0c74-4f21-11e6-8835-000000000000 |                                                                    Parsing a statement | 127.0.0.2 |              1 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b0f34-4f21-11e6-8835-000000000000 |                                                                 Processing a statement | 127.0.0.2 |             71 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b1047-4f21-11e6-8835-000000000000 | Creating write handler for token: 2309717968349690594 natural: {127.0.0.1} pending: {} | 127.0.0.2 |             99 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b1087-4f21-11e6-8835-000000000000 |                                 Creating write handler with live: {127.0.0.1} dead: {} | 127.0.0.2 |            105 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b1284-4f21-11e6-8835-000000000000 |                                                       Sending a mutation to /127.0.0.1 | 127.0.0.2 |            156 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b1559-4f21-11e6-bf08-000000000000 |                                                       Message received from /127.0.0.2 | 127.0.0.1 |             17 |      0
+ 227aff60-4f21-11e6-8835-000000000000 | 227b1915-4f21-11e6-bf08-000000000000 |                                                    Sending mutation_done to /127.0.0.2 | 127.0.0.1 |            113 |      0
+ 227aff60-4f21-11e6-8835-000000000000 | 227b19bd-4f21-11e6-bf08-000000000000 |                                                              Mutation handling is done | 127.0.0.1 |            130 |      0
+ 227aff60-4f21-11e6-8835-000000000000 | 227b247e-4f21-11e6-8835-000000000000 |                                                         Got a response from /127.0.0.1 | 127.0.0.2 |            616 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b24ca-4f21-11e6-8835-000000000000 |                                                        Mutation successfully completed | 127.0.0.2 |            624 |      1
+ 227aff60-4f21-11e6-8835-000000000000 | 227b24f2-4f21-11e6-8835-000000000000 |                                                   Done processing - preparing a result | 127.0.0.2 |            628 |      1
+
+(11 rows)
+cqlsh>
+```
