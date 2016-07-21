@@ -111,3 +111,11 @@ cqlsh> select * from system_traces.events  where session_id=227aff60-4f21-11e6-8
 (11 rows)
 cqlsh>
 ```
+#### Probabilistic tracing
+Tracing implies a significant performance penalty on a cluster when it's enabled. Therefore if we want to enable tracing for some on going workload we don't want to enable it for every request but rather for some (small) portion of them. This may be achieved using the so called `probabilistic tracing`, which would randomly choose a request to be traced with some defined probability.
+
+For instance, if we want to trace 0.01% or all queries in the cluster we shell set a `probabilistic tracing` with the probability 0.0001:
+
+```
+$ nodetool settraceprobability 0.0001
+```
