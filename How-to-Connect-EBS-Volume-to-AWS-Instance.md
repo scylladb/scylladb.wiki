@@ -6,8 +6,7 @@ This wiki describe how to add EBS to an instance and copy the data between insta
 1. Create EBS volume using AWS GUI - make sure to notice the availability zone.
 2. Attach the EBS volume to the instance using GUI
 3. SSH to the instance
-
-Run lsblk to see available mount disks
+4. Run lsblk to see available mount disks
 	`$ lsblk`
 	`NAME  MAJ:MIN  RM  SIZE RO TYPE MOUNT POINT`
 	`xvda1   202:80             0     10G  0     disk`
@@ -15,21 +14,14 @@ Run lsblk to see available mount disks
 	
 Here the EBS is 8GB size
 
-Run the command below to verify that there is no existing file system on the volume
-
+5. Run the command below to verify that there is no existing file system on the volume
 `$ sudo file -s /dev/xvdf`
-
 /dev/xvdf: data - meaning that there is no file system on the EBS
-
-Run the command below to create new file system 
-
+6. Run the command below to create new file system 
 $ sudo mkfs -t xfs <device_name> 
-
 For example 
-
 `$ sudo mkfs -t xfs /dev/xvdf`
-
-Create new folder $ mkdir <your_folder>
+6. Create new folder $ mkdir <your_folder>
 
 `$ mkdir scylla_data`
 
