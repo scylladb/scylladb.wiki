@@ -21,20 +21,13 @@ Here the EBS is 8GB size
 $ sudo mkfs -t xfs <device_name> 
 For example 
 `$ sudo mkfs -t xfs /dev/xvdf`
-6. Create new folder $ mkdir <your_folder>
-
+7. Create new folder $ mkdir <your_folder>
 `$ mkdir scylla_data`
-
-Mount the new directory 
-
+8. Mount the new directory 
 `$ mount /dev/xvdf scylla_folder`
-
-Run all the needed operations: copy / delete etc
-
-Once done, umount is needed for the mounted folder
-
+9. Run all the needed operations: copy / delete etc
+10. Once done, umount is needed for the mounted folder
 For example if the mounted folder is under /home/scylla/scylla_folder
-
 `$ umount /home/scylla/scylla_folder`
 
 
