@@ -107,8 +107,11 @@ aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3:/
 # backup
 aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
 aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/trusty/ s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
+aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursive
+aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/xenial/ s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursive
 
-# promote
+
+# promote (once for 14.04 , once for 16.04)
 aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
 ```
 
