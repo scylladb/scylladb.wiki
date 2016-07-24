@@ -111,8 +111,9 @@ aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursiv
 aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/xenial/ s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursive
 
 
-# promote (once for 14.04 , once for 16.04)
+# promote 
 aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
+aws s3 cp s3://downloads.scylladb.com/deb/unstable/xenial/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
 ```
 
 * Sanity test promoted items:
