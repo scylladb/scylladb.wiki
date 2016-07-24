@@ -4,8 +4,11 @@
 This wiki describe how to add EBS to an instance and copy the data between instances
 
 Create EBS volume using AWS GUI - make sure to notice the availability zone.
+
 Attach the EBS volume to the instance using GUI
+
 SSH to the instance
+
 Run lsblk to see available mount disks
 	`$ lsblk`
 	`NAME  MAJ:MIN  RM  SIZE RO TYPE MOUNT POINT`
