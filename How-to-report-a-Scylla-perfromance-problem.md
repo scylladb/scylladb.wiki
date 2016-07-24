@@ -1,0 +1,44 @@
+To save time and increase the likelihoods of a solution, please follow the following guides lines when reporting a Scylla performance problem.
+
+### Information to include in your mail
+
+### System setup 
+The following should allow us to reproduce your benchmark or to get close to it.
+
+* include the complete Scylla setup info, as detailed in [[How to report a Scylla problem]], including OS, scylla version, etc.
+
+* Hardware:
+  * how many nodes in Scylla cluster
+  * what is the spec of each node (CPU, Disk, RAM, network)
+  * how many loaders (stress machine) are you using?
+  * what is the spec of each machine?
+
+* Stress
+  * what stress software are you using (cassandra-stress, YCSB, other)
+  * what are the exact parameter you are using?
+
+check out [scylla benchmark results](http://www.scylladb.com/technology/cassandra-vs-scylla-benchmark-cluster-1/) for an example of the level of details required.
+
+### Real-time metrics
+The following should help find out the bottleneck of your deployment. You should take this measurement while the system is under maximum load.
+ 
+
+#### Scylla metrics
+You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22/scyllatop/) or use an external monitoring service like [Grafana](https://github.com/scylladb/scylla-grafana-monitoring)
+
+#### Metric to look at: Client
+
+* client side: look for client side CPU using `top`. If the CPU is close to 100%, the bottleneck is the client CPU. In this case, you should add more loaders to stress Scylla.
+
+#### Metric to look at: Server
+
+* Scylla metric: `reactor.load` - If the load is close to 100%, the bottleneck is Scylla CPU. Note that the CPU load using `top` is [not a good metric for Scylla](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that)
+
+* `sar -P ALL` to see if one of Scylla core is busier than the others
+
+* `iostat -x 1` To observe the disk utilization. If the `%util` is close to 100%, the disk might be the bottleneck.
+
+* [quickstats](https://github.com/avikivity/quickstats) is small util which measures the network utilization every 100ms.  If the traffic is close to the effective bandwidth, the network might be the bottleneck
+
+
+  
