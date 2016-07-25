@@ -41,6 +41,17 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 * [quickstats](https://github.com/avikivity/quickstats) is small util which measures the network utilization every 100ms.  If the traffic is close to the effective bandwidth, the network might be the bottleneck
 
 ## Advanced information collection
+
+* prerequisites: perf, scylla-debuginfo
+
+To install scylla-debuginfo:
+
+* CentOS `sudo yum install scylla-debuginfo`
+* Scylla AMI:
+  * update [Scylla repo](http://www.scylladb.com/download/#fndtn-RPM)
+  * `sudo yum clean all`
+  * `sudo yum install scylla-debuginfo`
+
 Use `perf record` to capture data from one of the CPUs (0 in this example)
 
 ```sh
@@ -56,42 +67,45 @@ sudo perf record --call-graph dwarf -C 0 -F 99 -p 1888 -g -- sleep 10
 sudo perf report --stdio
 
 ...
-
-    33.45%     0.00%  scylla   [kernel.kallsyms]   [k] system_call_fastpath               
+# Children      Self  Command  Shared Object                Symbol                                                                                         
+# ........  ........  .......  ...........................  .............................................................................................................................
+#
+    61.10%     0.52%  scylla   scylla                       [.] reactor::run                                                                                                             
              |
-             ---system_call_fastpath
+             ---reactor::run
                 |          
-                |--91.49%-- __libc_send
+                |--98.03%-- app_template::run_deprecated
                 |          |          
-                |          |--40.54%-- 0x5a15d6
-                |          |          0x5a175a
-                |          |          0x5a0ee8
-                |          |          0x5a0f9a
-                |          |          0x58d88d
-                |          |          0x53398b
-                |          |          0x4ecee9
-                |          |          0x4d1bf5
-                |          |          0x501726
-                |          |          0x57779d
-                |          |          0x47247a
-                |          |          __libc_start_main
-                |          |          0x4d0a45
-                |          |          
-                |          |--4.05%-- 0x21a8000
-                |          |          
-                |          |--4.05%-- 0x1
-                |          |          
-                |          |--2.70%-- 0x6000008f00b0
-                |          |          
-                |          |--2.70%-- 0x4ecee9
-                |          |          0x4d1bf5
-                |          |          0x501726
-                |          |          0x57779d
-                |          |          0x47247a
-                |          |          __libc_start_main
-                |          |          0x4d0a45
-                |          |          
- 
+                |           --100.00%-- main
+                 --1.97%-- [...]
+
+    59.90%     0.00%  scylla   scylla                       [.] app_template::run_deprecated                                                                                             
+             |
+             ---app_template::run_deprecated
+                |          
+                |--94.54%-- main
+                 --5.46%-- [...]
+
+    56.63%     0.00%  scylla   scylla                       [.] main                                                                                                                     
+             |
+             ---main
+
+    39.41%     1.03%  scylla   scylla                       [.] logalloc::tracker::impl::compact_on_idle                                                                                 
+             |
+             ---logalloc::tracker::impl::compact_on_idle
+                reactor::run
+                app_template::run_deprecated
+                main
+
+    22.20%    21.51%  scylla   scylla                       [.] std::__adjust_heap<__gnu_cxx::__normal_iterator<logalloc::region_impl**, std::vector<logalloc::region_impl*, std::allocat
+             |
+             ---std::__adjust_heap<__gnu_cxx::__normal_iterator<logalloc::region_impl**, std::vector<logalloc::region_impl*, std::allocator<logalloc::region_impl*> > >, long, logalloc::
+                logalloc::tracker::impl::compact_on_idle
+                reactor::run
+                app_template::run_deprecated
+                main
+
+    17.04%     0.52%  scylla   scylla                       [.] reactor::run_tasks           
 ```
 
   
