@@ -1,4 +1,4 @@
-To save time and increase the likelihoods of a solution, please follow the following guides lines when reporting a Scylla performance problem.
+To save time and increase the likelihoods of a solution, please follow the following guidelines when reporting a Scylla performance problem.
 
 ### Information to include in your mail
 
@@ -40,8 +40,8 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 
 * [quickstats](https://github.com/avikivity/quickstats) is small util which measures the network utilization every 100ms.  If the traffic is close to the effective bandwidth, the network might be the bottleneck
 
-## Advance information collection
-Use `perf record` to capture data from one of the cpu (0 in this example)
+## Advanced information collection
+Use `perf record` to capture data from one of the CPUs (0 in this example)
 
 ```sh
 ps -C scylla
