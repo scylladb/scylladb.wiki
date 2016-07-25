@@ -40,5 +40,58 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 
 * [quickstats](https://github.com/avikivity/quickstats) is small util which measures the network utilization every 100ms.  If the traffic is close to the effective bandwidth, the network might be the bottleneck
 
+## Advance information collection
+Use `perf record` to capture data from one of the cpu (0 in this example)
+
+```sh
+ps -C scylla
+  PID TTY          TIME CMD
+ 1888 ?        00:00:54 scylla
+```
+
+(using scylla pid 1888)
+
+```sh
+sudo perf record --call-graph dwarf -C 0 -F 99 -p 1888 -g -- sleep 10
+sudo perf report --stdio
+
+...
+
+    33.45%     0.00%  scylla   [kernel.kallsyms]   [k] system_call_fastpath               
+             |
+             ---system_call_fastpath
+                |          
+                |--91.49%-- __libc_send
+                |          |          
+                |          |--40.54%-- 0x5a15d6
+                |          |          0x5a175a
+                |          |          0x5a0ee8
+                |          |          0x5a0f9a
+                |          |          0x58d88d
+                |          |          0x53398b
+                |          |          0x4ecee9
+                |          |          0x4d1bf5
+                |          |          0x501726
+                |          |          0x57779d
+                |          |          0x47247a
+                |          |          __libc_start_main
+                |          |          0x4d0a45
+                |          |          
+                |          |--4.05%-- 0x21a8000
+                |          |          
+                |          |--4.05%-- 0x1
+                |          |          
+                |          |--2.70%-- 0x6000008f00b0
+                |          |          
+                |          |--2.70%-- 0x4ecee9
+                |          |          0x4d1bf5
+                |          |          0x501726
+                |          |          0x57779d
+                |          |          0x47247a
+                |          |          __libc_start_main
+                |          |          0x4d0a45
+                |          |          
+ 
+```
 
   
