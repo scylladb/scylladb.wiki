@@ -7,11 +7,13 @@ This wiki describe how to add EBS to an instance and copy the data between insta
 2. Attach the EBS volume to the instance using GUI
 3. SSH to the instance
 4. Run lsblk to see available mount disks
-> $ lsblk
+`$ lsblk`
 NAME  MAJ:MIN  RM  SIZE RO TYPE MOUNT POINT
 xvda1   202:80             0     10G  0     disk
 xvdf       202:1              0      8G  0      disk 
-	Here the EBS is 8GB size
+	
+Here the EBS is 8GB size
+
 5. Run $ sudo file -s /dev/xvdf
 /dev/xvdf: data - meaning that there is no file system on the EBS
 6. Run $ sudo mkfs -t xfs device_name 
