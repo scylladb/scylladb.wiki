@@ -26,11 +26,11 @@ The following should help find out the bottleneck of your deployment. You should
 #### Scylla metrics
 You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22/scyllatop/) or use an external monitoring service like [Grafana](https://github.com/scylladb/scylla-grafana-monitoring)
 
-#### Metric to look at: Client
+#### Metric to collect: Client
 
 * client side: look for client side CPU using `top`. If the CPU is close to 100%, the bottleneck is the client CPU. In this case, you should add more loaders to stress Scylla.
 
-#### Metric to look at: Server
+#### Metric to collect: Server
 
 * Scylla metric: `reactor.load` - If the load is close to 100%, the bottleneck is Scylla CPU. Note that the CPU load using `top` is [not a good metric for Scylla](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that)
 
@@ -38,13 +38,17 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 
 * `iostat -x 1` To observe the disk utilization. If the `%util` is close to 100%, the disk might be the bottleneck.
 
-* [quickstats](https://github.com/avikivity/quickstats) is small util which measures the network utilization every 100ms.  If the traffic is close to the effective bandwidth, the network might be the bottleneck
+* `sudo perf record --call-graph dwarf -C 0 -F 99 -p $(ps -C scylla -o pid --no-headers) -g sleep 10` collect run time stats
 
-## Advanced information collection
+Or run the `sudo ./collect-runtime-info.sh` ([source](https://gist.github.com/tzach/b2cf347a198e63939643a1af910b036e)) which does all of the above, except scyllatop and upload the compressed result to s3. You can also see the results in `./report` dir
+
+(prerequisites: perf)
+
+## Analyze perf results yourself
 
 * prerequisites: perf, scylla-debuginfo
 
-To install scylla-debuginfo:
+Install scylla-debuginfo:
 
 * CentOS `sudo yum install scylla-debuginfo`
 * Scylla AMI:
@@ -52,18 +56,12 @@ To install scylla-debuginfo:
   * `sudo yum clean all`
   * `sudo yum install scylla-debuginfo`
 
-Use `perf record` to capture data from one of the CPUs (0 in this example)
+* Run the `perf` command as above
 
-```sh
-ps -C scylla
-  PID TTY          TIME CMD
- 1888 ?        00:00:54 scylla
+* open the result locally:
+
 ```
 
-(using scylla pid 1888)
-
-```sh
-sudo perf record --call-graph dwarf -C 0 -F 99 -p 1888 -g -- sleep 10
 sudo perf report --stdio
 
 ...
