@@ -41,6 +41,15 @@ split -b 1GB core.19644.xz
 ```
 and upload the files one by one using the same method above, and the same uuid.
 
+### Prometheus
+When using [Grafana and Prometheus to monitor Scylla](https://github.com/scylladb/scylla-grafana-monitoring), sharing the metrics stored in Prometheus is very useful. Here is how to do it (from the monitoring server)
+
+1. `sudo docker ps` to validate Prometheus instance is running
+2. `sudo docker cp a64bf3ba0b7f:/prometheus /tmp/prometheus_data` to download the DB, use your CONTAINER ID instead of a64bf3ba0b7f
+3. `sudo gzip -r /tmp/prometheus_data` to zip the file
+4. Upload the file to s3 (see `curl` above)
+
+
 ### Download the report
 (private)
 https://github.com/scylladb/scylla-enterprise/wiki/How-download-a-reported-a-Scylla-problem
