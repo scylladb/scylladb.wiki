@@ -12,7 +12,9 @@ sudo dnf install Cython python-psutil python-yaml libev libev-devel
 sudo pip install -I cassandra-driver==2.7.2
 ```
 
-### Prepare scylla dir 
+### Prepare the Scylla Directory
+
+By `scylla-dir` here we mean the directory holding your clone of the Scylla git repository (`git clone https://github.com/scylladb/scylla.git`).
 
 * download scylla-jmx (```git clone https://github.com/scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it with ```mvn install```
 * download scylla-tools-java (```git clone https://github.com/scylladb/scylla-tools-java.git```) anywhere, and compile it (```ant```)
