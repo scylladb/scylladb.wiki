@@ -39,3 +39,15 @@ xvdm       202:1              0      8G     0      disk
 16. `$ mkdir new_scylla_data`
 17. Mount the EBS volume to the new folder that you created
 `$ mount /dev/xvdm new_scylla_data`
+
+
+EBS Location
+US East (N. Virginia)
+https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Volumes:search=bench;sort=tag:Name
+Volume name
+Benchmark_data - Don't delete
+Snapshot
+Benchmark_snap_dont_delete_25.7
+
+Please take snapshots if you are doing any changes. 
+Also deattach and attach are long process - make sure not to do hasty action (it can ruin the EBS - it happens to me one time on small volume). 
