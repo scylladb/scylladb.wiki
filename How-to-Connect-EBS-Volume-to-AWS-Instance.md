@@ -43,6 +43,7 @@ xvdm       202:1              0      8G     0      disk
 
 EBS Location
 US East (N. Virginia)
+
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Volumes:search=bench;sort=tag:Name
 Volume name
 Benchmark_data - Don't delete
