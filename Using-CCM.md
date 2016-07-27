@@ -3,7 +3,7 @@
 * Install requirements https://github.com/cloudius-systems/scylla-ccm#requirements
 * Install an appropriate version of the Cassandra Python driver. Currently, too old or too new versions will not work correctly, so install specifically version 2.7.2: To do this, first remove your distribution's version, if any (`rpm -e python-cassandra-driver`) and then install version 2.7.2 with ```pip install -I cassandra-driver==2.7.2```.
   The first step (removing your distribution's version) is important, so that when you upgrade your distribution, it doesn't revert you to the wrong version of the package.
-* Download scylla-ccm: ```git clone git@github.com:cloudius-systems/scylla-ccm.git```
+* Download scylla-ccm: ```git clone https://github.com/cloudius-systems/scylla-ccm.git```
 
 **Fedora:**
 
@@ -14,8 +14,8 @@ sudo pip install -I cassandra-driver==2.7.2
 
 ### Prepare scylla dir 
 
-* download scylla-jmx (```git clone git@github.com:scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it with ```mvn install```
-* download scylla-tools-java (```git clone git@github.com:scylladb/scylla-tools-java.git```) anywhere, and compile it (```ant```)
+* download scylla-jmx (```git clone https://github.com/scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it with ```mvn install```
+* download scylla-tools-java (```git clone https://github.com/scylladb/scylla-tools-java.git```) anywhere, and compile it (```ant```)
 * create a resources directory `<scylla-dir>/resources`
 * create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
 
