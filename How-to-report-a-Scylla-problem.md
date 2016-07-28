@@ -46,8 +46,8 @@ When using [Grafana and Prometheus to monitor Scylla](https://github.com/scyllad
 
 1. `sudo docker ps` to validate Prometheus instance is running
 2. `sudo docker cp a64bf3ba0b7f:/prometheus /tmp/prometheus_data` to download the DB, use your CONTAINER ID instead of a64bf3ba0b7f
-3. `sudo gzip -r /tmp/prometheus_data` to zip the file
-4. Upload the file to s3 (see `curl` above)
+3. `sudo tar -zcvf /tmp/prometheus_data.tar.gz /tmp/prometheus_data/` to zip the file
+4. Upload the file `/tmp/prometheus_data.tar.gz`to s3 (see `curl` above)
 
 
 ### Download the report
