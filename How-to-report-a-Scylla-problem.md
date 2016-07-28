@@ -40,6 +40,10 @@ This method has a 5GB limit size per file. If your core file is bigger, split it
 split -b 1GB core.19644.xz
 ```
 and upload the files one by one using the same method above, and the same uuid.
+For example:
+```
+for f in $(ls xa*); do sudo curl --request PUT --upload-file "$f" "scylladb-users-upload.s3.amazonaws.com/$report_uuid/$f" ; done
+```
 
 ### Prometheus
 When using [Grafana and Prometheus to monitor Scylla](https://github.com/scylladb/scylla-grafana-monitoring), sharing the metrics stored in Prometheus is very useful. Here is how to do it (from the monitoring server)
