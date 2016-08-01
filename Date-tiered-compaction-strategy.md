@@ -38,3 +38,13 @@ The strategy starts by grouping together sstables that belong to the same timesp
 
 After the strategy created groups with respective timespans, it will choose the group with the shortest
 timespan as the candidate for compaction. It will also include fully expired sstables as mentioned earlier.
+
+### Using the strategy
+
+You can start using the strategy for your column family using the following CQL statement:
+
+`
+ALTER TABLE <table> WITH compaction = {'class': 'DateTieredCompactionStrategy', 'timestamp_resolution':'<resolution>', 'base_time_seconds':'3600', 'max_sstable_age_days':'365'};
+`
+
+**timestamp_resolution** is the resolution used by the timestamp of sstables. Older clients may use **MILLISECONDS**, but CQL uses **MICROSECONDS**.
