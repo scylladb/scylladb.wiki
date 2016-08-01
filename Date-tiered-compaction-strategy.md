@@ -9,7 +9,7 @@ CREATE TABLE record (
    id text,
    time timestamp,
    event text,
-   PRIMARY KEY (weatherstation_id,event_time)
+   PRIMARY KEY (id,event_time)
 );
 `
 
