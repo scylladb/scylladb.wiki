@@ -20,7 +20,7 @@ INSERT INTO record(id,event_time,event) VALUES ('ID1','2016-08-01 07:01:00','eve
 INSERT INTO record(id,event_time,event) VALUES ('ID1','2016-08-01 07:02:00','event');
 `
 
-For the strategy to work properly, the time field has to correlate well with the insertion time.
+For the strategy to work properly, the time field (i.e. clustering key) has to correlate well with the insertion time.
 Otherwise, compacted sstable could contain data that belongs to different timespans, and read performance
 wouldn't be optimal.
 
