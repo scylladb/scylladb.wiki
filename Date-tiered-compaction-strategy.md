@@ -1,0 +1,29 @@
+This compaction strategy was introduced to improve read performance when dealing with a time series workload. That's done by compacting together sstables that belong to the same time window. The strategy also looks for fully expired sstables to reduce the amount of disk space used.
+
+Example of schema to time series:
+CREATE TABLE record (
+   id text,
+   time timestamp,
+   event text,
+   PRIMARY KEY (weatherstation_id,event_time)
+);
+
+Data is inserted as follow:
+INSERT INTO record(id,event_time,event) VALUES ('ID1','2016-08-01 07:01:00','event');
+INSERT INTO record(id,event_time,event) VALUES ('ID1','2016-08-01 07:02:00','event');
+
+For the strategy to work properly, the time field has to correlate well with the insertion time.
+Otherwise, compacted sstable could contain data that belongs to different timespans, and read performance
+wouldn't be optimal.
+
+User could ask for data using a clustering filter, look:
+SELECT * FROM record
+WHERE id='ID1'
+AND time > '2016-07-01 07:01:00'
+AND time < '2016-08-01 07:01:30';
+
+-- Internals
+The strategy starts by grouping together sstables that belong to the same timespan. Newer sstables will belong to a group with shorter timespan, whereas older sstables will belong to a group with larger timespan. In simpler words, the group in which a sstable belongs correlates to its age.
+
+After the strategy created groups with respective timespans, it will choose the group with the shortest
+timespan as the candidate for compaction. It will also include fully expired sstables as mentioned earlier.
