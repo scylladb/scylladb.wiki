@@ -47,7 +47,7 @@ You can start using the strategy for your column family using the following CQL 
 ALTER TABLE <table> WITH compaction = {'class': 'DateTieredCompactionStrategy', 'timestamp_resolution':'<resolution>', 'base_time_seconds':'3600', 'max_sstable_age_days':'365'};
 `
 
-### Let's look at some of the options used above:
+**Let's look at some of the options used above:**
 
 **timestamp_resolution** is the resolution used by the timestamp of sstables. Older clients may use **MILLISECONDS**, but CQL uses **MICROSECONDS**.
 
