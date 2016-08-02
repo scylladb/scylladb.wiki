@@ -78,7 +78,5 @@ In the Cassandra code, this logic happens in `ColumnIndex.add(OnDiskAtom column)
 
 3. Note that the original range tombstone - not just its intersection with the block - is written in each block. This means that a reader which reads the entire partition (not just one block) no longer sees the invariant that range tombstones and cells are ordered in increasing column (beginning column, for range tombstone) order - some range tombstone may a second time out-of-order. Hopefully this doesn't break anything, but we need to consider this issue carefully.
 
-Step 1 (the tracker) might not be necessary in our implementation if our in-memory data structure provides an efficient way to figure out which of the partition's range tombstones intersects with a given point (the beginning of the block). 
-
 ## Notes
 For truely huge sstable rows that we want to read tiny parts of, even the promoted index is not efficient enough, because the promoted index (and therefore the row index entry) can grow very large, and we need to read it and deserialize it all. Cassandra 3, with its different sstable format, introduced a different technique for skipping in very long rows - see [CASSANDRA-11206](https://issues.apache.org/jira/browse/CASSANDRA-11206). 
