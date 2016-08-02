@@ -11,9 +11,9 @@ cqlsh> INSERT into keyspace1.standard1  (key, "C0") VALUES (0x12345679, bigintAs
 
 Tracing session: 227aff60-4f21-11e6-8835-000000000000
 
- activity                                                                                   | timestamp                  | source    | source_elapsed
---------------------------------------------------------------------------------------------+----------------------------+-----------+----------------
-                                                                         Execute CQL3 query | 2016-07-21 11:57:21.238000 | 127.0.0.2 |              0
+ activity                                                                                         | timestamp                  | source    | source_elapsed
+--------------------------------------------------------------------------------------------------+----------------------------+-----------+----------------
+                                                                               Execute CQL3 query | 2016-07-21 11:57:21.238000 | 127.0.0.2 |              0
                                                                     Parsing a statement [shard 1] | 2016-07-21 11:57:21.238335 | 127.0.0.2 |              1
                                                                  Processing a statement [shard 1] | 2016-07-21 11:57:21.238405 | 127.0.0.2 |             71
  Creating write handler for token: 2309717968349690594 natural: {127.0.0.1} pending: {} [shard 1] | 2016-07-21 11:57:21.238433 | 127.0.0.2 |             99
@@ -25,7 +25,7 @@ Tracing session: 227aff60-4f21-11e6-8835-000000000000
                                                          Got a response from /127.0.0.1 [shard 1] | 2016-07-21 11:57:21.238950 | 127.0.0.2 |            616
                                                         Mutation successfully completed [shard 1] | 2016-07-21 11:57:21.238958 | 127.0.0.2 |            624
                                                    Done processing - preparing a result [shard 1] | 2016-07-21 11:57:21.238962 | 127.0.0.2 |            628
-                                                                           Request complete | 2016-07-21 11:57:21.238639 | 127.0.0.2 |            639
+                                                                                 Request complete | 2016-07-21 11:57:21.238639 | 127.0.0.2 |            639
 ```
 **Note** how `source_elapsed` starts over on `127.0.0.1` when execution gets there.
 
