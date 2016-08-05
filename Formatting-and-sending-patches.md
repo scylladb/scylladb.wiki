@@ -23,16 +23,12 @@ $ git checkout -b features/foo # branches from master
 To commit changes, do:
 
 ```
-$ git commit -a -s # commit everything, signoff the patches
+$ git commit -a # commit everything
 ```
 
 Please prepare a commit message for every commit:
 
 http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
-
-The sign-off procedure is explained here:
-
-http://ltsi.linuxfoundation.org/developers/signed-process
 
 Once you have commits you want to send out, use git format-patch to
 generate them.
