@@ -22,7 +22,7 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/)
 
 * [[Scylla-Compatibility-Matrix]]
 
-** Contributing to Scylla**
+**Contributing to Scylla**
 
 * [[Formatting and Sending Patches|Formatting-and-Sending-Patches]]
 
