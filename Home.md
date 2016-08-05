@@ -22,6 +22,10 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/)
 
 * [[Scylla-Compatibility-Matrix]]
 
+** Contributing to Scylla**
+
+* [[Formatting and Sending Patches|Formatting-and-Sending-Patches]]
+
 **Developer Documentation**
 
 * [[Directory Layout and Bootstrapping|Directory-layout-and-bootstrapping]]
@@ -30,4 +34,3 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/)
 * [[Gossip|Gossip]]
 * [[Schema Distribution|Schema-Distribution]]
 * [[Repair|Repair]]
-* [[Formatting and Sending Patches|Formatting-and-Sending-Patches]]
