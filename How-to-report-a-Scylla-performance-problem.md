@@ -33,7 +33,8 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 #### Metric to collect: Server
 
 * Scylla metric: `gauge-load` - If the load is close to 100%, the bottleneck is Scylla CPU. Note that the CPU load using `top` is [not a good metric for Scylla](http://www.scylladb.com/doc/faq/#i-have-an-8-core-server-and-top-shows-scylla-is-using-800-cpu-whats-up-with-that)
-scyllatop *gauge-load
+
+`scyllatop *gauge-load`
 
 * `sar -P ALL` to see if one of Scylla core is busier than the others. Use  `perf top -C0` to check the load on one CPU (0 in this example)
 
