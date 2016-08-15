@@ -67,18 +67,6 @@ Three params need to be changed:
  1. ```<branch> --> branch-1.1```
  1. ```<build> --> 8```
 
-* Promoting Fedora:
-```
-# backup
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/ s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22_backup/ --recursive
-
-# promote
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/fedora/<branch>/<build>/22/ s3://downloads.scylladb.com/rpm/fedora/<scylladb-X.X>/22/ --recursive
-```   
-
 * Promoting Centos:
 ```
 # backup
