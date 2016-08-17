@@ -109,6 +109,6 @@ systemctl status collectd-exporter.service
 ```
 
 Should show the status as Active
-Following the step 
+
 ## Server side
 Use [scylla-grafana-monitoring](https://github.com/scylladb/scylla-grafana-monitoring) to run a Prometheus/Grafana server with Scylla dashboard
