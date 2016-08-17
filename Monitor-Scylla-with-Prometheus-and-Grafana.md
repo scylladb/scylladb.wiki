@@ -68,7 +68,8 @@ Done. To Validate, direct your browser to the server address, port 9103 path /me
 For example: `http://100.100.100.100:9103/metrics`
 
 ### Running collectd_exporter as a service
-An alternative to the above step 3, it is better to run it as a service to do that
+A better alternative to the above step 3, is to run collectd_exporter as a service to do that:
+
 3. Install it
 ```
 sudo mv collectd_exporter /usr/bin/
