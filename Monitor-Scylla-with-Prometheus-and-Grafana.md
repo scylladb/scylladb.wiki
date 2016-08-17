@@ -55,9 +55,10 @@ Second we need to start collectd_exporter
 ```wget https://github.com/prometheus/collectd_exporter/releases/download/0.2.0/collectd_exporter-0.2.0.linux-amd64.tar.gz```
 
 2. extract
-...```
+```
 tar -xvf collectd_exporter-0.2.0.linux-amd64.tar.gz
 ```
+
 3. run 
 ```
 ./collectd_exporter -collectd.listen-address="0.0.0.0:65534"
