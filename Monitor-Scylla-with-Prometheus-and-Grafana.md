@@ -56,10 +56,9 @@ Second we need to start collectd_exporter
 
 2. extract
 ```
-gunzip collectd_exporter-0.2.0.linux-amd64.tar.gz
-tar -xvf collectd_exporter-0.2.0.linux-amd64.tar
+tar -xvf collectd_exporter-0.2.0.linux-amd64.tar.gz
 ```
-2. run 
+3. run 
 ```
 ./collectd_exporter -collectd.listen-address="0.0.0.0:65534"
 ```
@@ -68,5 +67,45 @@ tar -xvf collectd_exporter-0.2.0.linux-amd64.tar
 Done. To Validate, direct your browser to the server address, port 9103 path /metrics.
 For example: `http://100.100.100.100:9103/metrics`
 
+### Running collectd_exporter as a service
+An alternative to the above step 3, it is better to run it as a service to do that
+3. Install it
+```
+sudo mv collectd_exporter /usr/bin/
+```
+
+4. create a service file
+```
+cat> collectd-exporter.service << EOF
+[Unit]
+Description=Collectd Exporter
+
+[Service]
+Type=simple
+User=scylla
+Group=scylla
+ExecStart=/usr/bin/collectd_exporter
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo mv collectd-exporter.service /etc/systemd/system/
+```
+
+Note that the above service file assumes that there is a scylla user, if there is none, use the same user you use to run scylla.
+
+5. starting the service
+```
+systemctl start collectd-exporter.service
+```
+
+6. testing the service
+```
+systemctl status collectd-exporter.service
+```
+
+Should show the status as Active
+Following the step 
 ## Server side
 Use [scylla-grafana-monitoring](https://github.com/scylladb/scylla-grafana-monitoring) to run a Prometheus/Grafana server with Scylla dashboard
