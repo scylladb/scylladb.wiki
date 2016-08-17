@@ -51,13 +51,15 @@ sudo service collectd restart
 
 Second we need to start collectd_exporter
 
-1. download collectd_exporter  
+1. download collectd_exporter
+```
+wget https://github.com/prometheus/collectd_exporter/releases/download/0.2.0/collectd_exporter-0.2.0.linux-amd64.tar.gz
+```
 
-```wget https://github.com/prometheus/collectd_exporter/releases/download/0.2.0/collectd_exporter-0.2.0.linux-amd64.tar.gz```
+2. extract
 
-2. extract  
-
-```tar -xvf collectd_exporter-0.2.0.linux-amd64.tar.gz
+```
+tar -xvf collectd_exporter-0.2.0.linux-amd64.tar.gz
 ```
 
 3. run
