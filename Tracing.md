@@ -99,27 +99,27 @@ If we need trace points for a specific session we may query `events` table for t
 #### Descriptions of columns
 `events` columns are quite straight forward. The most interesting among them are:
 
-* session_id: ID of a session this trace
-* event_id: ID of this specific trace entry
-* activity: a trace message
-* source: address of a Node where the trace entry has been created
-* source_elapsed: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples above)
-* thread: currently this contains a number of a shard on which this trace point has been taken
+* `session_id`: ID of a session this trace
+* `event_id`: ID of this specific trace entry
+* `activity`: a trace message
+* `source`: address of a Node where the trace entry has been created
+* `source_elapsed`: a number of microseconds passed since the beginning of the tracing session on a specific Node (see examples above)
+* `thread`: currently this contains a number of a shard on which this trace point has been taken
 
 
 `sessions` columns are:
 
-* session_id: ID of this tracing session
-* command: currently this may only have a "QUERY" value
-* client: address of a Client that has sent this query
-* coordinator: address of a coordinator that received this query from a Client
-* duration: the total duration of this tracing session 
-* parameters: this map contains string pairs that describe the query which may include:
+* `session_id`: ID of this tracing session
+* `command`: currently this may only have a "QUERY" value
+* `client`: address of a Client that has sent this query
+* `coordinator`: address of a coordinator that received this query from a Client
+* `duration`: the total duration of this tracing session 
+* `parameters`: this map contains string pairs that describe the query which may include:
    * query string
    * consistency level
    * etc.
-* request: a short string describing the current query, like "Execute CQL3 query"
-* started_at: is a timestamp taken when tracing session has began
+* `request`: a short string describing the current query, like "Execute CQL3 query"
+* `started_at`: is a timestamp taken when tracing session has began
 
 ### Slow queries logging
 #### The motivation
@@ -154,13 +154,13 @@ CREATE TABLE system_traces.node_slow_log (
 ```
 
 Columns are:
-* start_time and date: time when the query has began
-* node_ip: Address of a Coordinator Node
-* shard: shard ID on a Coordinator, where the query has been handled
-* command: the query command, e.g. `select * from my_ks.my_cf`
-* duration: the duration of a query handling in miscroseconds
-* parameters: query parameters like a `parameters` column in a system_traces.sessions table
-* session_id: the corresponding Tracing session ID
-* source_ip: Address of a Client that sent this query
-* table_names: a list of tables used for this query, where applicable
-* username: a user name used for authentication with this query
+* `start_time` and `date`: time when the query has began
+* `node_ip`: Address of a Coordinator Node
+* `shard`: shard ID on a Coordinator, where the query has been handled
+* `command`: the query command, e.g. `select * from my_ks.my_cf`
+* `duration`: the duration of a query handling in miscroseconds
+* `parameters`: query parameters like a `parameters` column in a system_traces.sessions table
+* `session_id`: the corresponding Tracing session ID
+* `source_ip`: Address of a Client that sent this query
+* `table_names`: a list of tables used for this query, where applicable
+* `username`: a user name used for authentication with this query
