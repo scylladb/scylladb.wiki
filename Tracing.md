@@ -96,8 +96,8 @@ Traces are created in a context of a `tracing session`. For instance, if we trac
 
 If we need trace points for a specific session we may query `events` table for this session's ID (see examples above).
 
-#### Descriptions of columns
-`events` columns are quite straight forward. The most interesting among them are:
+##### `events` columns descripton
+`events` columns are quite straight forward:
 
 * `session_id`: ID of a session this trace
 * `event_id`: ID of this specific trace entry
@@ -107,7 +107,7 @@ If we need trace points for a specific session we may query `events` table for t
 * `thread`: currently this contains a number of a shard on which this trace point has been taken
 
 
-`sessions` columns are:
+##### `sessions` columns description
 
 * `session_id`: ID of this tracing session
 * `command`: currently this may only have a "QUERY" value
@@ -135,7 +135,7 @@ Thereby, when we detect a slow query we are going to get a valuable tracing data
 TBD - add the contents here once the feature is in a tree and after Amnon adds the corresponding API commands.
 
 #### node_slow_log table
-Schema is as follows:
+##### Schema
 ```
 CREATE TABLE system_traces.node_slow_log (
     start_time timeuuid,
@@ -153,7 +153,7 @@ CREATE TABLE system_traces.node_slow_log (
 )
 ```
 
-Columns are:
+##### Columns description
 * `start_time` and `date`: time when the query has began
 * `node_ip`: Address of a Coordinator Node
 * `shard`: shard ID on a Coordinator, where the query has been handled
