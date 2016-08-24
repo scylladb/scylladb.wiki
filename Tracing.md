@@ -121,3 +121,46 @@ If we need trace points for a specific session we may query `events` table for t
 * request: a short string describing the current query, like "Execute CQL3 query"
 * started_at: is a timestamp taken when tracing session has began
 
+### Slow queries logging
+#### The motivation
+Many times in real life installations one of the most important parameters of the system is the longest response time. Naturally, the shorter it is - the better. Therefore capturing the request that take a long time and understanding why it took it so long is a very critical and challenging task.
+
+#### The solution
+The "slow query logging" is a ScyllaDB feature that is going to greatly ease the debugging related to the long requests. 
+When enabled it would record the queries with the handling time above the specified threshold. As a result there will be created a new record in a `system_traces.node_slow_log` table. All tracing records created in a context of this query on a Coordinator Node will be written as well. In addition, if handling on some replica takes too long, its traces are going to be stored too.
+
+Thereby, when we detect a slow query we are going to get a valuable tracing data that would greatly help us to understand what was the query and why it took so long to complete. 
+
+#### How to enable and configure
+TBD - add the contents here once the feature is in a tree and after Amnon adds the corresponding API commands.
+
+#### node_slow_log table
+Schema is as follows:
+```
+CREATE TABLE system_traces.node_slow_log (
+    start_time timeuuid,
+    node_ip inet,
+    shard int,
+    command text,
+    date timestamp,
+    duration int,
+    parameters map<text, text>,
+    session_id uuid,
+    source_ip inet,
+    table_names set<text>,
+    username text,
+    PRIMARY KEY (start_time, node_ip, shard)
+)
+```
+
+Columns are:
+* start_time and date: time when the query has began
+* node_ip: Address of a Coordinator Node
+* shard: shard ID on a Coordinator, where the query has been handled
+* command: the query command, e.g. `select * from my_ks.my_cf`
+* duration: the duration of a query handling in miscroseconds
+* parameters: query parameters like a `parameters` column in a system_traces.sessions table
+* session_id: the corresponding Tracing session ID
+* source_ip: Address of a Client that sent this query
+* table_names: a list of tables used for this query, where applicable
+* username: a user name used for authentication with this query
