@@ -68,27 +68,16 @@ Three params need to be changed:
  1. ```<build> --> 8```
 
 * Promoting Centos:
-```
+```console
 # backup
-./scripts/backup-centos-repo scylladb-X.X
+./scripts/backup-centos-repo <scylladb-X.X>
 
 # promote
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/scylla/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/unstable/centos/<branch>/<build>/3rdparty/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ --recursive
-
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/noarch/repodata/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/x86_64/repodata/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7Server/ --recursive
-
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7Server/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7Server/ --recursive
+$ ./scripts/promote-centos-repo <scylladb-X.X> <branch> <build>
 ```
 
 * Promoting Ubuntu:
-```
+```console
 # backup
 ./scripts/backup-ubuntu-repo
 
