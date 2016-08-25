@@ -70,10 +70,7 @@ Three params need to be changed:
 * Promoting Centos:
 ```
 # backup
-aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7_backup/ --recursive
-aws s3 rm s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7_backup/ --recursive
+./scripts/backup-centos-repo scylladb-X.X
 
 # promote
 aws s3 rm s3://downloads.scylladb.com/rpm/centos/<scylladb-X.X>/7/noarch/repodata/ --recursive
@@ -93,11 +90,7 @@ aws s3 cp s3://downloads.scylladb.com/rpm/3rdparty/centos/<scylladb-X.X>/7/ s3:/
 * Promoting Ubuntu:
 ```
 # backup
-aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/trusty/ s3://downloads.scylladb.com/deb/ubuntu/dists/trusty_backup/ --recursive
-aws s3 rm s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursive
-aws s3 cp s3://downloads.scylladb.com/deb/ubuntu/dists/xenial/ s3://downloads.scylladb.com/deb/ubuntu/dists/xenial_backup/ --recursive
-
+./scripts/backup-ubuntu-repo
 
 # promote 
 aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
