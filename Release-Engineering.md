@@ -70,7 +70,7 @@ Three params need to be changed:
 * Promoting Centos:
 ```console
 # backup
-./scripts/backup-centos-repo <scylladb-X.X>
+$ ./scripts/backup-centos-repo <scylladb-X.X>
 
 # promote
 $ ./scripts/promote-centos-repo <scylladb-X.X> <branch> <build>
@@ -79,11 +79,11 @@ $ ./scripts/promote-centos-repo <scylladb-X.X> <branch> <build>
 * Promoting Ubuntu:
 ```console
 # backup
-./scripts/backup-ubuntu-repo
+$ ./scripts/backup-ubuntu-repo
 
 # promote 
-aws s3 cp s3://downloads.scylladb.com/deb/unstable/ubuntu/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
-aws s3 cp s3://downloads.scylladb.com/deb/unstable/xenial/<branch>/<build>/dists/ s3://downloads.scylladb.com/deb/ubuntu/dists/ --recursive
+$ ./scripts/promote-ubuntu-14.04-repo <branch> <build>
+$ ./scripts/promote-ubuntu-16.04-repo <branch> <build>
 ```
 
 * Sanity test promoted items:
