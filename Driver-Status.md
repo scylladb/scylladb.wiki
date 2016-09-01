@@ -1,7 +1,7 @@
 ### Scylla Cassandra Driver compatibility status
 
 Scylla support CQL binary protocol version 3, each Cassandra version which support it will work.
-Table below present the current (Jan 2016) status of driver testing.
+The table below present the current status (as of August 2016) of driver testing.
 
 
 Driver | Version | Status | Comments
