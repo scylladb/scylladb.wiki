@@ -14,5 +14,6 @@ Driver | version | status | comments
 [nodejs-driver](https://github.com/datastax/nodejs-driver) | 2.2 | should work, not fully tested yet
 [cpp-driver](https://github.com/datastax/cpp-driver) | 2.2 | should work, not fully tested yet
 [php-driver ](https://github.com/datastax/php-driver) | v1.1.0 | Works | [how to install](https://github.com/scylladb/scylla/wiki/Installing-the-DataStax-PHP-driver)
+[Kassandra - Swift driver](https://github.com/IBM-Swift/Kassandra) | 0.1.1 | works |
 [Astyanax](https://github.com/Netflix/astyanax) | Not supported | Do not support Cassandra 2.1 or CQL
 [Hector](https://github.com/hector-client/hector) | Not supported | Do not support Cassandra 2.1 or CQL | project no longer active
