@@ -12,7 +12,7 @@ Unlike other monitoring stacks, like Graphite, Prometheus **pull** metrics from 
 By default, Scylla pushes metrics in collectd format to the local server. To have Prometheus read the metrics, we will run a local [collectd_exporter](https://github.com/prometheus/collectd_exporter) server on each Scylla node.
 collectd_exporter act as collectd server and expose the metrics as HTTP server for Prometheus.
 
-first, we need the local collectd server to forward metrics to collectd_exporter.
+First, we need the local collectd server to forward metrics to collectd_exporter.
 Update `/etc/collectd.d/scylla.conf` as proxy
 ```
 LoadPlugin network
