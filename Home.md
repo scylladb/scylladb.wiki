@@ -3,6 +3,7 @@
 Welcome to the Scylla wiki!
 
 **Releases**
+
 For new releases check Scylla [blog](http://www.scylladb.com/blog/)
 
 * [[RELEASE Scylla 1.0]]
