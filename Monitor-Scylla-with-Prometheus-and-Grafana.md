@@ -61,7 +61,7 @@ tar -xvf collectd_exporter-0.2.0.linux-amd64.tar.gz
 ```
 3. run  
   ```
-./collectd_exporter -collectd.listen-address="0.0.0.0:65534"
+./collectd_exporter -collectd.listen-address=0.0.0.0:65534
 ```
 
 (source: https://github.com/prometheus/collectd_exporter)
