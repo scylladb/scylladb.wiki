@@ -100,12 +100,12 @@ Note that the above service file assumes that there is a scylla user, if there i
 
 5. starting the service
 ```
-systemctl start collectd-exporter.service
+sudo systemctl start collectd-exporter.service
 ```
 
 6. testing the service
 ```
-systemctl status collectd-exporter.service
+sudo systemctl status collectd-exporter.service
 ```
 
 Should show the status as Active
