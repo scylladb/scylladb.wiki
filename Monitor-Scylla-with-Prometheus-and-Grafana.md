@@ -87,7 +87,7 @@ Description=Collectd Exporter
 Type=simple
 User=scylla
 Group=scylla
-ExecStart=/usr/bin/collectd_exporter
+ExecStart=/usr/bin/collectd_exporter -collectd.listen-address=0.0.0.0:65534
 
 [Install]
 WantedBy=multi-user.target
