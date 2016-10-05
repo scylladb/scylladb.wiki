@@ -132,7 +132,25 @@ When enabled it would record the queries with the handling time above the specif
 Thereby, when we detect a slow query we are going to get a valuable tracing data that would greatly help us to understand what was the query and why it took so long to complete. 
 
 #### How to enable and configure
-`curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" "http://127.0.0.1:10000/storage_service/slow_query?enable=<true|false>&ttl=<in seconds>&threshold=<threshold in microseconds>"`
+By default slow query logging is disabled.
+There is a REST API that allows configuring and querying the current configuration of this feature.
+To set the parameters run:
+`curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" "http://<Node's address>:10000/storage_service/slow_query?enable=<true|false>&ttl=<in seconds>&threshold=<threshold in microseconds>"`
+
+e.g. in order to disable the feature on a Node with an address `127.0.0.1`, set the `ttl` to 8600s and a threshold to 10000us: 
+
+`curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" "http://127.0.0.1:10000/storage_service/slow_query?enable=false&ttl=8600&threshold=10000"`
+
+To get the current configuration run:
+`curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" "http://<Node's 
+address>:10000/storage_service/slow_query"`
+
+e.g. after the POST command above the query result will look as below:
+```
+$ curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" "http://127.0.0.1:10000/storage_service/slow_query"
+{"threshold": 10000, "enable": false, "ttl": 8600}
+$
+```
 
 #### node_slow_log table
 ##### Schema
