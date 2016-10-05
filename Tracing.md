@@ -132,7 +132,7 @@ When enabled it would record the queries with the handling time above the specif
 Thereby, when we detect a slow query we are going to get a valuable tracing data that would greatly help us to understand what was the query and why it took so long to complete. 
 
 #### How to enable and configure
-TBD - add the contents here once the feature is in a tree and after Amnon adds the corresponding API commands.
+`curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" "http://127.0.0.1:10000/storage_service/slow_query?enable=<true|false>&ttl=<in seconds>&threshold=<threshold in microseconds>"`
 
 #### node_slow_log table
 ##### Schema
