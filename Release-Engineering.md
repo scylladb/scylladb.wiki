@@ -97,8 +97,15 @@ $ ./scripts/promote-ubuntu-16.04-repo <branch> <build>
 
 CentOS:
 
-```shell
+```console
 $ ./scripts/upload-centos-repo-file <version> # where <version> is 1.4, for example.
+```
+
+Ubuntu:
+
+```console
+$ ./scripts/upload-ubuntu-14.04-repo-file <version> # where <version> is 1.4, for example.
+$ ./scripts/upload-ubuntu-16.04-repo-file <version> # where <version> is 1.4, for example.
 ```
 
 ### Build and publish the Docker image
