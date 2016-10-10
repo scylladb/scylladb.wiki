@@ -93,6 +93,14 @@ $ ./scripts/promote-ubuntu-16.04-repo <branch> <build>
 * Launch an AMI build with branch specific info
       1. This will test the AMI after creation
 
+### Generate repository metadata
+
+CentOS:
+
+```shell
+$ ./scripts/upload-centos-repo-file <version> # where <version> is 1.4, for example.
+```
+
 ### Build and publish the Docker image
 
 In the ``scylla.git`` repository, run the following commands:
