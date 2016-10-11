@@ -3,9 +3,9 @@ The following is a quick and dirty instruction on how to set a Prometheus / Graf
 
 Note this is NOT a production setup. For that, you probably need to run all program below as services etc
 
+# 1.3.x instructions
 ## Setting Scylla
 *I'm using 100.100.100.100 as Scylla node IP example*
-
 
 ### collectd_exporter
 Unlike other monitoring stacks, like Graphite, Prometheus **pull** metrics from servers.
