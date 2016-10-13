@@ -12,6 +12,9 @@ Or run the [this script](https://gist.github.com/tzach/03e23eb56b64e1f143c8) whi
 
 ## Core Dump
 When Scylla fails, it should create a core dump which can later be used to debug the issue.
+
+If you are not running any of the officially released Scylla binaries, you need to attach the scylla executable as well. If the executable is stripped from debug info, you will need to provide debug info file as well. If you're running officially released version, just mention which Scylla version it is and for which OS.
+
 Starting from scylla 0.14 coredumps are written to `/var/lib/scylla/coredump`
 
 ### systemd
