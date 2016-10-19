@@ -35,9 +35,11 @@ Counters are represented as sets of, so called, shards which are triples contain
 * logical clock – incremented each time owning node modifies the shard value
 * current value – sum of increments and decrements done by the owning node
 
-When a counter is modified the node performing that operation reads its shard, increments logical clock, updates current value and then sends the new version to the replicas. Reading the actual counter value requires summing values of each node shards.
+During each write operation one of the replicas is chosen as a leader. The leader reads its shard, increments logical clock, updates current value and then sends the new version of its shard to the other replicas.
 
-Shards owned by the same node are merged (see below) so that each counter cell contains only one shard for each replica.
+Shards owned by the same node are merged (see below) so that each counter cell contains only one shard for each replica. Reading the actual counter value requires summing values of each node shards.
+
+The number of shards in a counter cell is at most the number of nodes that at any point were responsible for the partition range to which that counter belong.
 
 ### Legacy shards
 Shards as described above are called *global shards* and are used by Cassandra 2.1 and newer. There are two older types of shards that were used previously and are now supported only for compatibility reasons.
@@ -60,7 +62,7 @@ Computing a digest of counter cells needs to be done so that types of the shards
 ## Writes
 1. Counter update starts with a client sending counter delta as a long (CQL3 `bigint`) to the coordinator.
 2. CQL3 or Thrift create a `CounterMutation` containing `CounterUpdateCell` which is just a delta.
-3. Coordinator chooses the leader of the counter update and sends it the mutation.
+3. Coordinator chooses the leader of the counter update and sends it the mutation. The leader is always one of the replicas owning the partition modified counter belongs to.
 4. Now, the leader needs to transform counter deltas (`CounterUpdateCell`) into shards (stored in `CounterCell`). To do that it, for each counter the current value of the shards it owns is read and a global shard with that value modified by the delta is created.
 5. The mutation with newly created global shards in `CounterCell` is both used to update memtable on the leader as well as sent to the other nodes for replication.
 
