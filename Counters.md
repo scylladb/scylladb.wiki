@@ -66,6 +66,15 @@ Computing a digest of counter cells needs to be done so that types of the shards
 4. Now, the leader needs to transform counter deltas (`CounterUpdateCell`) into shards (stored in `CounterCell`). To do that it, for each counter the current value of the shards it owns is read and a global shard with that value modified by the delta is created.
 5. The mutation with newly created global shards in `CounterCell` is both used to update memtable on the leader as well as sent to the other nodes for replication.
 
+### Choosing leader
+Choosing a replica which becomes a leader for a counter update is completely at the coordinator discretion. It is not a static role in any way and any concurrent update could be forwarded to a different leader. This means that all problems related to leader election are avoided.
+
+The coordinator chooses the leader using the following algorithm:
+
+1. If the coordinator can be a leader it chooses itself.
+2. Otherwise, a random replica from the local DC is chosen.
+3. If there is no egligible node available in the local DC the replica closest to the coordinator (according to the snitch) is chosen.
+
 ### Counter cache
 Since updating a counter requires reading its local value beforehand Cassandra uses a counter cache which stores just local (i.e. owned by this node) logical clocks and counter values.
 
