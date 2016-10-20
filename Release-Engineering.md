@@ -72,6 +72,9 @@ Three params need to be changed:
 # backup
 $ ./scripts/backup-centos-repo <scylladb-X.X>
 
+# verify
+$ ./scripts/list-centos-artifacts <branch> <build>
+
 # promote
 $ ./scripts/promote-centos-repo <scylladb-X.X> <branch> <build>
 ```
@@ -80,6 +83,10 @@ $ ./scripts/promote-centos-repo <scylladb-X.X> <branch> <build>
 ```console
 # backup
 $ ./scripts/backup-ubuntu-repo
+
+# verify
+$ ./scripts/list-ubuntu-14.04-artifacts <scylladb-X.X> <branch> <build>
+$ ./scripts/list-ubuntu-16.04-artifacts <scylladb-X.X> <branch> <build>
 
 # promote 
 $ ./scripts/promote-ubuntu-14.04-repo <branch> <build>
