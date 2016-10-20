@@ -24,19 +24,20 @@
 
   Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
 
-   For each new jenkins job:
+For each new jenkins job:
    
-   # Clone the existing job of the previous release
-   # Update reference in the job to the branch (by replacing previous branch references)
-   # Update reference in the job to previous release jobs (by replacing the previous release references) 
+   1. Clone the existing job of the previous release
+   1. Update reference in the job to the branch (by replacing previous branch references)
+   1. Update reference in the job to previous release jobs (by replacing the previous release references) 
 
-   The order of creation to avoid dependency issues is
 
-   # scylla-XX-longevity, scylla-XX-ami-test
-   # scylla-XX-ami
-   # scylla-XX-centos-rpm-test, scylla-XX-ubunu-deb-test, scylla-XX-ubuntu-deb-16.04-test
-   # scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests
-   # scylla-XX-pkg
+The order of creation to avoid dependency issues is
+
+   1. scylla-XX-longevity, scylla-XX-ami-test
+   1. scylla-XX-ami
+   1. scylla-XX-centos-rpm-test, scylla-XX-ubunu-deb-test, scylla-XX-ubuntu-deb-16.04-test
+   1. scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests
+   1. scylla-XX-pkg
    
 
 ### Build packages
