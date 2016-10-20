@@ -19,6 +19,26 @@
 
    If a branch already exists then you need to checkout the branch in scylla-pkg and then for each submodule (scylla,scylla-jmx,scylla-tools-java,scylla-dtest,cassandra-unit-tests,scylla-ccm) pull the changes as well and then commit the update for the submodules
 
+
+### Create new jenkins jobs 
+
+  Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
+
+   For each new jenkins job:
+   
+   # Clone the existing job of the previous release
+   # Update reference in the job to the branch (by replacing previous branch references)
+   # Update reference in the job to previous release jobs (by replacing the previous release references) 
+
+   The order of creation to avoid dependency issues is
+
+   # scylla-XX-longevity, scylla-XX-ami-test
+   # scylla-XX-ami
+   # scylla-XX-centos-rpm-test, scylla-XX-ubunu-deb-test, scylla-XX-ubuntu-deb-16.04-test
+   # scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests
+   # scylla-XX-pkg
+   
+
 ### Build packages
    1. Run scylla-pkg task on jenkins with the branch name (this will launch)
    1. A scylla-submit that will run a build with the branch info
