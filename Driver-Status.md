@@ -10,7 +10,7 @@ Driver | Version | Status | Comments
 [DataStax Java Driver](https://github.com/datastax/java-driver) | 3.0.x | works |
 [DataStax Java Driver](https://github.com/datastax/java-driver) | 2.1.x | works |
 [DataStax Python Driver](https://github.com/datastax/python-driver) |  cassandra-driver (3.0.0a3) ,cassandra-pylib (0.0.0) | works |
-[DataStax C# Driver](https://github.com/datastax/csharp-driver) | 2.1 | does not work | Blocked by https://github.com/scylladb/scylla/issues/1196
+[DataStax C# Driver](https://github.com/datastax/csharp-driver) | 3.1 | works | 
 [DataStax Ruby Driver](https://github.com/datastax/ruby-driver) | v1.0.0-beta.3.| should work | not fully tested yet
 [DataStax Node.js Driver](https://github.com/datastax/nodejs-driver) | 2.2 | should work | not fully tested yet
 [DataStax C++ Driver](https://github.com/datastax/cpp-driver) | 2.2 | should work | not fully tested yet
