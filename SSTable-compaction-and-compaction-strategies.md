@@ -42,12 +42,12 @@ Cassandra has parameter compaction_throughput_mb_per_sec (default 16MB/s) that l
 
 Cassandra does compaction in a background thread, or several of those (e.g., leveled compaction, explained below, can happen in parallel). The OS divides the available cores between these background threads, and the request threads, so everything happens automatically albeit inefficiently.
 
-In Urchin, on the other hand, we have two design options to choose from:
+In Scylla, on the other hand, we have two design options to choose from:
 
-1. **Per-cpu compaction**: In Urchin, each CPU is responsible for its own shard (collection of sstables). In this option, each CPU also does the compaction of its own sstables.
+1. **Per-cpu compaction**: In Scylla, each CPU is responsible for its own shard (collection of sstables). In this option, each CPU also does the compaction of its own sstables.
 2. **Dedicated core**: In this option, one CPU (or several CPUs) is dedicated to the compaction process.
 
-**We will go with the per-cpu option**, as it fits the Urchin design much better. Since only one core can answer for a shard, if this core is busy doing some long merge, the answer will be delayed. So we must divide the compaction work into very small tasks, and make sure only a small amount of work is done on the merge before continuing the event loop. We need to figure out how small this "small amount" can be to 1. not increase latency by a significant amount, 2. make sure the merging progresses is as fast as we want it to, and 3. not waste too much performance on "context switching" between the tiny tasks.
+**We will go with the per-cpu option**, as it fits the Scylla design much better. Since only one core can answer for a shard, if this core is busy doing some long merge, the answer will be delayed. So we must divide the compaction work into very small tasks, and make sure only a small amount of work is done on the merge before continuing the event loop. We need to figure out how small this "small amount" can be to 1. not increase latency by a significant amount, 2. make sure the merging progresses is as fast as we want it to, and 3. not waste too much performance on "context switching" between the tiny tasks.
 
 # Memory use during compaction
 Compaction uses some temporary memory, and of course our goal is to limit this use.
@@ -65,7 +65,7 @@ Compaction can also require a significant amount of temporary disk space (this i
 # Caching after compaction
 Because Cassandra uses the OS's page cache for caching reads from the SSTable, it needs to take care to pre-read various partitions of the merged sstable based on the "hotness" of the pre-merge partitions. 
 
-Things are simpler (and more elegant) in Urchin which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
+Things are simpler (and more elegant) in Scylla which bypasses the OS page cache, and keeps (or plans to keep....) a **row cache**. Entries in the row cache are not changed on invalidated by the compaction operation - they already contain fully merged rows, and don't need to be evacuated or reread if the backing files change.
 
 # When to start using compacted tables
 While a compaction is in progress, if read requests come in the most straight-forward thing to do is to continue serving them from the old sstables. The more elaborate thing we could do is to start using the partially written sstable for the key range it already contains (and use the old sstables for keys outside this range).
