@@ -293,7 +293,15 @@ Option 1, is simpler, and avoids the problem we'll run into below. But unfortuna
 
 > TODO: Can redeem this option 1 by having the update always override the view row completely? Unless I'm missing something, each update to a view row always contains all the row's data (as currently read from the base table), so instead of trying to "merge" it with the old view, could we simply overwrite the old data, ignoring timestamps? In some sense, the "shadowable view tombstone" below does something similar - letting data replace a tombstone instead of being "merged" with it.
 
-So we're left with option 2:  
+So we're left with option 2: the columns are copied from the base table to the view table with the same timestamp that each column had in the base table.
+
+That creates a new problem: View rows are sometimes deleted, i.e., when a base column that is the view's key is changed. This creates in the view table a row tombstone which shadows the old columns of that row. So far so good. But what the key is changed back to its previous value, and we need to yet again re-add this row to the view table? The problem is that now, as we are in option 2, some of the re-added columns have timestamps (those from the base table) which are older than the tombstone we already have for that row! So the view's row tombstone shadows some of its data, which is wrong.
+
+Cassandra solved this problem by adding the concept of a **shadowable** row tombstone: In memory, a row tombstone has a "isShadowable" flag. The code explains in a comment:
+
+> A shadowable row deletion only exists if the row has no timestamp. In other words, the deletion is only valid as long as no newer insert is done (thus setting a row timestamp; note that if the row timestamp set is lower than the deletion, it is shadowed (and thus ignored) as usual).
+> That is, if a row has a shadowable deletion with timestamp A and an update is made to that row with a timestamp B such that {@code B > A} (and that update sets the row timestamp), then the shadowable deletion is 'shadowed' by that update. A concrete consequence is that if said update has cells with timestamp lower than A, then those cells are preserved(since the deletion is removed), and this is contrary to a normal (regular) deletion where the deletion is preserved and such cells are removed.
+> Currently, the only use of shadowable row deletions is Materialized Views, see CASSANDRA-10261.
 
 See also: last section of http://www.doanduyhai.com/blog/?p=1930, https://issues.apache.org/jira/browse/CASSANDRA-10261
 
