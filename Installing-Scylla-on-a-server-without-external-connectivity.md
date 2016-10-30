@@ -17,6 +17,8 @@ On the server **without**  external access:
 
 * Continue with standard installation from the [setup phase](http://www.scylladb.com/doc/getting-started-rpm/#scylla-setup)
 
+Note: setting NTP will not work without external connectivity
+
 
 
 
