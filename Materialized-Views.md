@@ -286,10 +286,14 @@ One can can add a new column to the base table. If there is a materialized view 
 ## Column timestamps, and the "shadowable tombstone"
 
 The view table copies various columns from the base table. When an operation on the base table (e.g., updating a column) causes a _view row_ to be created, what timestamp should its columns get? We have two logical options:
-1. Use for all the view row's data the timestamp of the current operation (the base-table operation) that caused this view row to be created.
+1. Use for all the view row's data the timestamp of the current operation (the base-table CQL operation) that caused this view row to be created.
 2. The view row being created is composed from pre-existing columns in the base table (remember that the operation usually doesn't contain these columns, and we have to read them from the base table before we can update the view). So the second option is to use for these columns the original timestamps that we had in the base table. 
 
-Option 1, is simpler, and avoids the problem we'll run into below. But it does not sit well with Cassandra's usual conflict resolution: Consider that we have two regular (non-key) columns, x and y,
+Option 1, is simpler, and avoids the problem we'll run into below. But unfortunately, it does not actually work considering Cassandra's usual per-column conflict resolution rules: For example, consider a base table with two regular (non-key) columns, x and y, which are to be duplicated in a view table. Let's start with x=OLD@0, y=OLD@0 (by "x=OLD@0" we mean x has the value OLD with timestamp 0). Now we get two separate mutations: x=NEW@100 and then, later, y=NEW@99 (this last mutation was presumably delayed a bit before we received it). Since the values for both x and y are newer than the previous ones, the end result in the base table will be x=NEW@100, y=NEW@99. But what happens in the view table? After the first mutation, option 1 would write to the view table x=NEW@100, y=OLD@100, i.e., the old value of y would "advanced" to timestamp 100. But then, when the second (and chronologically earlier) mutation tries to set y=NEW@99, it will be ignored (because it has an earlier timestamp), and y will remain at the wrong value of OLD in the view table.
+
+> TODO: Can redeem this option 1 by having the update always override the view row completely? Unless I'm missing something, each update to a view row always contains all the row's data (as currently read from the base table), so instead of trying to "merge" it with the old view, could we simply overwrite the old data, ignoring timestamps? In some sense, the "shadowable view tombstone" below does something similar - letting data replace a tombstone instead of being "merged" with it.
+
+So we're left with option 2:  
 
 See also: last section of http://www.doanduyhai.com/blog/?p=1930, https://issues.apache.org/jira/browse/CASSANDRA-10261
 
