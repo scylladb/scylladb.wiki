@@ -262,7 +262,6 @@ Let's look at several scenarios which clarify how these three guarantees shaped 
 
 4. **UNSOLVED BUG?** Two failures, but actually one: The "two failures" issue above requires an unlikely failure of two nodes. However, what if both nodes are actually one? With a "smart driver", the coordinator node is a node is known to hold the data, so it is one of the base replicas. If this coordinate starts by sending itself (as a base replica), and then sends an update to the view replica before writing locally, then a reboot of just this one node will cause the same inconsistency described above. One possible solution (not implemented in Cassandra) is to make this into a two-failure problem again by ensuring that a coordinator sends to a remote base replica before sending to itself. TODO: Another possibility is that each base replica writes locally before writing the view update? but then we get the opposite inconsistencity (although repair solves it)?
 
-TODO: discuss shadowable tombstones
 TODO: Benedict's issues - https://github.com/scylladb/scylla/issues/1141#issuecomment-210044118
 TODO: data loss (CASSANDRA-10346).
 
@@ -284,9 +283,15 @@ Cassandra refuses to drop a column from a base table if that column is used by a
 
 One can can add a new column to the base table. If there is a materialized view with a "SELECT *", the added column will be added to the materialized view's columns (the initial value of all these columns will be missing, i.e., null). 
 
-## Shadowable tombstone
+## Column timestamps, and the "shadowable tombstone"
 
-This looks like a very important issue. See last section of http://www.doanduyhai.com/blog/?p=1930 and https://issues.apache.org/jira/browse/CASSANDRA-10261
+The view table copies various columns from the base table. When an operation on the base table (e.g., updating a column) causes a _view row_ to be created, what timestamp should its columns get? We have two logical options:
+1. Use for all the view row's data the timestamp of the current operation (the base-table operation) that caused this view row to be created.
+2. The view row being created is composed from pre-existing columns in the base table (remember that the operation usually doesn't contain these columns, and we have to read them from the base table before we can update the view). So the second option is to use for these columns the original timestamps that we had in the base table. 
+
+Option 1, is simpler, and avoids the problem we'll run into below. But it does not sit well with Cassandra's usual conflict resolution: Consider that we have two regular (non-key) columns, x and y,
+
+See also: last section of http://www.doanduyhai.com/blog/?p=1930, https://issues.apache.org/jira/browse/CASSANDRA-10261
 
 # Performance
 
