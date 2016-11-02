@@ -11,7 +11,8 @@ Create dist/ami/variables.json with following format, specify AMI variables:
     "security_group_id": "sg-xxx",
     "region": "us-east-1",
     "associate_public_ip_address": "true",
-    "instance_type": "c4.xlarge"
+    "instance_type": "c4.xlarge",
+    "ami_prefix": "YOUR_NAME-"
 }
 ```
 
