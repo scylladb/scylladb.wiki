@@ -38,3 +38,17 @@ To build AMI from release yum repository, run
 ```
 ./dist/ami/build_ami.sh
 ```
+
+### Build AMI with personal branch
+
+```
+git clone https://github.com/scylladb/scylla
+cd scylla
+git remote add dev git@github.com:cloudius-systems/seastar-dev.git
+git fetch dev
+git check co -b asias_branch dev/asias/streaming/reader/v1
+git branch
+git submodule init
+git submodule update --init --recursive
+sudo ./dist/ami/build_ami.sh --localrpm
+```
