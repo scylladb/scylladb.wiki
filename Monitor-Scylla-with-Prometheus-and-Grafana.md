@@ -2,6 +2,13 @@
 The following is a quick and dirty instruction on how to set a Prometheus / Grafana monitoring server, and how to connect Scylla to it.
 
 Note this is NOT a production setup. For that, you probably need to run all program below as services etc
+# 1.4 and Later instruction
+From 1.4 version and later, the Scylla Prometheus API is the preferred way to monitor the system.
+By default the Prometheus API is open, so no configuration is required.
+
+For node information (disk, network etc') we use the node_exporter, with Scylla installation there is an installation script node_exporter_install that can install node_exporter.
+If you run scylla_setup, you will be asked if you want node_exporter to be installed.
+You can always run node_exporter_install at a later time.
 
 # 1.3.x instructions
 ## Setting Scylla
