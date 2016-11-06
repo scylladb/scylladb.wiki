@@ -207,10 +207,10 @@ Cassandra does this using the following steps:
 ## In source code
 This section is about how the algorithm above is organized in the actual Cassandra source code.
 
-A `View` object (note `org.apache.cassandra.db.view.View`, not `db.lifecycle.View`...) is responsible for handling a single materialized view. A large chunk of the materialized-views code is in this class.
+A `View` object (note `org.apache.cassandra.db.view.View` - there are two other classes in Cassandra called `View`...) holds the definition of a single materialized view. At runtime, the most important method is `mayBeAffectedBy()` which checks whether this view may need updating given a specific update to its base table. Note that the `View` class does not handle the update itself (see below for where that happens). 
 
-A `ViewManager` object holds a list of `View`s. The most important methods are `pushViewReplicaUpdates()` and `updatesAffectView()`, described below.
-
+A `ViewManager` object holds a list of `View`s. The purpose of this manager is to provide the `updatesAffectView()` method to check which (if any) view may be affected by a given base-table update, and providing a lock for concurrent updates. As a comment in Cassandra's ViewManager suggests, all this functionality can be moved to the keyspace or table classes, and the separate `ViewManager` class could be eliminated.
+ 
 A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
  1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
  2. If it does, we try to take a lock on the mutated partition for each of the base table(s). These are simple in-memory locks [STEP 3]
