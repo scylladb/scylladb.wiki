@@ -119,3 +119,7 @@ Should show the status as Active
 
 ## Server side
 Use [scylla-grafana-monitoring](https://github.com/scylladb/scylla-grafana-monitoring) to run a Prometheus/Grafana server with Scylla dashboard
+
+Note: that if you are using **Scylla 1.3 or earlier** you should checkout scylla-grafana-monitoring `v0.1` tag.
+Scylla 1.4 and later works with master 
+ 
