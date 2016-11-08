@@ -211,17 +211,20 @@ A `View` object (note `org.apache.cassandra.db.view.View` - there are two other 
 
 A `ViewManager` object holds a list of `View`s. The main purpose of this manager is to provide the `updatesAffectView()` method to check which (if any) view may be affected by a given base-table update. It also has a method `forTable()` returning the list of views relevant to one table in the form of a `TableViews` (see below) and a static function for providing a lock for concurrent updates. As a comment in Cassandra's ViewManager suggests, all this functionality can be moved to the keyspace or table classes, and the separate `ViewManager` class could be eliminated.
 
-A `TableViews` groups all the `View`s for a given table. Its most important capability is to build mutations to be applied to each view given a mutation to the base table, and push them to the correct replica (see methods `generateViewReplicaUpdates()` and `pushViewReplicaUpdates()`.    
+A `TableViews` groups all the `View`s for a given table. Its most important capability is to build mutations to be applied to each view given a mutation to the base table, and push them to the correct replica - see methods `generateViewReplicaUpdates()` and `pushViewReplicaUpdates()` described in more detail below.
  
 A `Keyspace` holds a `ViewManager` object referring to all the materialized views of this keyspace's tables.  The `Keyspace.apply()` method, which traditionally applied a mutation to the the relevant table, now also applies this mutation to the relevant view tables:
  1. It asks the `ViewManager.updatesAffectView()` if the mutation touches any materialized view.
  2. If it does, we try to take a lock on the mutated partition for each of the base table(s). These are simple in-memory locks (done by a static `ViewManager.acquireLockFor()` described above), done as a try_lock loop to avoid deadlock issues [STEP 3]
  3. We write the data to the commitlog.
- 4. If the mutation touches a materialized view (as checked in 1), we call `ViewManager.pushViewReplicaUpdates()` to send the update to the view replica [STEP 4,5,6]
+ 4. If the mutation touches a materialized view (as checked in 1), we call `ViewManger.forTable()` to get the materialized views, and on it call `TableViews.pushViewReplicaUpdates()` to send the update to the view replica [STEP 4,5,6]
  5. The base data is written to the memtables [STEP 7]
  6. The locks are released [STEP 8]
 
-`ViewManager.pushViewReplicaUpdates()` described above takes a base mutation in the `PartitionUpdate` form (apparently in Cassandra a Mutation can mutate multiple partitions, and a PartitionUpdate is a mutation of a single partition). This method:
+`TableViews.pushViewReplicaUpdates()` mentioned above takes a base mutation in the `PartitionUpdate` form (apparently in Cassandra a Mutation can mutate multiple partitions, and a PartitionUpdate is a mutation of a single partition). This method:
+ 1. Calls the `updatedViews()` to eliminate from the list of views those which have excluded this partition key, so the update will certainly not affect them.
+ 2. Uses `readExistingRowsCommand()` to determine what we need to read from the base partition, depending on the update command (e.g., an update of single row needs to read just a single row, but a deletion of a partition needs to read all the rows), and read those rows.
+ 3.  
  1. First calls `View.getTemporalSet()` to convert the update into a set of `TemporalRow`. A `TemporalRow` includes both the existing (persisted) values and the updated values. The existing values are read locally.
  2. It then uses `View.createMutations()` to create the necessary mutations on the view (deleting old rows, adding the new one).
  3. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the given view mutations, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
