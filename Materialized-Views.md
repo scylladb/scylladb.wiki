@@ -224,10 +224,9 @@ A `Keyspace` holds a `ViewManager` object referring to all the materialized view
 `TableViews.pushViewReplicaUpdates()` mentioned above takes a base mutation in the `PartitionUpdate` form (apparently in Cassandra a Mutation can mutate multiple partitions, and a PartitionUpdate is a mutation of a single partition). This method:
  1. Calls the `updatedViews()` to eliminate from the list of views those which have excluded this partition key, so the update will certainly not affect them.
  2. Uses `readExistingRowsCommand()` to determine what we need to read from the base partition, depending on the update command (e.g., an update of single row needs to read just a single row, but a deletion of a partition needs to read all the rows), and read those rows.
- 3.  
- 1. First calls `View.getTemporalSet()` to convert the update into a set of `TemporalRow`. A `TemporalRow` includes both the existing (persisted) values and the updated values. The existing values are read locally.
- 2. It then uses `View.createMutations()` to create the necessary mutations on the view (deleting old rows, adding the new one).
- 3. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the given view mutations, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
+ 3. Executes this request locally (on the data in this node).
+ 4. Calls the `generateViewUpdates()` function to generate the mutations we need to send to the view (deleting old rows, adding new one), given the base data we read in the previous step and the desired update.
+ 5. Finally calls `StorageProxy.mutateMV()` which creates a batch log with the view mutations generated in the previous step, and sends them asynchronously (without waiting for them to actually complete) to the paired view replica.
 
 The `ViewBuilder` class is responsible for building the view tables for an existing base table. It uses some of the functions mentioned previously, like `View.createMutations()`, passing them an `isBuilding=true` option which tells those functions that we only need to create the new view partitions - and not delete any old values (because there are none).
 
