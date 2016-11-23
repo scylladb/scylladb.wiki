@@ -28,6 +28,7 @@ LoadPlugin interface
 LoadPlugin unixsock
 LoadPlugin df
 LoadPlugin processes
+LoadPlugin cpu
 <Plugin network>
         Listen "127.0.0.1" "25826"
         Server "127.0.0.1" "65534"
@@ -47,6 +48,11 @@ LoadPlugin processes
 </Plugin>
 <Plugin processes>
     Process "scylla"
+</Plugin>
+<Plugin cpu>
+    ReportByState true
+    ReportByCpu true
+    ValuesPercentage true
 </Plugin>
 ```
 and restart collectd
