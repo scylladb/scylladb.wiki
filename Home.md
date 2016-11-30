@@ -4,24 +4,11 @@ Welcome to the Scylla wiki!
 
 **Releases**
 
-For new releases check Scylla [blog](http://www.scylladb.com/blog/)
-
-* [[RELEASE Scylla 1.0]]
-* [[RELEASE Scylla 1.0 RC2]]
-* [[RELEASE Scylla 0.19 Beta]]
-* [[RELEASE Scylla 0.18 Beta]]
-* [[RELEASE Scylla 0.17 Beta]]
-* [[RELEASE Scylla 0.16 Beta]]
-* [[RELEASE Scylla 0.15 Beta]]
-* [[RELEASE Scylla 0.14 Beta]]
-* [[RELEASE Scylla 0.13 Beta]]
-* [[RELEASE Scylla 0.12 Beta]]
-* [[RELEASE Scylla 0.11 Beta]]
-* [[RELEASE Scylla 0.10 Beta]]
+For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 
 **User Documentation**
 
-* [[Scylla-Compatibility-Matrix]]
+http://www.scylladb.com/doc/
 
 **Contributing to Scylla**
 
