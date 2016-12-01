@@ -1,3 +1,11 @@
-$ sudo debuginfo-install scylla (rpm based)
+On RPM-based systems:
 
-$ sudo apt install scylla-dbg (deb based)
+```console
+$ sudo debuginfo-install scylla
+```
+
+On Debian-based systems:
+
+```console
+$ sudo apt install scylla-dbg
+```
