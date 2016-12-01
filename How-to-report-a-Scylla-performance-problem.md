@@ -40,7 +40,7 @@ You can read Scylla metrics using [scyllatop](http://www.scylladb.com/2016/03/22
 
 * `iostat -x 1` To observe the disk utilization. If the `%util` is close to 100%, the disk might be the bottleneck.
 
-* `sudo perf record --call-graph dwarf -C 0 -F 99 -p $(ps -C scylla -o pid --no-headers) -g sleep 10` collect run time stats
+* `sudo perf record --call-graph dwarf -C 0 -F 99 -p $(ps -C scylla -o pid --no-headers) -g sleep 10` collect run time stats. Prerequisite: [install debug info](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info)
 
 Or run the `sudo ./collect-runtime-info.sh` ([source](https://gist.github.com/tzach/b2cf347a198e63939643a1af910b036e)) which does all of the above, except scyllatop and upload the compressed result to s3. You can also see the results in `./report` dir
 
