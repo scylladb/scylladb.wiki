@@ -49,13 +49,13 @@ For example, if BuildID is `bf11ae9efddedcc451606140d8fdfa69005b4076`, then the 
 /usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
 ```
 
-One you have debug info, then `un-strip` your binary:
+Then run `eu-unstrip` like this:
 
 ```
 eu-unstrip /usr/bin/scylla /usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
 ```
 
-Then use `/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug` to resolve the symbols instead of `/usr/bin/scylla`.
+It will merge the binary with the debug info file and put the result in the debug info file. After that, you can use `/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug` to resolve symbols instead of `/usr/bin/scylla`.
 
 ### Resolving symbols using addr2line
 
