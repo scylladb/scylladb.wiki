@@ -37,26 +37,6 @@ build/release/scylla: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), 
 
 There should be `not stripped` in the output.
 
-### What if I have a stripped binary
-
-If you see `stripped` in the output of `file` then you need fetch debug info file for your binary. See [this page](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info) on how to do that.
-
-The debug info file should get installed in `/usr/lib/debug/.build-id/${x}/${y}.debug` where ${x} and ${y} form the BuildID of the binary. You can find BuildID in the output of `file` command.
-
-For example, if BuildID is `bf11ae9efddedcc451606140d8fdfa69005b4076`, then the debug info is in 
-
-```
-/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
-```
-
-Then run `eu-unstrip` like this:
-
-```
-eu-unstrip /usr/bin/scylla /usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
-```
-
-It will merge the binary with the debug info file and put the result in the debug info file. After that, you can use `/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug` to resolve symbols instead of `/usr/bin/scylla`.
-
 ### Resolving symbols using addr2line
 
 To convert backtrace to symbols, run `addr2line` like below and paste the symbols to the console to feed them to addr2line:
@@ -102,3 +82,23 @@ std::_Deque_base<clustering_row, std::allocator<clustering_row> >::~_Deque_base(
 flush_reader::operator()() at /home/tgrabiec/src/scylla/seastar/core/shared_ptr.hh:185
 ...
 ```
+
+### What if I have a stripped binary
+
+If you see `stripped` in the output of `file` then you need fetch debug info file for your binary. See [this page](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info) on how to do that.
+
+The debug info file should get installed in `/usr/lib/debug/.build-id/${x}/${y}.debug` where ${x} and ${y} form the BuildID of the binary. You can find BuildID in the output of `file` command.
+
+For example, if BuildID is `bf11ae9efddedcc451606140d8fdfa69005b4076`, then the debug info is in 
+
+```
+/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
+```
+
+Then run `eu-unstrip` like this:
+
+```
+eu-unstrip /usr/bin/scylla /usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug
+```
+
+It will merge the binary with the debug info file and put the result in the debug info file. After that, you can use `/usr/lib/debug/.build-id/bf/11ae9efddedcc451606140d8fdfa69005b4076.debug` to resolve symbols instead of `/usr/bin/scylla`.
