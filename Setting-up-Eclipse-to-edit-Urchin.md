@@ -18,6 +18,8 @@ From [here](https://drive.google.com/drive/u/1/folders/0B1wZ5nEzmjS2enlKcXg5b3Nw
 
 In Eclipse, click on "Help -> Install New Software" (Help? Really?!).
 
+Click "Add..." and add the URL "https://hudson.eclipse.org/cdt/job/launchbar-master/lastSuccessfulBuild/artifact/repo/target/repository/", which is a dependency of latest eclipse-cdt.
+
 Click "Add..." then "Archive..." and choose the zip file you just downloaded.
 
 Mark the "CDT Main Features -> C/C++ Development Tools" (I don't think you need any of the other stuff) and click "Next".
