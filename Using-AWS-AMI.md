@@ -9,7 +9,7 @@
     1.  Advanced Details, User data   
 `    --clustername scylla`  
 `    --totalnodes 3`  
-`    --reflector http://reflector.scylladb.com/reflector.php`
+`    --reflector http://reflector.scylladb.com/reflector.php` (This is a default reflector, this parameter isn't necessary)
 1. Step 4: Add Storage
     1. Add New Volumne: /dev/sdb
     1. Add New Volumne: /dev/sdc
