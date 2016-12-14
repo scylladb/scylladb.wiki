@@ -41,6 +41,8 @@ To build AMI from release yum repository, run
 
 ### Build AMI with personal branch
 
+#### Method 1
+
 ```
 sudo rm -rf scylla_new
 git clone https://github.com/scylladb/scylla scylla_new
@@ -62,4 +64,23 @@ git submodule update --init --recursive
 
 sudo ./dist/ami/build_ami.sh --localrpm
 
+```
+
+#### Method 2
+
+```
+sudo rm -rf scylla_new
+git clone https://github.com/scylladb/scylla scylla_new
+cd scylla_new
+git checkout -b branch-1.5 remotes/origin/branch-1.5
+
+git submodule init
+
+git remote add glommer git@github.com:glommer/scylla.git
+git fetch glommer
+git checkout -b dev_branch remotes/glommer/for-amos-1.5-preview
+
+git submodule update --init --recursive
+
+sudo ./dist/ami/build_ami.sh --localrpm
 ```
