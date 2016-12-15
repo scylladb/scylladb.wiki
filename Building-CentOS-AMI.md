@@ -75,6 +75,7 @@ cd scylla_new
 git submodule init
 git submodule update --init --recursive
 
+## add scylla-seastar of upstream
 cd seastar
 git remote add scylla-seastar  git@github.com:scylladb/scylla-seastar.git
 git fetch scylla-seastar
@@ -84,6 +85,7 @@ git remote add glommer git@github.com:glommer/scylla.git
 git fetch glommer
 git checkout -b dev_branch remotes/glommer/for-amos-1.5-preview
 
+## reupdate submodules
 git submodule update --init --recursive
 
 sudo ./dist/ami/build_ami.sh --localrpm
