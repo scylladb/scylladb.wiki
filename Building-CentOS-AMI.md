@@ -72,9 +72,13 @@ sudo ./dist/ami/build_ami.sh --localrpm
 sudo rm -rf scylla_new
 git clone https://github.com/scylladb/scylla scylla_new
 cd scylla_new
-git checkout -b branch-1.5 remotes/origin/branch-1.5
-
 git submodule init
+git submodule update --init --recursive
+
+cd seastar
+git remote add scylla-seastar  git@github.com:scylladb/scylla-seastar.git
+git fetch scylla-seastar
+cd -
 
 git remote add glommer git@github.com:glommer/scylla.git
 git fetch glommer
