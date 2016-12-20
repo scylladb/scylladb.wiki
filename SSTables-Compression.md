@@ -40,7 +40,7 @@ The **options** may contain additional options for the decompressor, But usually
 
 **data_length** is the total length of the uncompressed data.
 
-**chunks_offsets** is the list of offsets of the compressed chunks inside the compressed file. To read data in position `p` in the uncompressed file, we calculates `p / chunk_length` is the uncompressed chunk number. The compressed version of this check is now begins in `chunk_offsets[p / chunk_length]`. The compressed chunk ends 4 bytes before the beginning of the next chunk (because, as explained above, every compressed chunk is followed by a 4-byte checksum).
+**chunks_offsets** is the list of offsets of the compressed chunks inside the compressed file. To read data in position `p` in the uncompressed file, we calculate `p / chunk_length` as the uncompressed chunk number. The compressed version of this chuck is now begins in `chunk_offsets[p / chunk_length]`. The compressed chunk ends 4 bytes before the beginning of the next chunk (because, as explained above, every compressed chunk is followed by a 4-byte checksum).
 
 # The compressed Data File
 
