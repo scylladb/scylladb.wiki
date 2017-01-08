@@ -15,7 +15,7 @@ On Fedora systems, `/etc/eclipse.ini` get overwritten on every Eclipse upgrade, 
 
 # CDT hack to partially support C++14 capture
 
-Available from http://downloads.scylladb.com.s3.amazonaws.com/eclipse/org.eclipse.cdt.repo.zip; see below how to set it as an installation source
+Available from `ScyllaDB Eclipse CDT - jar:http://downloads.scylladb.com.s3.amazonaws.com/eclipse/org.eclipse.cdt.repo.zip!/` see below how to set it as an installation source
 
 In Eclipse, click on "Help -> Install New Software"
 
