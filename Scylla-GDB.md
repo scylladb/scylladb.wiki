@@ -9,7 +9,7 @@ Add in ~/.gdbinit
 
     gdb --args /path/to/scylla --developer-mode=1
 
-# Ignoring pesky signals
+# Ignoring spurious signals
 
     handle SIG34 nostop noprint pass
     handle SIGUSR1 nostop noprint pass
