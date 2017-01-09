@@ -22,3 +22,4 @@ http://www.scylladb.com/doc/
 * [[Gossip|Gossip]]
 * [[Schema Distribution|Schema-Distribution]]
 * [[Repair|Repair]]
+* [[GDB|Scylla GDB]]
