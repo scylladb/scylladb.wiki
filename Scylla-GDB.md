@@ -11,5 +11,5 @@ Add in ~/.gdbinit
 
 # Ignoring spurious signals
 
-    handle SIG34 nostop noprint pass
-    handle SIGUSR1 nostop noprint pass
+    (gdb) handle SIG34 nostop noprint pass
+    (gdb) handle SIGUSR1 nostop noprint pass
