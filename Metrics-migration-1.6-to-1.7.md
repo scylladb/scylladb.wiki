@@ -11,6 +11,8 @@ Labels are now supported in Prometheus, in collectd, label values are concatenat
 
 ### Collectd type change
 
+Collectd in the table bellow are on the form of: instance_id, type_instance, type
+
 
 | Version 1.6 | Version 1.7|
 --------------|-----|
