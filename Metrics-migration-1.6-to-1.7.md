@@ -8,4 +8,10 @@ When doing this move to the general layer, we made changes to the names. We move
 Each metric belongs to a group (in collectd it is mapped to an instance) and has a name (collect type_instance), the number of collectd types was reduced, and for the most part, it's either gauge or derived.
 
 Labels are now supported in Prometheus, in collectd, label values are concatenated to the the type_instance.
- 
+
+### Collectd type change
+-------
+| Version 1.6 | Version 1.7|
+-----------------
+|||
+------------------
