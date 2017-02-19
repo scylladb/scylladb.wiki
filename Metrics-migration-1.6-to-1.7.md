@@ -11,6 +11,7 @@ Labels are now supported in Prometheus, in collectd, label values are concatenat
 
 ### Collectd type change
 
+
 | Version 1.6 | Version 1.7|
------------------
+--------------|-----|
 |||
