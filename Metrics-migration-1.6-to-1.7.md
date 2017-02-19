@@ -208,3 +208,200 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 ||transport current_connections gauge
 ||transport requests_blocked_memory gauge
 ||transport requests_serving gauge
+
+### Prometheus name change
+
+| Version 1.6 | Version 1.7|
+--------------|-----|
+|batchlog_manager_total_operations_total write replay attempts{type=total_operations, shard=#cpu}|batchlog_manager_total_write_replay_attempts{type=derive, shard=0}
+|cache_bytes_total{type=bytes, shard=#cpu}|cache_total{type=bytes, shard=0}
+|cache_bytes_used{type=bytes, shard=#cpu}|cache_used{type=bytes, shard=0}
+|cache_objects_partitions{type=objects, shard=#cpu}|cache_partitions{type=objects, shard=0}
+|cache_total_operations_concurrent_misses_same_key{type=total_operations, shard=#cpu}|cache_concurrent_misses_same_key{type=total_operations, shard=0}
+|cache_total_operations_evictions{type=total_operations, shard=#cpu}|cache_evictions{type=total_operations, shard=0}
+|cache_total_operations_hits{type=total_operations, shard=#cpu}|cache_hits{type=total_operations, shard=0}
+|cache_total_operations_insertions{type=total_operations, shard=#cpu}|cache_insertions{type=total_operations, shard=0}
+|cache_total_operations_merges{type=total_operations, shard=#cpu}|cache_merges{type=total_operations, shard=0}
+|cache_total_operations_misses{type=total_operations, shard=#cpu}|cache_misses{type=total_operations, shard=0}
+|cache_total_operations_removals{type=total_operations, shard=#cpu}|cache_removals{type=total_operations, shard=0}
+|cache_total_operations_uncached_wide_partitions{type=total_operations, shard=#cpu}|cache_uncached_wide_partitions{type=total_operations, shard=0}
+|cache_total_operations_wide_partition_evictions{type=total_operations, shard=#cpu}|cache_wide_partition_evictions{type=total_operations, shard=0}
+||cache_wide_partition_mispopulations{type=total_operations, shard=0}
+|commitlog_memory_buffer_list_bytes{type=memory, shard=#cpu}|commitlog_memory_buffer_bytes{type=gauge, shard=0}
+|commitlog_memory_total_size{type=memory, shard=#cpu}|commitlog_disk_total_bytes{type=gauge, shard=0}
+|commitlog_queue_length_allocating_segments{type=queue_length, shard=#cpu}|commitlog_allocating_segments{type=gauge, shard=0}
+|commitlog_queue_length_pending_allocations{type=queue_length, shard=#cpu}|commitlog_pending_allocations{type=gauge, shard=0}
+|commitlog_queue_length_pending_flushes{type=queue_length, shard=#cpu}|commitlog_pending_flushes{type=gauge, shard=0}
+|commitlog_queue_length_segments{type=queue_length, shard=#cpu}|commitlog_segments{type=gauge, shard=0}
+|commitlog_queue_length_unused_segments{type=queue_length, shard=#cpu}|commitlog_unused_segments{type=gauge, shard=0}
+|commitlog_total_bytes_slack{type=total_bytes, shard=#cpu}|commitlog_slack{type=derive, shard=0}
+|commitlog_total_bytes_written{type=total_bytes, shard=#cpu}|commitlog_bytes_written{type=derive, shard=0}
+|commitlog_total_operations_alloc{type=total_operations, shard=#cpu}|commitlog_alloc{type=derive, shard=0}
+|commitlog_total_operations_cycle{type=total_operations, shard=#cpu}|commitlog_cycle{type=derive, shard=0}
+|commitlog_total_operations_flush_limit_exceeded{type=total_operations, shard=#cpu}|commitlog_flush{type=derive, shard=0}
+|commitlog_total_operations_flush{type=total_operations, shard=#cpu}|commitlog_flush_limit_exceeded{type=derive, shard=0}
+|commitlog_total_operations_requests_blocked_memory{type=total_operations, shard=#cpu}|commitlog_requests_blocked_memory{type=derive, shard=0}
+|compaction_manager_objects_compactions{type=objects, shard=#cpu}|compaction_manager_compactions{type=gauge, shard=0}
+|cql_total_operations_batches{type=total_operations, shard=#cpu}|cql_batches{type=derive, shard=0}
+|cql_total_operations_deletes{type=total_operations, shard=#cpu}|cql_deletes{type=derive, shard=0}
+|cql_total_operations_inserts{type=total_operations, shard=#cpu}|cql_inserts{type=derive, shard=0}
+|cql_total_operations_reads{type=total_operations, shard=#cpu}|cql_reads{type=derive, shard=0}
+|cql_total_operations_updates{type=total_operations, shard=#cpu}|cql_updates{type=derive, shard=0}
+||cql_batches_unlogged_from_logged{type=derive, shard=0}
+||cql_batches_pure_logged{type=derive, shard=0}
+||cql_batches_pure_unlogged{type=derive, shard=0}
+||cql_statements_in_batches{type=derive, shard=0}
+|database_bytes_total_result_memory{type=bytes, shard=#cpu}|database_total_result_bytes{type=gauge, shard=0}
+|database_queue_length_active_reads_system_keyspace{type=queue_length, shard=#cpu}|database_active_reads_system_keyspace{type=gauge, shard=0}
+|database_queue_length_active_reads{type=queue_length, shard=#cpu}|database_active_reads{type=gauge, shard=0}
+|database_queue_length_queued_reads_system_keyspace{type=queue_length, shard=#cpu}|database_queued_reads_system_keyspace{type=gauge, shard=0}
+|database_queue_length_queued_reads{type=queue_length, shard=#cpu}|database_queued_reads{type=gauge, shard=0}
+|database_queue_length_requests_blocked_memory{type=queue_length, shard=#cpu}|database_requests_blocked_memory{type=gauge, shard=0}
+|database_total_operations_clustering_filter_count{type=total_operations, shard=#cpu}|database_clustering_filter_count{type=derive, shard=0}
+|database_total_operations_clustering_filter_fast_path_count{type=total_operations, shard=#cpu}|database_clustering_filter_fast_path_count{type=derive, shard=0}
+|database_total_operations_clustering_filter_sstables_checked{type=total_operations, shard=#cpu}|database_clustering_filter_sstables_checked{type=derive, shard=0}
+|database_total_operations_clustering_filter_surviving_sstables{type=total_operations, shard=#cpu}|database_clustering_filter_surviving_sstables{type=derive, shard=0}
+|database_total_operations_requests_blocked_memory{type=total_operations, shard=#cpu}|database_requests_blocked_memory{type=derive, shard=0}
+|database_total_operations_short_data_queries{type=total_operations, shard=#cpu}|database_short_data_queries{type=derive, shard=0}
+|database_total_operations_short_mutation_queries{type=total_operations, shard=#cpu}|database_short_mutation_queries{type=derive, shard=0}
+|database_total_operations_sstable_read_queue_overloads{type=total_operations, shard=#cpu}|database_sstable_read_queue_overloads{type=derive, shard=0}
+|database_total_operations_total_reads_failed{type=total_operations, shard=#cpu}|database_total_reads_failed{type=derive, shard=0}
+|database_total_operations_total_reads{type=total_operations, shard=#cpu}|database_total_reads{type=derive, shard=0}
+|database_total_operations_total_writes_failed{type=total_operations, shard=#cpu}|database_total_writes_failed{type=derive, shard=0}
+|database_total_operations_total_writes_timedout{type=total_operations, shard=#cpu}|database_total_writes_timedout{type=derive, shard=0}
+|database_total_operations_total_writes{type=total_operations, shard=#cpu}|database_total_writes{type=derive, shard=0}
+|gossip_derive_heart_beat_version{type=derive, shard=#cpu}|gossip_heart_beat{type=derive, shard=0}
+|httpd_connections_http-connections{type=connections, shard=#cpu}|httpd_connections_total{type=derive, shard=0}
+|httpd_current_connections_current{type=current_connections, shard=#cpu}|httpd_connections_current{type=gauge, shard=0}
+|httpd_http_requests_served{type=http_requests, shard=#cpu}|httpd_requests_served{type=derive, shard=0}
+|io_queue_delay_commitlog{type=delay, shard=#cpu}|io_queue_commitlog_delay{type=gauge, shard=0}
+|io_queue_delay_compaction{type=delay, shard=#cpu}|io_queue_compaction_delay{type=gauge, shard=0}
+|io_queue_delay_default{type=delay, shard=#cpu}|io_queue_default_delay{type=gauge, shard=0}
+|io_queue_delay_memtable_flush{type=delay, shard=#cpu}|io_queue_memtable_flush_delay{type=gauge, shard=0}
+|io_queue_delay_query{type=delay, shard=#cpu}|io_queue_query_delay{type=gauge, shard=0}
+|io_queue_derive_commitlog{type=derive, shard=#cpu}|io_queue_commitlog_total_bytes{type=derive, shard=0}
+|io_queue_derive_compaction{type=derive, shard=#cpu}|io_queue_compaction_total_bytes{type=derive, shard=0}
+|io_queue_derive_default{type=derive, shard=#cpu}|io_queue_default_total_bytes{type=derive, shard=0}
+|io_queue_derive_memtable_flush{type=derive, shard=#cpu}|io_queue_memtable_flush_total_bytes{type=derive, shard=0}
+|io_queue_derive_query{type=derive, shard=#cpu}|io_queue_query_total_bytes{type=derive, shard=0}
+|io_queue_queue_length_commitlog{type=queue_length, shard=#cpu}|io_queue_commitlog_queue_length{type=queue_length, shard=0}
+|io_queue_queue_length_compaction{type=queue_length, shard=#cpu}|io_queue_compaction_queue_length{type=queue_length, shard=0}
+|io_queue_queue_length_default{type=queue_length, shard=#cpu}|io_queue_default_queue_length{type=queue_length, shard=0}
+|io_queue_queue_length_memtable_flush{type=queue_length, shard=#cpu}|io_queue_memtable_flush_queue_length{type=queue_length, shard=0}
+|io_queue_queue_length_query{type=queue_length, shard=#cpu}|io_queue_query_queue_length{type=queue_length, shard=0}
+|io_queue_total_operations_commitlog{type=total_operations, shard=#cpu}|io_queue_commitlog_total_operations{type=derive, shard=0}
+|io_queue_total_operations_compaction{type=total_operations, shard=#cpu}|io_queue_compaction_total_operations{type=derive, shard=0}
+|io_queue_total_operations_default{type=total_operations, shard=#cpu}|io_queue_default_total_operations{type=derive, shard=0}
+|io_queue_total_operations_memtable_flush{type=total_operations, shard=#cpu}|io_queue_memtable_flush_total_operations{type=derive, shard=0}
+|io_queue_total_operations_query{type=total_operations, shard=#cpu}|io_queue_query_total_operations{type=derive, shard=0}
+|lsa_bytes_free_space_in_zones{type=bytes, shard=#cpu}|lsa_free_space_in_zones{type=gauge, shard=0}
+|lsa_bytes_large_objects_total_space{type=bytes, shard=#cpu}|lsa_large_objects_total_space_bytes{type=gauge, shard=0}
+|lsa_bytes_non_lsa_used_space{type=bytes, shard=#cpu}|lsa_non_lsa_used_space_bytes{type=gauge, shard=0}
+|lsa_bytes_small_objects_total_space{type=bytes, shard=#cpu}|lsa_small_objects_total_space_bytes{type=gauge, shard=0}
+|lsa_bytes_small_objects_used_space{type=bytes, shard=#cpu}|lsa_small_objects_used_space_bytes{type=gauge, shard=0}
+|lsa_bytes_total_space{type=bytes, shard=#cpu}|lsa_total_space_bytes{type=gauge, shard=0}
+|lsa_bytes_used_space{type=bytes, shard=#cpu}|lsa_used_space_bytes{type=gauge, shard=0}
+|lsa_objects_zones{type=objects, shard=#cpu}|lsa_zones{type=gauge, shard=0}
+|lsa_operations_segments_compacted{type=operations, shard=#cpu}|lsa_segments_compacted{type=derive, shard=0}
+|lsa_operations_segments_migrated{type=operations, shard=#cpu}|lsa_segments_migrated{type=derive, shard=0}
+|lsa_percent_occupancy{type=percent, shard=#cpu}|lsa_occupancy{type=gauge, shard=0}
+|memory_bytes_dirty{type=bytes, shard=#cpu}|memory_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_regular_dirty{type=bytes, shard=#cpu}|memory_regular_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_regular_virtual_dirty{type=bytes, shard=#cpu}|memory_regular_virtual_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_streaming_dirty{type=bytes, shard=#cpu}|memory_streaming_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_streaming_virtual_dirty{type=bytes, shard=#cpu}|memory_streaming_virtual_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_system_dirty{type=bytes, shard=#cpu}|memory_system_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_system_virtual_dirty{type=bytes, shard=#cpu}|memory_system_virtual_dirty_bytes{type=gauge, shard=0}
+|memory_bytes_virtual_dirty{type=bytes, shard=#cpu}|memory_virtual_dirty_bytes{type=gauge, shard=0}
+|memory_memory_allocated_memory{type=memory, shard=#cpu}|memory_allocated_memory{type=bytes, shard=0}
+|memory_memory_free_memory{type=memory, shard=#cpu}|memory_free_memory{type=bytes, shard=0}
+|memory_memory_total_memory{type=memory, shard=#cpu}|memory_total_memory{type=bytes, shard=0}
+|memory_objects_malloc{type=objects, shard=#cpu}|memory_malloc_live_objects{type=gauge, shard=0}
+|memory_total_operations_cross_cpu_free{type=total_operations, shard=#cpu}|memory_cross_cpu_free_operations{type=derive, shard=0}
+|memory_total_operations_free{type=total_operations, shard=#cpu}|memory_free_operations{type=derive, shard=0}
+|memory_total_operations_malloc{type=total_operations, shard=#cpu}|memory_malloc_operations{type=derive, shard=0}
+|memory_total_operations_reclaims{type=total_operations, shard=#cpu}|memory_reclaims_operations{type=derive, shard=0}
+|memtables_bytes_pending_flushes{type=bytes, shard=#cpu}|memtables_pending_flushes{type=gauge, shard=0}
+|memtables_queue_length_pending_flushes{type=queue_length, shard=#cpu}|memtables_pending_flushes_bytes{type=gauge, shard=0}
+|query_processor_total_operations_statements_prepared{type=total_operations, shard=#cpu}|query_processor_statements_prepared{type=derive, shard=0}
+|reactor_derive_aio-read-bytes{type=derive, shard=#cpu}|reactor_aio_bytes_read{type=total_bytes, shard=0}
+|reactor_derive_aio-write-bytes{type=derive, shard=#cpu}|reactor_aio_bytes_write{type=total_bytes, shard=0}
+|reactor_derive_busy_ns{type=derive, shard=#cpu}|reactor_cpu_busy_ns{type=derive, shard=0}
+|reactor_fstream_read_bytes_blocked{type=derive, shard=0}|reactor_fstream_read_bytes_blocked{type=derive, shard=0}
+|reactor_fstream_read_bytes{type=derive, shard=0}|reactor_fstream_read_bytes{type=derive, shard=0}
+|reactor_fstream_reads_ahead_bytes_discarded{type=derive, shard=0}|reactor_fstream_reads_ahead_bytes_discarded{type=derive, shard=0}
+|reactor_fstream_reads_aheads_discarded{type=counter, shard=0}|reactor_fstream_reads_aheads_discarded{type=counter, shard=0}
+|reactor_fstream_reads_blocked{type=counter, shard=0}|reactor_fstream_reads_blocked{type=counter, shard=0}
+|reactor_fstream_reads{type=counter, shard=0}|reactor_fstream_reads{type=counter, shard=0}
+|reactor_gauge_load{type=gauge, shard=#cpu}|reactor_utilization{type=gauge, shard=0}
+|reactor_gauge_queued-io-requests{type=gauge, shard=#cpu}|reactor_io_queue_requests{type=gauge, shard=0}
+|reactor_queue_length_tasks-pending{type=queue_length, shard=#cpu}|reactor_tasks_pending{type=gauge, shard=0}
+|reactor_queue_length_timers-pending{type=queue_length, shard=#cpu}|reactor_timers_pending{type=derive, shard=0}
+|reactor_total_operations_aio-reads{type=total_operations, shard=#cpu}|reactor_aio_reads{type=derive, shard=0}
+|reactor_total_operations_aio-writes{type=total_operations, shard=#cpu}|reactor_aio_writes{type=derive, shard=0}
+|reactor_total_operations_c++exceptions{type=total_operations, shard=#cpu}|reactor_cpp_exceptions{type=derive, shard=0}
+|reactor_total_operations_fsyncs{type=total_operations, shard=#cpu}|reactor_fsyncs{type=derive, shard=0}
+|reactor_total_operations_io-threaded-fallbacks{type=total_operations, shard=#cpu}|reactor_io_threaded_fallbacks{type=derive, shard=0}
+|reactor_total_operations_logging_failures{type=total_operations, shard=#cpu}|reactor_logging_failures{type=derive, shard=0}
+|reactor_total_operations_tasks-processed{type=total_operations, shard=#cpu}|reactor_polls{type=derive, shard=0}
+||reactor_tasks_processed{type=derive, shard=0}
+|storage_proxy_coordinator_background_reads{type=queue_length, shard=0}|storage_proxy_coordinator_background_reads{"shard"="0"}
+|storage_proxy_coordinator_background_write_bytes{type=bytes, shard=0}|storage_proxy_coordinator_background_write_bytes{"shard"="0"}
+|storage_proxy_coordinator_background_writes{type=queue_length, shard=0}|storage_proxy_coordinator_background_writes{"shard"="0"}
+|storage_proxy_coordinator_canceled_read_repairs{type=total_operations, shard=0}|storage_proxy_coordinator_canceled_read_repairs{"shard"="0"}
+|storage_proxy_coordinator_completed_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="data","shard"="0"}
+|storage_proxy_coordinator_completed_digest_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="digest","shard"="0"}
+|storage_proxy_coordinator_completed_mutation_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="mutation_data","shard"="0"}
+||storage_proxy_coordinator_foreground_reads{"shard"="0"}
+|storage_proxy_coordinator_foreground_writes{type=queue_length, shard=0}|storage_proxy_coordinator_foreground_writes{"shard"="0"}
+|storage_proxy_coordinator_queued_write_bytes{type=bytes, shard=0}|storage_proxy_coordinator_queued_write_bytes{"shard"="0"}
+|storage_proxy_coordinator_data_read_errors_local_node{type=derive, shard=0}|storage_proxy_coordinator_read_errors_local_node{"op_type"="data","shard"="0"}
+|storage_proxy_coordinator_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_reads_local_node{"op_type"="data","shard"="0"}
+|storage_proxy_coordinator_digest_read_errors_local_node{type=derive, shard=0}|storage_proxy_coordinator_read_errors_local_node{"op_type"="digest","shard"="0"}
+|storage_proxy_coordinator_digest_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_reads_local_node{"op_type"="digest","shard"="0"}
+|storage_proxy_coordinator_mutation_data_read_errors_local_node{type=derive, shard=0}|storage_proxy_coordinator_read_errors_local_node{"op_type"="mutation_data","shard"="0"}
+|storage_proxy_coordinator_mutation_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_reads_local_node{"op_type"="mutation_data","shard"="0"}
+|storage_proxy_coordinator_range_timeouts{type=total_operations, shard=0}|storage_proxy_coordinator_range_timeouts{"shard"="0"}
+|storage_proxy_coordinator_range_unavailable{type=total_operations, shard=0}|storage_proxy_coordinator_range_unavailable{"shard"="0"}
+|storage_proxy_coordinator_read_repair_write_attempts_local_node{type=derive, shard=0}|storage_proxy_coordinator_read_repair_write_attempts_local_node{"op_type"="mutation_data","shard"="0"}
+|storage_proxy_coordinator_read_retries{type=total_operations, shard=0}|storage_proxy_coordinator_read_retries{"shard"="0"}
+|storage_proxy_coordinator_reads{type=queue_length, shard=0}|
+|storage_proxy_coordinator_read_timeouts{type=total_operations, shard=0}|storage_proxy_coordinator_read_timeouts{"shard"="0"}
+|storage_proxy_coordinator_read_unavailable{type=total_operations, shard=0}|storage_proxy_coordinator_read_unavailable{"shard"="0"}
+|storage_proxy_coordinator_throttled_writes{type=queue_length, shard=0}|storage_proxy_coordinator_throttled_writes{"shard"="0"}
+|storage_proxy_coordinator_throttled_writes{type=total_operations, shard=0}|storage_proxy_coordinator_throttled_writes{"shard"="0"}
+|storage_proxy_coordinator_total_write_attempts_local_node{type=derive, shard=0}|storage_proxy_coordinator_total_write_attempts_local_node{"op_type"="mutation_data","shard"="0"}
+|storage_proxy_coordinator_write_errors_local_node{type=derive, shard=0}|storage_proxy_coordinator_write_errors_local_node{"op_type"="mutation_data","shard"="0"}
+|storage_proxy_coordinator_write_timeouts{type=total_operations, shard=0}|storage_proxy_coordinator_write_timeouts{"shard"="0"}
+|storage_proxy_coordinator_write_unavailable{type=total_operations, shard=0}|storage_proxy_coordinator_write_unavailable{"shard"="0"}
+|storage_proxy_replica_forwarded_mutations{type=total_operations, shard=0}|storage_proxy_replica_forwarded_mutations{"shard"="0"}
+|storage_proxy_replica_forwarding_errors{type=total_operations, shard=0}|storage_proxy_replica_forwarding_errors{"shard"="0"}
+|storage_proxy_replica_received_mutations{type=total_operations, shard=0}|storage_proxy_replica_received_mutations{"shard"="0"}
+||storage_proxy_replica_reads{"op_type"="data","shard"="0"}
+||storage_proxy_replica_reads{"op_type"="digest","shard"="0"}
+||storage_proxy_replica_reads{"op_type"="mutation_data","shard"="0"}
+|streaming_derive_total_incoming_bytes{type=derive, shard=#cpu}|
+|streaming_derive_total_outgoing_bytes{type=derive, shard=#cpu}|
+|thrift_connections_thrift-connections{type=connections, shard=#cpu}|
+|thrift_current_connections_current{type=current_connections, shard=#cpu}|
+|thrift_total_requests_served{type=total_requests, shard=#cpu}|
+|tracing_keyspace_helper_total_operations_bad_column_family_errors{type=total_operations, shard=#cpu}|streaming_total_incoming_bytes{type=derive, shard=0}
+|tracing_keyspace_helper_total_operations_tracing_errors{type=total_operations, shard=#cpu}|streaming_total_outgoing_bytes{type=derive, shard=0}
+|tracing_queue_length_active_sessions{type=queue_length, shard=#cpu}|thrift_thrift-connections{type=derive, shard=0}
+|tracing_queue_length_cached_records{type=queue_length, shard=#cpu}|thrift_current_connections{type=gauge, shard=0}
+|tracing_queue_length_flushing_records{type=queue_length, shard=#cpu}|thrift_served{type=derive, shard=0}
+|tracing_queue_length_pending_for_write_records{type=queue_length, shard=#cpu}|tracing_keyspace_helper_bad_column_family_errors{type=derive, shard=0}
+|tracing_total_operations_dropped_records{type=total_operations, shard=#cpu}|tracing_keyspace_helper_tracing_errors{type=derive, shard=0}
+|tracing_total_operations_dropped_sessions{type=total_operations, shard=#cpu}|tracing_active_sessions{type=gauge, shard=0}
+|tracing_total_operations_trace_errors{type=total_operations, shard=#cpu}|tracing_cached_records{type=gauge, shard=0}
+|tracing_total_operations_trace_records_count{type=total_operations, shard=#cpu}|tracing_flushing_records{type=gauge, shard=0}
+|transport_connections_cql-connections{type=connections, shard=#cpu}|tracing_pending_for_write_records{type=gauge, shard=0}
+|transport_current_connections_current{type=current_connections, shard=#cpu}|tracing_dropped_records{type=derive, shard=0}
+|transport_queue_length_requests_blocked_memory{type=queue_length, shard=#cpu}|tracing_dropped_sessions{type=derive, shard=0}
+|transport_queue_length_requests_serving{type=queue_length, shard=#cpu}|tracing_trace_errors{type=derive, shard=0}
+|transport_total_requests_requests_served{type=total_requests, shard=#cpu}|tracing_trace_records_count{type=derive, shard=0}
+||transport_cql-connections{type=derive, shard=0}
+||transport_requests_served{type=derive, shard=0}
+||transport_current_connections{type=gauge, shard=0}
+||transport_requests_blocked_memory{type=gauge, shard=0}
+||transport_requests_serving{type=gauge, shard=0}
