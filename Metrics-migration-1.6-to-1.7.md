@@ -10,8 +10,7 @@ Each metric belongs to a group (in collectd it is mapped to an instance) and has
 Labels are now supported in Prometheus, in collectd, label values are concatenated to the the type_instance.
 
 ### Collectd type change
--------
+
 | Version 1.6 | Version 1.7|
 -----------------
 |||
-------------------
