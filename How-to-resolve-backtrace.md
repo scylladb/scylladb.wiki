@@ -28,7 +28,12 @@ Seastar applications will dump backtrace to stderr on abort or SIGSEGV, and so d
       0x0000000000487819
 ```
 
-To resolve this backtrace, you need an un-stripped Scylla binary matching your version. If unsure if your binary is un-stripped, use `file` command to determine that:
+You can also find backtrace appended to log messages, like this one:
+```
+[shard 5] seastar - Exceptional future ignored: std::system_error (error system:32, Broken pipe), backtrace: 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
+```
+
+To resolve the backtrace, you need an un-stripped Scylla binary matching your version. If unsure if your binary is un-stripped, use `file` command to determine that:
 
 ```
 $ file build/release/scylla
@@ -39,10 +44,10 @@ There should be `not stripped` in the output.
 
 ### Resolving symbols using addr2line
 
-To convert backtrace to symbols, run `addr2line` like below and paste the symbols to the console to feed them to addr2line:
+To convert a multi-line backtrace to symbols, run `addr2line` like below and paste the symbols to the console to feed them to addr2line:
 
 ```
-$ addr2line -Cfpi -e /usr/bin/scylla
+$ addr2line -Cfpi -e /usr/bin/sylla
    0x00000000004893ba
       0x000000000048949b
       0x00007f0f806f4a00
@@ -81,6 +86,12 @@ std::_Deque_base<clustering_row, std::allocator<clustering_row> >::~_Deque_base(
  (inlined by) std::deque<clustering_row, std::allocator<clustering_row> >::~deque() at /usr/include/c++/5.3.1/bits/stl_deque.h:1039
 flush_reader::operator()() at /home/tgrabiec/src/scylla/seastar/core/shared_ptr.hh:185
 ...
+```
+
+To resolve a single-line backtrace, pass it as addr2line arguments, like this:
+
+```
+$ addr2line -Cfpi -e /usr/bin/sylla 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
 ```
 
 ### What if I have a stripped binary
