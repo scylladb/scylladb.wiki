@@ -1,4 +1,4 @@
-Seastar applications will dump backtrace to stderr on abort or SIGSEGV, and so does Scylla. The backtrace will look like this:
+Seastar applications will dump backtrace to stderr on various occasions, e.g. on abort or SIGSEGV. The backtrace may look like this:
 
 ```
     Aborting on shard 0.
@@ -28,7 +28,7 @@ Seastar applications will dump backtrace to stderr on abort or SIGSEGV, and so d
       0x0000000000487819
 ```
 
-You can also find backtrace appended to log messages, like this one:
+You can also find backtrace appended to log messages in a single-line form, like this one:
 ```
 [shard 5] seastar - Exceptional future ignored: std::system_error (error system:32, Broken pipe), backtrace: 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
 ```
