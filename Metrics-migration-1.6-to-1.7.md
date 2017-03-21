@@ -29,7 +29,7 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 |cache total_operations_removals total_operations|cache removals total_operations
 |cache total_operations_uncached_wide_partitions total_operations|cache uncached_wide_partitions total_operations
 |cache total_operations_wide_partition_evictions total_operations|cache wide_partition_evictions total_operations
-||cache wide_partition_mispopulations total_operations
+| |cache wide_partition_mispopulations total_operations
 |commitlog memory_buffer_list_bytes memory|commitlog memory_buffer_bytes gauge
 |commitlog memory_total_size memory|commitlog disk_total_bytes gauge
 |commitlog queue_length_allocating_segments queue_length|commitlog allocating_segments gauge
@@ -50,10 +50,10 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 |cql total_operations_inserts total_operations|cql inserts derive
 |cql total_operations_reads total_operations|cql reads derive
 |cql total_operations_updates total_operations|cql updates derive
-||cql batches_unlogged_from_logged derive
-||cql batches_pure_logged derive
-||cql batches_pure_unlogged derive
-||cql statements_in_batches derive
+| |cql batches_unlogged_from_logged derive
+| |cql batches_pure_logged derive
+| |cql batches_pure_unlogged derive
+| |cql statements_in_batches derive
 |database bytes_total_result_memory bytes|database total_result_bytes gauge
 |database queue_length_active_reads queue_length|database active_reads_system_keyspace gauge
 |database queue_length_active_reads_system_keyspace queue_length|database active_reads gauge
@@ -147,7 +147,7 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 |reactor total_operations_io-threaded-fallbacks total_operations|reactor io_threaded_fallbacks derive
 |reactor total_operations_logging_failures total_operations|reactor logging_failures derive
 |reactor total_operations_tasks-processed total_operations|reactor polls derive
-||reactor tasks_processed derive
+| |reactor tasks_processed derive
 |storage_proxy_coordinator background_reads queue_length|storage_proxy_coordinator background_reads queue_length
 |storage_proxy_coordinator background_write_bytes bytes|storage_proxy_coordinator background_write_bytes bytes
 |storage_proxy_coordinator background_writes queue_length|storage_proxy_coordinator background_writes queue_length
