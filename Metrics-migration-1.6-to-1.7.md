@@ -155,7 +155,7 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 |storage_proxy_coordinator completed_data_reads_local_node derive|storage_proxy_coordinator completed_reads_local_node-data derive
 |storage_proxy_coordinator completed_digest_reads_local_node derive|storage_proxy_coordinator completed_reads_local_node-digest derive
 |storage_proxy_coordinator completed_mutation_data_reads_local_node derive|storage_proxy_coordinator completed_reads_local_node-mutation_data derive
-||storage_proxy_coordinator foreground_reads queue_length
+| |storage_proxy_coordinator foreground_reads queue_length
 |storage_proxy_coordinator foreground_writes queue_length|storage_proxy_coordinator foreground_writes queue_length
 |storage_proxy_coordinator queued_write_bytes bytes|storage_proxy_coordinator queued_write_bytes bytes
 |storage_proxy_coordinator data_read_errors_local_node derive|storage_proxy_coordinator read_errors_local_node-data derive
@@ -180,9 +180,9 @@ Collectd in the table bellow are on the form of: instance_id, type_instance, typ
 |storage_proxy_replica forwarded_mutations total_operations|storage_proxy_replica forwarded_mutations total_operations
 |storage_proxy_replica forwarding_errors total_operations|storage_proxy_replica forwarding_errors total_operations
 |storage_proxy_replica received_mutations total_operations|storage_proxy_replica received_mutations total_operations
-||storage_proxy_replica reads-data total_operations
-||storage_proxy_replica reads-digest total_operations
-||storage_proxy_replica reads-mutation_data total_operations
+| |storage_proxy_replica reads-data total_operations
+| |storage_proxy_replica reads-digest total_operations
+| |storage_proxy_replica reads-mutation_data total_operations
 |streaming derive_total_incoming_bytes derive|streaming total_incoming_bytes derive
 |streaming derive_total_outgoing_bytes derive|streaming total_outgoing_bytes derive
 |thrift connections_thrift-connections connections|thrift thrift-connections derive
@@ -224,7 +224,7 @@ Promehtues metrics are shown without the shard label for readablility.
 |cache_total_operations_removals{type=total_operations, shard=#cpu}|cache_removals{type=total_operations, shard=0}
 |cache_total_operations_uncached_wide_partitions{type=total_operations, shard=#cpu}|cache_uncached_wide_partitions{type=total_operations, shard=0}
 |cache_total_operations_wide_partition_evictions{type=total_operations, shard=#cpu}|cache_wide_partition_evictions{type=total_operations, shard=0}
-||cache_wide_partition_mispopulations{type=total_operations, shard=0}
+| |cache_wide_partition_mispopulations{type=total_operations, shard=0}
 |commitlog_memory_buffer_list_bytes{type=memory, shard=#cpu}|commitlog_memory_buffer_bytes{type=gauge, shard=0}
 |commitlog_memory_total_size{type=memory, shard=#cpu}|commitlog_disk_total_bytes{type=gauge, shard=0}
 |commitlog_queue_length_allocating_segments{type=queue_length, shard=#cpu}|commitlog_allocating_segments{type=gauge, shard=0}
@@ -245,10 +245,10 @@ Promehtues metrics are shown without the shard label for readablility.
 |cql_total_operations_inserts{type=total_operations, shard=#cpu}|cql_inserts{type=derive, shard=0}
 |cql_total_operations_reads{type=total_operations, shard=#cpu}|cql_reads{type=derive, shard=0}
 |cql_total_operations_updates{type=total_operations, shard=#cpu}|cql_updates{type=derive, shard=0}
-||cql_batches_unlogged_from_logged{type=derive, shard=0}
-||cql_batches_pure_logged{type=derive, shard=0}
-||cql_batches_pure_unlogged{type=derive, shard=0}
-||cql_statements_in_batches{type=derive, shard=0}
+| |cql_batches_unlogged_from_logged{type=derive, shard=0}
+| |cql_batches_pure_logged{type=derive, shard=0}
+| |cql_batches_pure_unlogged{type=derive, shard=0}
+| |cql_statements_in_batches{type=derive, shard=0}
 |database_bytes_total_result_memory{type=bytes, shard=#cpu}|database_total_result_bytes{type=gauge, shard=0}
 |database_queue_length_active_reads_system_keyspace{type=queue_length, shard=#cpu}|database_active_reads_system_keyspace{type=gauge, shard=0}
 |database_queue_length_active_reads{type=queue_length, shard=#cpu}|database_active_reads{type=gauge, shard=0}
@@ -342,7 +342,7 @@ Promehtues metrics are shown without the shard label for readablility.
 |reactor_total_operations_io-threaded-fallbacks{type=total_operations, shard=#cpu}|reactor_io_threaded_fallbacks{type=derive, shard=0}
 |reactor_total_operations_logging_failures{type=total_operations, shard=#cpu}|reactor_logging_failures{type=derive, shard=0}
 |reactor_total_operations_tasks-processed{type=total_operations, shard=#cpu}|reactor_polls{type=derive, shard=0}
-||reactor_tasks_processed{type=derive, shard=0}
+| |reactor_tasks_processed{type=derive, shard=0}
 |storage_proxy_coordinator_background_reads{type=queue_length, shard=0}|storage_proxy_coordinator_background_reads{"shard"="0"}
 |storage_proxy_coordinator_background_write_bytes{type=bytes, shard=0}|storage_proxy_coordinator_background_write_bytes{"shard"="0"}
 |storage_proxy_coordinator_background_writes{type=queue_length, shard=0}|storage_proxy_coordinator_background_writes{"shard"="0"}
@@ -350,7 +350,7 @@ Promehtues metrics are shown without the shard label for readablility.
 |storage_proxy_coordinator_completed_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="data","shard"="0"}
 |storage_proxy_coordinator_completed_digest_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="digest","shard"="0"}
 |storage_proxy_coordinator_completed_mutation_data_reads_local_node{type=derive, shard=0}|storage_proxy_coordinator_completed_reads_local_node{"op_type"="mutation_data","shard"="0"}
-||storage_proxy_coordinator_foreground_reads{"shard"="0"}
+| |storage_proxy_coordinator_foreground_reads{"shard"="0"}
 |storage_proxy_coordinator_foreground_writes{type=queue_length, shard=0}|storage_proxy_coordinator_foreground_writes{"shard"="0"}
 |storage_proxy_coordinator_queued_write_bytes{type=bytes, shard=0}|storage_proxy_coordinator_queued_write_bytes{"shard"="0"}
 |storage_proxy_coordinator_data_read_errors_local_node{type=derive, shard=0}|storage_proxy_coordinator_read_errors_local_node{"op_type"="data","shard"="0"}
@@ -375,9 +375,9 @@ Promehtues metrics are shown without the shard label for readablility.
 |storage_proxy_replica_forwarded_mutations{type=total_operations, shard=0}|storage_proxy_replica_forwarded_mutations{"shard"="0"}
 |storage_proxy_replica_forwarding_errors{type=total_operations, shard=0}|storage_proxy_replica_forwarding_errors{"shard"="0"}
 |storage_proxy_replica_received_mutations{type=total_operations, shard=0}|storage_proxy_replica_received_mutations{"shard"="0"}
-||storage_proxy_replica_reads{"op_type"="data","shard"="0"}
-||storage_proxy_replica_reads{"op_type"="digest","shard"="0"}
-||storage_proxy_replica_reads{"op_type"="mutation_data","shard"="0"}
+| |storage_proxy_replica_reads{"op_type"="data","shard"="0"}
+| |storage_proxy_replica_reads{"op_type"="digest","shard"="0"}
+| |storage_proxy_replica_reads{"op_type"="mutation_data","shard"="0"}
 |streaming_derive_total_incoming_bytes{type=derive, shard=#cpu}|streaming_total_incoming_bytes{type=derive, shard=0}
 |streaming_derive_total_outgoing_bytes{type=derive, shard=#cpu}|streaming_total_outgoing_bytes{type=derive, shard=0}
 |thrift_connections_thrift-connections{type=connections, shard=#cpu}|thrift_thrift-connections{type=derive, shard=0}
