@@ -18,7 +18,7 @@ If its not running is probably a mistake in the prometheus.yml file
 ### Problem: Grafana shows server level metrics like disk usage, but not Scylla metrics.
 Prometheus fail to fetch metrics from Scylla servers.
 
-* use `curl 172.17.0.2:9180/metrics` (where 172.17.0.2 is a Scylla server ip) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
+* use `curl 172.17.0.2:9180/metrics` (where 172.17.0.2 is a Scylla server IP) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
 
 ### Problem: Grafana dashboard shows Scylla metrics, like load, but not server metrics like disk usage
 Prometheus fail to fetch metrics from node_exporter
@@ -26,8 +26,11 @@ Prometheus fail to fetch metrics from node_exporter
 1. Make sure node_exporter is running on each Scylla server. node_exporter is installed by scylla_setup.
 If it does not, make sure to install and run it.
 
-2. If is running, use `curl 172.17.0.2:9100/metrics` (where 172.17.0.2 is a Scylla server ip) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
+2. If is running, use `curl 172.17.0.2:9100/metrics` (where 172.17.0.2 is a Scylla server IP) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
 
+### Still not working? might be a bug
+1. Check for known [Scylla issues](https://github.com/scylladb/scylla/issues) and [Monitoring issues](https://github.com/scylladb/scylla-grafana-monitoring/issues)
+2. Ask question in the [mailing list](https://groups.google.com/forum/#!forum/scylladb-users) or open a new issue
 
 ## Using Scylla collectd metrics directly
 
