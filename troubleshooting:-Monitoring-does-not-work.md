@@ -1,33 +1,33 @@
 ## Using [Grafana/Prometheus](https://github.com/scylladb/scylla-grafana-monitoring) monitoring tool
 
+### Problem: "No data points" on all charts
+* Prometheus targets might be wrong. Check your `prometheus/scylla_servers.yml` and `prometheus/node_exporter_servers.yml` to make sure prometheus is pulling the data from the right targets (scylla servers)
+
+* Your dashboard and Scylla version might not align. If you are running Scylla 1.5.x for example, you need to start the monitoring server with `./start-all.sh -v 1.5`.
+If you are monitoring more than one version of Scylla, you can use `./start-all.sh -v 1.5,1.6`
+[More on start-all.sh options](https://github.com/scylladb/scylla-grafana-monitoring#scylla-monitoring-with-grafana-and-prometheus)
+
+
 ### Problem: All of Grafana chart shows error (!) sign
-The problem is probably the connection to Prometheus. On the monitoring server:
+The problem is in the connection between Grafana and Prometheus. On the monitoring server:
 
-1. check prometheus is running with `sudo docker ps`. 
+1. check Prometheus is running with `sudo docker ps`. 
 If its not running is probably a mistake in the prometheus.yml file
-2. if it is running, go to "Data Source" in the Grafana GUI, choose prometheus and click Test Connection.
+2. if it is running, go to "Data Source" in the Grafana GUI, choose Prometheus and click Test Connection.
 
-### Problem: Grafana shows Dead nodes, but Scylla nodes are running
-prometheus fail to fetch metrics from Scylla servers.
+### Problem: Grafana shows server level metrics like disk usage, but not Scylla metrics.
+Prometheus fail to fetch metrics from Scylla servers.
 
-* Go to `scylla-server-ip:9103/metrics` to validate scylla is exporting metrics.
-Where scylla-server-ip is the same as used in prometheus.yml
+* use `curl 172.17.0.2:9180/metrics` (where 172.17.0.2 is a Scylla server ip) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
 
-* If you do not see metrics, collectd_exporter is not running on the Scylla server. Follow the instructions to run it [as a service](https://github.com/scylladb/scylla/wiki/Monitor-Scylla-with-Prometheus-and-Grafana#running-collectd_exporter-as-a-service)
+### Problem: Grafana dashboard shows Scylla metrics, like load, but not server metrics like disk usage
+Prometheus fail to fetch metrics from node_exporter
 
-### Problem: Grafana dashboard shows all nodes are alive, but no metrics are visible
-This means prometheus can read metrics from scylla server, just not Scylla metrics.
-To validate its the case go to `scylla-server-ip:9103/metrics` and look for scylla metrics. If you only see go_ and http_ metrics, the Scylla metrics are not forwarded to collectd_exporter
+1. Make sure node_exporter is running on each Scylla server. node_exporter is installed by scylla_setup.
+If it does not, make sure to install and run it.
 
-This can be result of a few reasons:
+2. If is running, use `curl 172.17.0.2:9100/metrics` (where 172.17.0.2 is a Scylla server ip) to fetch binary metric data from Scylla.  If curl does not return data, the problem is the connectivity between the monitoring and Scylla server. Please check your IPs and firewalls.
 
-1. Scylla is not running, or not exporting metrics to collectd. run `scyllatop *sla*` to check it. If you see metrics, its not the case.
-
-2. collectd does not export metrics to collectd_exporter. Make sure to update `/etc/collectd.d/scylla.conf` and **restart** collectd service as [explained here](https://github.com/scylladb/scylla/wiki/Monitor-Scylla-with-Prometheus-and-Grafana#collectd_exporter)
-3. collectd_exporter does not listen on port 65534. Make sure to include the `-collectd.listen-address=0.0.0.0:65534` parameter to collectd_exporter command 
-
-### Most of Scylla metrics are visibale on Grafana, but not Disk and Interface (network) metrics
-These metrics are not coming from Scylla, rather from collectd plugin. The reasone is probably that Grafana is looking for the wrong disk or interface name. To bypass, just edit the name on Grafana. 
 
 ## Using Scylla collectd metrics directly
 
