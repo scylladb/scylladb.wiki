@@ -23,3 +23,4 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 * [[Schema Distribution|Schema-Distribution]]
 * [[Repair|Repair]]
 * [[GDB|Scylla GDB]]
+* [[Git bisect|Git bisect]]
