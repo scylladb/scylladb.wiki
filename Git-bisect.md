@@ -21,6 +21,6 @@ Do a:
 
 and configure Scylla by passing the following option (Source Gleb) to configure:
 
-    --cflags="-Wno-deprecated-declarations -Wno-deprecated"
+    --cflags="-Wno-deprecated-declarations -Wno-deprecated  -Wno-error"
 
 Then the work start were you will have to fix nits manually for each build.
