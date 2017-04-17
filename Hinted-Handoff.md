@@ -1,0 +1,1 @@
+Hinted Handoff is a feature that allows replaying failed writes.
