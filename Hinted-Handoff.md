@@ -35,12 +35,15 @@ The info from the _hints_descriptor_ is going to be encoded into the hint file's
  * Messaging service version
 
 ## Hints sending
-Hints are sent using a new RPC verb:
- * Each mutation is sent in a separate message.
- * Each message has ID which is returned back to the sender in a reply (see below).
- * Message also contains the mutation and the destination Node UUID.
- * In case of success the reply is sent back to the sender (similarly to the regular WRITE_WITH_TIMOEUT verb).
- * In case of a failure nothing is sent back letting the sender to timeout.
+ * Hints are sent using a new RPC verb:
+   * Each mutation is sent in a separate message.
+   * Each message has ID which is returned back to the sender in a reply (see below).
+   * Message also contains the mutation and the destination Node UUID.
+   * In case of success the reply is sent back to the sender (similarly to the regular WRITE_WITH_TIMOEUT verb).
+   * In case of a failure nothing is sent back letting the sender to timeout.
+ * Hints sending is triggered by the following events: 
+   * Timer: every X seconds (Origin does it every 10s).
+   * Local Node is decommissioned - in this case we forward hints to some other Node so that it would send them to the destination later on.
 
 ### Hint message handling
  * If message destination Node is the current Node:
