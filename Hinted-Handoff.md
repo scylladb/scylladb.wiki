@@ -32,7 +32,20 @@ The info from the _hints_descriptor_ is going to be encoded into the hint file's
  * The destination Node UUID
  * Source shard ID
  * Timestamp
- * Messaging service _version_
+ * Messaging service version
 
+## Hints sending
+ * Hints are sent using a new RPC verb:
+   * Each mutation is sent in a separate message.
+   * Each message has ID which is returned back to the sender in a reply (see below).
+   * Message also contains the mutation and the destination Node UUID.
+   * In case of success the reply is sent back the sender (similarly to the regular WRITE_WITH_TIMOEUT verb).
+   * In case of a failure nothing is sent back letting the sender to timeout.
+
+### Hint message handling
+ * If message destination Node is the current Node:
+   * If the mutation may be applied locally - apply the mutation.
+   * Otherwise (the topology must have changed and the current Node isn't a valid replica for the mutation any more) redirect this hint to all valid replicas for the mutation.
+ * If the destination Node is not the local Node (the message must have been sent by the decommissioning Node) store the hint locally for later delivery.
 
 
