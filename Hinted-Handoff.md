@@ -39,7 +39,7 @@ The info from the _hints_descriptor_ is going to be encoded into the hint file's
    * Each mutation is sent in a separate message.
    * Each message has ID which is returned back to the sender in a reply (see below).
    * Message also contains the mutation and the destination Node UUID.
-   * In case of success the reply is sent back the sender (similarly to the regular WRITE_WITH_TIMOEUT verb).
+   * In case of success the reply is sent back to the sender (similarly to the regular WRITE_WITH_TIMOEUT verb).
    * In case of a failure nothing is sent back letting the sender to timeout.
 
 ### Hint message handling
