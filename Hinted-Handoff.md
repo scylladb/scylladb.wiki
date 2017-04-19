@@ -4,7 +4,7 @@ Hinted Handoff is a feature that allows replaying failed writes. The mutation an
 ## Hinted Handoff Configuration Parameters 
  * _hinted_handoff_enabled_: Enabled or disables the Hinted Handoff feature completely.
  * _hinted_handoff_disabled_datacenters_: Disable the feature for the given DCs.
- * _max_hint_window_in_ms_: Don't generate hints if the destination Node has been down for more than this value. The hits should resume once the Node is seen up (and went down).
+ * _max_hint_window_in_ms_: Don't generate hints if the destination Node has been down for more than this value. The hints should resume once the Node is seen up (and went down).
  * _hinted_handoff_throttle_in_kb_: Maximum throttle in KB per shard.
  * _hints_directory_: Directory where scylla will store hints. By default `$SCYLLA_HOME/data/hints`
  * _hints_flush_period_in_ms_: How often hints are flushed from internal buffers to disk.
@@ -15,10 +15,10 @@ Hinted Handoff is a feature that allows replaying failed writes. The mutation an
 ## Hints generation
 Once the unreachable destination Node is detected we create a _hints_queue_ for this Node. 
 The queue is specified by a _hints_descriptor_:
- * Destination Node UUID.
- * Source shard ID.
- * Timestamp.
- * Messaging service version.
+ * Destination Node UUID
+ * Source shard ID
+ * Timestamp
+ * Messaging service version
 
 Hints are appended to the _hints_queue_ until:
  * The destination Node goes UP.
@@ -26,6 +26,13 @@ Hints are appended to the _hints_queue_ until:
  * Size of the queue reaches the _max_hints_file_size_in_mb_.
  * _hints_flush_period_in_ms_ has passed.
 
-In all those case the _hints_queue_ is written to the file on the disk.
+In all those cases the _hints_queue_ is written to the file on the disk.
 
-File names 
+The info from the _hints_descriptor_ is going to be encoded into the hint file's name:
+ * The destination Node UUID
+ * Source shard ID
+ * Timestamp
+ * Messaging service _version_
+
+
+
