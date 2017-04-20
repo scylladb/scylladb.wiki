@@ -22,13 +22,14 @@ The queue is specified by a _hints_descriptor_:
 
 Hints are appended to the _hints_queue_ until:
  * The destination Node goes UP:
-   * The _hints_queue_ is flushed on the disk and is destroyed.
-   * The hints dispatcher context starts sending hints collected so far.
+   * The _hints_queue_ is flushed to the disk and destroyed.
+   * The hints dispatcher context starts sending hints collected so far to the destination Node.
  * The current Node goes DOWN for some reason (shutdown, decommission, etc.).
- * Size of the queue reaches the _max_hints_file_size_in_mb_.
- * _hints_flush_period_in_ms_ has passed.
-
-In all those cases the _hints_queue_ is written to the file on the disk.
+ * _hints_flush_period_in_ms_ has passed:
+   * The current content of the _hints_queue_ is stored to the disk:
+      * If there isn't any hints file for the current destination Node - create one.
+      * If there is a hints file already and it hasn't reached the _max_hints_file_size_in_mb_ - append the new data to it.
+        * If hints file reaches the _max_hints_file_size_in_mb_ size - close it and create a new hint file for this destination.
 
 The info from the _hints_descriptor_ is going to be encoded into the hint file's name:
  * The destination Node UUID
