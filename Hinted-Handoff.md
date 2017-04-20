@@ -21,7 +21,9 @@ The queue is specified by a _hints_descriptor_:
  * Messaging service version
 
 Hints are appended to the _hints_queue_ until:
- * The destination Node goes UP.
+ * The destination Node goes UP:
+   * The _hints_queue_ is flushed on the disk and is destroyed.
+   * The hints dispatcher context starts sending hints collected so far.
  * The current Node goes DOWN for some reason (shutdown, decommission, etc.).
  * Size of the queue reaches the _max_hints_file_size_in_mb_.
  * _hints_flush_period_in_ms_ has passed.
