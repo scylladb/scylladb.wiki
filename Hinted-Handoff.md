@@ -49,7 +49,7 @@ The info from the _hints_descriptor_ is going to be encoded into the hint file's
    * Local Node is decommissioned - in this case we forward hints to some other Node so that it would send them to the destination later on.
 
 ### Hint message handling (on a destination Node)
- * If message destination Node is the current Node:
+ * If message destination Node encoded in the message is the current Node:
    * If the mutation may be applied locally - apply the mutation.
    * Otherwise (the topology must have changed and the current Node isn't a valid replica for the mutation any more) redirect this hint to all valid replicas for the mutation.
  * If the destination Node is not the local Node (the message must have been sent by the decommissioning Node) store the hint locally for later delivery.
