@@ -39,7 +39,7 @@ SSTables ("sorted strings table") are organized into six component files:
 
 ### Data
 
-[SSTables Data File](SSTables Data File)
+[SSTables Data File](https://github.com/scylladb/scylla/wiki/SSTables-Data-File)
 
 The data file contains a part of the actual data stored in the database. Basically, it is one long list of rows, where each row lists its key and its columns. The data file on its own is not useful for finding a row with a specific key - for this the "Index" and "Summary" exist, and are described below.
 
