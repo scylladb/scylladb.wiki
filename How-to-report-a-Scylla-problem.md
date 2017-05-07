@@ -1,10 +1,6 @@
 To save time and increase the likelihoods of a solution, please follow the following guidelines when reporting a Scylla problem.
 ## Information to include in your mail
-- software version `rpm -qa` (CentOS/ Fedora / RHEL) `dpkg` (Ubuntu)
-- Systems logs: `journalctl`
-- Scylla Configuration file `/var/lib/scylla/conf/scylla.yaml`
-- Disk capacity `df -k`
-- Netstat `netstat`
+- Run the node_health_check.sh script. It will generate output_files.tgz containing configuration data (hardware, OS, Scylla SW, etc.) and System logs, as well as a textual report based on the collected info.
 - Generate a UUID, ```$ export report_uuid=`uuidgen` ``` (this uuid will be use later to upload the core dump file)
 - View the UUID ```$ echo $report_uuid ```
 
