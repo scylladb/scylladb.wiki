@@ -2,7 +2,7 @@ To save time and increase the likelihoods of a solution, please follow the follo
 ## Information to include in your mail
 - Run the node_health_check script: https://github.com/scylladb/scylla/blob/master/dist/common/scripts/node_health_check
 
-It will generate an archive (output_files.tgz file) containing configuration data (hardware, OS, Scylla SW, etc.) and system logs, as well as a textual report ([node_IP]-health-check-report.txt file) based on the collected info.
+It will generate an archive file (output_files.tgz) containing configuration data (hardware, OS, Scylla SW, etc.) and system logs, as well as a textual report file ([node_IP]-health-check-report.txt) based on the collected info.
 - Generate a UUID, ```export report_uuid=$(uuidgen)``` (this uuid will be used to upload the configuration data archive, textual report and core dump file/s)
 - curl --request PUT --upload-file output_files.tgz "scylladb-users-upload.s3.amazonaws.com/$report_uuid/output_files.tgz"
 - curl --request PUT --upload-file [node_IP]-health-check-report.txt "scylladb-users-upload.s3.amazonaws.com/$report_uuid/[node_IP]-health-check-report.txt"
