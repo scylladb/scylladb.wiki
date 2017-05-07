@@ -24,9 +24,10 @@ If you wish to have them printed, please supply the relevant flag/s.
 
 
 - Generate a UUID, ```export report_uuid=$(uuidgen)``` (this uuid will be used to upload the configuration data archive, textual report and core dump file/s)
-- curl --request PUT --upload-file output_files.tgz "scylladb-users-upload.s3.amazonaws.com/$report_uuid/output_files.tgz"
-- curl --request PUT --upload-file [node_IP]-health-check-report.txt "scylladb-users-upload.s3.amazonaws.com/$report_uuid/[node_IP]-health-check-report.txt"
-- View the UUID ```echo $report_uuid```
+- Upload the files to S3:
+  - ```curl --request PUT --upload-file output_files.tgz "scylladb-users-upload.s3.amazonaws.com/$report_uuid/output_files.tgz"```
+  - ```curl --request PUT --upload-file [node_IP]-health-check-report.txt "scylladb-users-upload.s3.amazonaws.com/$report_uuid/[node_IP]-health-check-report.txt"```
+- View the UUID ```echo $report_uuid```. **Use this UUID when reporting the issue**
 
 
 ## Core Dump
