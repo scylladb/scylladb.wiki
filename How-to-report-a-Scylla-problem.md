@@ -3,6 +3,26 @@ To save time and increase the likelihoods of a solution, please follow the follo
 - Run the node_health_check script: https://github.com/scylladb/scylla/blob/master/dist/common/scripts/node_health_check
 
 It will generate an archive file (output_files.tgz) containing configuration data (hardware, OS, Scylla SW, etc.) and system logs, as well as a textual report file ([node_IP]-health-check-report.txt) based on the collected info.
+```
+./node_health_check.sh -h
+
+This script performs system review and generates health check report based on
+the configuration data (hardware, OS, Scylla SW, etc.) collected from the node.
+
+Usage:
+-p   Port to use for nodetool commands (default: 7199)
+-q   Port to use for cqlsh (default: 9042)
+-c   Print cfstats output
+-d   Print data model info
+-n   Print network info
+-a   Print all
+-h   Display this help and exit
+
+Note: output for the above is collected, but not printed in the report.
+If you wish to have them printed, please supply the relevant flag/s.
+```
+
+
 - Generate a UUID, ```export report_uuid=$(uuidgen)``` (this uuid will be used to upload the configuration data archive, textual report and core dump file/s)
 - curl --request PUT --upload-file output_files.tgz "scylladb-users-upload.s3.amazonaws.com/$report_uuid/output_files.tgz"
 - curl --request PUT --upload-file [node_IP]-health-check-report.txt "scylladb-users-upload.s3.amazonaws.com/$report_uuid/[node_IP]-health-check-report.txt"
