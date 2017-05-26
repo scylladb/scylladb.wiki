@@ -1,7 +1,7 @@
 ### Install
 
 * Install requirements https://github.com/cloudius-systems/scylla-ccm#requirements
-* Install an appropriate version of the Cassandra Python driver. Currently, too old or too new versions will not work correctly, so install specifically version 2.7.2: To do this, first remove your distribution's version, if any (`rpm -e python-cassandra-driver`) and then install version 2.7.2 with ```pip install -I cassandra-driver==2.7.2```.
+* Install an appropriate version of the Cassandra Python driver. Currently, too old or too new versions will not work correctly, so install specifically version 3.7.1: To do this, first remove your distribution's version, if any (`rpm -e python-cassandra-driver`) and then install version 3.7.1 with ```pip install -I cassandra-driver==3.7.1```.
   The first step (removing your distribution's version) is important, so that when you upgrade your distribution, it doesn't revert you to the wrong version of the package.
 * Download scylla-ccm: ```git clone https://github.com/cloudius-systems/scylla-ccm.git```
 
@@ -9,7 +9,7 @@
 
 ```
 sudo dnf install Cython python-psutil python-yaml libev libev-devel
-sudo pip install -I cassandra-driver==2.7.2
+sudo pip install -I cassandra-driver==3.7.1
 ```
 
 ### Prepare the Scylla Directory
