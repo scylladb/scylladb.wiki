@@ -4,7 +4,7 @@ Do
 
  * Use `git am -i` so you can review and edit the message if needed
 
- * Use `git pull --no-ff` when merging patchsets, so you get a merge commit
+ * Use `git pull --no-ff --log` when merging patchsets, so you get a merge commit, and a summary of the merged commits
 
  * Scan the diffstat to ensure the submitter did not make a mistake
 
