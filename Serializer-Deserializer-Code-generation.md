@@ -1,9 +1,9 @@
-#Introduction
+# Introduction
 The serializer code generation uses a schema to create a serialize and deserialize function.
 It support schema upgrade with the condition that fields can only be added.
 
 When adding a field a default value can be given to it in case it was not present due to an interaction with an older version (in this case the field will also be marked with a version attribute).
-#Adding a serializer/deserializer to current class
+# Adding a serializer/deserializer to current class
 The code generator creates a serializer and deserializer function for an object. It is based on an existing object.
 To add a serializer do the following:
 
@@ -15,13 +15,13 @@ To add a serializer do the following:
 3. Add the idl file to the idls list in configure.py
 4. Add a specific implementation to messaging_serivce
 
-#Schema
+# Schema
 * The schema we use similar to c++ schema.
 * Use class or struct similar to the object you need the serializer for.
 * Use namespace when applicable.
 * Since idl compiler does not have c++ type deduction capability always specify full type names.
 
-##keywords
+## keywords
 * class/struct - a class or a struct like C++
   class/struct can have final or stub marker
 * namespace - has the same C++ meaning
@@ -30,16 +30,16 @@ To add a serializer do the following:
 * stub class - when a class is mark as stub, it means that no code will be generated for this class and it is only there as a documentation.
 * version attributes - mark with [[version id ]] mark that a field is available from a specific version
 * template - A template class definition like C++
-##Syntax
+## Syntax
 
-###Namespace
+### Namespace
 ```
 namespace ns_name { namespace-body }
 ```
 * ns_name: either a previously unused identifier, in which case this is original-namespace-definition or the name of a namespace, in which case this is extension-namespace-definition
 * namespace-body: possibly empty sequence of declarations of any kind (including class and struct definitions as well as nested namespaces)
 
-###class/struct
+### class/struct
 `
 class-key  class-name final(optional) stub(optional) [[writable]](optional){ member-specification } ;(optional)
 `
@@ -58,18 +58,18 @@ class-key  class-name final(optional) stub(optional) [[writable]](optional){ mem
 * enumerator-list: comma-separated list of enumerator definitions, each of which is either simply an identifier, which becomes the name of the enumerator, or an identifier with an initializer: identifier = integral value.
 Note that though C++ allows constexpr as an initialize value, it makes the documentation less readable, hence is not permitted.
 
-###class member
+### class member
 `type member-access attributes(optional) default-value(optional);`
 * type: Any valid C++ type, following the C++ notation. note that there should be a serializer for the type, but deceleration order is not mandatory
 * member-access: is the way the member can be access. If the member is public it can be the name itself. if not it could be a getter function that should be followed by braces. Note that getter can (and probably should) be const methods.
 * attributes: Attributes define by square brackets. Currently are use to mark a version in which a specific member was added [ [ version version-number] ] would mark that the specific member was added in the given version number.
 
-###template
+### template
 `template < parameter-list > class-declaration`
 * parameter-list - a non-empty comma-separated list of the template parameters. 
 * class-decleration - (See class section) The class name declared become a template name.
 
-##IDL example
+## IDL example
 Forward slashes comments are ignored until the end of the line.
 ```
 namespace utils {
@@ -120,19 +120,19 @@ class gossip_digest_ack {
 }
 ```
 
-#Components
+# Components
 1. Schema files - used by the code generation to create source and header files.
 2. General serializer.hh header file that includes the definition for all general use method, it also include the auto-generated headers.
 Components that need to use a serializer, include this file.
 3. serializer_impl.hh include the inline function implementation with includes to the object definitions.
 The auto-generated source files include this file.
 
-###generated files
+### generated files
 
-####per file.idl.hh file
+#### per file.idl.hh file
 4. file.dist.hh file - contains the forward deceleration of the classes in use and of the function.
 5. file.dist.impl.hh file - contain the serialize and deserialize implementation for each class.
 
-###global generated file
+### global generated file
 6. serializer.dist.hh file - contains include to all generated .dist.hh files it is included by serializer.hh
 7 serializer.dist.impl.hh - contains include to all the generated .dist.impl.hh files it is included by serializer_impl.hh
