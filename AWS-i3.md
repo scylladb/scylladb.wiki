@@ -8,4 +8,66 @@
 
 * Users willing to apply that configuration manually can use the information provided in this page to take their i3 instances to production grade.
 
+## Network
+
+The Scylla AMIs do not enable ENA, which is the enhanced network infrastructure that i3 rely on. Users starting with a Scylla-provided 1.6/1.7 AMI or using their own will have to enable ENA manually.
+
+[Here's a link](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking-ena.html) from AWS that contains all information about how to do it. 
+
+As a reminder, by not enabling ENA, the network will very easily become a bottleneck.
+
+## Kernel
+
+If you are using CentOS, the current CentOS Kernel do not support ENA at the kernel level. So even if ENA is enabled for the instance, the kernel won't be able to make use of it. Moreover, some kernel versions with CentOS will fail to initialize more than one NVMe device.
+
+Due to the issues listed above, using CentOS kernel is not recommended with i3. Users using CentOS should update their kernel to the one provided by AWS.
+
+This can be done by adding a file `/etc/yum.d/amzn-main.repo`. Here is the [link](https://github.com/scylladb/scylla-ami/blob/master/amzn-main.repo) to the file in the scylla-ami official repository.
+
+Once this is in place, the kernel can be updated with `sudo yum update kernel`
+
+Ubuntu 16.04 kernels are known good.
+
+## RAID
+
+* For 1.7: Scylla 1.7 AMIs already configure the disk array properly.
+* For 1.6: Scylla's AMI configuration scripts will fail to recognize the nvme devices in that machine. One can execute manually:
+
+```
+sudo /usr/lib/scylla/scylla_raid_setup --disks /dev/nvme0n1,/dev/nvme0n2.. --raiddev /dev/md0
+```
+
+It is a good idea to test if the resulting configuration can survive reboots.
+
+## Interrupts
+
+On AWS, some CPUs are disproportionally more affected by interrupts than others. Due to its thread-per-core design, Scylla suffers a lot from it, and performance will be bad as a result of running Scylla in a CPU that has a high level of interrupts (sysirq) time.
+
+Scylla AMIs will fail to properly configure interrupts for i3 instances, and the end result can be extremely poor performance.
+
+A temporary workaround is to execute:
+
+```
+/usr/lib/scylla/posix_net_conf.sh -sq
+```
+
+This has to be executed after every boot, so it is a good idea to relay that to systemd.
+
+## cpuset.conf
+
+The configured interrupt routing is used by the setup procedure to calculate the ideal cpu mask. Because that is wrong, (See "Interrupts") `/etc/scylla.d/cpuset.conf` will be wrong as well.
+
+Make sure the cpu mask in that file excludes CPU 0. For instance, in a i3.16xlarge (32 cores, 64 vCPUs), that file should read:
+
+```
+CPUSET="--cpuset 1-63"
+```
+
+## io.conf
+
+scylla_io_setup fail to properly analyze i3 disks. This tool will have to be significantly rewritten to account for peculiarities of those disks. For the foreseeable future, we will recomment setting `/etc/scylla.d/io.conf` manually. The `--num-io-queues` parameter can be ommited, and `--max-io-requests` should be set to 192 per disk. For example, the i3.4xlarge that has 2 disks should read:
+
+```
+SEASTAR_IO="--max-io-requests=384"
+```
 
