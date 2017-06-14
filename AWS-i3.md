@@ -3,8 +3,9 @@
 * Scylla software stack is fully supported on i3, but automatic configuration - either through AMI or 
 `scylla_setup` fails to provide good results. We do have production users using versions as early as 1.6. The issues revolve around configuration and auxiliary infrastructure (like kernel). 
 
-* Scylla official 1.7 AMIs are currently not properly configured for i3 instances, and manual configuration steps have to be taken to unleash Scylla's performance on those instances.
+* Users willing to apply that configuration manually can use the information provided in this page to take their i3 instances to production grade.
 
+* Scylla official 1.7 AMIs are currently not properly configured for i3 instances, and manual configuration steps have to be taken to unleash Scylla's performance on those instances.
 
 * Most of it is already addressed in our master branch, and upcoming versions of Scylla will have AMIs that are able to automatically tune themselves to the instance.
 
