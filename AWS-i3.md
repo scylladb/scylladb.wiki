@@ -53,7 +53,7 @@ A temporary workaround is to execute:
 /usr/lib/scylla/posix_net_conf.sh -sq
 ```
 
-This has to be executed after every boot, so it is a good idea to relay that to systemd.
+This has to be executed after every time scylla starts, so it is a good idea to relay that to systemd as a post exec target to Scylla.
 
 ## cpuset.conf
 
