@@ -1,6 +1,6 @@
 ## Status and summary:
 
-* Scylla official AMIs are currently not supported with i3 instances.
+* Scylla official 1.7 AMIs are currently not supported with i3 instances.
 
 * i3 instances are fully supported in the master branch, but none of the released versions support i3 instances properly.
 
