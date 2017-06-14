@@ -67,7 +67,7 @@ CPUSET="--cpuset 1-63"
 
 ## io.conf
 
-scylla_io_setup fail to properly analyze i3 disks. This tool will have to be significantly rewritten to account for peculiarities of those disks. For the foreseeable future, we will recomment setting `/etc/scylla.d/io.conf` manually. The `--num-io-queues` parameter can be ommited, and `--max-io-requests` should be set to 192 per disk. For example, the i3.4xlarge that has 2 disks should read:
+Currently, scylla_io_setup does not provide optimal results for i3 instances. To take full advantage of the instance disks we recommend setting `/etc/scylla.d/io.conf` manually. The `--num-io-queues` parameter can be ommited, and `--max-io-requests` should be set to 192 per disk. For example, the i3.4xlarge that has 2 disks should read:
 
 ```
 SEASTAR_IO="--max-io-requests=384"
