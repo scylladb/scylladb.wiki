@@ -50,7 +50,7 @@ Scylla AMIs will fail to properly configure interrupts for i3 instances, and the
 A temporary workaround is to execute:
 
 ```
-/usr/lib/scylla/posix_net_conf.sh -sq
+/usr/lib/scylla/posix_net_conf.sh -sq <iface_name>
 ```
 
 This has to be executed after every time scylla starts, so it is a good idea to relay that to systemd as a post exec target to Scylla.
