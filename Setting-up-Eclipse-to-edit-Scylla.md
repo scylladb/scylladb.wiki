@@ -15,11 +15,11 @@ On Fedora systems, `/etc/eclipse.ini` get overwritten on every Eclipse upgrade, 
 
 # CDT hack to partially support C++14 capture
 
+Note: this works on Eclipse Neon. It may or may not work on earlier versions.
+
 In Eclipse, click on "Help -> Install New Software"
 
-Click "Add..." and add the URL "https://hudson.eclipse.org/cdt/job/launchbar-master/lastSuccessfulBuild/artifact/repo/target/repository/", which is a dependency of latest eclipse-cdt.
-
-Click "Add..." then add the URL `jar:http://downloads.scylladb.com.s3.amazonaws.com/eclipse/org.eclipse.cdt.repo.zip!/`.
+Click "Add..." then add the URL `http://eclipse.scylladb.com/cdt/`.
 
 Mark the "CDT Main Features -> C/C++ Development Tools" (I don't think you need any of the other stuff) and click "Next".
 After a short wait, it tells you you already have this so a upgrade will be performed. click "Next".
