@@ -53,8 +53,19 @@ A temporary workaround is to execute:
 /usr/lib/scylla/posix_net_conf.sh -sq <iface_name>
 ```
 
-This has to be executed after every time scylla starts, so it is a good idea to relay that to systemd as a post exec target to Scylla.
+This has to be executed after every time scylla starts, so it is a good idea to relay that to systemd as a post exec target to Scylla. This can be done by adding the following line to the `scylla-server.service` file:
 
+```
+ExecStartPost=/usr/lib/scylla/posix_net_conf.sh -sq <iface_name>
+```
+
+This file can be found for Centos-based distributions at `/usr/lib/systemd/system/scylla-server.service`, and for ubuntu at `/lib/systemd/system/scylla-server.service`. 
+
+After the change is made, you need to restart the systemd daemon with
+
+```
+sudo systemctl daemon-reload
+```
 ## cpuset.conf
 
 The configured interrupt routing is used by the setup procedure to calculate the ideal cpu mask. Because that is wrong, (See "Interrupts") `/etc/scylla.d/cpuset.conf` will be wrong as well.
