@@ -35,6 +35,7 @@ The order of creation to avoid dependency issues is
 
    1. scylla-XX-longevity, scylla-XX-ami-test
    1. scylla-XX-ami
+   1. scylla-XX-python-driver-matrix
    1. scylla-XX-centos-rpm-test, scylla-XX-ubuntu-deb-test, scylla-XX-ubuntu-deb-16.04-test
    1. scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests
    1. scylla-XX-pkg
