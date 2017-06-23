@@ -1,4 +1,5 @@
 Do
+ * Enlist other developers to help with review
 
  * Commit patches with `git am -m` so that the `Message-Id` tag is added, and commitbot knows to respond to the patch
 
