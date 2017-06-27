@@ -1,0 +1,45 @@
+## Building faster `libunwind`
+
+The default libunwind 8.0.1 which comes with Fedora 23 has a performance problem of calling sigprocmask on every context creation. There is a way to work it around.
+
+```
+git clone git://git.sv.gnu.org/libunwind.git
+cd libunwind
+dnf install autoconf automake libtool 
+./autogen.sh
+./configure  --enable-block-signals=no
+make
+sudo make install
+```
+
+Make sure that scylla uses the right library version (use `ldd build/release/scylla`), e.g. like this:
+```
+sudo cp ./src/.libs/libunwind.so.8.0.1 /lib64/libunwind.so.8.0.1
+```
+
+## Enabling profile collection
+
+Build seastar with heap profiler support:
+```
+./configure.py --cflags=-DSEASTAR_HEAPPROF
+```
+
+## Generating flamegraphs
+
+Ensure you have flamegraph.pl tool on PATH:
+```
+git clone https://github.com/brendangregg/FlameGraph.git
+export PATH=$PATH:`pwd`/Flame
+```
+
+Dump the profile of current shard using GDB:
+```
+(gdb) source scylla-gdb.py
+(gdb) scylla heapprof --flame
+```
+
+Generate flamegraph from `heapprof.stacks`:
+
+```sh
+$ flamegraph.pl --colors mem < heapprof.stacks > heapprof.svg
+```
