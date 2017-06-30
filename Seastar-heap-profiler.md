@@ -29,7 +29,7 @@ Build seastar with heap profiler support:
 Ensure you have flamegraph.pl tool on PATH:
 ```
 git clone https://github.com/brendangregg/FlameGraph.git
-export PATH=$PATH:`pwd`/Flame
+export PATH=$PATH:`pwd`/FlameGraph
 ```
 
 Dump the profile of current shard using GDB:
