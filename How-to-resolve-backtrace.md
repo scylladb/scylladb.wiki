@@ -57,7 +57,7 @@ There should be `not stripped` in the output.
 To convert a multi-line backtrace to symbols, run `addr2line` like below and paste the symbols to the console to feed them to addr2line:
 
 ```
-$ addr2line -Cfpi -e /usr/bin/sylla
+$ addr2line -Cfpi -e /usr/bin/scylla
    0x00000000004893ba
       0x000000000048949b
       0x00007f0f806f4a00
