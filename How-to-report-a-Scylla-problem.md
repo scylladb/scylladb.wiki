@@ -1,4 +1,4 @@
-http://docs.scylladb.com/operating-scylla/troubleshooting/report_scylla_problem/
+[How to Report a Scylla Problem](http://docs.scylladb.com/operating-scylla/troubleshooting/report_scylla_problem/)
 
 ### Download the report
 (private)
