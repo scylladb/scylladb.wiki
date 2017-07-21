@@ -1,6 +1,9 @@
 ### Motivation
 Tracing is a ScyllaDB tool that is meant to help debugging and analysing the internal flows in the server. One example of such a flow is a CQL request processing. 
 
+### Strong recommendation
+If you are going to use either a probabilistic tracing or a Slow Query Logging (see below) then it's strongly recommended to change the `replication factor` of the `system_traces` KS to `ALL` (a total number of Nodes in your cluster).
+
 ### How to enable?
 #### cqlsh
 Users of a `cqlsh` may enable Tracing with `TRACING ON|OFF` command:
