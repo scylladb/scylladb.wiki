@@ -33,7 +33,7 @@ Make sure that network plugin is on by uncommenting:
 LoadPlugin network
 ```
 
-and uncommenting changing it's configuration to:
+and setting its configuration to:
 
 ```
 <Plugin network>
