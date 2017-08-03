@@ -27,6 +27,21 @@ Later in the file you will find a commented-out configuration for this plugin. U
 
 Of course, depending on your Linux installation, your configuration might be slightly different. Pay attention to the socket group and permissions - so that you have access to it when you run ScyllaTop. after this, restart `collectd`.
 
+Make sure that network plugin is on by uncommenting:
+
+```
+LoadPlugin network
+```
+
+and uncommenting changing it's configuration to:
+
+```
+<Plugin network>
+        Listen "127.0.0.1" "25826"
+</Plugin>
+```
+
+
 ### Running ScyllaTop
 Run ScyllaTop like so (here I assume you are in the directory where scylla is installed):
 ```
