@@ -40,7 +40,7 @@ This will create the necessary metadata in the cluster, and also the
 `cassandra` user. Subsequent users will need to login with their
 credentials. The `cassandra` user's password is `"cassandra"`.
 
-``` {.bash}
+```bash
 $ cqlsh -u cassandra -p cassandra
 ```
 
@@ -53,7 +53,7 @@ tables is instructive to understanding the implementation.
 
 The following tables will then be created in the `system_auth` keyspace:
 
-``` {.cql}
+```cql
 CREATE TABLE system_auth.users (
   name text PRIMARY KEY,
   super boolean
@@ -63,7 +63,7 @@ CREATE TABLE system_auth.users (
 This is a record of all registered users, and marks users as superusers.
 Superusers have access to all resources.
 
-``` {.cql}
+```cql
 CREATE TABLE system_auth.credentials (
   username text PRIMARY KEY,
   options map<text, text>,
@@ -74,7 +74,7 @@ CREATE TABLE system_auth.credentials (
 This table is queried when authenticating users. Passwords are
 cryptogaphically hashed with salt.
 
-``` {.cql}
+```cql
 CREATE TABLE system_auth.permissions (
   username text,
   resource text,
@@ -94,7 +94,7 @@ Resources can be named keyspaces or tables.
 As an example, consider two users: `asmith` and `bgrant`. There exists a
 keyspace called `events` and a table `events.ingest`.
 
-``` {.cql}
+```cql
 CREATE USER asmith WITH PASSWORD 'asmith';
 CREATE USER bgrant WITH PASSWORD 'bgrant';
 ```
@@ -102,14 +102,14 @@ CREATE USER bgrant WITH PASSWORD 'bgrant';
 `asmith` has full access to the entirety of the `events` keyspace, and
 `bgrant` has `SELECT` permssions on the `events.ingest` table.
 
-``` {.cqlsh}
-GRANT ALL PERMiSSIONS ON KEYSPACE events TO asmith;
+```cql
+GRANT ALL PERMISSIONS ON KEYSPACE events TO asmith;
 GRANT SELECT PERMISSION ON TABLE events.ingest TO bgrant;
 ```
 
 The tables in `system_auth` now contain the following entries:
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.users;
 
 name      | super
@@ -119,7 +119,7 @@ cassandra |  True
    asmith | False
 ```
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.credentials;
 
  username  | options | salted_hash
@@ -129,7 +129,7 @@ SELECT * FROM system_auth.credentials;
     asmith |    null | $6$$Qcp1.ugjQ3zUrp.ooSlzpf5ZYtXBrcVSuN1bte2.CLwMXkm3I/8tdhSAtJOCLO3s5SWzPGLTueE/aqFuubFyL1
 ```
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.permissions;
 
  username | resource           | permissions
@@ -145,8 +145,7 @@ Permissions are transitive. Since `asmith` has full access to the
 
 The implementation of most CQL queries have a function `check_access()`
 (for example,
-`select_statement::check_access(const service::client_state&
-    state)` in `cql3/statements/select_statement.cc`. In turn,
+`select_statement::check_access()` in `cql3/statements/select_statement.cc`. In turn,
 `service::client_state::has_column_family_access()` invokes
 `auth::auth::get_permission()` which queries the permission set of a
 particular user and resource.
@@ -220,7 +219,7 @@ concept.
 
 The following tables now exist in the `system_auth` keyspace:
 
-``` {.cql}
+```cql
 CREATE TABLE system_auth.roles (
   role text PRIMARY KEY,
   can_login boolean,
@@ -234,7 +233,7 @@ Analogous to the old `system_auth.users` table, this table is managed by
 `CassandraRoleManager` and queried by `PasswordAuthenticator` (which
 effectively couples them).
 
-``` {.cql}
+```cql
  CREATE TABLE system_auth.role_members (
    role text,
    member text,
@@ -245,7 +244,7 @@ effectively couples them).
 Also managed by `CassandraRoleManager`, this table tracks the roles
 which a role has inherited.
 
-``` {.cql}
+```cql
 CREATE TABLE system_auth.role_permissions (
   role text,
   resource text,
@@ -259,21 +258,21 @@ Analogous to the old `system_auth.permissions`, this table is managed by
 to reach role on a per-resource basis.
 
 As an example, consider a `"lord"` role with full permissions to the
-`fields` table in the `propert` keyspace. The ="peon"= role can only
+`fields` table in the `property` keyspace. The `"peon"` role can only
 `SELECT` on `fields`. `"robert"` and `"julia"` are login roles that are
 granted the `"peon"` role.
 
-``` {.cql}
+```cql
 CREATE ROLE lord;
 GRANT ALL PERMISSIONS on KEYSPACE property TO lord;
 ```
 
-``` {.cql}
+```cql
 CREATE ROLE peon;
 GRANT SELECT PERMISSION on TABLE property.fields TO peon;
 ```
 
-``` {.cql}
+```cql
 CREATE ROLE robert WITH LOGIN = true AND PASSWORD = 'robert';
 CREATE ROLE julia WITH LOGIN = true AND PASSWORD = 'julia';
 GRANT peon TO robert;
@@ -283,7 +282,7 @@ GRANT peon TO julia;
 Internally, the tables are populated as follows (omitting the
 `"cassandra"` superuser):
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.roles;
 
  role      | can_login | is_superuser | member_of | salted_hash
@@ -294,7 +293,7 @@ SELECT * FROM system_auth.roles;
     robert |      True |        False |  {'peon'} | $2a$10$iL1paUoNiZkIrnsQb9QMQ.2SP/HcFp8Cbx51RJgOR4H1Ey6h4gNC.
 ```
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.role_members;
 
  role | member
@@ -303,7 +302,7 @@ SELECT * FROM system_auth.role_members;
  peon | robert
 ```
 
-``` {.cql}
+```cql
 SELECT * FROM system_auth.role_permissions;
 
  role      | resource             | permissions
