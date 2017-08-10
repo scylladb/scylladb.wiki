@@ -164,8 +164,8 @@ configuration variable. Entries remain in the cache for
 `permissions_validity_in_ms` milliseconds, and the cache is repopulated
 via `auth::authorizer::authorize()` every
 `permissions_update_interval_in_ms`. The default authorizer,
-`auth::authorizer::authorize()`, simply queries the
-`system_auth.permissions` table with consistency level (CL) `LOCAL_ONE`.
+`auth::authorizer::authorize()`, simply queries, with consistency level (CL) `LOCAL_ONE`, the
+`system_auth.permissions` table for all `(user, resource)` entries in the cache.
 
 ### Limitations of user-based access control
 
