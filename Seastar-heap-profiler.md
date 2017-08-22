@@ -24,6 +24,12 @@ Build seastar with heap profiler support:
 ./configure.py --cflags=-DSEASTAR_HEAPPROF
 ```
 
+**NOTE**: If you want to avoid recompilation of the whole tree, you can insert instead the following line at the top of `seastar/core/memory.cc` and `seastar/core/reactor.cc`:
+
+```
+#define SEASTAR_HEAPPROF
+```
+
 ## Generating flamegraphs
 
 Ensure you have flamegraph.pl tool on PATH:
