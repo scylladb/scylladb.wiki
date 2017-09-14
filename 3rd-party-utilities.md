@@ -1,6 +1,6 @@
 List of utilities and 3rd party integrated with Cassandra
 
-### Worked with Scylla, tested by the Scylla team
+### Works with Scylla, tested by the Scylla team
 * [Apache Spark™](https://spark.apache.org/) - Lightning-fast cluster computing
 * [KairosDB](https://kairosdb.github.io/) - Fast time series database on Apache Cassandra
 
