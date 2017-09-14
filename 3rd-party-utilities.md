@@ -1,32 +1,23 @@
 List of utilities and 3rd party integrated with Cassandra
 
 ### Worked with Scylla, tested by the Scylla team
-* cqlsj
-* nodeTool
-* sstable2json
 * Spark
+* Kairos
 
 ### Known to work with Scylla
 * [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
-* [DataStax DevCenter](http://www.datastax.com/what-we-offer/products-services/devcenter)
   (without [compression](CQL binary compression #416))
-
-### Known not to work with Scylla yet
 * [prestodb](https://prestodb.io/)
-* [cyanite](cyanite.io) timeseries data storage service. Use UDT
-* [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
-* [Hector](https://github.com/hector-client/hector) - no CQL support
-* [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C* - no CQL support
+* JanusGraph
 
-### Not tested with Scylla
+### Known not to work with Scylla (yet)
+* [cyanite](cyanite.io) timeseries data storage service. Use UDT
+* [Kong](https://getkong.org/) API management
+
+### Should work with Scylla, not tested yet
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
 * [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
 * OpCenter
-* [sstableloader](http://docs.datastax.com/en/cassandra/2.0/cassandra/tools/toolsBulkloader_t.html)
-* [sstablescrub](http://www.datastax.com/documentation/cassandra/1.2/cassandra/tools/toolsSSTableScrub_t.html
-)
-* json2sstable
-* sstableupgrade
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
 * [Kiji] (https://github.com/kijiproject) - complete framework for RESTapi, analytics and more for websites who needs shopping cart and more. On top of C* and HBase. By Wibidata.
@@ -44,6 +35,9 @@ List of utilities and 3rd party integrated with Cassandra
 * [migration tool for Apache Cassandra](https://github.com/Contrast-Security-OSS/cassandra-migration)
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
-* [Kong](https://getkong.org/) API management
 * [cassieq](https://github.com/paradoxical-io/cassieq) A distributed queue built off cassandra
 * [zeppelin](https://zeppelin.incubator.apache.org/)
+* [DataStax DevCenter](http://www.datastax.com/what-we-offer/products-services/devcenter)
+* [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
+* [Hector](https://github.com/hector-client/hector) - no CQL support
+* [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C* - no CQL support
