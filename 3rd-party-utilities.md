@@ -5,10 +5,10 @@ List of utilities and 3rd party integrated with Cassandra
 * Kairos
 
 ### Known to work with Scylla
+* [JanusGraph](http://janusgraph.org/): Distributed graph database
 * [Newts](https://github.com/OpenNMS/newts) time-series data store based on Apache Cassandra
   (without [compression](CQL binary compression #416))
-* [prestodb](https://prestodb.io/)
-* JanusGraph
+* [Presto](https://prestodb.io/): Distributed SQL query engine for Big Data
 
 ### Known not to work with Scylla (yet)
 * [cyanite](cyanite.io) timeseries data storage service. Use UDT
