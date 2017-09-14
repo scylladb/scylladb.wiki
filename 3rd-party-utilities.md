@@ -1,16 +1,16 @@
 List of utilities and 3rd party integrated with Cassandra
 
 ### Worked with Scylla, tested by the Scylla team
-* [Apache Spark™](https://spark.apache.org/): Lightning-fast cluster computing
-* [KairosDB](https://kairosdb.github.io/): Fast time series database on Apache Cassandra
+* [Apache Spark™](https://spark.apache.org/) - Lightning-fast cluster computing
+* [KairosDB](https://kairosdb.github.io/) - Fast time series database on Apache Cassandra
 
 ### Known to work with Scylla
-* [JanusGraph](http://janusgraph.org/): Distributed graph database
-* [Newts](https://github.com/OpenNMS/newts): Time-series data store based on Apache Cassandra
-* [Presto](https://prestodb.io/): Distributed SQL query engine for Big Data
+* [JanusGraph](http://janusgraph.org/) - Distributed graph database
+* [Newts](https://github.com/OpenNMS/newts) - Time-series data store based on Apache Cassandra
+* [Presto](https://prestodb.io/) - Distributed SQL query engine for Big Data
 
 ### Known not to work with Scylla (yet)
-* [cyanite](cyanite.io) timeseries data storage service. Use UDT
+* [Cyanite](http://cyanite.io/) - timeseries data storage service. Use UDT
 * [Kong](https://getkong.org/) API management
 
 ### Should work with Scylla, not tested yet
