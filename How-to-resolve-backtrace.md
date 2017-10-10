@@ -1,36 +1,32 @@
 Seastar applications will dump backtrace to stderr on various occasions, e.g. on abort or SIGSEGV. The backtrace may look like this:
 
 ```
-    Aborting on shard 0.
-    Backtrace:
-      0x00000000004893ba
-      0x000000000048949b
-      0x00007f0f806f4a00
-      0x00007f0f80357a28
-      0x00007f0f8035962a
-      0x000000000051acd4
-      0x000000000051ad50
-      0x000000000051aed3
-      0x000000000079b295
-      0x0000000000839668
-      0x00000000008396a9
-      0x0000000000c53490
-      0x0000000000c8bafc
-      0x0000000000c55915
-      0x0000000000c575f5
-      0x0000000000acb656
-      0x0000000000acbc88
-      0x000000000048c22f
-      0x00000000004c6b83
-      0x0000000000543df4
-      0x000000000041deab
-      0x00007f0f80343580
-      0x0000000000487819
-```
-
-You can also find backtrace appended to log messages in a single-line form, like this one:
-```
-[shard 5] seastar - Exceptional future ignored: std::system_error (error system:32, Broken pipe), backtrace: 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
+Aborting on shard 0.
+Backtrace:
+  0x2106d693
+  0x21e2019e
+  0x226efa48
+  0x2288aa34
+  0x227ca6da
+  0x21e92210
+  0x21e933a7
+  0x21f7b11d
+  0x21f7bf7d
+  0x21f7cdc9
+  0x21f7d4f0
+  0x21e82b56
+  0x220b7d5d
+  0x220b7ead
+  0x220b7fd8
+  0x2264a560
+  0x2264a9ee
+  0x20925b7b
+  0x2092924e
+  0x2092e343
+  0x20fdbb82
+  0x218e6c39
+  /lib/x86_64-linux-gnu/libc.so.6+0x203f0
+  0x208e1589
 ```
 
 To resolve the backtrace, you need an un-stripped Scylla binary matching your version. If unsure if your binary is un-stripped, use `file` command to determine that:
@@ -52,9 +48,69 @@ There should be `not stripped` in the output.
 
 `scylla-debuginfo` should be installed in production environment, `scylla.debug` is not stripped.
 
-### Resolving symbols using addr2line
+### Resolving symbols using seastar-addr2line
 
-To convert a multi-line backtrace to symbols, run `addr2line` like below and paste the symbols to the console to feed them to addr2line:
+To convert backtraces to symbols, run the `seastar-addr2line` found in the scripts directory of the seastar git repository.
+
+```
+$ seastar-addr2line -e /usr/bin/scylla
+  0x2106d693
+  0x21e2019e
+  0x226efa48
+  0x2288aa34
+  0x227ca6da
+  0x21e92210
+  0x21e933a7
+  0x21f7b11d
+  0x21f7bf7d
+  0x21f7cdc9
+  0x21f7d4f0
+  0x21e82b56
+  0x220b7d5d
+  0x220b7ead
+  0x220b7fd8
+  0x2264a560
+  0x2264a9ee
+  0x20925b7b
+  0x2092924e
+  0x2092e343
+  0x20fdbb82
+  0x218e6c39
+  /lib/x86_64-linux-gnu/libc.so.6+0x203f0
+  0x208e1589
+```
+
+You may need to press Ctrl+D after pasting the addresses to the input of the script to flush it's stdin buffers.
+
+It should print an output like this:
+
+```
+seastar::frame& boost::container::vector<seastar::frame, boost::container::container_detail::static_storage_allocator<seastar::frame, 64ul> >::emplace_back<seastar::frame>(seastar::frame&&) at /usr/include/boost/container/vector.hpp:1744
+ (inlined by) operator() at /home/botond/Workspace/scylla/seastar/util/backtrace.cc:86
+column_family::column_family(seastar::lw_shared_ptr<schema const>, column_family::config, db::commitlog*, compaction_manager&, cell_locker_stats&) at /home/botond/Workspace/scylla/database.cc:162
+column_family::config::config(column_family::config&&) at /home/botond/Workspace/scylla/database.hh:288 (discriminator 4)
+std::pair<seastar::basic_sstring<char, unsigned int, 15u>, seastar::lw_shared_ptr<query::result_set> >&& std::forward<std::pair<seastar::basic_sstring<char, unsigned int, 15u>, seastar::lw_shared_ptr<query::result_set> >&&>(std::remove_reference<std::pair<seastar::basic_sstring<char, unsigned int, 15u>, seastar::lw_shared_ptr<query::result_set> >&&>::type&) at /usr/include/c++/6/bits/move.h:77
+seastar::lw_shared_ptr<schema const>::operator=(seastar::lw_shared_ptr<schema const>&&) at /home/botond/Workspace/scylla/./seastar/core/shared_ptr.hh:292
+database::add_column_family(keyspace&, seastar::lw_shared_ptr<schema const>, column_family::config) at /home/botond/Workspace/scylla/database.cc:2755
+database::add_column_family(keyspace&, seastar::lw_shared_ptr<schema const>, column_family::config) at /home/botond/Workspace/scylla/database.cc:2753
+...
+```
+
+It's also possible to pass the addresses as arguments to the `seastar-addr2line` script, like this:
+
+```
+$ addr2line -e /usr/bin/sylla 0x2106d693 0x21e2019e 0x226efa48 0x2288aa34 0x227ca6da
+```
+
+`seastar-addr2line` can also read the backtraces from a file:
+
+```
+$ addr2line -e /usr/bin/sylla -f backtrace.txt
+```
+
+### Resolving symbols for current Scylla versions
+
+The ASLR friendly backtraces were added to recent master and are not yet present in current releases (including 2.0). With these releases addr2line has to be used directly, like this:
 
 ```
 $ addr2line -Cfpi -e /usr/bin/scylla
@@ -81,21 +137,6 @@ $ addr2line -Cfpi -e /usr/bin/scylla
       0x000000000041deab
       0x00007f0f80343580
       0x0000000000487819
-```
-
-It should print an output like this:
-
-```
-operator() at /home/tgrabiec/src/scylla/seastar/core/memory.cc:195
- (inlined by) _M_invoke<> at /usr/include/c++/5.3.1/functional:1531
- (inlined by) operator() at /usr/include/c++/5.3.1/functional:1520
- (inlined by) __once_call_impl<std::_Bind_simple<memory::mem_base()::<lambda()>()> > at /usr/include/c++/5.3.1/mutex:706
-future_state<frozen_mutation>::~future_state() at /home/tgrabiec/src/scylla/seastar/core/future.hh:167
- (inlined by) future_state<frozen_mutation>::operator=(future_state<frozen_mutation>&&) at /home/tgrabiec/src/scylla/seastar/core/future.hh:184
-std::_Deque_base<clustering_row, std::allocator<clustering_row> >::~_Deque_base() at /usr/include/c++/5.3.1/bits/stl_deque.h:662
- (inlined by) std::deque<clustering_row, std::allocator<clustering_row> >::~deque() at /usr/include/c++/5.3.1/bits/stl_deque.h:1039
-flush_reader::operator()() at /home/tgrabiec/src/scylla/seastar/core/shared_ptr.hh:185
-...
 ```
 
 To resolve a single-line backtrace, pass it as addr2line arguments, like this:
