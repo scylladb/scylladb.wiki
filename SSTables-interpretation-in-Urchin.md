@@ -259,6 +259,7 @@ sstable2json prints the resulting SSTable row as:
 ```
 
 Note how each of cells (the cql row marker, and our actual data cell) have a TTL of 3600 seconds, and an expiration time calculated by adding 3600 to the current time on the server. The fact that the row marker also got this TTL is not certain to be a good thing - see discussion in https://issues.apache.org/jira/browse/CASSANDRA-5762.
+When a cell expires, it is turned into a dead cell which appears as being deleted when it was created. That's because if the cell is overwritten after it was created (on a different node) and then reconciled with an expired cell, we want the overwrite to win, not the dead expired cell. 
 
 # Cell tombstone
 
