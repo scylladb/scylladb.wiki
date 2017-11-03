@@ -1,16 +1,16 @@
 ### Install
 
-* Install and configure [scylla-ccm](https://github.com/cloudius-systems/scylla-ccm)
-* PreInstall other requirements https://github.com/cloudius-systems/scylla-dtest#prerequisites
-* Checkout https://github.com/cloudius-systems/scylla-dtest
+* Install and configure [scylla-ccm](https://github.com/scylladb/scylla-ccm)
+* PreInstall other requirements https://github.com/scylladb/scylla-dtest#prerequisites
+* Checkout https://github.com/scylladb/scylla-dtest
 
 ### Python driver requirement
 
 For a long time, scylla-dtest used cassandra-driver 2.7.1, which broke with a python interpreter update. Now (14-11-2016), we updated dtest to use the latest 3.7.1 cassandra-driver python library. Make sure you update your drivers accordingly.
 
-### Prepare urchin dir 
+### Prepare scylla dir 
 
-Follow CCM instructions https://github.com/cloudius-systems/urchin/wiki/Using-CCM
+Follow CCM instructions https://github.com/scylladb/scylla/wiki/Using-CCM
 
 ### Usage
 1. cd to <scylla-dtest> and `source scylla_dtest_env.sh`.

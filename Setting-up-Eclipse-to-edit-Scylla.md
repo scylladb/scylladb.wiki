@@ -30,7 +30,7 @@ When seeing a "Security Warning" about unsigned content, trust Avi and press OK.
 When asked, say it is "OK" to restart Eclipse.
 
 # Configure Eclipse for C++14
-Create a C++ project for Urchin with the directory you checked out.
+Create a C++ project for Scylla with the directory you checked out.
 
 In Eclipse, right-click on project's name, "Properties". Now go to "C/C++ General" -> "Preprocessor ..."
 Edit the "CDT GCC Built-in Compiler Settings" by unchecking the "Use global provider shared between projects" and add to the command at the bottom the string "-std=gnu++1y". Then "move up" this "CDT GCC Built-in Compiler Settings" to the top.

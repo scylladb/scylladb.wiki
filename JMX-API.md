@@ -1,10 +1,10 @@
 # JMX API
 The purpose of the JMX API is to supply a JMX client the necessary functionality they have with a java implementation.
 
-# The urchin-jmx project
+# The scylla-jmx project
 The JMX proxy is located in its own project under:
 ```
-https://github.com/cloudius-systems/urchin-jmx
+https://github.com/scylladb/scylla-jmx
 ```
 It uses maven to compile, it contains a README file that describe how to compile and run it. But as it uses maven, it is simply:
 ```
@@ -12,7 +12,7 @@ mvn install
 ```
 Note that you need to enable remote jmx for the nodetool to connect to it:
 ```
-java -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=7199 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -jar target/urchin-mbean-1.0.jar
+java -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=7199 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -jar target/scylla-mbean-1.0.jar
 ```
 
 ## Setting API ip and port

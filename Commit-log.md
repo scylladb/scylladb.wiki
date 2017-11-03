@@ -17,7 +17,7 @@ Commmit log segments are managed from the `CommitLogSegmentManager`; Each block 
 Allocating from (i.e. writing to) the segment returns a `ReplayPosition`, which is the segment ID + file offset. The segment in turn keeps a map of column family UUID->highest allocated position. 
 For each column family in a memtable a "last replaypos" is kept. Once the memtable is flushed, this position is reported to the commit log, and if all dirty UUID:s are cleared by this (comparing UUID+pos to dirty set), the segment is deleted/recycled.  
 
-#Urchin
+#Scylla
 
 All the IO can be done via simple file ops, preferably pwrite. 
 

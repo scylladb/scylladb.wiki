@@ -73,7 +73,7 @@ Snitches retrieve the topology information in different places:
 
 * EC2Snitch, EC2MultiRegionSnitch, GoogleCloudSnitch, CloudstackSnitch - like GossipingPropertyFileSnitch except for source (2).
 
-### The Urchin way
+### The Scylla way
 * We will implement a pure virtual class _snitch_base_ that implements all methods but getRack() and getDatacenter().
 * All snitches will inherit from it:
  * SimpleSnitch and RackInferringSnitch will implement the missing methods the same way they do it in C*.

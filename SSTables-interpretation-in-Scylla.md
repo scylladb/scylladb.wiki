@@ -1,14 +1,14 @@
-The SSTables Data File contains rows of data. This document discusses how to interpret the various fields described in [[SSTables Data File]] in the context of Urchin, and how to convert this data into Urchin's native data structure: **mutation_partition**.
+The SSTables Data File contains rows of data. This document discusses how to interpret the various fields described in [[SSTables Data File]] in the context of Scylla, and how to convert this data into Scylla's native data structure: **mutation_partition**.
 
 ## SSTable rows ##
 Each row in the SSTable isn't necessarily a full row of data. Rather, it is just a **mutation**, a list of changed (added or deleted) columns and their new values (or "tombstone" for a deleted column), and a timestamp for each such change (this timestamp is used for reconciling conflicting mutations). The full data row needed by a request will be composed from potentially multiple sstables and/or the in-memory table(s).
 
 As we'll explain below when discussing clustering columns, the best term for what we read from one row in the SSTable isn't a "row", but rather a **partition**.
 
-For these reasons, Urchin's internal representation for a row we read from the SSTable is called `class mutation_partition`.
+For these reasons, Scylla's internal representation for a row we read from the SSTable is called `class mutation_partition`.
 
 ## Column names ##
-As explained in [[SSTables Data File]], the sstable row (a mutation partition) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Urchin is more oriented toward the CQL use case with a known schema. So Urchin's rows do not store the full column name, but rather store a numberic id which points to the known list of columns from the schema. So as we read column names from the SSTable, we need to translate the names into ids by looking for them in the schema.
+As explained in [[SSTables Data File]], the sstable row (a mutation partition) is a list of _cells_ (column values). Each cell is preceded by the full column name. This was considered a good idea when Cassandra was designed to support rows with many and arbitrary columns, but Scylla is more oriented toward the CQL use case with a known schema. So Scylla's rows do not store the full column name, but rather store a numberic id which points to the known list of columns from the schema. So as we read column names from the SSTable, we need to translate the names into ids by looking for them in the schema.
 
 ## Composite column names ##
 But the column names mentioned in the sstable cells usually aren't a field name mentioned in the schema, and additional processing needs to be done to the column names which we read from the SSTable.
@@ -39,7 +39,7 @@ For example, if we inspect with `tools/bin/sstable2json` the table created in th
 
 The first cell, with the empty name ("") and value (the second ""), is the "CQL Row Marker". As usual, the empty name "" shown by sstable2json is not actually an empty string, but a composite with one empty component, **()** (serialized on disk as '\000 \000 \000').
 
-I hope we can simply ignore these CQL Row Marker cells, and not duplicate them in Urchin's internal format. We just need a different way to allow empty rows (a row with only a key, but no data columns) to exist, to circumvent the problems mentioned in CASSANDRA-4361 and the comment in UpdateStatement.Java.
+I hope we can simply ignore these CQL Row Marker cells, and not duplicate them in Scylla's internal format. We just need a different way to allow empty rows (a row with only a key, but no data columns) to exist, to circumvent the problems mentioned in CASSANDRA-4361 and the comment in UpdateStatement.Java.
 
 ## Clustering keys ##
 When the table has a clustering key, column names in the sstable no longer have a single component:
@@ -66,7 +66,7 @@ Note how name and nick form the primary key, but the CQL syntax specifies that t
 
 In other words, the composite column name (nyh:age) is used to store the age for the nick nyh, and a different column would be used to store some other nick's age. Note how in (nyh:age), the "nyh" is not one of the CQL column names, but rather the _value_ of the clustering column nick, and only the last component, "age", is an actual name of a field from the CQL schema.
 
-In Urchin nomenclature, this single **partition** (with key name="nadav") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and as explained above, are kept as column ids, not names).
+In Scylla nomenclature, this single **partition** (with key name="nadav") has multiple **rows**, each with a different value of the clustering key (nick). Each of these rows has, as usual, columns whose names are the fields from the CQL schema (and as explained above, are kept as column ids, not names).
 
 So when converting an sstable row into a `mutation_partition`, we need to consult the schema to look for a clustering key. If "nick" is the clustering key, we shouldn't look as usual for cells named (nick). Instead, we expect _every_  cell name to have >=2 components, where the first component is a value of nick, and the second component an actual column name. In the `mutation_partition` object, we need to insert multiple `row` objects, where each row corresponds to one value of the first component.
 
@@ -102,7 +102,7 @@ What is written to the sstable looks like this (as usual, output from `sstable2j
 ```
 The (1:amount) and (1:) is what we already saw above, the new thing here is the (:balance), a static column.
 
-So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static columns into one row (`_static_row`) stored in Urchin's `mutation_partition`.
+So sstables have static columns specially marked by an empty first component of the composite cell name. We need to verify that each such cell actually corresponds to a known static column from the table's schema, and collect all these static columns into one row (`_static_row`) stored in Scylla's `mutation_partition`.
 
 TODO: CompositeType.java explains that static columns do not really have an empty first component (size 0), but rather the first component has the fake size STATIC_MARKER = 0xFFFF (65536). We need to verify this.
 
@@ -234,7 +234,7 @@ Note how this time, the items ("raindrops" and "kittens") are the value of the c
 
 To merely keep the list items in order, Cassandra could have used small integers instead of these UUIDs. But these UUIDs have an additional benefit: as http://www.datastax.com/dev/blog/cql3_collections explains, Cassandra wishes to allow efficient _append_ and _prepend_ operations to an existing list - without reading the existing list first (i.e., the append/prepend is a fast write-only mutation, not a slow read-modify-write operation). To achieve that, Cassandra uses signed time-UUIDs as the list sort string - with positive times used for append operations, and negative for prepend operations. This ensures that, for example, a later append always sorts after an earlier append - without the append having to know which items already exist in the list.
 
-Urchin's internal storage of a collection in a mutation is the `class collection_mutation`, and we need to convert the above described representation into that class. TODO: I still can't figure out exactly what is the internal structure of our collection_mutation (which hides behind an opaque byte array), or what functions we are supposed to call to build one). 
+Scylla's internal storage of a collection in a mutation is the `class collection_mutation`, and we need to convert the above described representation into that class. TODO: I still can't figure out exactly what is the internal structure of our collection_mutation (which hides behind an opaque byte array), or what functions we are supposed to call to build one). 
 
 # Cells with expiration time
 An SSTable cell may have an expiration time, as explained http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html. Such a cell is marked by the EXPIRATION_MASK bit in the mask byte, and in addition to the cell's normal fields, has two additional fields, "ttl" and "expiration", both 32-bit and measured in seconds. "ttl" is the original time-to-live (number of seconds until expiration) specified when the cell was created, and "expiration" is the absolute time when the cell should be expired (in seconds since the Unix Epoch).

@@ -2,7 +2,7 @@
 
 The high level Cassandra gossip protocol is explained [here](http://wiki.apache.org/cassandra/ArchitectureGossip):
 
-The Origin builds Gossip on top of Messaging Service which is in turn on top of TCP/IP sockets. In urchin, we also build Gossip on top of Messaging Service. However, urchin's Messaging Service builds on top of RPC infrastructure. As a result, we have a slightly different way of handling Gossip incoming and outgoing messages.
+The Origin builds Gossip on top of Messaging Service which is in turn on top of TCP/IP sockets. In scylla, we also build Gossip on top of Messaging Service. However, scylla's Messaging Service builds on top of RPC infrastructure. As a result, we have a slightly different way of handling Gossip incoming and outgoing messages.
 
 ##The basic data structure
 Each node in a cluster maintains a map of every nodes it knows about including itself. 

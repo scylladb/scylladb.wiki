@@ -1,5 +1,5 @@
 # Intro
-For maximal compatibility with the Java implementation, urchin would support the same MBeans.
+For maximal compatibility with the Java implementation, scylla would support the same MBeans.
 
 # By Objects
 ## By MBean

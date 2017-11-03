@@ -1,6 +1,6 @@
 # Cluster
 
-Not really a data structure, a cluster is a set of cooperating urchin nodes.  Logically, a cluster contains all of the data.  Physically, the data is spread across shards.
+Not really a data structure, a cluster is a set of cooperating scylla nodes.  Logically, a cluster contains all of the data.  Physically, the data is spread across shards.
 
 ## Cluster components
 
