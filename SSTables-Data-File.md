@@ -33,7 +33,7 @@ struct row {
 };
 ```
 
-Note that the row definition does not include its length - the reader reads the row incrementally until reaching the row-end atom. Alternatively, if we want to read an entire row into memory before parsing it, we can figure out its length using the [SSTables Index File](SSTables Index File): If we reached this row from a particular index entry, the next index entry will point to the byte after the end of this row.
+Note that the row definition does not include its length - the reader reads the row incrementally until reaching the row-end atom. Alternatively, if we want to read an entire row into memory before parsing it, we can figure out its length using the [[SSTables Index File]]: If we reached this row from a particular index entry, the next index entry will point to the byte after the end of this row.
 
 If we reached a particular row through the index, we may already know we have the right key, and can skip the key at the beginning of the row without bothering to deserialize it.
 
