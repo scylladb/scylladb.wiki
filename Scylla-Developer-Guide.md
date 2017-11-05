@@ -6,6 +6,8 @@ Because Scylla is a complex project with dozens of components, new developers wi
 # Log Structured Allocator (LSA)
 # Scylla's In-Memory Representation
 # Mutation_reader and friends
+# Ranges
+Tokens and partition keys, ranges of different types (wrapping, non-wrapping, etc.), comperators, etc.
 # SSTables (Cassandra 2)
 # SSTables (Cassandra 3)
 # Commit Log
