@@ -54,4 +54,5 @@ Audit, encryption, roles, secure REST API, etc.
 # scylla_setup
 # Systemd et al.
 # Call Home
-# Backtrace
+# Debugging Scylla
+backtraces. other tricks.
