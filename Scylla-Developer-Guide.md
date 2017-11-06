@@ -55,4 +55,4 @@ Audit, encryption, roles, secure REST API, etc.
 # Systemd et al.
 # Call Home
 # Debugging Scylla
-backtraces. other tricks.
+See [[Scylla GDB]] for some hints on how to use gdb to debug scylla. See [[How to resolve backtrace]] for a description of how to resolve backtraces printed by e.g. the block detector.
