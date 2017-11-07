@@ -2,6 +2,7 @@
 The serializer code generation uses a schema to create a serialize and deserialize function.
 It support schema upgrade with the condition that fields can only be added.
 
+The code generator support concrete classes and lazy serialization of classes (see extended section).
 When adding a field a default value can be given to it in case it was not present due to an interaction with an older version (in this case the field will also be marked with a version attribute).
 # Adding a serializer/deserializer to current class
 The code generator creates a serializer and deserializer function for an object. It is based on an existing object.
@@ -69,6 +70,35 @@ Note that though C++ allows constexpr as an initialize value, it makes the docum
 * parameter-list - a non-empty comma-separated list of the template parameters. 
 * class-decleration - (See class section) The class name declared become a template name.
 
+## Lazy serialization and deserialization (writable attribute)
+The de/serialization functions operate on objects. There are situations when we want to create an object on the message without first hold it in memory.
+
+For example, rows in mutations.
+
+In mutation, rows are a collection of columns that are a collection of values.
+We don't have such a data structure, those values are gother when creating the mutations.
+
+On the sender side, there is need to create the artificial object just for serialization and on the receiver side, maybe not all the values are even important and should not be deserialized at all.
+
+For this kind of cases, we use writers and views.
+
+To mark that an object should have writers and view we use the writable attribute, if this is just a logical concept for the message and does not have a concrete class, it should be marked as stub
+
+```
+class collection_cell stub [[writable]] {
+    std::vector<collection_element> elements; // sorted by key
+};
+
+class column stub [[writable]] {
+     collection_cell c;
+};
+
+class row stub [[writable]] {
+    std::vector<column> columns; // sorted by id
+};
+
+```
+
 ## IDL example
 Forward slashes comments are ignored until the end of the line.
 ```
@@ -135,4 +165,4 @@ The auto-generated source files include this file.
 
 ### global generated file
 6. serializer.dist.hh file - contains include to all generated .dist.hh files it is included by serializer.hh
-7 serializer.dist.impl.hh - contains include to all the generated .dist.impl.hh files it is included by serializer_impl.hh
+7. serializer.dist.impl.hh - contains include to all the generated .dist.impl.hh files it is included by serializer_impl.hh
