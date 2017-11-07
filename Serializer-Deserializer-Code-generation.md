@@ -85,19 +85,24 @@ For this kind of cases, we use writers and views.
 To mark that an object should have writers and view we use the writable attribute, if this is just a logical concept for the message and does not have a concrete class, it should be marked as stub
 
 ```
-class collection_cell stub [[writable]] {
-    std::vector<collection_element> elements; // sorted by key
+class collection_element {
+    bytes value;
 };
 
 class column stub [[writable]] {
-     collection_cell c;
+     std::vector<collection_element> elements;
 };
 
 class row stub [[writable]] {
-    std::vector<column> columns; // sorted by id
+    std::vector<column> columns;
 };
 
 ```
+In the above, simplified example, collection_element is a class we use in the code but column and row are not.
+
+The idl compiler will create writers for row and column
+writer_of_row and writer_of_column. And views:
+row_view and column_view.
 
 ## IDL example
 Forward slashes comments are ignored until the end of the line.
