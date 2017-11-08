@@ -105,7 +105,11 @@ writer_of_row and writer_of_column. And views:
 row_view and column_view.
 
 ### views
+views are facade classes. The actual class can but do not have to exist.
 
+In the mutation example, row is a stub class, the idl-compier will generate a view for it:
+row_view with a getter function for the column `std::vector<column_view> columns() const;`.
+Views are lazy evaluators, so the deserializatoin of columns will be done, only when the method is used.
 
 ### writers
 
