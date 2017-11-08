@@ -90,6 +90,7 @@ class collection_element {
 };
 
 class column stub [[writable]] {
+     int id;
      std::vector<collection_element> elements;
 };
 
@@ -112,6 +113,13 @@ row_view with a getter function for the column `std::vector<column_view> columns
 Views are lazy evaluators, so the deserializatoin of columns will be done, only when the method is used.
 
 ### writers
+Writers are helper classes that serialize object incrementally.
+The concept is based on a state machine and validity is checked at compile time.
+
+In the mutation example, to write a row we start with a `writer_of_row` object.
+row has only one member that is a vector, vector acts as an optional variable.
+So we can either adds elements to the vector calling `start_columns()` or skip it, calling `skip_columns()`.
+If there was an `id` field in row before column, 
 
 ## IDL example
 Forward slashes comments are ignored until the end of the line.
