@@ -119,7 +119,8 @@ The concept is based on a state machine and validity is checked at compile time.
 In the mutation example, to write a row we start with a `writer_of_row` object.
 row has only one member that is a vector, vector acts as an optional variable.
 So we can either adds elements to the vector calling `start_columns()` or skip it, calling `skip_columns()`.
-If there was an `id` field in row before column, 
+calling `start_column()` returns an object that lets you add objects to the vector. If `ww` is `writer_of_row` objecct.
+`ww.start_column().add()` will return a `writer_of_column` objecct.
 
 ## IDL example
 Forward slashes comments are ignored until the end of the line.
