@@ -341,34 +341,8 @@ Project milestones
 This section will be regularly updated as the plan solidifies and with
 relevant issue numbers.
 
-CQL grammar changes and statements
-----------------------------------
-
-It should be possible to write and merge the grammar and expression
-handling code without actually implementing any of the functionally (by
-throwing an `unimplemented` exception).
-
-This will be a useful way to develop a good understanding of the
-entirety of the user-facing interface and help inform the
-implementation.
-
-Replacement authentication and authorization code for use with roles
---------------------------------------------------------------------
-
-In addition to the new role management code, `authenticator` needs to be
-updated so that it is strictly concerned with authentication via SASL
-instead of also being responsible for user management.
-
-Schema upgrade code for migrating older clusters
-------------------------------------------------
-
-It may make sense to do this in the same patch as the one that switches
-to the new schema, but if possible this may allow for more incremental
-development of code.
-
-Integration testing
--------------------
-
-It will be important to extensively test the new authentication scheme
-with dtests and also to test migration of old clusters to the new
-access-control schema.
+- [~~#2929~~](https://github.com/scylladb/scylla/issues/2929): Refactor the auth module away from global state, in both its use and implementation.
+- [#2987](https://github.com/scylladb/scylla/issues/2987): Add a preliminary role manager (unused) with a simple security model.
+- [#2988](https://github.com/scylladb/scylla/issues/2988): Add fine-grained role permissions and update the security model.
+- TBD
+- [#1941](https://github.com/scylladb/scylla/issues/1941): Switch from user to role-based access control.
