@@ -27,6 +27,6 @@ Run following command on target distribution, you'll get offline installer file 
 ```
 
 ### Usage of Offline Installer
-Copy scylla_offline_installer.sh to USB memory stick, run it on target offline machine with root privilege.
+Copy scylla_offline_installer.sh, build/offline_installer/ to USB memory stick, run it on target offline machine with root privilege.
 It will automatically extract packages and install Scylla.
 
