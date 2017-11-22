@@ -33,6 +33,7 @@ List of utilities and 3rd party integrated with Cassandra
 * [cassandra-lucene-index](https://github.com/Stratio/cassandra-lucene-index) a plugin for Apache Cassandra that extends its index functionality to provide near real time search such as ElasticSearch or Solr
 * [migration tool for Apache Cassandra](https://github.com/Contrast-Security-OSS/cassandra-migration)
 * [Legacy](https://github.com/iamthemovie/legacy)  utility for uploading Cassandra snapshots and incremental backups to S3.
+* [tablesnap](https://github.com/JeremyGrosser/tablesnap) Script that uses inotify to monitor SSTables and upload them to S3
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
 * [cassieq](https://github.com/paradoxical-io/cassieq) A distributed queue built off cassandra
 * [zeppelin](https://zeppelin.incubator.apache.org/)
@@ -40,3 +41,4 @@ List of utilities and 3rd party integrated with Cassandra
 * [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
 * [Hector](https://github.com/hector-client/hector) - no CQL support
 * [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C* - no CQL support
+
