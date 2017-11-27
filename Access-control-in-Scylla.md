@@ -342,7 +342,7 @@ This section will be regularly updated as the plan solidifies and with
 relevant issue numbers.
 
 - [~~#2929~~](https://github.com/scylladb/scylla/issues/2929): Refactor the auth module away from global state, in both its use and implementation.
-- [#2987](https://github.com/scylladb/scylla/issues/2987): Add a preliminary role manager (unused) with a simple security model.
+- [~~#2987~~](https://github.com/scylladb/scylla/issues/2987): Add a preliminary role manager (unused) with a simple security model.
 - [#2988](https://github.com/scylladb/scylla/issues/2988): Add fine-grained role permissions and update the security model.
 - TBD
 - [#1941](https://github.com/scylladb/scylla/issues/1941): Switch from user to role-based access control.
