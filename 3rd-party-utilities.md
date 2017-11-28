@@ -12,6 +12,8 @@ List of utilities and 3rd party integrated with Cassandra
 ### Known not to work with Scylla (yet)
 * [Cyanite](http://cyanite.io/) - timeseries data storage service. Use UDT
 * [Kong](https://getkong.org/) API management
+* [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
+  * Health checks
 
 ### Should work with Scylla, not tested yet
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
@@ -26,8 +28,6 @@ List of utilities and 3rd party integrated with Cassandra
 * [ctop] (https://github.com/hailocab/ctop) Cassandra top - see what's going on w/ C*
 * [Migration tool](https://github.com/Contrast-Security-OSS/cassandra-migration) Migration tool between clusters
 * [Aegisthus](https://github.com/Netflix/aegisthus) A Bulk Data Pipeline out of Cassandra
-* [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
-  * Health checks
   * scheduling repairs, cleanup, Replace Node Rolling restart
 * [Doradus](https://github.com/dell-oss/Doradus) -  REST service that extends Cassandra, from Dell
 * [cassandra-lucene-index](https://github.com/Stratio/cassandra-lucene-index) a plugin for Apache Cassandra that extends its index functionality to provide near real time search such as ElasticSearch or Solr
@@ -41,4 +41,9 @@ List of utilities and 3rd party integrated with Cassandra
 * [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
 * [Hector](https://github.com/hector-client/hector) - no CQL support
 * [TitanDB](https://github.com/thinkaurelius/titan) Graph database on top of C* - no CQL support
+#### Kafka integration
+   * [kafka-connect-cassandra](https://github.com/tuplejump/kafka-connect-cassandra) Kafka Connect Cassandra Connector. This project includes source & sink connectors.
+   * [stream-reactor](https://github.com/datamountaineer/stream-reactor) Streaming reference architecture built around Kafka
+   * [Kafka Connect Cassandra Sink](http://docs.datamountaineer.com/en/latest/cassandra-sink.html) The Cassandra Sink allows you to write events from Kafka to Cassandra
+
 
