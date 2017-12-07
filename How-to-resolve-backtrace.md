@@ -48,9 +48,12 @@ There should be `not stripped` in the output.
 
 `scylla-debuginfo` should be installed in production environment, `scylla.debug` is not stripped.
 
-### Resolving symbols using seastar-addr2line
+## Resolve backtraces for scylla >= 2.1
 
-To convert backtraces to symbols, run the `seastar-addr2line` found in the scripts directory of the seastar git repository.
+Starting from version 2.1 scylla uses ASLR friendly backtraces, that is
+instead of printing absolute addressess the module-relative address is
+printed. To convert backtraces to symbols, run the `seastar-addr2line`
+found in the scripts directory of the seastar git repository.
 
 ```
 $ seastar-addr2line -e /usr/bin/scylla
@@ -108,9 +111,10 @@ $ addr2line -e /usr/bin/sylla 0x2106d693 0x21e2019e 0x226efa48 0x2288aa34 0x227c
 $ addr2line -e /usr/bin/sylla -f backtrace.txt
 ```
 
-### Resolving symbols for current Scylla versions
+## Resolving symbols for current Scylla <= 2.0
 
-The ASLR friendly backtraces were added to recent master and are not yet present in current releases (including 2.0). With these releases addr2line has to be used directly, like this:
+For releases older than 2.1 the absolute addresses are printed.
+Resolving these is done with addr2line directly, like this:
 
 ```
 $ addr2line -Cfpi -e /usr/bin/scylla
@@ -139,13 +143,14 @@ $ addr2line -Cfpi -e /usr/bin/scylla
       0x0000000000487819
 ```
 
+Scylla <= 2.0 also uses single-line backtraces as well.
 To resolve a single-line backtrace, pass it as addr2line arguments, like this:
 
 ```
 $ addr2line -Cfpi -e /usr/bin/sylla 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
 ```
 
-### What if I have a stripped binary
+## What if I have a stripped binary
 
 If you see `stripped` in the output of `file` then you need fetch debug info file for your binary. See [this page](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info) on how to do that.
 
