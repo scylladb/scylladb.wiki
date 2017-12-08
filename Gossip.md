@@ -135,8 +135,8 @@ class foo : public i_endpoint_state_change_subscriber {
 *  A SYN message is cooked from diegests
 * `gossiper::do_gossip_to_live_member` picks one of the node in 'gossiper::_live_endpoints' randomly and sends the SYN message to it
 * `gossiper::do_gossip_to_unreachable_member` picks one of the node in 'gossiper::_unreachable_endpoints' randomly and sends the SYN message to it if the following conditions are met: 
- - `unreachable_endpoint_count > 0`
- -  a random number `rand_dbl` between 0 and 1 is generated and `rand_dbl` < `unreachable_endpoint_count / (live_endpoint_count + 1)`
+  - `unreachable_endpoint_count > 0`
+  -  a random number `rand_dbl` between 0 and 1 is generated and `rand_dbl` < `unreachable_endpoint_count / (live_endpoint_count + 1)`
 * `gossiper::do_gossip_to_seed` picks one of the node in 'gossiper::_seeds' randomly and sends the SYN message to it if *any* of the following condition is met:
   - `live_endpoint_count == 0`
   -  a random number `rand_dbl` between 0 and 1 is generated and `rand_dbl` < `seeds_count / (live_endpoint_count + unreachable_endpoint_count)`
