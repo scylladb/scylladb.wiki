@@ -2,6 +2,9 @@
 
 Everything is fixed on the Scylla-side for proper i3 support but the standard kernel shipped by CentOS still crashes on the ENA devices.
 
+* The 2.0 Scylla official AMI already ships with a newer kernel and nothing needs to be done.
+* CentOS users who are not using the official AMI will need to replace the kernel as described [here](https://github.com/scylladb/scylla/wiki/AWS-i3#kernel)
+
 
 # For Scylla < 2.0, including scylla-enterprise:
 
