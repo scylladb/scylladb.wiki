@@ -1,3 +1,10 @@
+# For Scylla 2.0 and up:
+
+Everything is fixed on the Scylla-side for proper i3 support but the standard kernel shipped by CentOS still crashes on the ENA devices.
+
+
+# For Scylla < 2.0, including scylla-enterprise:
+
 ## Status and summary:
 
 * Scylla software stack is fully supported on i3, but automatic configuration - either through AMI or 
