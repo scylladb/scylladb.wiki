@@ -14,12 +14,12 @@ List of utilities and 3rd party integrated with Cassandra
 * [Kong](https://getkong.org/) API management
 * [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
   * Health checks
+* [cassandra-reaper](https://github.com/spotify/cassandra-reaper) - Missing JMX APIs in Scylla (https://github.com/scylladb/scylla-jmx/issues/36)
 
 ### Should work with Scylla, not tested yet
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
 * [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
 * OpCenter
-* [cassandra-reaper](https://github.com/spotify/cassandra-reaper)
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
 * [Kiji] (https://github.com/kijiproject) - complete framework for RESTapi, analytics and more for websites who needs shopping cart and more. On top of C* and HBase. By Wibidata.
 <dor> The cto told me they don't use it no more and Kiji itself may be dead
