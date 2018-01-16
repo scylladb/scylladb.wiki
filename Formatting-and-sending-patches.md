@@ -1,6 +1,8 @@
 You commit locally to your git tree and then prepare patches that you
 send to the mailing list.
 
+## Configuring git
+
 First, make your name and email address are configured for git:
 
 ```
@@ -28,6 +30,8 @@ Then run (in your repo):
 git config diff.orderFile .gitorder
 ```
 
+## Commiting your changes
+
 Then, make your modifications in your own private branch:
 
 ```
@@ -44,6 +48,8 @@ Please prepare a commit message for every commit:
 
 http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
 
+## Preparing the patches
+
 Once you have commits you want to send out, use git format-patch to
 generate them.
 
@@ -58,6 +64,8 @@ for a single patch:
 ```
 $ git format-patch -1
 ```
+
+## Sending the patches
 
 Verify the generated patch files and then use git send-email to send them out:
 
