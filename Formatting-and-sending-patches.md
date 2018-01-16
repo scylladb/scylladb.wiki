@@ -17,7 +17,7 @@ git config --global diff.renames copies
 ```
 
 Additionally configure git to order the files in the patch according to our conventions (headers first):
-First add a `.gitorder` file to you repo with the following content:
+First add a `.gitorder` file to you repo (if it doesn't already have one) with the following content:
 ```
 *.py
 *.hh
