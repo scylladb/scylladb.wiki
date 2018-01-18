@@ -38,27 +38,3 @@ nosetests -v <file>.py:<class>.<test>
 ```
 export SCYLLA_EXT_OPTS="--smp 2 --memory 1G"
 ```
-
-### Bring your own dtest
-
-Those with the appropriate access right set up can use the [bring-your-own-dtest](http://jenkins.cloudius-systems.com:8080/job/scylla-byo-dtest/) jenkins job to run all the dtests on *their* repo and/or branch of choice.
-Instructions:
-* Push your branch to some repo where jenkins can pull it (github repos should all work).
-* Make sure your repo's `.gitmodules` either contains absolute links or you forked all the modules, otherwise jenkins will fail to clone your repo. Example for absolute links:
-```
-[submodule "seastar"]
-	path = seastar
-	url = https://github.com/scylladb/seastar.git
-	ignore = dirty
-[submodule "swagger-ui"]
-	path = swagger-ui
-	url = https://github.com/scylladb/scylla-swagger-ui.git
-	ignore = dirty
-[submodule "dist/ami/files/scylla-ami"]
-	path = dist/ami/files/scylla-ami
-	url = https://github.com/scylladb/scylla-ami.git
-```
-The default `.gitmodules` file in the [scylla](https://github.com/scylladb/scylla) repo contains relative links so the clone only works if all the submodule repos are "siblings" of the scylla repo.
-* Click on "Build with parameter" link.
-* Enter the link to your repo to the "scylla repo" and your branch to the "scylla branch" field.
-* Click Build.
