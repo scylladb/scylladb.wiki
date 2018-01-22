@@ -34,7 +34,39 @@ If you are using CentOS, the current CentOS Kernel do not support ENA at the ker
 
 Due to the issues listed above, using CentOS kernel is not recommended with i3. Users using CentOS should update their kernel to the one provided by AWS.
 
-This can be done by adding a file `/etc/yum.d/amzn-main.repo`. Here is the [link](https://github.com/scylladb/scylla-ami/blob/master/amzn-main.repo) to the file in the scylla-ami official repository.
+This can be done by adding a file `/etc/yum.d/amzn-main.repo` with the following contents:
+
+```
+[amzn-main]
+name=amzn-main-Base
+mirrorlist=http://repo.us-east-1.amazonaws.com/2017.09/main/mirror.list
+mirrorlist_expire=300
+metadata_expire=300
+priority=10
+failovermethod=priority
+fastestmirror_enabled=0
+gpgcheck=0
+enabled=1
+retries=5
+timeout=10
+report_instanceid=yes
+includepkgs=kernel*
+
+[amzn-updates]
+name=amzn-updates-Base
+mirrorlist=http://repo.us-east-1.amazonaws.com/2017.09/updates/mirror.list
+mirrorlist_expire=300
+metadata_expire=300
+priority=10
+failovermethod=priority
+fastestmirror_enabled=0
+gpgcheck=0
+enabled=1
+retries=5
+timeout=10
+report_instanceid=yes
+includepkgs=kernel*
+```
 
 Once this is in place, the kernel can be updated with `sudo yum update kernel`
 
