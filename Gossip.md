@@ -1,10 +1,11 @@
-#Gossip
+# Gossip
 
 The high level Cassandra gossip protocol is explained [here](http://wiki.apache.org/cassandra/ArchitectureGossip):
 
 The Origin builds Gossip on top of Messaging Service which is in turn on top of TCP/IP sockets. In scylla, we also build Gossip on top of Messaging Service. However, scylla's Messaging Service builds on top of RPC infrastructure. As a result, we have a slightly different way of handling Gossip incoming and outgoing messages.
 
-##The basic data structure
+## The basic data structure
+
 Each node in a cluster maintains a map of every nodes it knows about including itself. 
 
 	std::map<inet_address, endpoint_state> endpoint_state_map
@@ -34,11 +35,11 @@ class heart_beat_state {
 `gms::versioned_value` is used to represents the value of each `gms::aplication_state`. 
 
 
-##The Gossip message
+## The Gossip message
 
 Gossip message exchanging looks very similar to  the TCP three-way handshaking. Every round of gossip between two nodes consists of 3 messages.
 
-###1) SYN message
+### 1) SYN message
 
 ```C++
 class gossip_digest_syn {
@@ -58,7 +59,7 @@ When A sends a SYN message to B, A starts a gossip round.
 
 The SYN message basically tells B that A knows the nodes in `_digests`.  
 
-###2) ACK message
+### 2) ACK message
 
 ```C++
 class gossip_digest_ack {
@@ -75,7 +76,7 @@ When B receives SYN message from A, it compares against the local endpoint_state
 
 Then, B sends a ACK message back to A.
 
-###3) ACK2 message
+### 3) ACK2 message
 
 ```C++
 class gossip_digest_ack2 {
