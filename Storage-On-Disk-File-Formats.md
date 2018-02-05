@@ -97,7 +97,7 @@ struct {
 
 ### Summary
 
-[SSTables Summary File](SSTables Summary File)
+[SSTables Summary File](https://github.com/scylladb/scylla/wiki/SSTables-Summary-File)
 
 ## References
 
