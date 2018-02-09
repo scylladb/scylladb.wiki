@@ -32,7 +32,7 @@ sudo sed -i -- "/seeds/s/127.0.0.1/$(hostname -i)/g" /etc/scylla/scylla.yaml
 So far we've performed the setup common to all nodes in our cluster, which means we can make a snapshot and speed up the setup of new instances or clusters:
 
 ```
-gcloud compute disks snapshot `whoami`-scylla-test-1 --snapshot-names=`whoami`-centos-boost-disk --description="CentOS boost disk for a test Scylla cluster"
+gcloud compute disks snapshot `whoami`-scylla-test-1 --snapshot-names=`whoami`-centos-boot-disk --description="CentOS boot disk for a test Scylla cluster"
 ```
 
 Note that when creating a new cluster from this snapshot, the seeds must be changed in all instances.
@@ -40,7 +40,7 @@ Note that when creating a new cluster from this snapshot, the seeds must be chan
 Now we'll add an additional two instances to form our 3 node cluster:
 
 ```
-for i in {2..3}; do gcloud compute disks create `whoami`-scylla-test-$i --source-snapshot `whoami`-centos-boost-disk`; done
+for i in {2..3}; do gcloud compute disks create `whoami`-scylla-test-$i --source-snapshot `whoami`-centos-boot-disk`; done
 for i in {2..3}; do gcloud compute instances create `whoami`-scylla-test-$i --machine-type=n1-standard-4 --boot-disk-auto-delete --disk name=`whoami`-scylla-test-$i,boot=yes --local-ssd interface=NVME; done
 ```
 
@@ -99,7 +99,7 @@ We can access the Grafana dashboard at port 3000 of the node's external IP addre
 Setting up the loader is the easiest part of the process. We just need to spin up a new machine, to which we may want to give some more power:
 
 ```
-gcloud compute disks create `whoami`-scylla-test-loader-1 --source-snapshot `whoami`-centos-boost-disk
+gcloud compute disks create `whoami`-scylla-test-loader-1 --source-snapshot `whoami`-centos-boot-disk
 gcloud compute instances create `whoami`-scylla-test-loader-1 --machine-type=n1-standard-8 --boot-disk-auto-delete --disk name=`whoami`-scylla-test-loader-1,boot=yes
 ```
 
@@ -109,4 +109,18 @@ Finally, we're ready to benchmark the cluster using `cassandra-stress`. All we n
 export node=$(gcloud compute instances list --filter="name~`whoami`-scylla-test-1" | awk '{print $4}' | tail -n 1)
 gcloud compute ssh `whoami`-scylla-test-loader-1 --command="cassandra-stress write no-warmup cl=QUORUM n=30000000 -pop seq=1..30000000 -schema 'replication(factor=3)' -col 'size=FIXED(60) n=FIXED(5)' -mode cql3 native -rate threads=80 -node $node"
 gcloud compute ssh `whoami`-scylla-test-loader-1 --command="cassandra-stress read no-warmup cl=QUORUM duration=15m -pop 'dist=gauss(1..30000000,10)' -col 'size=FIXED(60) n=FIXED(5)' -mode cql3 native -rate threads=200 -node $node"
+```
+
+## Cleaning up
+
+The following command deletes all of the instances:
+
+```
+gcloud compute instances delete  `whoami`-scylla-test-1  `whoami`-scylla-test-2  `whoami`-scylla-test-3  `whoami`-scylla-test-loader-1 `whoami`-scylla-test-monitoring
+```
+
+To delete the snapshot, we execute:
+
+```
+gcloud compute snapshots delete `whoami`-centos-boot-disk
 ```
