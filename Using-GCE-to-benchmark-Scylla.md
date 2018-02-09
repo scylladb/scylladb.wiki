@@ -12,7 +12,7 @@ gcloud compute instances create `whoami`-scylla-test-1 --machine-type=n1-standar
 
 Note that instances created with local disks cannot be stopped and then started again.
 
-Next, we'll log into the instance, by writing ``gcloud compute ssh  `whoami`-scylla-test-1``, in order to install `scylla-server` and `scylla-jmx`. To do so, 
+Next, we'll log into the instance, by writing ``gcloud compute ssh  `whoami`-scylla-test-1``, in order to install the relevant Scylla packages. To do so, 
 we'll visit the [download page](http://www.scylladb.com/download) to obtain a download link and install the repo for the desired version. Then, we can do:
 
 ```
@@ -21,9 +21,9 @@ sudo yum install scylla-server scylla-tools scylla-jmx
 
 If we wish to install a custom built `scylla-server rpm` package, we can do `sudo yum --nogpgcheck localinstall scylla-server-666.development-xxx.el7.centos.x86_64.rpm` and leverage the unstable repo to provide the required dependencies.
 
-Now we'll go through `scylla_setup`, but we *won't* setup RAID and XFS, *nor* setup the IO configuration.
+Now we'll go through `scylla_setup`, but we _**won't**_ set up RAID and XFS, _**nor**_ set up the IO configuration.
 
-Next, edit the seeds in `/etc/scylla/scylla.yaml` to contain this node's private IP address:
+Next, we edit the seeds in `/etc/scylla/scylla.yaml` to contain this node's private IP address:
 
 ```
 sudo sed -i -- "/seeds/s/127.0.0.1/$(hostname -i)/g" /etc/scylla/scylla.yaml
@@ -110,6 +110,8 @@ export node=$(gcloud compute instances list --filter="name~`whoami`-scylla-test-
 gcloud compute ssh `whoami`-scylla-test-loader-1 --command="cassandra-stress write no-warmup cl=QUORUM n=30000000 -pop seq=1..30000000 -schema 'replication(factor=3)' -col 'size=FIXED(60) n=FIXED(5)' -mode cql3 native -rate threads=80 -node $node"
 gcloud compute ssh `whoami`-scylla-test-loader-1 --command="cassandra-stress read no-warmup cl=QUORUM duration=15m -pop 'dist=gauss(1..30000000,10)' -col 'size=FIXED(60) n=FIXED(5)' -mode cql3 native -rate threads=200 -node $node"
 ```
+
+More loaders can be added if needed, following the same procedure.
 
 ## Cleaning up
 
