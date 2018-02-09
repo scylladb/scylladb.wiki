@@ -24,3 +24,4 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 * [[Repair|Repair]]
 * [[GDB|Scylla GDB]]
 * [[Git bisect|Git bisect]]
+* [[Benchmarking on GCE|Using-GCE-to-benchmark-Scylla]]
