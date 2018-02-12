@@ -28,3 +28,5 @@ There was strange issue related to CommitLog, that exhibits in the following sce
 5. Then CL records in the first CommitLog aren’t replayed and get lost.
 
 Scylla's commitlog no longer uses sstable replay positions as watermarks for replay, only truncation positions. So this issue should be already fixed in Scylla.
+
+We also don't read C* commitlog files so it is not necessary to process lb format in a special way.
