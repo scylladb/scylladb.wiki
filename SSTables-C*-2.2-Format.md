@@ -1,1 +1,1 @@
-Cassandra 2.2 format is very similar to 2.1 format, it differs in file names (la format) and in a fix of an issue with parallel flushes of the same SSTable, this issue is related to CommitLog.
+Cassandra 2.2 format is very similar to 2.1 format, it differs in file names (`la` format) and in a fix of an issue with parallel flushes of the same SSTable (`lb` format), this issue is related to CommitLog.
