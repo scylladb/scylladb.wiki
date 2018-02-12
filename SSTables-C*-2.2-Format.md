@@ -21,7 +21,7 @@ Related C* issue: https://issues.apache.org/jira/browse/CASSANDRA-9669.
 
 There was strange issue related to commit log, that exhibits in the following scenarion:
 
-1. Memetable of SStable is being flushed.
+1. Memtable of SStable is being flushed.
 2. In the meantime, another memtable is created and C* starts to flush it too.
 3. Flush of the second memtable finishes before the flush of the first.
 4. Server crashes before the first memtable’s flush is finished.
