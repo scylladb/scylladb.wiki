@@ -1,4 +1,4 @@
-Cassandra 2.2 format is very similar to 2.1 format, it differs in file names (`la` format) and in a fix of an issue with parallel flushes of the same SSTable (`lb` format), this issue is related to commitlog.
+Cassandra 2.2 format is very similar to 2.1 format, it differs in file names (`la` format) and in a fix of an issue with parallel flushes of the same SSTable (`lb` format), this issue is related to commit log.
 
 # la format
 Related C* issue:  https://issues.apache.org/jira/browse/CASSANDRA-7443. This change appeared in version 2.2.0.
@@ -19,14 +19,14 @@ File `src/java/org/apache/cassandra/io/sstable/format/Version.java` contains var
 
 Related C* issue: https://issues.apache.org/jira/browse/CASSANDRA-9669.
 
-There was strange issue related to commitlog, that exhibits in the following scenarion:
+There was strange issue related to commit log, that exhibits in the following scenarion:
 
 1. Memetable of SStable is being flushed.
 2. In the meantime, another memtable is created and C* starts to flush it too.
 3. Flush of the second memtable finishes before the flush of the first.
 4. Server crashes before the first memtable’s flush is finished.
-5. Then CL records in the first commitlog aren’t replayed and get lost.
+5. Then CL records in the first commit log aren’t replayed and get lost.
 
-Scylla's commitlog no longer uses sstable replay positions as watermarks for replay, only truncation positions. So this issue should be already fixed in Scylla.
+Scylla's commit log no longer uses sstable replay positions as watermarks for replay, only truncation positions. So this issue should be already fixed in Scylla.
 
 We also don't read C* commitlog files so it is not necessary to process lb format in a special way.
