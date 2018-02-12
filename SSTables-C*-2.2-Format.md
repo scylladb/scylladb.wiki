@@ -14,3 +14,17 @@ BigFormat’s sources are in `src/java/org/apache/cassandra/io/sstable/format/bi
 File `src/java/org/apache/cassandra/io/sstable/Descriptor.java` implements SSTable descriptor that stores SSTable’s format, version, column-family, keyspace, whether a table is temporary, et cetera. Method `Descriptor.appendFileName()` is used for generation of the file name.
 
 File `src/java/org/apache/cassandra/io/sstable/format/Version.java` contains various abstract methods that introduce properties of the particular SSTable Format and Version (eg. whether it has new file names) and contains various helper methods (equals() or validate() for validation of version-strings).
+
+# lb format
+
+Related C* issue: https://issues.apache.org/jira/browse/CASSANDRA-9669.
+
+There was strange issue related to CommitLog, that exhibits in the following scenarion:
+
+1. Memetable of SStable is being flushed.
+2. In the meantime, another memtable is created and C* starts to flush it too.
+3. Flush of the second memtable finishes before the flush of the first.
+4. Server crashes before the first memtable’s flush is finished.
+5. Then CL records in the first CommitLog aren’t replayed and get lost.
+
+Scylla's commitlog no longer uses sstable replay positions as watermarks for replay, only truncation positions. So this issue should be already fixed in Scylla.
