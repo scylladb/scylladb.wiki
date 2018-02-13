@@ -19,7 +19,7 @@ File `src/java/org/apache/cassandra/io/sstable/format/Version.java` contains var
 
 Related C* issue: https://issues.apache.org/jira/browse/CASSANDRA-9669.
 
-There was strange issue related to commit log, that exhibits in the following scenarion:
+There was a strange issue related to commit log, that exhibits in the following scenarion:
 
 1. Memtable of SStable is being flushed.
 2. In the meantime, another memtable is created and C* starts to flush it too.
