@@ -345,5 +345,6 @@ relevant issue numbers.
 - [~~#2987~~](https://github.com/scylladb/scylla/issues/2987): Add a preliminary role manager (unused) with a simple security model.
 - [~~#3027~~](https://github.com/scylladb/scylla/issues/3027): Generalize `auth::data_resource` to other kinds of resources.
 - [~~#2988~~](https://github.com/scylladb/scylla/issues/2988): Add fine-grained role permissions and update the security model.
+- [#3216](https://github.com/scylladb/scylla/issues/3216): Creators of resources are granted all permissions on them
 - TBD
-- [#1941](https://github.com/scylladb/scylla/issues/1941): Switch from user to role-based access control.
+- [#1941](https://github.com/scylladb/scylla/issues/1941): Done!
