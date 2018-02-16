@@ -346,5 +346,6 @@ relevant issue numbers.
 - [~~#3027~~](https://github.com/scylladb/scylla/issues/3027): Generalize `auth::data_resource` to other kinds of resources.
 - [~~#2988~~](https://github.com/scylladb/scylla/issues/2988): Add fine-grained role permissions and update the security model.
 - [#3216](https://github.com/scylladb/scylla/issues/3216): Creators of resources are granted all permissions on them
+- [#3217](https://github.com/scylladb/scylla/issues/3217): Refine CQL syntax
 - TBD
 - [#1941](https://github.com/scylladb/scylla/issues/1941): Done!
