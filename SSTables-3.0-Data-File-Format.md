@@ -102,7 +102,7 @@ struct row {
     varint row_body_size;
     varint prev_row_body_size; // for backward traversing
     optional<struct liveness_info> liveness_info;
-    optional<struct deletion_time> deletion_time;
+    optional<struct delta_deletion_time> deletion_time;
     optional<varint> missing_columns;
     cell[] cells;
 };
@@ -152,9 +152,35 @@ Next, the total size of the serialised row is calculated and stored as a `varint
 Next goes the `liveness_info` which is defined as:
 ```c++
 struct liveness_info {
-    varint timestamp;
+    varint delta_timestamp;
 };
 ```
 
 It is present if `HAS_TIMESTAMP` flag is set. This liveness information is what allows us to distinguish between a dead row (it has no live cells and its primary key liveness info is empty) and a live row but where all non-PK columns are null (it has no live cells, but its primary key liveness is not empty). Please note that the liveness info only applies to the primary key columns and has no impact on the row content.
 
+> In liveness_info, as well as in some other places, timestamps, TTLs and deletion time values are stored as `varint`s using delta encoding. But an astute reader may ask a reasonable question: "What are the base values these deltas are taken from?". It turns out that a Memtable maintains aggregated statistics about all the information put into it and tracks the minimal timestamp, TTL and local deletion time values across all the records. These values are used as bases for delta encoding when the Memtable is flushed onto the disk. The values themselves are stored in `-Statistics.db` file and deserialised from there before the data file is read. For more details, refer to [**EncodingStats.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/EncodingStats.java) and [**Memtable.java, put()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Memtable.java#L232)
+
+In case if `HAS_TTL` flag is set, `liveness_info` structure is in fact an `expiring_liveness_info`:
+```c++
+struct expiring_liveness_info
+        : liveness_info {
+    varint delta_ttl;
+    varint delta_local_deletion_time;
+};
+```
+
+This structure is used when TTL information was included in modification statement. In this case, both TTL and local deletion time values are stored as `varint`s using deltas taken from the corresponding minimal values from Memtable stats.
+
+If the row is deleted, `HAS_DELETION` flag is set. In this case, `deletion_time` is delta-encoded as follows:
+```c++
+struct delta_deletion_time {
+    varint delta_marked_for_delete_at;
+    varint delta_local_deletion_time;
+};
+```
+> Note that the order here is different from partition header: in `partition_header`, `local_deletion_time` is serialised first and then followed by `marked_for_delete_at`. Here, delta-encoded `marked_for_delete_at` precedes delta-encoded `local_deletion_time`.
+
+Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` fields contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the set of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' through 'e'. This information (list of all filled columns) is also stored in `-Statistics.db`.
+The information about missing columns is encoded into an integer value stored as a `varint`.
+
+ 
