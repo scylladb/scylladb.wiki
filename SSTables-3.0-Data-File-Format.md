@@ -228,5 +228,18 @@ If the cell is a tombstone (`IS_DELETED_MASK` is set) or expiring (`IS_EXPIRING_
 
 If the cell is expiring (`IS_EXPIRING_MASK` is set) and its TTL differs from that of the row (`USE_ROW_TTL_MASK` is **not** set), cell delta-encoded TTL is stored as a `varint`.
 
-Finally, the 
+Finally, if the cell value is not empty (`HAS_EMPTY_VALUE_MASK` is **not** set), it is serialised. It can be a fixed-width value (for fixed-width CQL data types like `int` or `boolean`) or a variable-width one (for CQL data types like `text` or `blob`). Those are encoded differently since we don't need to store the length of fixed-width values (it can be deduced from the table schema definition) but have to for variable-length cells.
+
+```c++
+struct fixed_width_cell_value
+        : cell_value {
+    byte value[];
+};
+struct variable_width_cell_value
+        : cell_value {
+    varint length;
+    byte value[length];
+};
+```
+
 
