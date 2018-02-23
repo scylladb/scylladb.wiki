@@ -7,17 +7,27 @@ This scheme causes a lot of duplication since for every row in a given partition
 SSTables 3.0 format addresses this by re-arranging the way data is stored. Now every partition is comprised of rows. Each row is defined by its clustering columns values and consists of a number of cells that all share those clustering columns values as their name prefix. So now one can reason about the data file as a sequence of partitions where partition consists of rows that consist of cells, whereas before it was a sequence of partitions with each partition consisting of cells. This is oversimplified but helpful for understanding the high-level picture of changes.
 
 Let's examine in more detail how the data representation looks in 3.0
+
 # Building Blocks
 Before we describe the data format in every detail, let's define a few concepts that are used throughout the whole SSTables 3.0 specification. They act as building blocks for the new format and are responsible for noticeable space savings compared to the old one.
+
 ## Variable Length Integers (Varints)
 Variable length integers are inspired by Google Protocol Buffers internal representation for serialised integers. They can save a significant amount of memory/space if the majority of serialised integer values are relatively small. For example, values in the range [-64, 63] can fit into a single byte.
 
 The internal representation of varints is well explained in the Google Protobuf documentation: https://developers.google.com/protocol-buffers/docs/encoding#varints
 
 Note that the original serialisation algorithm treats input integers as unsigned. In order to use it with signed integers, the so-called ZigZag encoding is applied first.
+
+In the structures below, `varint` will indicate an integer stored in its variable-length representation on the disk according to the described encoding.
+
 ## Delta Encoding
 A lot of values stored in a data file represent timestamps or TTL which values are microseconds since UNIX epoch. Those values are quite large and as such don't benefit much from being stored as varints. The idea that allows reducing timestamp/TTL values footprint is to only store the full value of the minimal timestamp/TTL per a set of objects. For other objects that have a different timestamp/TTL, we store its delta from the minimal value. The delta is typically much smaller and thus has a better chance to occupy fewer bytes upon serialisation.
 Varints can be used for storing deltas just fine.
+
+## Optional Items
+In order to save more disk space, some items can be omitted during serialisation. The presence or absence of a particular optional item is typically indicated by a flag or, in some cases, can be easily deduced in some way from the preceding data.
+These items are marked as `optional<>` below. Keep in mind this is **not** [std::optional](http://en.cppreference.com/w/cpp/utility/optional) but rather merely a convention to mark the items that may not be present in a particular data file.
+
 # The Data File Layout
 The data file itself, just as before, is no more than a plain sequence of serialised partitions:
 ```c++
@@ -25,6 +35,7 @@ struct data_file {
     struct partition[];
 };
 ```
+
 ## Partition
 > References:
 > [**Clusterable.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Clusterable.java), [**ClusteringPrefix**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ClusteringPrefix.java), [**ClusteringComparator**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ClusteringComparator.java),
@@ -77,3 +88,53 @@ struct deletion_time {
 ```
 
 The special value LIVE = (MAX_BE32, MIN_BE64), i.e., the bytes `7F FF FF FF 80 00 00 00 00 00 00 00`, is the default for live, undeleted, rows. `marked_for_delete_at` is a timestamp (typically in microseconds since the UNIX epoch) after which data should be considered deleted. If set to MIN_BE64, the data has not been marked for deletion at all. `local_deletion_time` is the local server timestamp (in seconds since the UNIX) epoch when this tombstone was created - this is only used for purposes of purging the tombstone after gc_grace_seconds have elapsed.
+
+### Row
+> References:
+> [**UnfilteredSerializer.java, serialize()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/UnfilteredSerializer.java#L125)
+
+A `row` is represented with the following layout:
+```c++
+struct row {
+    byte flags;
+    optional<byte> extended_flags;
+    optional<struct clustering_block> clustering_block; // only present for non-static rows
+    varint row_body_size;
+    varint prev_row_body_size; // for backward traversing
+    optional<struct liveness_info> liveness_info;
+    optional<struct deletion_time> deletion_time;
+    optional<varint> missing_columns;
+    cell[] cells;
+};
+```
+
+The first byte `flags` is a bitwise-or of the following flags:
+```c++
+enum class row_flags {
+    END_OF_PARTITION = 0x01, // Signal the end of the partition. Nothing follows a <flags> field with that flag.
+    IS_MARKER = 0x02, // Whether the encoded unfiltered is a marker or a row. All following flags apply only to rows.
+    HAS_TIMESTAMP = 0x04, // Whether the encoded row has a timestamp (i.e. its liveness_info is not empty).
+    HAS_TTL = 0x08, // Whether the encoded row has some expiration info (i.e. if its liveness_info contains TTL and local_deletion).
+    HAS_DELETION = 0x10, // Whether the encoded row has some deletion info.
+    HAS_ALL_COLUMNS = 0x20, // Whether the encoded row has all of the columns from the header present.
+    HAS_COMPLEX_DELETION = 0x40, // Whether the encoded row has some complex deletion for at least one of its columns.
+    EXTENSION_FLAG = 0x80 // If present, another byte is read containing the "extended flags" above.
+};
+```
+
+If `EXTENSION_FLAG` is set, the following byte `extended_flags` is a bitwise-or of the following flags:
+```c++
+enum class row_extended_flags {
+    IS_STATIC = 0x01, // Whether the encoded row is a static. If there is no extended flag, the row is assumed not static.
+    HAS_SHADOWABLE_DELETION = 0x02, // Whether the row deletion is shadowable. If there is no extended flag (or no row deletion), the deletion is assumed not shadowable. This flag is deprecated - see CASSANDRA-11500.
+
+};
+```
+
+If `IS_STATIC` is not set or `extended_flags` byte is missing, next follows the clustering block:
+```c++
+struct clustering_block {
+    varint clustering_block_header;
+    simple_cell[] clustering_cells;
+};
+```
