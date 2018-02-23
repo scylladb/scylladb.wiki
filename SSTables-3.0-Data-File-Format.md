@@ -260,6 +260,24 @@ The presence or absence of `complex_deletion_time` is determined by the `HAS_COM
 Next, the number of items of the current complex cell (aka sub-cells) is stored as a `varint`.
 
 Lastly, we have the complex cell items serialised one by one. Their serialisation format is similar to simple cells with the only additional field being the `cell_path` aimed to distinguish items within a single complex cell:
+```c++
+struct complex_cell_item {
+    byte flags;
+    optional<varint> delta_timestamp;
+    optional<varint> delta_local_deletion_time;
+    optional<varint> delta_ttl;
+    struct cell_path path;
+    optional<struct cell_value> value;
+};
+struct cell_path {
+    varint length;
+    byte value[length];
+};
+``` 
 
+All the fields of `complex_cell_item` are serialised exactly like their counterparts from `simple_cell`. As for the `path`, today the only implementation of it is the one for collections so it always has a single value which is:
+* an auto-generated `timeuuid` for lists
+* the current map key for maps
+* the actual value for sets (the complex_cell_item.value is empty in this case)
 
 
