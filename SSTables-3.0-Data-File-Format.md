@@ -186,4 +186,47 @@ The information about missing columns is encoded into an integer value stored as
 Encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets. It can be seen in [**Columns.java, serializeSubset()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Columns.java#L444) 
 > TODO: explain the encoding algorithm here at wiki.
 
+Lastly, all the cells of the current row are encoded.
+
+### Cells
+> References:
+> [**BufferCell.java, Serializer.serialize()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/BufferCell.java#L236), [**UnfilteredSerializer, writeComplexColumn()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/UnfilteredSerializer.java#L204)
+
+Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are only those declared for non-frozen collections (in the future, it may be also extended to non-frozen UDTs and whatnot). All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
+
+> Note that since we encode the information about filled columns, every cell is non-null by definition. They can still be empty though.
+
+#### Simple Cells
+
+A serialised simple sell looks like:
+```c++
+struct simple_cell
+        : cell {
+    byte flags;
+    optional<varint> delta_timestamp;
+    optional<varint> delta_local_deletion_time;
+    optional<varint> delta_ttl;
+    optional<struct cell_value> value;
+};
+``` 
+
+First, the `flags` byte is a bitwise-or of the following flags:
+```c++
+enum class cell_flags {
+    IS_DELETED_MASK = 0x01, // Whether the cell is a tombstone or not.
+    IS_EXPIRING_MASK = 0x02, // Whether the cell is expiring.
+    HAS_EMPTY_VALUE_MASK = 0x04, // Whether the cell has an empty value. This will be the case for a tombstone in particular.
+    USE_ROW_TIMESTAMP_MASK = 0x08, // Whether the cell has the same timestamp as the row this is a cell of.
+    USE_ROW_TTL_MASK = 0x10, // Whether the cell has the same TTL as the row this is a cell of.
+};
+```
+`IS_DELETED_MASK` and `IS_EXPIRING_MASK` flags are mutually exclusive for an obvious reason that the same cell can either be deleted or live but expiring.
+
+If `USE_ROW_TIMESTAMP_MASK` flag is **not** set, i.e., the cell timestamp differs from that of the row, the delta-encoded timestamp is stored as a `varint`.
+
+If the cell is a tombstone (`IS_DELETED_MASK` is set) or expiring (`IS_EXPIRING_MASK` is set) and its local deletion time and TTL differ from those of the row (`USE_ROW_TTL_MASK` is **not** set), cell delta-encoded local deletion time is stored as a `varint`.
+
+If the cell is expiring (`IS_EXPIRING_MASK` is set) and its TTL differs from that of the row (`USE_ROW_TTL_MASK` is **not** set), cell delta-encoded TTL is stored as a `varint`.
+
+Finally, the 
 
