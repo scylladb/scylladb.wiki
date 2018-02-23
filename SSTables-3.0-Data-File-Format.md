@@ -117,7 +117,7 @@ enum class row_flags {
     HAS_TTL = 0x08, // Whether the encoded row has some expiration info (i.e. if its liveness_info contains TTL and local_deletion).
     HAS_DELETION = 0x10, // Whether the encoded row has some deletion info.
     HAS_ALL_COLUMNS = 0x20, // Whether the encoded row has all of the columns from the header present.
-    HAS_COMPLEX_DELETION = 0x40, // Whether the encoded row has some complex deletion for at least one of its columns.
+    HAS_COMPLEX_DELETION = 0x40, // Whether the encoded row has some complex deletion for at least one of its complex columns.
     EXTENSION_FLAG = 0x80 // If present, another byte is read containing the "extended flags" above.
 };
 ```
@@ -192,7 +192,7 @@ Lastly, all the cells of the current row are encoded.
 > References:
 > [**BufferCell.java, Serializer.serialize()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/BufferCell.java#L236), [**UnfilteredSerializer, writeComplexColumn()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/UnfilteredSerializer.java#L204)
 
-Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are only those declared for non-frozen collections (in the future, it may be also extended to non-frozen UDTs and whatnot). All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
+Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are those declared for non-frozen collections. All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
 
 > Note that since we encode the information about filled columns, every cell is non-null by definition. They can still be empty though.
 
@@ -241,5 +241,24 @@ struct variable_width_cell_value
     byte value[length];
 };
 ```
+
+#### Complex Cells
+
+A complex cell acts as a kind of a container for multiple simple cells distinguished by so-called `cell_path`:
+struct complex_cell
+        : cell {
+    optional<struct delta_deletion_time> complex_deletion_time;
+    varint items_count;
+    struct complex_cell_item[items_count];
+};
+```
+First, let's describe what a "complex deletion" means. A "complex deletion" is a deletion applied to all the items (or sub-cells) of a complex cell. For instance, for a collection, this corresponds to a full collection deletion. Note that if complex_deletion is absent, individual items (sub-cells) can still be deleted within a complex cell. 
+
+The presence or absence of `complex_deletion_time` is determined by the `HAS_COMPLEX_DELETION` flag in row `flags`. Interestingly, this flag is set if any of row complex columns has a complex deletion, so in practice, it will be written for all the complex columns if at least one of them has been entirely deleted in the current row.
+
+Next, the number of items of the current complex cell (aka sub-cells) is stored as a `varint`.
+
+Lastly, we have the complex cell items serialised one by one. Their serialisation format is similar to simple cells with the only additional field being the `cell_path` aimed to distinguish items within a single complex cell:
+
 
 
