@@ -146,3 +146,15 @@ For each cell in batch, the information about if it is null or empty is encoded 
 The resulting integer is then stored as `varint clustering_block_header`. Next, the cells from the current batch are serialised using simple cells serialisation which is described below.
 
 Note that we don't store the number of clustering cells as we take this information from table schema.
+
+Next, the total size of the serialised row is calculated and stored as a `varint`. Next `varint` is the size of the previous row, supposedly stored to allow backwards traversal.
+
+Next goes the `liveness_info` which is defined as:
+```c++
+struct liveness_info {
+    varint timestamp;
+};
+```
+
+It is present if `HAS_TIMESTAMP` flag is set. This liveness information is what allows us to distinguish between a dead row (it has no live cells and its primary key liveness info is empty) and a live row but where all non-PK columns are null (it has no live cells, but its primary key liveness is not empty). Please note that the liveness info only applies to the primary key columns and has no impact on the row content.
+
