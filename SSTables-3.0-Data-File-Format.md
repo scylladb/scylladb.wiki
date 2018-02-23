@@ -245,6 +245,7 @@ struct variable_width_cell_value
 #### Complex Cells
 
 A complex cell acts as a kind of a container for multiple simple cells distinguished by so-called `cell_path`:
+```c++
 struct complex_cell
         : cell {
     optional<struct delta_deletion_time> complex_deletion_time;
