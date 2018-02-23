@@ -98,7 +98,7 @@ A `row` is represented with the following layout:
 struct row {
     byte flags;
     optional<byte> extended_flags;
-    optional<struct clustering_block> clustering_block; // only present for non-static rows
+    optional<struct clustering_block[]> clustering_blocks; // only present for non-static rows
     varint row_body_size;
     varint prev_row_body_size; // for backward traversing
     optional<struct liveness_info> liveness_info;
@@ -138,3 +138,11 @@ struct clustering_block {
     simple_cell[] clustering_cells;
 };
 ```
+
+To build clustering blocks, all clustering cells are split into batches of 32 (or less for the last batch).
+For each cell in batch, the information about if it is null or empty is encoded using 2 bits in a 64-bit integer. The larger bit is set if the cell value is null or the smaller set if it is empty.
+> Note that for rows, clustering cells are never `null`. But this encoding is also used for range tombstone markers that can contain only a prefix of clustering cells with others being treated as `null`s in this case.
+
+The resulting integer is then stored as `varint clustering_block_header`. Next, the cells from the current batch are serialised using simple cells serialisation which is described below.
+
+Note that we don't store the number of clustering cells as we take this information from table schema.
