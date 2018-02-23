@@ -180,7 +180,10 @@ struct delta_deletion_time {
 ```
 > Note that the order here is different from partition header: in `partition_header`, `local_deletion_time` is serialised first and then followed by `marked_for_delete_at`. Here, delta-encoded `marked_for_delete_at` precedes delta-encoded `local_deletion_time`.
 
-Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` fields contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the set of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' through 'e'. This information (list of all filled columns) is also stored in `-Statistics.db`.
+Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` fields contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the set of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' and 'e'. This information (list of all filled columns) is also stored in `-Statistics.db`.
 The information about missing columns is encoded into an integer value stored as a `varint`.
 
- 
+Encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets. It can be seen in [**Columns.java, serializeSubset()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Columns.java#L444) 
+> TODO: explain the encoding algorithm here at wiki.
+
+
