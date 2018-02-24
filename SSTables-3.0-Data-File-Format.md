@@ -325,6 +325,7 @@ struct range_tombstone_boundary_marker
     struct delta_deletion_time end_deletion_time;
     struct delta_deletion_time start_deletion_time;
 };
+```
 
 For a bound marker, it stores its delta-encoded deletion time, and for boundary marker, we store two delta-encoded deletion time structures, one for the end bound and another for the start bound within the boundary.
 
@@ -332,7 +333,7 @@ For a bound marker, it stores its delta-encoded deletion time, and for boundary 
 1. https://www.datastax.com/2015/12/storage-engine-30
    A concise but good overview of main features of the SSTables 3.0 format including some measurements of disk 
    space savings compared to 2.x.
-2. thelastpickle.com/blog/2016/03/04/introductiont-to-the-apache-cassandra-3-storage-engine.html
+2. http://thelastpickle.com/blog/2016/03/04/introductiont-to-the-apache-cassandra-3-storage-engine.html
    A very detailed article explaining SSTables 3.0 data file format with lots of references to the relevant code 
    parts. This article has a few inaccuracies like complex cells format but otherwise is a great read with a lot 
    of useful details.
