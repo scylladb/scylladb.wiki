@@ -332,6 +332,9 @@ struct range_tombstone_boundary_marker
 
 For a bound marker, it stores its delta-encoded deletion time, and for boundary marker, we store two delta-encoded deletion time structures, one for the end bound and another for the start bound within the boundary.
 
+## Shadowable Deletion
+> TODO: explain what this means and why the `HAS_SHADOWABLE_DELETION` extended flag has been deprecated. 
+
 # References
 1. https://www.datastax.com/2015/12/storage-engine-30
    A concise but good overview of main features of the SSTables 3.0 format including some measurements of disk 
