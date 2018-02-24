@@ -282,6 +282,8 @@ All the fields of `complex_cell_item` are serialised exactly like their counterp
 * the actual value for sets (the `complex_cell_item.value` is empty in this case)
 
 ## Range Tombstone Marker
+> References:
+> [**RangeTombstoneMarker.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/RangeTombstoneMarker.java), [**RangeTombstoneBoundMarker.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/RangeTombstoneBoundMarker.java), [**RangeTombstoneBoundaryMarker.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/RangeTombstoneBoundaryMarker.java)
 In SSTables, we have a notion of range tombstones that represent tombstones that cover a slice/range of rows.
 Since 3.0, they are stored as pairs of range tombstone markers indicating its start and its end so that each tombstone corresponds to two ordered `unfiltered` objects or `range_tombstone_marker` type. This is done to simplify merging.
 > TODO: explain in more detail how splitting range tombstones into pairs of markers facilitates merging
