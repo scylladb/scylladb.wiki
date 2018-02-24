@@ -100,7 +100,7 @@ struct row {
     optional<byte> extended_flags;
     optional<struct clustering_block[]> clustering_blocks; // only present for non-static rows
     varint row_body_size;
-    varint prev_row_body_size; // for backward traversing
+    varint prev_unfiltered_size; // for backward traversing
     optional<struct liveness_info> liveness_info;
     optional<struct delta_deletion_time> deletion_time;
     optional<varint> missing_columns;
@@ -147,7 +147,7 @@ The resulting integer is then stored as `varint clustering_block_header`. Next, 
 
 Note that we don't store the number of clustering cells as we take this information from table schema.
 
-Next, the total size of the serialised row is calculated and stored as a `varint`. Next `varint` is the size of the previous row, supposedly stored to allow backwards traversal.
+Next, the total size of the serialised row is calculated and stored as a `varint`. Next `varint` is the size of the previous unfiltered (not necessarily a row, can be a range tombstone marker), supposedly stored to allow backwards traversal.
 
 Next goes the `liveness_info` which is defined as:
 ```c++
@@ -279,6 +279,75 @@ struct cell_path {
 All the fields of `complex_cell_item` are serialised exactly like their counterparts from `simple_cell`. As for the `path`, today the only implementation of it is the one for collections so it always has a single value which is:
 * an auto-generated `timeuuid` for lists
 * the current map key for maps
-* the actual value for sets (the complex_cell_item.value is empty in this case)
+* the actual value for sets (the `complex_cell_item.value` is empty in this case)
+
+## Range Tombstone Marker
+In SSTables, we have a notion of range tombstones that represent tombstones that cover a slice/range of rows.
+Since 3.0, they are stored as pairs of range tombstone markers indicating its start and its end so that each tombstone corresponds to two ordered `unfiltered` objects or `range_tombstone_marker` type. This is done to simplify merging.
+> TODO: explain in more detail how splitting range tombstones into pairs of markers facilitates merging
+
+Every range tombstone marker can be either a `range_tombstone_bound_marker`, which represents a single bound of a slice or a `range_tombstone_boundary_marker`, which represents a boundary between two adjacent range tombstones and notifies an "open end, closed start" type of bound. 
+
+```c++
+struct range_tombstone_marker {
+    byte flags = IS_MARKER;
+    byte kind_ordinal;
+    be16 bound_values_count;
+    struct clustering_block[];
+    varint marker_body_size;
+    varint prev_unfiltered_size;
+};
+```
+The first byte represents `flags` which for a range tombstone marker always contain a single `IS_MARKER` flag.
+Next byte is a slice bound kind ordinal:
+```c++
+enum class bound_kind : uint8_t {
+    EXCL_END = 0,
+    INCL_START = 1,
+    EXCL_END_INCL_START_BOUNDARY = 2,
+    ...
+};
+```
+It can be 0 or 1 for a `range_tombstone_bound_marker` and 2 for a `range_tombstone_boundary_marker`.
+Next, the two-byte integer value of the number of values in the clustering prefix is stored, followed by the clustering block which is serialised in the exact same way as for rows.
+
+After that, the size of the marker body is stored as a `varint`, followed by another `varint` that contains the size of the previous unfiltered (row or range tombstone marker).
+
+Next fields depend on whether this range tombstone marker is a bound or a boundary.
+```c++
+struct range_tombstone_bound_marker
+        : range_tombstone_marker {
+    struct delta_deletion_time deletion_time;
+};
+
+struct range_tombstone_boundary_marker
+        : range_tombstone_marker {
+    struct delta_deletion_time end_deletion_time;
+    struct delta_deletion_time start_deletion_time;
+};
+
+For a bound marker, it stores its delta-encoded deletion time, and for boundary marker, we store two delta-encoded deletion time structures, one for the end bound and another for the start bound within the boundary.
+
+# References
+1. https://www.datastax.com/2015/12/storage-engine-30
+   A concise but good overview of main features of the SSTables 3.0 format including some measurements of disk 
+   space savings compared to 2.x.
+2. thelastpickle.com/blog/2016/03/04/introductiont-to-the-apache-cassandra-3-storage-engine.html
+   A very detailed article explaining SSTables 3.0 data file format with lots of references to the relevant code 
+   parts. This article has a few inaccuracies like complex cells format but otherwise is a great read with a lot 
+   of useful details.
+3. https://apache.googlesource.com/cassandra/+show/cassandra-3.0.0-rc2/guide_8099.md
+   An engineering description of changes in SSTables data format in Cassandra 3.0.
+   Explains well a variety of higher-level concepts and sheds light on some lower-level implementation details.
+4. https://www.esentri.com/blog/2017/05/08/sorted-string-table-sstable-in-apache-cassandra/
+   Gives a brief overview of SSTables 3.0 data format and provides some interesting exampes of dumps of data 
+   files. 
+5. https://github.com/apache/cassandra/tree/cassandra-3.0
+   There is hardly any documentation that would be more accurate and up-to-date than the actual source code :)
+  
+
+
+
+
 
 
