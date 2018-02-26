@@ -12,11 +12,9 @@ Let's examine in more detail how the data representation looks in 3.0
 Before we describe the data format in every detail, let's define a few concepts that are used throughout the whole SSTables 3.0 specification. They act as building blocks for the new format and are responsible for noticeable space savings compared to the old one.
 
 ## Variable Length Integers (Varints)
-Variable length integers are inspired by Google Protocol Buffers internal representation for serialised integers. They can save a significant amount of memory/space if the majority of serialised integer values are relatively small. For example, values in the range [-64, 63] can fit into a single byte.
+Variable length integers are inspired by Google Protocol Buffers internal representation for serialised integers. They can save a significant amount of memory/space if the majority of serialised integer values are relatively small.
 
-The internal representation of varints is well explained in the Google Protobuf documentation: https://developers.google.com/protocol-buffers/docs/encoding#varints
-
-Note that the original serialisation algorithm treats input integers as unsigned. In order to use it with signed integers, the so-called ZigZag encoding is applied first.
+The internal representation of varints is explained in great detail in this article: https://haaawk.github.io/2018/02/26/sstables-variant-integers.html
 
 In the structures below, `varint` will indicate an integer stored in its variable-length representation on the disk according to the described encoding.
 
@@ -45,7 +43,7 @@ A partition consists of a header, an optional static row and a sequence of clust
 ```c++
 struct partition {
     struct partition_header header;
-    optional<struct static_row> static_row;
+    optional<struct row> static_row; // Has IS_STATIC flag set
     struct clusterable clusterables[];
 };
 ```
@@ -69,7 +67,9 @@ struct unfiltered {
 So any `unfiltered` is either a `row` or a `range_tombstone_marker`. We will examine both of them below.
 
 ### Partition Header
-The partition_header has not changed since 2.x format and is defined as:
+> Reference: 
+> [**ColumnIndex.java, writePartitionHeader()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ColumnIndex.java)
+The `partition_header` format has not changed since 2.x and is defined as:
 ```c++
 struct partition_header {
     be16 key_length;
@@ -78,7 +78,7 @@ struct partition_header {
 };
 ```
 
-The deletion_time structure determines whether this is a partition tombstone - i.e., whether the whole row has been deleted, and if so, when:
+The `deletion_time` structure determines whether this is a partition tombstone - i.e., whether the whole partition has been deleted, and if so, when:
 
 ```c++
 struct deletion_time {
@@ -87,7 +87,7 @@ struct deletion_time {
 };
 ```
 
-The special value LIVE = (MAX_BE32, MIN_BE64), i.e., the bytes `7F FF FF FF 80 00 00 00 00 00 00 00`, is the default for live, undeleted, rows. `marked_for_delete_at` is a timestamp (typically in microseconds since the UNIX epoch) after which data should be considered deleted. If set to MIN_BE64, the data has not been marked for deletion at all. `local_deletion_time` is the local server timestamp (in seconds since the UNIX) epoch when this tombstone was created - this is only used for purposes of purging the tombstone after gc_grace_seconds have elapsed.
+The special value LIVE = (MAX_BE32, MIN_BE64), i.e., the bytes `7F FF FF FF 80 00 00 00 00 00 00 00`, is the default for live, undeleted, partitions. `marked_for_delete_at` is a timestamp (typically in microseconds since the UNIX epoch) after which data should be considered deleted. If set to MIN_BE64, the data has not been marked for deletion at all. `local_deletion_time` is the local server timestamp (in seconds since the UNIX) epoch when this tombstone was created - this is only used for purposes of purging the tombstone after gc_grace_seconds have elapsed.
 
 ### Row
 > References:
@@ -118,7 +118,7 @@ enum class row_flags {
     HAS_DELETION = 0x10, // Whether the encoded row has some deletion info.
     HAS_ALL_COLUMNS = 0x20, // Whether the encoded row has all of the columns from the header present.
     HAS_COMPLEX_DELETION = 0x40, // Whether the encoded row has some complex deletion for at least one of its complex columns.
-    EXTENSION_FLAG = 0x80 // If present, another byte is read containing the "extended flags" above.
+    EXTENSION_FLAG = 0x80 // If present, another byte is read containing the "extended flags" below.
 };
 ```
 
@@ -131,6 +131,8 @@ enum class row_extended_flags {
 };
 ```
 
+As mentioned earlier, every partition may or may not have a static row. If present, the static row precedes any other rows or range tombstone markers and has `EXTENSION_FLAG` set in `flags` and `IS_STATIC` set in `extended_flags`. As you might expect, the static row will not have any clustering information just by its definition.
+
 If `IS_STATIC` is not set or `extended_flags` byte is missing, next follows the clustering block:
 ```c++
 struct clustering_block {
@@ -140,7 +142,7 @@ struct clustering_block {
 ```
 
 To build clustering blocks, all clustering cells are split into batches of 32 (or less for the last batch).
-For each cell in batch, the information about if it is null or empty is encoded using 2 bits in a 64-bit integer. The larger bit is set if the cell value is null or the smaller set if it is empty.
+For each cell in batch, the information about if it is null or empty is encoded using 2 bits in a 64-bit integer. The higher bit is set if the cell value is null or the smaller set if it is empty.
 > Note that for rows, clustering cells are never `null`. But this encoding is also used for range tombstone markers that can contain only a prefix of clustering cells with others being treated as `null`s in this case.
 
 The resulting integer is then stored as `varint clustering_block_header`. Next, the cells from the current batch are serialised using simple cells serialisation which is described below.
@@ -153,6 +155,8 @@ Next goes the `liveness_info` which is defined as:
 ```c++
 struct liveness_info {
     varint delta_timestamp;
+    optional<varint> delta_ttl;
+    optional<varint> delta_local_deletion_time;
 };
 ```
 
@@ -161,16 +165,7 @@ In a way, `liveness_info` is a less hacky successor to CQL row marker used in 2.
 
 > In liveness_info, as well as in some other places, timestamps, TTLs and deletion time values are stored as `varint`s using delta encoding. But an astute reader may ask a reasonable question: "What are the base values these deltas are taken from?". It turns out that a Memtable maintains aggregated statistics about all the information put into it and tracks the minimal timestamp, TTL and local deletion time values across all the records. These values are used as bases for delta encoding when the Memtable is flushed onto the disk. The values themselves are stored in `-Statistics.db` file and deserialised from there before the data file is read. For more details, refer to [**EncodingStats.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/EncodingStats.java) and [**Memtable.java, put()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Memtable.java#L232)
 
-In case if `HAS_TTL` flag is set, `liveness_info` structure is in fact an `expiring_liveness_info`:
-```c++
-struct expiring_liveness_info
-        : liveness_info {
-    varint delta_ttl;
-    varint delta_local_deletion_time;
-};
-```
-
-This structure is used when TTL information was included in modification statement. In this case, both TTL and local deletion time values are stored as `varint`s using deltas taken from the corresponding minimal values from Memtable stats.
+If the TTL information was included in the modification statement, the `HAS_TTL` flag is set. In this case, both TTL and local deletion time values are stored as `varint`s using deltas taken from the corresponding minimal values from Memtable stats.
 
 If the row is deleted, `HAS_DELETION` flag is set. In this case, `deletion_time` is delta-encoded as follows:
 ```c++
