@@ -291,7 +291,7 @@ struct range_tombstone_marker {
     byte flags = IS_MARKER;
     byte kind_ordinal;
     be16 bound_values_count;
-    struct clustering_block[];
+    struct clustering_block[] clustering_blocks;
     varint marker_body_size;
     varint prev_unfiltered_size;
 };
