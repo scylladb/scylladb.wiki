@@ -188,7 +188,7 @@ When the superset columns count is < 64, a 64-bit integer is used as a bitmap wi
 
 For larger supersets, the delta between the superset columns count and the current row columns count is written as the first `varint`.
 The procedure then differs based on whether the number of columns in the row is less than half of the size of the superset or not.
-If `columns.count() < superset.count() / 2`, the **present** columns indices are written as `varints`, otherwise the *missing* columns indices are written. The logic is clear - we just write whatever appears to be less.
+If `columns.count() < superset.count() / 2`, the **present** columns indices are written as `varints`, otherwise the **missing** columns indices are written. The logic is clear - we just write whatever appears to be less in count.
 
 Lastly, all the cells of the current row are encoded.
 
@@ -235,14 +235,9 @@ If the cell is expiring (`IS_EXPIRING_MASK` is set) and its TTL differs from tha
 Finally, if the cell value is not empty (`HAS_EMPTY_VALUE_MASK` is **not** set), it is serialised. It can be a fixed-width value (for fixed-width CQL data types like `int` or `boolean`) or a variable-width one (for CQL data types like `text` or `blob`). Those are encoded differently since we don't need to store the length of fixed-width values (it can be deduced from the table schema definition) but have to for variable-length cells.
 
 ```c++
-struct fixed_width_cell_value
-        : cell_value {
+struct cell_value {
+    optional<varint> length;
     byte value[];
-};
-struct variable_width_cell_value
-        : cell_value {
-    varint length;
-    byte value[length];
 };
 ```
 
