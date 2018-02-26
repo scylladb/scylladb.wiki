@@ -103,7 +103,7 @@ struct row {
     varint prev_unfiltered_size; // for backward traversing
     optional<struct liveness_info> liveness_info;
     optional<struct delta_deletion_time> deletion_time;
-    optional<varint> missing_columns;
+    optional<varint[]> missing_columns;
     cell[] cells;
 };
 ```
@@ -176,11 +176,19 @@ struct delta_deletion_time {
 ```
 > Note that the order here is different from partition header: in `partition_header`, `local_deletion_time` is serialised first and then followed by `marked_for_delete_at`. Here, delta-encoded `marked_for_delete_at` precedes delta-encoded `local_deletion_time`.
 
-Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` fields contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the set of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' and 'e'. This information (list of all filled columns) is also stored in `-Statistics.db`.
-The information about missing columns is encoded into an integer value stored as a `varint`.
+#### Missing Columns Encoding
+> Reference:
+> [**Columns.java, serializeSubset()** ](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Columns.java#L444)
 
-Encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets. It can be seen in [**Columns.java, serializeSubset()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Columns.java#L444) 
-> TODO: explain the encoding algorithm here at wiki.
+Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` field contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the superset of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' and 'e'. This information (the list of all filled columns) is also stored in `-Statistics.db`.
+
+Encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets. If all columns are present, a zero is written as a `varint` to indicate this.
+Otherwise, the encoding depends on whether the count of columns superset is less than 64 or not.
+When the superset columns count is < 64, a 64-bit integer is used as a bitmap with its bits set for **missing** columns and stored as a single `varint`.
+
+For larger supersets, the delta between the superset columns count and the current row columns count is written as the first `varint`.
+The procedure then differs based on whether the number of columns in the row is less than half of the size of the superset or not.
+If `columns.count() < superset.count() / 2`, the **present** columns indices are written as `varints`, otherwise the *missing* columns indices are written. The logic is clear - we just write whatever appears to be less.
 
 Lastly, all the cells of the current row are encoded.
 
