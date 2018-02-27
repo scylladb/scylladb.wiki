@@ -1,3 +1,22 @@
+# Introduction
+
+This article aims at describing the format of data files introduced in Cassandra 3.0. The data file is the file that actually stores the data managed by the database. As important as it is, this file does not come alone. There are other files that altogether constitute a set of components sufficient for manipulating the stored data.
+The following table outlines the types of files used by Cassandra 3.0:
+
+
+| File Type|  Typical Name      |  Description  |
+|---------------| ------------- | ------------- |
+|Compression information| mc-1-big-CompressionInfo.db  | Contains information about the compression algorithm, if used  |
+|Data file| mc-1-big-Data.db | Stores the actual data |
+|Checksum file| mc-1-big-Digest.crc32  | Contains a checksum of the data file  |
+|Bloom filter| mc-1-big-Filter.db | Contains a Bloom filter for quickly (but in a probabilistic way) checking whether particular data may be stored in the data file |
+|Index file| mc-1-big-Index.db  | Contains the primary index of data for easier search |
+|Statistics| mc-1-big-Statistics.db  | Stores aggregated statistics about the data |
+|Summary file| mc-1-big-Summary.db | Provides sampling of the index file (can be seen as "coarse-grained" index) |
+|Table of contents| mc-1-big-TOC.txt  | Lists all the files for the current SSTable  |
+
+This document focuses on the data file format but also refers to other components in parts where information stored in them affects the way we read/write the data file.
+
 # Overview
 The storage format has been significantly revamped in Cassandra 3.0 compared to the 2.x series. The primary driver for that was the fact that the previous storage format has been devised long before CQL and did not reflect its concepts and abstractions. This, in turn, hindered various fixes and led to suboptimal disk space usage.
 
