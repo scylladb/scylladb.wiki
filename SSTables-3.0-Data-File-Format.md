@@ -117,7 +117,8 @@ A `row` is represented with the following layout:
 struct row {
     byte flags;
     optional<byte> extended_flags;
-    optional<struct clustering_block[]> clustering_blocks; // only present for non-static rows
+    // only present for non-static rows
+    optional<struct clustering_block[]> clustering_blocks; 
     varint row_body_size;
     varint prev_unfiltered_size; // for backward traversing
     optional<struct liveness_info> liveness_info;
@@ -130,23 +131,32 @@ struct row {
 The first byte `flags` is a bitwise-or of the following flags:
 ```c++
 enum class row_flags {
-    END_OF_PARTITION = 0x01, // Signal the end of the partition. Nothing follows a <flags> field with that flag.
-    IS_MARKER = 0x02, // Whether the encoded unfiltered is a marker or a row. All following flags apply only to rows.
-    HAS_TIMESTAMP = 0x04, // Whether the encoded row has a timestamp (i.e. its liveness_info is not empty).
-    HAS_TTL = 0x08, // Whether the encoded row has some expiration info (i.e. if its liveness_info contains TTL and local_deletion).
-    HAS_DELETION = 0x10, // Whether the encoded row has some deletion info.
-    HAS_ALL_COLUMNS = 0x20, // Whether the encoded row has all of the columns from the header present.
-    HAS_COMPLEX_DELETION = 0x40, // Whether the encoded row has some complex deletion for at least one of its complex columns.
-    EXTENSION_FLAG = 0x80 // If present, another byte is read containing the "extended flags" below.
+    // Signal the end of the partition. Nothing follows a <flags> field with that flag.
+    END_OF_PARTITION = 0x01, 
+    // Whether the encoded unfiltered is a marker or a row. All following flags apply only to rows.
+    IS_MARKER = 0x02, 
+    // Whether the encoded row has a timestamp (i.e. its liveness_info is not empty).
+    HAS_TIMESTAMP = 0x04, 
+    // Whether the encoded row has some expiration info (i.e. if its liveness_info contains TTL and local_deletion).
+    HAS_TTL = 0x08, 
+    // Whether the encoded row has some deletion info.
+    HAS_DELETION = 0x10, 
+    // Whether the encoded row has all of the columns from the header present.
+    HAS_ALL_COLUMNS = 0x20, 
+    // Whether the encoded row has some complex deletion for at least one of its complex columns.
+    HAS_COMPLEX_DELETION = 0x40, 
+    // If present, another byte is read containing the "extended flags" below.
+    EXTENSION_FLAG = 0x80 
 };
 ```
 
 If `EXTENSION_FLAG` is set, the following byte `extended_flags` is a bitwise-or of the following flags:
 ```c++
 enum class row_extended_flags {
-    IS_STATIC = 0x01, // Whether the encoded row is a static. If there is no extended flag, the row is assumed not static.
-    HAS_SHADOWABLE_DELETION = 0x02, // Whether the row deletion is shadowable. If there is no extended flag (or no row deletion), the deletion is assumed not shadowable. This flag is deprecated - see CASSANDRA-11500.
-
+    // Whether the encoded row is a static. If there is no extended flag, the row is assumed not static.
+    IS_STATIC = 0x01, 
+    // Whether the row deletion is shadowable. If there is no extended flag (or no row deletion), the deletion is assumed not shadowable. This flag is deprecated - see CASSANDRA-11500.
+    HAS_SHADOWABLE_DELETION = 0x02, 
 };
 ```
 
