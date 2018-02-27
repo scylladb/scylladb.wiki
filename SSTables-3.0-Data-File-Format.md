@@ -25,7 +25,9 @@ This scheme causes a lot of duplication since for every row in a given partition
 
 SSTables 3.0 format addresses this by re-arranging the way data is stored. Now every partition is comprised of rows. Each row is defined by its clustering columns values and consists of a number of cells that all share those clustering columns values as their name prefix. So now one can reason about the data file as a sequence of partitions where partition consists of rows that consist of cells, whereas before it was a sequence of partitions with each partition consisting of cells. This is oversimplified but helpful for understanding the high-level picture of changes.
 
-Let's examine in more detail how the data representation looks in 3.0
+SSTables 3.0 data file format relies heavily on the table schema. It contains information about PK and non-PK columns, corresponding data types and width (fixed-width vs. variable-width), clustering columns ordering and so on.
+
+Let's examine in more detail how the data representation looks in 3.0.
 
 # Building Blocks
 Before we describe the data format in every detail, let's define a few concepts that are used throughout the whole SSTables 3.0 specification. They act as building blocks for the new format and are responsible for noticeable space savings compared to the old one.
@@ -34,6 +36,7 @@ Before we describe the data format in every detail, let's define a few concepts 
 Variable length integers are inspired by Google Protocol Buffers internal representation for serialised integers. They can save a significant amount of memory/space if the majority of serialised integer values are relatively small.
 
 The internal representation of varints is explained in great detail in this article: https://haaawk.github.io/2018/02/26/sstables-variant-integers.html
+The main idea is that variable-length integers occupy between 1 and 9 bytes and smaller values require fewer bytes so the format is efficient for storing many relatively small values.
 
 In the structures below, `varint` will indicate an integer stored in its variable-length representation on the disk according to the described encoding.
 
@@ -58,12 +61,14 @@ struct data_file {
 > [**Clusterable.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/Clusterable.java), [**ClusteringPrefix**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ClusteringPrefix.java), [**ClusteringComparator**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ClusteringComparator.java),
  [**Unfiltered.java**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/Unfiltered.java)
 
+When talking about partitions in SSTables, one needs to keep in mind that those partitions contain information about the updates to data and **not** the final state of data. That is, every partition in SSTables is a collection of records (commonly referred to as **mutations**) that have been applied sequentially to modify (insert, update or delete) the data in the data partition with a given partition key.
+
 A partition consists of a header, an optional static row and a sequence of clusterable objects:
 ```c++
 struct partition {
     struct partition_header header;
     optional<struct row> static_row; // Has IS_STATIC flag set
-    struct clusterable clusterables[];
+    struct unfiltered unfiltereds[];
 };
 ```
 
@@ -71,23 +76,18 @@ The `partition_header` contains partition key and deletion information, just as 
 
 The optional `static_row` is only present if there have been inserts to the table's static column(s). If no inserts are present in the Memtable that is flushed into the SSTable, the static row is not present even though the table schema may contain static columns. Static row structure is given below, for now, it suffices to say that it only differs from regular (non-static) rows in that it doesn't have a clustering prefix.
 
-A `clusterable` object is generally any object that can be ordered by the `clustering_prefix`.
-A `clustering_prefix` is the unit of what a `clustering_comparator` can compare. It holds values for the clustering columns of a table (potentially only a prefix of all of them) and has a "kind" that allows us to implement slices with inclusive and exclusive bounds.
+An `unfiltered` object is an object that can be ordered by the clustering prefix using a `clustering_comparator` according to its clustering values and the schema-induced ordering.
 
-In practice, `clusterable` objects are some objects that extend `unfiltered`:
 ```c++
 struct unfiltered {
-    enum class kind {
-        row,
-        range_tombstone_marker
-    };
 };
 ```
-So any `unfiltered` is either a `row` or a `range_tombstone_marker`. We will examine both of them below.
+Any `unfiltered` in a partition is either a `row` or a `range_tombstone_marker`. We will examine both of them below.
 
 ### Partition Header
 > Reference: 
 > [**ColumnIndex.java, writePartitionHeader()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/ColumnIndex.java)
+
 The `partition_header` format has not changed since 2.x and is defined as:
 ```c++
 struct partition_header {
@@ -152,7 +152,8 @@ enum class row_extended_flags {
 
 As mentioned earlier, every partition may or may not have a static row. If present, the static row precedes any other rows or range tombstone markers and has `EXTENSION_FLAG` set in `flags` and `IS_STATIC` set in `extended_flags`. As you might expect, the static row will not have any clustering information just by its definition.
 
-If `IS_STATIC` is not set or `extended_flags` byte is missing, next follows the clustering block:
+If `IS_STATIC` is not set or `extended_flags` byte is missing, the row has a list of clustering blocks that represents the values of clustering columns.
+
 ```c++
 struct clustering_block {
     varint clustering_block_header;
@@ -160,15 +161,18 @@ struct clustering_block {
 };
 ```
 
-To build clustering blocks, all clustering cells are split into batches of 32 (or less for the last batch).
-For each cell in batch, the information about if it is null or empty is encoded using 2 bits in a 64-bit integer. The higher bit is set if the cell value is null or the smaller set if it is empty.
-> Note that for rows, clustering cells are never `null`. But this encoding is also used for range tombstone markers that can contain only a prefix of clustering cells with others being treated as `null`s in this case.
+To build the clustering blocks, all the clustering columns are split into batches of 32 (or less for the last batch). 
+To calculate the `clustering_block_header`, for each column in batch, the information about if its cell is null or empty is encoded using 2 bits in a 64-bit integer. The higher bit is set if the cell value is null or the smaller set if it is empty.
+> A `null` cell means that this column doesn't have a value in the current row. An empty cell means that the value exists but is _empty_ in a way (e.g., if the data type is `text` or `blob`, this indicates it has no bytes and a zero length in it). Note that for rows, clustering cells are never `null`. But this encoding is also used for range tombstone markers that can contain only a prefix of clustering cells with others being treated as `null`s in this case.
+The number of clustering blocks is not stored in the data file as it can be easily deduced from the schema.
 
 The resulting integer is then stored as `varint clustering_block_header`. Next, the cells from the current batch are serialised using simple cells serialisation which is described below.
 
 Note that we don't store the number of clustering cells as we take this information from table schema.
 
-Next, the total size of the serialised row is calculated and stored as a `varint`. Next `varint` is the size of the previous unfiltered (not necessarily a row, can be a range tombstone marker), supposedly stored to allow backwards traversal.
+After the clustering blocks, the size of the serialised row is calculated and stored as a `varint`. This is the number of bytes between the byte after the last clustering block (inclusive) and the `flags` byte of the next `unfiltered` (exclusive) or the end of the file.
+
+Next `varint` is the size of the previous unfiltered (not necessarily a row, can be a range tombstone marker), supposedly stored to allow backwards traversal.
 
 Next goes the `liveness_info` which is defined as:
 ```c++
@@ -201,13 +205,13 @@ struct delta_deletion_time {
 
 Next, if `HAS_ALL_COLUMNS` flag is **not** set, the `missing_columns` field contains information about which columns are _missing_. Note that the `HAS_ALL_COLUMNS` flag doesn't necessarily mean that the row has all the columns from the table schema definition. Each Memtable keeps track of filled columns on updates so when serialised into SSTables, the columns of a particular row are compared against the superset of filled columns in the Memtable. For example, if your table has 5 non-clustering columns ('a' through 'e'), all the records in the current Memtable have only some of ('a', 'b', 'c') filled and the current row has all 'a', 'b' and 'c', it will have the `HAS_ALL_COLUMNS` flag set even though it doesn't have columns 'd' and 'e'. This information (the list of all filled columns) is also stored in `-Statistics.db`.
 
-Encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets. If all columns are present, a zero is written as a `varint` to indicate this.
-Otherwise, the encoding depends on whether the count of columns superset is less than 64 or not.
-When the superset columns count is < 64, a 64-bit integer is used as a bitmap with its bits set for **missing** columns and stored as a single `varint`.
+We have a _superset_ of columns, which is a list of all non-PK columns in the table, and a _current set_ of columns, which is a list of columns filled within this row. The encoding procedure is optimised towards small column sets (<64 columns) and employs slightly more complex encoding for larger sets.
+When the superset columns count is < 64, a 64-bit integer is used as a bitmap with its bits set for **missing** columns and stored as a single `varint`. 
 
 For larger supersets, the delta between the superset columns count and the current row columns count is written as the first `varint`.
 The procedure then differs based on whether the number of columns in the row is less than half of the size of the superset or not.
 If `columns.count() < superset.count() / 2`, the **present** columns indices are written as `varints`, otherwise the **missing** columns indices are written. The logic is clear - we just write whatever appears to be less in count.
+> Although the field is named `missing_columns`, one can see from the algorithm described above that in some cases the values stored are indices of present columns, not missing ones. This may be a bit confusing, but it helps to reason about it in the following way: whatever is stored can be used to get the list of missing columns.
 
 Lastly, all the cells of the current row are encoded.
 
@@ -215,9 +219,15 @@ Lastly, all the cells of the current row are encoded.
 > References:
 > [**BufferCell.java, Serializer.serialize()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/BufferCell.java#L236), [**UnfilteredSerializer, writeComplexColumn()**](https://github.com/apache/cassandra/blob/cassandra-3.0/src/java/org/apache/cassandra/db/rows/UnfilteredSerializer.java#L204)
 
-Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are those declared for non-frozen collections. All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
+```c++
+struct cell {
+};
+```
 
+Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are those declared for non-frozen collections. All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
 > Note that since we encode the information about filled columns, every cell is non-null by definition. They can still be empty though.
+
+A cell is recognised as simple or complex based the definition in the table schema for the column that owns this cell.
 
 #### Simple Cells
 
@@ -329,7 +339,8 @@ enum class bound_kind : uint8_t {
 };
 ```
 It can be 0 or 1 for a `range_tombstone_bound_marker` and 2 for a `range_tombstone_boundary_marker`.
-Next, the two-byte integer value of the number of values in the clustering prefix is stored, followed by the clustering block which is serialised in the exact same way as for rows.
+Next, the two-byte integer value of the number of non-null columns in the clustering prefix is stored, followed by clustering blocks that are serialised in the exact same way as for rows.
+> For rows, the length of the clustering prefix is not stored as it is always full, meaning that all its clustering columns are non-`null`. For a range tombstone marker, however, the trailing columns can be `null` and so we need to know how many cells are encoded in the clustering blocks.
 
 After that, the size of the marker body is stored as a `varint`, followed by another `varint` that contains the size of the previous unfiltered (row or range tombstone marker).
 
