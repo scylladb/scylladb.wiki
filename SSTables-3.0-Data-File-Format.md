@@ -345,7 +345,11 @@ enum class bound_kind : uint8_t {
     EXCL_END = 0,
     INCL_START = 1,
     EXCL_END_INCL_START_BOUNDARY = 2,
-    ...
+    STATIC_CLUSTERING = 3,
+    CLUSTERING = 4,
+    INCL_END_EXCL_START_BOUNDARY = 5,
+    INCL_END_BOUND = 6,
+    EXCL_START_BOUND = 7
 };
 ```
 It can be 0 or 1 for a `range_tombstone_bound_marker` and 2 for a `range_tombstone_boundary_marker`.
