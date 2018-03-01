@@ -350,8 +350,8 @@ The first byte represents `flags` which for a range tombstone marker always cont
 Next byte is a slice bound kind ordinal:
 ```c++
 enum class bound_kind : uint8_t {
-    EXCL_END = 0,
-    INCL_START = 1,
+    EXCL_END_BOUND = 0,
+    INCL_START_BOUND = 1,
     EXCL_END_INCL_START_BOUNDARY = 2,
     STATIC_CLUSTERING = 3,
     CLUSTERING = 4,
