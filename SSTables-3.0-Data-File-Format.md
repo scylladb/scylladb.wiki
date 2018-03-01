@@ -128,6 +128,8 @@ struct row {
 };
 ```
 
+#### Row Flags
+
 The first byte `flags` is a bitwise-or of the following flags:
 ```c++
 enum class row_flags {
@@ -182,11 +184,15 @@ The resulting integer is then stored as `varint clustering_block_header`. Next, 
 
 Note that we don't store the number of clustering cells as we take this information from table schema.
 
+#### Sizes 
+
 After the clustering blocks, the size of the serialised row is calculated and stored as a `varint`. This is the number of bytes between the byte after the last clustering block (inclusive) and the `flags` byte of the next `unfiltered` (exclusive) or the end of the file.
 
 Next `varint` is the size of the previous unfiltered (not necessarily a row, can be a range tombstone marker), supposedly stored to allow backwards traversal.
 
-Next goes the `liveness_info` which is defined as:
+#### Row Content
+
+After the sizes, next goes the `liveness_info` which is defined as:
 ```c++
 struct liveness_info {
     varint delta_timestamp;
