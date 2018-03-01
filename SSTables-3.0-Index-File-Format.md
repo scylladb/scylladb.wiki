@@ -99,8 +99,16 @@ Its size is the same as the value stored in `promoted_index_blocks_count`. The f
 
 It is possible to read those offsets (commonly referred to as "offsets map") directly without reading the entire promoted index. This, in turn, allows searching through the promoted index using binary search which results in O(log N) reads instead of O (N). 
 
+# References
 
+The following code parts in Cassandra deal with index serialisation/de-serialisation:
+* [ColumnIndex.java, buildRowIndex()](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/db/ColumnIndex.java)
+* [RowIndexEntry.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/db/RowIndexEntry.java)
+* [IndexInfo.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/io/sstable/IndexInfo.java)
 
+# Additional Information
+The offset map reduces the complexity of search in promoted index from O(N) to O(log N) using the offsets map.
+There are some better alternatives that should further improve the performance of index-related operations using BTree-like structures. They are not released yet but planned for Cassandra 4. See [CASSANDRA-9754](https://issues.apache.org/jira/browse/CASSANDRA-9754).
 
 
 
