@@ -162,6 +162,8 @@ enum class row_extended_flags {
 
 As mentioned earlier, every partition may or may not have a static row. If present, the static row precedes any other rows or range tombstone markers and has `EXTENSION_FLAG` set in `flags` and `IS_STATIC` set in `extended_flags`. As you might expect, the static row will not have any clustering information just by its definition.
 
+#### Clustering Blocks
+
 If `IS_STATIC` is not set or `extended_flags` byte is missing, the row has a list of clustering blocks that represents the values of clustering columns.
 
 ```c++
