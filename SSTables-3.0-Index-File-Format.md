@@ -13,9 +13,7 @@ This includes `varint`s, `optional` values and delta encoding.
 
 ## Description
 
-The index file format changes in v3.0 from [the old format](https://github.com/scylladb/scylla/wiki/SSTables-Index-File) are moderate compared to how significantly the data file layout has changed. Still, there are some new fields and entities that are worth a detailed look.
-
-The new index file format makes use of variable-length integers referred to as `varint`s. You can read about them here: https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#variable-length-integers-varints
+The index file format changes in v3.0 from [the old format](https://github.com/scylladb/scylla/wiki/SSTables-Index-File) are moderate compared to how significantly has changed the data file layout. Still, there are some new fields and entities that are worth a detailed look.
 
 The index file is a long sequence of entries:
 
@@ -36,11 +34,11 @@ struct index_entry {
 
 Here, `key` is the SSTable partition key, and `position` is the position of that partition in the data file.
 
-For large partitions, finding a specific range of columns within them requires more than just the starting position to be efficient. For those, the so-called "promoted index" is stored along. It samples the partition at roughly column_index_size_in_kb (by default, 64 KB) blocks and gives the column name range for each block.
+For large partitions, finding a specific range of columns requires more than just the starting position to be efficient. For those, the so-called "promoted index" is stored along. It samples the partition at roughly column_index_size_in_kb (by default, 64 KB) blocks and gives the clustering prefixes range for each block.
 
 The reason for the strange name "promoted index" is that it originally started as a separately stored column index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), it was "promoted" to live inside the SSTables index file, reducing the number of seeks required to find a given column from 3 to 2.
 
-The structure of the promoted index (when promoted_index_length != 0) is as follows:
+The structure of the promoted index (when `promoted_index_length != 0`) is as follows:
 ```c++
 struct promoted_index {
     struct deletion_time deletion_time;
@@ -78,7 +76,7 @@ struct clustering_prefix {
 The first byte, `kind`, stores the serialised ordinal of the value from the `bound_kind` enum (see [SSTables 3.0 Data File Format](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format) for the enum definition).
 It can be either 4 (for `CLUSTERING`) when corresponds to a row or one of 0, 1 and 2 (for `EXCL_END_BOUND`, `INCL_START_BOUND` or `EXCL_END_INCL_START_BOUNDARY` accordingly) for a range tombstone marker.
 
-The next field, `size`, is only present for range tombstone markers, i.e., when `kind != 4`. It contains the actual number of values in the clustering prefix (the prefix length).
+The next field, `size`, is only present for range tombstone markers, i.e., when `kind != 4`. It contains the actual number of values in the clustering prefix (the prefix length). For rows, it is not needed as rows have all the clustering columns values (full clustering prefix) so the count is taken from table schema definition.
 
 The sequence of clustering blocks is serialised in exactly the same way as clustering blocks in rows or range tombstone markers in data files. You can refer to the detailed description at https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#clustering-blocks.
 
@@ -92,7 +90,8 @@ As of today, the base value is not stored along in the index file and always equ
 
 The next byte after `width` called `end_open_marker_present` is effectively a `boolean` which tells us whether the following `end_open_marker` structure is serialised or not. If `end_open_marker_present` is 1, `end_open_marker` should be read.
 
-The `end_open_marker` structure represents the deletion time of an open bound of a range tombstone marker. As such, it is only included for range tombstone markers that have either the `INCL_START_BOUND` or the `EXCL_END_INCL_START_BOUNDARY` type (see https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#range-tombstone-marker for more details). Its purpose is akin to that of the `deletion_time` in the `promoted_index`: if we only need a subset of items covered by the range tombstone, we will likely end up reading it from the place other than that which holds the range tombstone deletion time. So to avoid extra seeks and reads, we store the deletion time straight in the index file. 
+The `end_open_marker` structure represents the deletion time of an open bound of a range tombstone marker if the object represented by the `last_name` is a range tombstone marker that have either the `INCL_START_BOUND` or the `EXCL_END_INCL_START_BOUNDARY` type (see https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#range-tombstone-marker for more details). 
+Its use is a bit tricky. The SSTables data reader keeps track of the currently open range tombstone if any. As the reader advances past the current promoted index block, the `end_open_marker` value, if exists, is (TODO: explain the range tombstone markers processing and merging).
 
 Lastly, there is an `offsets` array which stores the offsets for all the promoted index blocks.
 Its size is the same as the value stored in `promoted_index_blocks_count`. The first offset is always 0, and others are the offsets of corresponding promoted index blocks from the beginning of `promoted_index.blocks`.
