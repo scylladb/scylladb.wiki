@@ -6,5 +6,13 @@ The summary file is meant to be read and stored entirely in memory, therefore it
 
 # SSTables Summary File Layout
 
-The summary file format in SSTables 3.0 has minimal changes compared to the previous version of format described here: https://github.com/scylladb/scylla/wiki/SSTables-Summary-File
-The only noticeable change is that 
+The summary file format in SSTables 3.0 has minimal changes compared to the previous version of the format described here: [SSTables-Summary-File](https://github.com/scylladb/scylla/wiki/SSTables-Summary-File)
+The only noticeable change is that in 3.0 the summary file does not store information about [segment boundaries](https://github.com/scylladb/scylla/wiki/SSTables-Summary-File#segment-boundaries). See [CASSANDRA-8630](https://issues.apache.org/jira/browse/CASSANDRA-8630) for more details about this change.
+
+Other than that, the data format remains the same. Note that, unlike data and index files, the summary file does not make use of variable-length integers:
+
+```c++
+struct summary {
+    
+};
+```
