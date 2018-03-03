@@ -260,12 +260,6 @@ struct simple_cell
     optional<cell_path> path; // only in cells nested into complex_cells
     optional<struct cell_value> value;
 };
-
-struct cell_path {
-    varint length;
-    byte value[length];
-};
-
 ``` 
 
 First, the `flags` byte is a bitwise-or of the following flags:
@@ -314,7 +308,16 @@ The presence or absence of `complex_deletion_time` is determined by the `HAS_COM
 
 Next, the number of items of the current complex cell (aka sub-cells) is stored as a `varint`.
 
-Lastly, we have the complex cell items serialised one by one. They, in fact, represent simple cells that have an additional `path` component that allows to distinguish them. As of today, the only implementation of the `cell_path` is the one for collections so it always has a single value which is:
+Lastly, we have the complex cell items serialised one by one. They, in fact, represent simple cells that have an additional `path` component that allows to distinguish them.
+
+```c++
+struct cell_path {
+    varint length;
+    byte value[length];
+};
+```
+
+As of today, the only implementation of the `cell_path` is the one for collections so it always has a single value which is:
 
 * an auto-generated `timeuuid` for lists
 * the current map key for maps
