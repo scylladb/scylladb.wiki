@@ -76,7 +76,7 @@ struct clustering_prefix {
 The first byte, `kind`, stores the serialised ordinal of the value from the `bound_kind` enum (see [SSTables 3.0 Data File Format](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format) for the enum definition).
 It can be either 4 (for `CLUSTERING`) when corresponds to a row or one of 0, 1 and 2 (for `EXCL_END_BOUND`, `INCL_START_BOUND` or `EXCL_END_INCL_START_BOUNDARY` accordingly) for a range tombstone marker.
 
-The next field, `size`, is only present for range tombstone markers, i.e., when `kind != 4`. It contains the actual number of values in the clustering prefix (the prefix length). For rows, it is not needed as rows have all the clustering columns values (full clustering prefix) so the count is taken from table schema definition.
+The next field, `size`, is only present for range tombstone markers, i.e., when `kind != 4`. It contains the actual number of values in the clustering prefix (the prefix length). For rows, it is not needed as rows have all the clustering columns values (full clustering prefix) so the count is taken from the table schema definition.
 
 The sequence of clustering blocks is serialised in exactly the same way as clustering blocks in rows or range tombstone markers in data files. You can refer to the detailed description at https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#clustering-blocks.
 
@@ -91,11 +91,12 @@ As of today, the base value is not stored along in the index file and always equ
 The next byte after `width` called `end_open_marker_present` is effectively a `boolean` which tells us whether the following `end_open_marker` structure is serialised or not. If `end_open_marker_present` is 1, `end_open_marker` should be read.
 
 The `end_open_marker` structure is present in case if the end bound of the current promoted index block falls in between two range tombstone markers denoting a range. 
-In other words, that means that the block of `unfiltered`s in the data file that corresponds to this promoted index block contains a range tombstone start marker but its counterpart lies somewhere past that block. 
-It is set for a range tombstone marker of either the `INCL_START_BOUND` or the `EXCL_END_INCL_START_BOUNDARY` kind.
+In other words, that means that the block of `unfiltered`s in the data file that corresponds to this promoted index block contains a range tombstone start marker but its counterpart (range tombstone end marker) lies somewhere past that block. 
+It is set for a range tombstone marker of either the `INCL_START_BOUND` or the `EXCL_END_INCL_START_BOUNDARY` kind and contains the open bound deletion time.
 
 The purpose of the `end_open_marker` is to indicate that the rows read from the position pointed to by the next promoted index block are effectively deleted until a range tombstone end marker is met.
-This means that when found a promoted index block, a reader has to inspect the previous promoted index block too to figure out whether the rows it reads are live or deleted. Given that, at any point, there can be no more than one open range tombstone tracked (see https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#range-tombstone-marker), this deletion time belongs to the latest range tombstone start marker that can be met in the data file block corresponding to the promoted index block.
+This means that when found a promoted index block, a reader has to inspect the previous promoted index block too to figure out whether the rows it reads are live or deleted.
+Given that, at any point, there can be no more than one open range tombstone tracked (see https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#range-tombstone-marker), this deletion time belongs to the latest range tombstone start marker that can be met in the data file block corresponding to the promoted index block.
 
 Lastly, there is an `offsets` array which stores the offsets for all the promoted index blocks.
 Its size is the same as the value stored in `promoted_index_blocks_count`. The first offset is always 0, and others are the offsets of corresponding promoted index blocks from the beginning of `promoted_index.blocks`.
