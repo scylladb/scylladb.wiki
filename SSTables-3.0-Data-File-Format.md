@@ -1,7 +1,7 @@
 # Introduction
 
 This article aims at describing the format of data files introduced in Cassandra 3.0. The data file is the file that actually stores the data managed by the database. As important as it is, this file does not come alone. There are other files that altogether constitute a set of components sufficient for manipulating the stored data.
-The following table outlines the types of files used by Cassandra 3.0:
+The following table outlines the types of files used by Cassandra SSTables 3.0:
 
 
 | File Type|  Typical Name      |  Description  |
@@ -257,8 +257,15 @@ struct simple_cell
     optional<varint> delta_timestamp;
     optional<varint> delta_local_deletion_time;
     optional<varint> delta_ttl;
+    optional<cell_path> path; // only in cells nested into complex_cells
     optional<struct cell_value> value;
 };
+
+struct cell_path {
+    varint length;
+    byte value[length];
+};
+
 ``` 
 
 First, the `flags` byte is a bitwise-or of the following flags:
@@ -279,6 +286,8 @@ If the cell is a tombstone (`IS_DELETED_MASK` is set) or expiring (`IS_EXPIRING_
 
 If the cell is expiring (`IS_EXPIRING_MASK` is set) and its TTL differs from that of the row (`USE_ROW_TTL_MASK` is **not** set), cell delta-encoded TTL is stored as a `varint`.
 
+A regular simple cell that belongs to a simple column doesn't have a `path` item. This one only appears in cells wrapped by a `complex_cell` (see below).
+
 Finally, if the cell value is not empty (`HAS_EMPTY_VALUE_MASK` is **not** set), it is serialised. It can be a fixed-width value (for fixed-width CQL data types like `int` or `boolean`) or a variable-width one (for CQL data types like `text` or `blob`). Those are encoded differently since we don't need to store the length of fixed-width values (it can be deduced from the table schema definition) but have to for variable-length cells.
 
 ```c++
@@ -296,7 +305,7 @@ struct complex_cell
         : cell {
     optional<struct delta_deletion_time> complex_deletion_time;
     varint items_count;
-    struct complex_cell_item[items_count];
+    struct simple_cell[items_count];
 };
 ```
 First, let's describe what a "complex deletion" means. A "complex deletion" is a deletion applied to all the items (or sub-cells) of a complex cell. For instance, for a collection, this corresponds to a full collection deletion. Note that if complex_deletion is absent, individual items (sub-cells) can still be deleted within a complex cell. 
@@ -305,23 +314,8 @@ The presence or absence of `complex_deletion_time` is determined by the `HAS_COM
 
 Next, the number of items of the current complex cell (aka sub-cells) is stored as a `varint`.
 
-Lastly, we have the complex cell items serialised one by one. Their serialisation format is similar to simple cells with the only additional field being the `cell_path` aimed to distinguish items within a single complex cell:
-```c++
-struct complex_cell_item {
-    byte flags;
-    optional<varint> delta_timestamp;
-    optional<varint> delta_local_deletion_time;
-    optional<varint> delta_ttl;
-    struct cell_path path;
-    optional<struct cell_value> value;
-};
-struct cell_path {
-    varint length;
-    byte value[length];
-};
-``` 
+Lastly, we have the complex cell items serialised one by one. They, in fact, represent simple cells that have an additional `path` component that allows to distinguish them. As of today, the only implementation of the `cell_path` is the one for collections so it always has a single value which is:
 
-All the fields of `complex_cell_item` are serialised exactly like their counterparts from `simple_cell`. As for the `path`, today the only implementation of it is the one for collections so it always has a single value which is:
 * an auto-generated `timeuuid` for lists
 * the current map key for maps
 * the actual value for sets (the `complex_cell_item.value` is empty in this case)
@@ -382,8 +376,11 @@ struct range_tombstone_boundary_marker
 
 For a bound marker, it stores its delta-encoded deletion time, and for boundary marker, we store two delta-encoded deletion time structures, one for the end bound and another for the start bound within the boundary.
 
-## Shadowable Deletion
-> TODO: explain what this means and why the `HAS_SHADOWABLE_DELETION` extended flag has been deprecated. 
+### Shadowable Deletion
+
+Initially, an extended `HAS_SHADOWABLE_DELETION` flag has been introduced in 3.0 format to solve a tricky problem described in [CASSANDRA-10261](https://issues.apache.org/jira/browse/CASSANDRA-10261). Later some other problems have been discovered ([CASSANDRA-11500](https://issues.apache.org/jira/browse/CASSANDRA-11500)) which led to a more generic approach that deprecated shadowable tombstones and used expired liveness info instead.
+
+As a result, this flag is not supposed to be written for new SSTables and can be safely ignored on existing files if met.
 
 # References
 1. https://www.datastax.com/2015/12/storage-engine-30
