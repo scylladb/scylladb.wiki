@@ -13,6 +13,69 @@ Other than that, the data format remains the same. Note that, unlike data and in
 
 ```c++
 struct summary {
-    
+    struct summary_header header;
+    struct summary_entries_block summary_entries;
+    struct serialized_key first;
+    struct serialized_key last;
 };
 ```
+
+## Summary Header
+
+First goes the summary `header` which is laid out as follows:
+```c++
+struct summary_header {
+    be32 min_index_interval;
+    be32 entries_count;
+    be64 summary_entries_block_size;
+    be32 sampling_level;
+    be32 size_at_full_sampling;
+};
+```
+
+The `min_index_interval` is a lower bound for the average number of partitions in between each index summary entry. A lower value means that more partitions will have an entry in the index summary when at the full sampling level.
+
+The `entries_count` is the number of `offsets` and `entries` in the `summary_entries` structure (see below).
+
+The `summary_entries_block_size` is the full size of the `summary_entries` structure (see below).
+
+The `sampling_level` is a value between 1 and `BASE_SAMPLING_LEVEL` (which equals to 128)  that represents how many of the original index summary entries `((1 / indexInterval) * numKeys)` have been retained. Thus, this summary contains `(samplingLevel / BASE_SAMPLING_LEVEL) * ((1 / indexInterval) * numKeys))` entries.
+
+The `size_at_full_sampling` is the number of entries the Summary **would** have if the sampling level would be equal to min_index_interval.
+
+# Summary Entries
+
+```c++
+struct summary_entries_block {
+    uint32 offsets[header.entries_count];
+    struct summary_entry entries[header.entries_count];
+};
+```
+
+The `offsets` array contains offsets of corresponding entries in the `entries` array below. The offsets are taken from the beginning of the `summary_entries_block` so `offsets[0] == sizeof(uint32) * header.entries_count` as the first entry begins right after the array of offsets.
+
+> Note that `offsets` are written in the native order format although typically all the integers in SSTables files are written in big-endian. 
+
+Here is how a summary entry looks:
+
+```c++
+struct summary_entry {
+    byte key[]; // variable-length.
+    be64 position;
+};
+```
+
+Every `summary_entry` holds a `key` and a `position` of the index entry with that key in the index file.
+Note that `summary_entry` does not store `key` length but it can be deduced from the offsets. The length of the last `summary_entry` in the `entries` array can be calculated using its offset and `header.
+
+# Keys
+
+The last two entries in the `summary` structure are  `serialized_key`s that look like:
+```c++
+struct serialized_key {
+    be32 size;
+    byte key[size];
+};
+```
+
+They store the first and the last keys in the index/data file.
