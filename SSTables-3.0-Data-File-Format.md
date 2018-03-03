@@ -242,7 +242,7 @@ struct cell {
 };
 ```
 
-Any non-clustering column can be either "simple", which means can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are those declared for non-frozen collections. All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
+Any non-clustering column can be either "simple", which means it can only have a single cell associated to it in any row, or "complex", where an arbitrary number of cells can be associated. As of today, "complex" columns are those declared for non-frozen collections. All clustering columns are "simple" because non-frozen collections are allowed for non-PK columns only - if you remember, we said earlier that the cells in a clustering block are serialised using `simple_cell` serialisation.
 > Note that since we encode the information about filled columns, every cell is non-null by definition. They can still be empty though.
 
 A cell is recognised as simple or complex based the definition in the table schema for the column that owns this cell.
