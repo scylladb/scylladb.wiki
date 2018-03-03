@@ -43,7 +43,7 @@ The `sampling_level` is a value between 1 and `BASE_SAMPLING_LEVEL` (which equal
 
 The `size_at_full_sampling` is the number of entries the Summary **would** have if the sampling level would be equal to min_index_interval.
 
-# Summary Entries
+## Summary Entries
 
 ```c++
 struct summary_entries_block {
@@ -68,7 +68,7 @@ struct summary_entry {
 Every `summary_entry` holds a `key` and a `position` of the index entry with that key in the index file.
 Note that `summary_entry` does not store `key` length but it can be deduced from the offsets. The length of the last `summary_entry` in the `entries` array can be calculated using its offset and `header.
 
-# Keys
+## Keys
 
 The last two entries in the `summary` structure are  `serialized_key`s that look like:
 ```c++
