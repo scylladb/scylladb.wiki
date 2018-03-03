@@ -79,3 +79,7 @@ struct serialized_key {
 ```
 
 They store the first and the last keys in the index/data file.
+
+# References
+* [IndexSummary.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/io/sstable/IndexSummary.java)
+* [SSTableReader.java, saveSummary()](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/io/sstable/format/SSTableReader.java)
