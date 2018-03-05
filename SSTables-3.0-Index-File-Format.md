@@ -51,6 +51,8 @@ The `deletion time` structure is described in [SSTables 3.0 Data File Format](ht
 
 After deletion time mark, the number of promoted index blocks is stored as a `varint`. It can be zero for small partitions or >= 2 (apparently, it makes no sense to store a single promoted index block).
 
+### Promoted Index Blocks
+
 The promoted index block looks like:
 
 ```c++
@@ -64,7 +66,7 @@ struct promoted_index_block {
 };
 ```
 
-### Clustering Prefixes
+#### Clustering Prefixes
 Here, `first_name` and `last_name` are the serialised prefixes of clustering columns marking the boundaries of the block. They are stored as follows:
 
 ```c++
@@ -81,7 +83,7 @@ The next field, `size`, is only present for range tombstone markers, i.e., when 
 
 The sequence of clustering blocks is serialised in exactly the same way as clustering blocks in rows or range tombstone markers in data files. You can refer to the detailed description at https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#clustering-blocks.
 
-### Other Promoted Index Blocks Fields
+#### Other Promoted Index Blocks Fields
 
 The `offset` field stores the start of the block relative to the beginning of the current partition in the data file.
 
