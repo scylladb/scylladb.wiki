@@ -1,9 +1,9 @@
  This file stores metadata for SSTable. There are 4 types of metadata:
 
-    **Validation metadata** - used to validate SSTable correctness
-    **Compaction metadata** - used for compaction
-    **Statistics** - some information about SSTable which is loaded into memory and used for faster reads/compactions
-    **Serialization header** - keeps information about SSTable schema
+1. **Validation metadata** - used to validate SSTable correctness
+1. **Compaction metadata** - used for compaction
+1. **Statistics** - some information about SSTable which is loaded into memory and used for faster reads/compactions
+1. **Serialization header** - keeps information about SSTable schema
 
 # General structure
 
