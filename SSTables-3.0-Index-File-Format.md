@@ -64,6 +64,7 @@ struct promoted_index_block {
 };
 ```
 
+### Clustering Prefixes
 Here, `first_name` and `last_name` are the serialised prefixes of clustering columns marking the boundaries of the block. They are stored as follows:
 
 ```c++
@@ -79,6 +80,8 @@ It can be either 4 (for `CLUSTERING`) when corresponds to a row or one of 0, 1 a
 The next field, `size`, is only present for range tombstone markers, i.e., when `kind != 4`. It contains the actual number of values in the clustering prefix (the prefix length). For rows, it is not needed as rows have all the clustering columns values (full clustering prefix) so the count is taken from the table schema definition.
 
 The sequence of clustering blocks is serialised in exactly the same way as clustering blocks in rows or range tombstone markers in data files. You can refer to the detailed description at https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format#clustering-blocks.
+
+### Other Promoted Index Blocks Fields
 
 The `offset` field stores the start of the block relative to the beginning of the current partition in the data file.
 
@@ -111,7 +114,7 @@ The following code parts in Cassandra deal with index serialisation/de-serialisa
 * [IndexInfo.java](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/io/sstable/IndexInfo.java)
 
 # Additional Information
-The offset map reduces the complexity of search in promoted index from O(N) to O(log N) using the offsets map.
+The offset map reduces the complexity of search in the promoted index from O(N) to O(log N) using the offsets map.
 There are some better alternatives that should further improve the performance of index-related operations using BTree-like structures. They are not released yet but planned for Cassandra 4. See [CASSANDRA-9754](https://issues.apache.org/jira/browse/CASSANDRA-9754).
 
 
