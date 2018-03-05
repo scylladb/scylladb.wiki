@@ -13,7 +13,7 @@ This includes `varint`s, `optional` values and delta encoding.
 
 ## Description
 
-The index file format changes in v3.0 from [the old format](https://github.com/scylladb/scylla/wiki/SSTables-Index-File) are moderate compared to how significantly has changed the data file layout. Still, there are some new fields and entities that are worth a detailed look.
+The index file format changes in v3.0 from [the old format](https://github.com/scylladb/scylla/wiki/SSTables-Index-File) are moderate compared to how significantly has changed the data file layout. Still, there are some new fields and entities that are worth a detailed look. Such fields are the `offsets` array added to `index_entry` and `end_open_marker` structure added to `promoted_index_block`.
 
 The index file is a long sequence of entries:
 
@@ -28,7 +28,7 @@ struct index_entry {
     varint position; // decoded into a 64-bit integer
     varint promoted_index_length; // decoded into a 32-bit integer
     byte promoted_index[promoted_index_length];
-    be32 offsets[promoted_index_length];
+    be32 offsets[promoted_index_blocks_count]; // see below about the size of the array
 };
 ```
 
