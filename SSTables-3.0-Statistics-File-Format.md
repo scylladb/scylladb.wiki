@@ -10,6 +10,18 @@
 The file is composed of two parts. First part is a table of content which allows quick access to a selected metadata. Second part is a sequence of metadata stored one after the other.
 # Table of content
 
+```c++
+struct toc {
+  int32_t number_of_entries;
+  toc_entry entries[number_of_entries];
+}
+
+struct toc_entry {
+  int32_t type;
+  int32_t offset;
+}
+```
+
 First 4 bytes represent signed integer which is a number of metadata entries in the second part of the file. There are 8 bytes stored for each entry. First 4 bytes are a signed integer which describes the type of the metadata. Table below presents what types are available.
 
 
@@ -23,7 +35,14 @@ First 4 bytes represent signed integer which is a number of metadata entries in 
 Next 4 bytes represent an offset (signed integer), in the file, at which this metadata entry starts.
 # Validation metadata entry
 
-This entry starts with a UTF8 string encoded using modified UTF-8 encoding. You can read more about this encoding HERE and HERE. This string is a name of partitioner used to create this SSTable. Next 8 bytes are a double that describes the probability of false positive matches in the bloom filter for this SSTable.
+```c++
+struct validation_metadata {
+  Modified_UTF-8_String partitioner_name;
+  double bloom_filter_fp_chance;
+}
+```
+
+This entry starts with a UTF8 string encoded using modified UTF-8 encoding. You can read more about this encoding [HERE](https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#modified-utf-8) and [HERE](https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#readUTF()). This string is a name of partitioner used to create this SSTable. Next 8 bytes are a double that describes the probability of false positive matches in the bloom filter for this SSTable.
 # Compaction metadata entry
 
 This entry contains a serialized HyperLogLogPlus which can be used to estimate the number of partition keys in the SSTable. If this is not present then the same estimation can be computed using Summary file. First 4 bytes represent a signed integer that is a length L of the serialized form of HyperLogLogPlus. Then there are exactly L bytes describing the HyperLogLogPlus.
