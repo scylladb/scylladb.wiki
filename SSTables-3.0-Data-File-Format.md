@@ -11,7 +11,7 @@ The following table outlines the types of files used by Cassandra SSTables 3.0:
 |Checksum file| mc-1-big-Digest.crc32  | Contains a checksum of the data file  |
 |Bloom filter| mc-1-big-Filter.db | Contains a Bloom filter for quickly (but in a probabilistic way) checking whether particular data may be stored in the data file |
 |[Index file](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Index-File-Format)| mc-1-big-Index.db  | Contains the primary index of data for easier search |
-|Statistics| mc-1-big-Statistics.db  | Stores aggregated statistics about the data |
+|[Statistics file](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Statistics-File-Format)| mc-1-big-Statistics.db  | Stores aggregated statistics about the data |
 |[Summary file](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Summary-File-Format)| mc-1-big-Summary.db | Provides sampling of the index file (can be seen as "coarse-grained" index) |
 |Table of contents| mc-1-big-TOC.txt  | Lists all the files for the current SSTable  |
 
