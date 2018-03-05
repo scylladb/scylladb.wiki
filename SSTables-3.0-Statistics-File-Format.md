@@ -11,6 +11,8 @@ The file is composed of two parts. First part is a table of content which allows
 # Table of content
 
 First 4 bytes represent signed integer which is a number of metadata entries in the second part of the file. There are 8 bytes stored for each entry. First 4 bytes are a signed integer which describes the type of the metadata. Table below presents what types are available.
+
+
 Type 	Integer representation
 Validation metadata 	0
 Compaction metadata 	1
