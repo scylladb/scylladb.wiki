@@ -13,11 +13,12 @@ The file is composed of two parts. First part is a table of content which allows
 First 4 bytes represent signed integer which is a number of metadata entries in the second part of the file. There are 8 bytes stored for each entry. First 4 bytes are a signed integer which describes the type of the metadata. Table below presents what types are available.
 
 
-Type 	Integer representation
-Validation metadata 	0
-Compaction metadata 	1
-Statistics 	2
-Serialization header 	3
+| Type | Integer representation |
+|------|------------------------|
+| Validation metadata | 0 |
+| Compaction metadata | 1 |
+| Statistics | 2 |
+| Serialization header | 3 |
 
 Next 4 bytes represent an offset (signed integer), in the file, at which this metadata entry starts.
 # Validation metadata entry
@@ -50,38 +51,41 @@ Both static and regular columns are encoded in the same way. First there's an un
 ## Type encoding
 
 Type is just a byte buffer with an unsigned variant integer (32-bit) length. It is a UTF-8 string. All leading spaces, tabs and newlines are skipped. Null or empty string is a bytes type. First segment of non-blank characters should contain only alphanumerical characters and special chars like '-', '+', '.', '_', '&'. This is the name of the type. If type name does not contain any '.' then it gets "org.apache.cassandra.db.marshal." prepended to itself. Then an "instance" static field is taken from this class. If the first non-blank character that follows type name is '(' then "getInstance" static method is invoked instead. Remaining string is passed to this method as a parameter. There are following types:
-Type 	Parametrized
-Ascii Type 	No
-Boolean Type 	No
-Bytes Type 	No
-Byte Type 	No
-ColumnToCollection Type 	Yes
-Composite Type 	Yes
-CounterColumn Type 	No
-Date Type 	No
-Decimal Type 	No
-Double Type 	No
-Duration Type 	No
-DynamicComposite Type 	Yes
-Empty Type 	No
-Float Type 	No
-Frozen Type 	Yes
-InetAddress Type 	No
-Int32 Type 	No
-Integer Type 	No
-LexicalUUID Type 	No
-List Type 	Yes
-Long Type 	No
-Map Type 	Yes
-PartitionerDefinedOrder 	Yes
-Reversed Type 	Yes
-Set Type 	Yes
-Short Type 	No
-SimpleDate Type 	No
-Timestamp Type 	No
-Time Type 	No
-TimeUUID Type 	No
-Tuple Type 	Yes
-User Type 	Yes
-UTF8 Type 	No
-UUID Type 	No
+
+
+|Type | Parametrized|
+|---|---|
+|Ascii Type | No|
+|Boolean Type | No|
+|Bytes Type | No|
+|Byte Type | No|
+|ColumnToCollection Type | Yes|
+|Composite Type | Yes|
+|CounterColumn Type | No|
+|Date Type | No|
+|Decimal Type | No|
+|Double Type | No|
+|Duration Type | No|
+|DynamicComposite Type | Yes|
+|Empty Type | No|
+|Float Type | No|
+|Frozen Type | Yes|
+|InetAddress Type | No|
+|Int32 Type | No|
+|Integer Type | No|
+|LexicalUUID Type | No|
+|List Type | Yes|
+|Long Type | No|
+|Map Type | Yes|
+|PartitionerDefinedOrder | Yes|
+|Reversed Type | Yes|
+|Set Type | Yes|
+|Short Type | No|
+|SimpleDate Type | No|
+|Timestamp Type | No|
+|Time Type | No|
+|TimeUUID Type | No|
+|Tuple Type | Yes|
+|User Type | Yes|
+|UTF8 Type | No|
+|UUID Type | No|
