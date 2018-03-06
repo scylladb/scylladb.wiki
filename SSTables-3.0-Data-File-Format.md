@@ -387,19 +387,27 @@ As a result, this flag is not supposed to be written for new SSTables and can be
 
 # References
 1. https://www.datastax.com/2015/12/storage-engine-30
+
    A concise but good overview of main features of the SSTables 3.0 format including some measurements of disk 
    space savings compared to 2.x.
 2. http://thelastpickle.com/blog/2016/03/04/introductiont-to-the-apache-cassandra-3-storage-engine.html
+
    A very detailed article explaining SSTables 3.0 data file format with lots of references to the relevant code 
    parts. This article has a few inaccuracies like complex cells format but otherwise is a great read with a lot 
    of useful details.
-3. https://apache.googlesource.com/cassandra/+show/cassandra-3.0.0-rc2/guide_8099.md
+3. http://thelastpickle.com/blog/2016/07/27/about-deletes-and-tombstones.html
+
+   This article covers tombstones in SSTables 3.0 in a great detail.
+4. https://apache.googlesource.com/cassandra/+show/cassandra-3.0.0-rc2/guide_8099.md
+
    An engineering description of changes in SSTables data format in Cassandra 3.0.
    Explains well a variety of higher-level concepts and sheds light on some lower-level implementation details.
-4. https://www.esentri.com/blog/2017/05/08/sorted-string-table-sstable-in-apache-cassandra/
+5. https://www.esentri.com/blog/2017/05/08/sorted-string-table-sstable-in-apache-cassandra/
+
    Gives a brief overview of SSTables 3.0 data format and provides some interesting exampes of dumps of data 
    files. 
-5. https://github.com/apache/cassandra/tree/cassandra-3.0
+6. https://github.com/apache/cassandra/tree/cassandra-3.0
+
    There is hardly any documentation that would be more accurate and up-to-date than the actual source code :)
   
 
