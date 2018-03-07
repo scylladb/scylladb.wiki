@@ -8,54 +8,57 @@
 # General structure
 
 The file is composed of two parts. First part is a table of content which allows quick access to a selected metadata. Second part is a sequence of metadata stored one after the other.
+Let's define array template that will be used in this document.
+```c++
+struct array<LengthType, ElementType> {
+  LengthType number_of_elements;
+  ElementType elements[number_of_elements];
+}
+```
 
 # Table of content
 
 ```c++
-struct toc {
-  int32_t number_of_entries;
-  toc_entry entries[number_of_entries];
-}
+
+using toc = array<be32<int32_t>, toc_entry>;
 
 struct toc_entry {
-  int32_t type;
-  int32_t offset;
+  // Type of metadata
+  // | Type                 | Integer representation |
+  // |----------------------|------------------------|
+  // | Validation metadata  | 0                      |
+  // | Compaction metadata  | 1                      |
+  // | Statistics           | 2                      |
+  // | Serialization header | 3                      |
+  be32<int32_t> type;
+  // Offset, in the file, at which this metadata entry starts
+  be32<int32_t> offset;
 }
 ```
-
-First 4 bytes represent signed integer which is a number of metadata entries in the second part of the file. There are 8 bytes stored for each entry. First 4 bytes are a signed integer which describes the type of the metadata. Table below presents what types are available.
-
-
-| Type | Integer representation |
-|------|------------------------|
-| Validation metadata | 0 |
-| Compaction metadata | 1 |
-| Statistics | 2 |
-| Serialization header | 3 |
-
-Next 4 bytes represent an offset (signed integer), in the file, at which this metadata entry starts.
-
 # Validation metadata entry
 
 ```c++
 struct validation_metadata {
+  // Name of partitioner used to create this SSTable.
+  // Represented by UTF8 string encoded using modified UTF-8 encoding.
+  // You can read more about this encoding in:
+  // https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#modified-utf-8
+  // https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#readUTF()
   Modified_UTF-8_String partitioner_name;
-  double bloom_filter_fp_chance;
+  // The probability of false positive matches in the bloom filter for this SSTable
+  be64<double> bloom_filter_fp_chance;
 }
 ```
-
-This entry starts with a UTF8 string encoded using modified UTF-8 encoding. You can read more about this encoding [HERE](https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#modified-utf-8) and [HERE](https://docs.oracle.com/javase/7/docs/api/java/io/DataInput.html#readUTF()). This string is a name of partitioner used to create this SSTable. Next 8 bytes are a double that describes the probability of false positive matches in the bloom filter for this SSTable.
 
 # Compaction metadata entry
 
 ```c++
-struct compaction_metadata {
-  int32_t length;
-  uint8_t hyper_log_log_plus[length];
-}
+// Serialized HyperLogLogPlus which can be used to estimate the number of partition keys in the SSTable.
+// If this is not present then the same estimation can be computed using Summary file.
+// Encoding is described in:
+// https://github.com/addthis/stream-lib/blob/master/src/main/java/com/clearspring/analytics/stream/cardinality/HyperLogLogPlus.java
+using compaction_metadata = array<be32<int32_t>, be8>;
 ```
-
-This entry contains a serialized HyperLogLogPlus which can be used to estimate the number of partition keys in the SSTable. If this is not present then the same estimation can be computed using Summary file. First 4 bytes represent a signed integer that is a length L of the serialized form of HyperLogLogPlus. Then there are exactly L bytes describing the HyperLogLogPlus.
 
 # Statistics entry
 
@@ -64,83 +67,92 @@ This entry contains some parts of EstimatedHistogram, StreamingHistogram and Com
 ## EstimatedHistogram
 
 ```c++
-struct estimated_histogram {
-  int32_t number_of_buckets;
-  bucket buckets[number_of_buckets];
-}
+// Each bucket represents values from (previous bucket offset, current offset].
+// Offset for last bucket is +inf.
+using estimated_histogram = array<be32<int32_t>, bucket>;
 
 struct bucket {
-  int64_t prev_bucket_offset;
-  int64_t value;
+  // Offset of the previous bucket
+  // In the first bucket this is offset of the first bucket itself because there's no previous bucket.
+  // The offset of the first bucket is repeated in second bucket as well.
+  be64<int64_t> prev_bucket_offset;
+  // This bucket value
+  be64<int64_t> value;
 }
 ```
-
-EstimatedHistogram starts with signed integer encoded as 4 bytes which describes number of buckets. Each bucket is stored in two signed longs - 8 bytes each. First long is the offset of the previous bucket (first bucket stores offset of itself). Second long is bucket's value. Each bucket represents values from (previous bucket offset, current offset]. Offset for last bucket is +inf.
 
 ## StreamingHistogram
 
 ```c++
 struct streaming_histogram {
-  int32_t bucket_number_limit;
-  int32_t number_of_buckets;
-  bucket buckets[number_of_buckets];
+  // Maximum number of buckets this historgam can have
+  be32<int32_t> bucket_number_limit;
+  array<be32<int32_t>, bucket> buckets;
 }
 
 struct bucket {
-  double offset;
-  int64_t value;
+  // Offset of this bucket
+  be64<double> offset;
+  // Bucket value
+  be64<int64_t> value;
 }
 ```
-
-StreamingHistogram starts with a signed integer encoded as 4 bytes which describes maximum number of buckets this historgam can have. Another signed integer which is encoded as 4 bytes follows. It describes the actual number of buckets the StreamingHistogram has. For each bucket, there is a double and a signed long. Each takes 8 bytes. Double is an offset of the bucket and long is its value.
 
 ## CommitLogPosition
 
 ```c++
 struct commit_log_position {
-  int64_t segment_id;
-  int32_t position_in_segment;
+  be64<int64_t> segment_id;
+  be32<int32_t> position_in_segment;
 }
 ```
-
-CommitLogPosition consists of a signed long and signed integer. The long represents a segmentId while the integer is a position inside that segment.
 
 ## Whole entry
 
 ```c++
 struct statistics {
+  // In bytes, actual sizes of partitions on disk
   estimated_histogram partition_sizes;
+  // Number of cells per partition
   estimated_histogram column_counts;
   commit_log_position commit_log_upper_bound;
-  int64_t min_timestamp;
-  int64_t max_timestamp;
-  int32_t min_local_deletion_time;
-  int32_t max_local_deletion_time;
-  int32_t min_ttl;
-  int32_t max_ttl;
-  double compression_rate;
+  // Typically in microseconds since the unix epoch, although this is not enforced
+  be64<int64_t> min_timestamp;
+  // Typically in microseconds since the unix epoch, although this is not enforced
+  be64<int64_t> max_timestamp;
+  // In seconds since the unix epoch
+  be32<int32_t> min_local_deletion_time;
+  // In seconds since the unix epoch
+  be32<int32_t> max_local_deletion_time;
+  be32<int32_t> min_ttl;
+  be32<int32_t> max_ttl;
+  // compressed_size / uncompressed_size
+  be64<double> compression_rate;
+  // Histogram of cell tombstones.
+  // Keys are local deletion times of tombstones
   streaming_histogram tombstones;
-  int32_t level;
-  int64_t repaired_at;
+  be32<int32_t> level;
+  // The difference, measured in milliseconds, between repair time and midnight, January 1, 1970 UTC
+  be64<int64_t> repaired_at;
   clustering_bound min_clustering_key;
   clustering_bound max_clustering_key;
-  bool has_legacy_counters;
-  int64_t number_of_columns;
-  int64_t number_of_rows;
+  be8<bool> has_legacy_counters;
+  be64<int64_t> number_of_columns;
+  be64<int64_t> number_of_rows;
+
+  // Version MA of SSTable 3.x format ends here.
+  // It contains only one commit log position interval - [NONE = new CommitLogPosition(-1, 0), upper bound of commit log]
+
   commit_log_position commit_log_lower_bound;
-  int32_t number_of_commit_log_intervals;
-  commit_log_interval commit_log_intervals[number_of_commit_log_intervals];
+
+  // Version MB of SSTable 3.x format ends here.
+  // It contains only one commit log position interval - [lower bound of commit log, upper bound of commit log].
+
+  array<be32<int32_t>, commit_log_interval> commit_log_intervals;
 }
 
-struct clustering_bound {
-  int32_t number_of_blocks;
-  clustering_block blocks[number_of_blocks];
-}
-
-struct clustering_block {
-  uint16_t length;
-  uint8_t bytes[length];
-}
+using clustering_bound = array<be32<int32_t>, clustering_block>;
+using clustering_block = array<be16<uint16_t>, be8>;
 
 struct commit_log_interval {
   commit_log_position start;
@@ -148,36 +160,29 @@ struct commit_log_interval {
 }
 ```
 
-The entry starts with an EstimatedHistogram of partition sizes. Then it has an EstimatedHistogram of column counts. Next is CommitLogPosition for upper bound of commit log. This is followed by 2 signed longs (8 bytes each) that represent min and max timepstamp in the SSTable. Next are 2 signed integers (4 bytes each) that represent min and max local deletion time in the SSTable. Then there are two signed integers (4 bytes each) that describe min and max TTL in the SSTable. Next is a double (8 bytes) that stores a compression ration of the SSTable. This is followed by a StreamingHistogarm of tombstones in the SSTable. Then the entry has a signed integer (4 bytes) that stores the level of the SSTable (used probably for leveled compaction). Next is a signed long (8 bytes) that represents the time the SSTable was repaired. This is followed by min and max clustering keys. Each is encoded with the signed integer (4 bytes) that describes the number of key blocks and the blocks itself. A clustering key block is encoded using unsigned short length L (2 bytes) and L bytes that follow it. Then there is a boolean (1 byte) that determins whether the SSTable contains legacy counters. Next are total numbers of columns and rows (8 bytes signed long each). Version MA of SSTable 3.x format ends here and it contains only one commit log position interval - [NONE = new CommitLogPosition(-1, 0), upper bound of commit log]. In other versions there's a CommitLogPosition here that represents lower bound of a commit log. Version MB of SSTable 3.x format ends here and it contains only one commit log position interval - [lower bound of commit log, upper bound of commit log]. In other versions there's a set of commit log positions intervals serialized here. The set starts with a signed integer (4 bytes) that represents the number of intervals. Each interval is a pair of CommitLogPositions.
-
 # Serialization header
 
 ```c++
 struct serialization_header {
-  vint min_timestamp; // unsigned 64-bit
-  vint min_local_deletion_time; // unsigned 32-bit
-  vint min_ttl; // unsigned 32-bit
+  vint<uint64_t> min_timestamp;
+  vint<uint32_t> min_local_deletion_time;
+  vint<uint32_t> min_ttl;
   type partition_key_type;
-  vint clustering_key_length; // unsigned 32-bit
-  type clustering_key_types[clustering_key_length];
+  array<vint<uint32_t>, type> clustering_key_types;
   columns static_columns;
   columns regular_columns;
 }
 
-struct columns {
-  vint number_of_columns; // unsigned 32-bit
-  column columns[number_of_columns];
+using columns = array<vint<uint32_t>, column>;
 }
 
 struct column {
-  vint name_length; // unsigned 32-bit
-  uint8_t name[name_length];
+  array<vint<uint32_t>, be8> name;
   type column_type;
 }
 
-struct type {
-  vint length; // unsigned 32-bit
-  uint8_t bytes[length]; // UTF-8 string
+// UTF-8 string
+using type = array<vint<uint_32_t>, be8>;
 }
 ```
 
