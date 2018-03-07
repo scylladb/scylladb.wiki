@@ -111,7 +111,7 @@ struct commit_log_position {
 
 ```c++
 struct statistics {
-  // In bytes, actual sizes of partitions on disk
+  // In bytes, uncompressed sizes of partitions
   estimated_histogram partition_sizes;
   // Number of cells per partition
   estimated_histogram column_counts;
