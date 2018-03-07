@@ -27,7 +27,7 @@ First goes the summary `header` which is laid out as follows:
 struct summary_header {
     be32 min_index_interval;
     be32 entries_count;
-    be64 summary_entries_block_size;
+    be64 summary_entries_size;
     be32 sampling_level;
     be32 size_at_full_sampling;
 };
@@ -37,7 +37,7 @@ The `min_index_interval` is a lower bound for the average number of partitions i
 
 The `entries_count` is the number of `offsets` and `entries` in the `summary_entries` structure (see below).
 
-The `summary_entries_block_size` is the full size of the `summary_entries` structure (see below).
+The `summary_entries_size` is the full size of the `summary_entries` structure (see below).
 
 The `sampling_level` is a value between 1 and `BASE_SAMPLING_LEVEL` (which equals to 128)  that represents how many of the original index summary entries `((1 / indexInterval) * numKeys)` have been retained. Thus, this summary contains `(samplingLevel / BASE_SAMPLING_LEVEL) * ((1 / indexInterval) * numKeys))` entries.
 
@@ -54,7 +54,7 @@ struct summary_entries_block {
 
 The `offsets` array contains offsets of corresponding entries in the `entries` array below. The offsets are taken from the beginning of the `summary_entries_block` so `offsets[0] == sizeof(uint32) * header.entries_count` as the first entry begins right after the array of offsets.
 
-> Note that `offsets` are written in the native order format although typically all the integers in SSTables files are written in big-endian. 
+> Note that `offsets` are written in the native order format although typically all the integers in SSTables files are written in big-endian. In Scylla, they are always written in little-endian order to allow interoperability with 1. summary files written by Cassandra on the more common little-endian machines, and 2. summary files written by Scylla on the rarer big-endian machines.
 
 Here is how a summary entry looks:
 
@@ -66,7 +66,7 @@ struct summary_entry {
 ```
 
 Every `summary_entry` holds a `key` and a `position` of the index entry with that key in the index file.
-Note that `summary_entry` does not store `key` length but it can be deduced from the offsets. The length of the last `summary_entry` in the `entries` array can be calculated using its offset and `header.
+Note that `summary_entry` does not store `key` length but it can be deduced from the offsets. The length of the last `summary_entry` in the `entries` array can be calculated using its offset and `header.summary_entries_size`.
 
 ## Keys
 
