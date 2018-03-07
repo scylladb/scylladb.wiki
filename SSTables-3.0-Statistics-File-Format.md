@@ -151,8 +151,8 @@ struct statistics {
   array<be32<int32_t>, commit_log_interval> commit_log_intervals;
 }
 
-using clustering_bound = array<be32<int32_t>, clustering_block>;
-using clustering_block = array<be16<uint16_t>, be8>;
+using clustering_bound = array<be32<int32_t>, clustering_column>;
+using clustering_column = array<be16<uint16_t>, be8>;
 
 struct commit_log_interval {
   commit_log_position start;
@@ -167,6 +167,8 @@ struct serialization_header {
   vint<uint64_t> min_timestamp;
   vint<uint32_t> min_local_deletion_time;
   vint<uint32_t> min_ttl;
+  // If partition key has one column then this is the type of this column.
+  // Otherwise, this is a CompositeType that contains types of all partition key columns.
   type partition_key_type;
   array<vint<uint32_t>, type> clustering_key_types;
   columns static_columns;
@@ -174,7 +176,6 @@ struct serialization_header {
 }
 
 using columns = array<vint<uint32_t>, column>;
-}
 
 struct column {
   array<vint<uint32_t>, be8> name;
@@ -183,14 +184,7 @@ struct column {
 
 // UTF-8 string
 using type = array<vint<uint_32_t>, be8>;
-}
 ```
-
-This entry starts with unsigned variant integer that represents min timestamp (64-bit). Then it has an unsigned variant integer that represents min local deletion time (32-bit). Next is unsigned variant integer for min TTL (32-bit). This is followed by a type of partition key. Then the entry has unsigned variant integer that is length of clustering key CL (32-bit). Next there are CL types of clustering key components. Then there are static columns with their types and regular columns with their types.
-
-## Columns encoding
-
-Both static and regular columns are encoded in the same way. First there's an unsigned variant integer (32-bit) that is a number of columns. Then for each column there's a byte buffer with a unsigned variant integer (32-bit) length, which is column name, and type of this column.
 
 ## Type encoding
 
