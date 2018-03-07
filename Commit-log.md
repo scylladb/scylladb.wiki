@@ -1,4 +1,4 @@
-#Overview
+# Overview
 
 The cassandra commit log is even in its original form pretty simple. It consists of a number of files with serialized mutation operations in it, in the order they are appended. (Note: stock cassandra orders write explicitly before touching the commit log; See `KeySpace.writeOrder`)
 Serialized format is managed by the mutation itself, only meta data and CRC is handled by the log. 
@@ -12,12 +12,12 @@ Three aspects are maintained:
 There is some code complexity in the classes, but they all relate to multi-threading and the above points. 
 Assuming that we use a commit log per reactor (i.e. cpu/thread), the above becomes fairly trivial. 
 
-#Lifecycle
+# Lifecycle
 Commmit log segments are managed from the `CommitLogSegmentManager`; Each block is handed an ID number (incremented counter). The ID also serves as an age counter. 
 Allocating from (i.e. writing to) the segment returns a `ReplayPosition`, which is the segment ID + file offset. The segment in turn keeps a map of column family UUID->highest allocated position. 
 For each column family in a memtable a "last replaypos" is kept. Once the memtable is flushed, this position is reported to the commit log, and if all dirty UUID:s are cleared by this (comparing UUID+pos to dirty set), the segment is deleted/recycled.  
 
-#Scylla
+# Scylla
 
 All the IO can be done via simple file ops, preferably pwrite. 
 
