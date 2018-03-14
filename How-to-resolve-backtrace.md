@@ -147,7 +147,7 @@ Scylla <= 2.0 also uses single-line backtraces as well.
 To resolve a single-line backtrace, pass it as addr2line arguments, like this:
 
 ```
-$ addr2line -Cfpi -e /usr/bin/sylla 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
+$ addr2line -Cfpi -e /usr/bin/scylla 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4e1d6f, 0x5317d2, 0x533010, 0x58e93d, 0x7f9cae6a7dc4, 0x7f9cae3d673c
 ```
 
 ## What if I have a stripped binary
