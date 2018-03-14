@@ -102,13 +102,13 @@ database::add_column_family(keyspace&, seastar::lw_shared_ptr<schema const>, col
 It's also possible to pass the addresses as arguments to the `seastar-addr2line` script, like this:
 
 ```
-$ addr2line -e /usr/bin/sylla 0x2106d693 0x21e2019e 0x226efa48 0x2288aa34 0x227ca6da
+$ addr2line -e /usr/bin/scylla 0x2106d693 0x21e2019e 0x226efa48 0x2288aa34 0x227ca6da
 ```
 
 `seastar-addr2line` can also read the backtraces from a file:
 
 ```
-$ addr2line -e /usr/bin/sylla -f backtrace.txt
+$ addr2line -e /usr/bin/scylla -f backtrace.txt
 ```
 
 ## Resolving symbols for current Scylla <= 2.0
