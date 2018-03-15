@@ -357,7 +357,7 @@ enum class bound_kind : uint8_t {
     EXCL_START_BOUND = 7
 };
 ```
-It can be 0 or 1 for a `range_tombstone_bound_marker` and 2 for a `range_tombstone_boundary_marker`.
+It can be one of {0, 1, 6, 7} for a `range_tombstone_bound_marker` and either 2 or 5 for a `range_tombstone_boundary_marker`.
 Next, the two-byte integer value of the number of non-null columns in the clustering prefix is stored, followed by clustering blocks that are serialised in the exact same way as for rows.
 > For rows, the length of the clustering prefix is not stored as it is always full, meaning that all its clustering columns are non-`null`. For a range tombstone marker, however, the trailing columns can be `null` and so we need to know how many cells are encoded in the clustering blocks.
 
