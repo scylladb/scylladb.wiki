@@ -8,6 +8,7 @@ List of utilities and 3rd party integrated with Cassandra
 * [JanusGraph](http://janusgraph.org/) - Distributed graph database
 * [Newts](https://github.com/OpenNMS/newts) - Time-series data store based on Apache Cassandra
 * [Presto](https://prestodb.io/) - Distributed SQL query engine for Big Data
+* [cassandra-loader](https://github.com/brianmhess/cassandra-loader) - loader of CSV files to scylla
 
 ### Known not to work with Scylla (yet)
 * [Cyanite](http://cyanite.io/) - timeseries data storage service. Use UDT
@@ -17,7 +18,6 @@ List of utilities and 3rd party integrated with Cassandra
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper) - Missing JMX APIs in Scylla (https://github.com/scylladb/scylla-jmx/issues/36)
 
 ### Should work with Scylla, not tested yet
-* [cassandra-loader](https://github.com/brianmhess/cassandra-loader)
 * [cassandra-unloader](https://github.com/brianmhess/cassandra-loader#cassandra-unloader)
 * OpCenter
 * [Netflix Priam](https://github.com/Netflix/Priam) - Co-Process for backup/recovery, Token Management, and Centralized Configuration management for Cassandra.
