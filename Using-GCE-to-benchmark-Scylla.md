@@ -40,7 +40,7 @@ Note that when creating a new cluster from this snapshot, the seeds must be chan
 Now we'll add an additional two instances to form our 3 node cluster:
 
 ```
-for i in {2..3}; do gcloud compute disks create `whoami`-scylla-test-$i --source-snapshot `whoami`-centos-boot-disk`; done
+for i in {2..3}; do gcloud compute disks create `whoami`-scylla-test-$i --source-snapshot `whoami`-centos-boot-disk; done
 for i in {2..3}; do gcloud compute instances create `whoami`-scylla-test-$i --machine-type=n1-standard-4 --boot-disk-auto-delete --disk name=`whoami`-scylla-test-$i,boot=yes --local-ssd interface=NVME; done
 ```
 
