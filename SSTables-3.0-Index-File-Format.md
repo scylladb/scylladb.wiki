@@ -28,7 +28,6 @@ struct index_entry {
     varint position; // decoded into a 64-bit integer
     varint promoted_index_length; // decoded into a 32-bit integer
     byte promoted_index[promoted_index_length];
-    be32 offsets[promoted_index_blocks_count]; // see below about the size of the array
 };
 ```
 
@@ -38,14 +37,19 @@ For large partitions, finding a specific range of columns requires more than jus
 
 The reason for the strange name "promoted index" is that it originally started as a separately stored column index, until in Cassandra 1.2, [CASSANDRA-2319](https://issues.apache.org/jira/browse/CASSANDRA-2319), when it was "promoted" to live inside the SSTables index file, reducing the number of seeks required to find a given column from 3 to 2.
 
-The structure of the promoted index (when `promoted_index_length != 0`) is as follows:
+The `promoted_index_length` stores the number of bytes right after this field and up to the end of the current `index_entry`. If `promoted_index_length` is 0, there is no promoted index for this entry and nothing follows it.
+ 
+The structure of promoted index (when `promoted_index_length != 0`) is as follows:
 ```c++
 struct promoted_index {
+    varint partition_header_length; //decoded into a 64-bit integer
     struct deletion_time deletion_time;
     varint promoted_index_blocks_count; // decoded into a 32-bit integer
     struct promoted_index_block blocks[promoted_index_blocks_count];
+    be32 offsets[promoted_index_blocks_count];
 }
 ```
+The first field, `partition_header_length`, stores the length of serialized partition key, partition tombstone and static row, if present, in the data file. This allows to skip over the partition prefix straight to the first clustered row.
 
 The `deletion time` structure is described in [SSTables 3.0 Data File Format](https://github.com/scylladb/scylla/wiki/SSTables-3.0-Data-File-Format) article.  It is simply a copy of the partition `deletion_time`, either live or a partition tombstone. We need this copy inside the index, because normally the deletion_time of a partition appears in its very beginning in the data file, but with the promoted index we intend to skip directly to the middle of a very large partition, so we don't want to also read the beginning of the partition just to read its partition tombstone.
 
