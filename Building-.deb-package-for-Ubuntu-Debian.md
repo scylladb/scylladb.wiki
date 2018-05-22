@@ -81,3 +81,13 @@ Run scylla_setup to setup Scylla:
 ```
 sudo scylla_setup
 ```
+
+### When Scylla build fails because of out of memory
+Since Scylla is written in modern C++, the compiler uses lot of memory.
+Also we use ninja-build as build system, it parallelize build as default (-j <ncpus> is default parameter).
+Result of it, we may fail to build Scylla because of out of memory.
+
+In such case, you can reduce number of process on the build by specifying --jobs <n> parameter like this:
+```
+./dist/debian/build_deb.sh --target xenial --dist --jobs 1
+```
