@@ -48,6 +48,8 @@ There should be `not stripped` in the output.
 
 `scylla-debuginfo` should be installed in production environment, `scylla.debug` is not stripped.
 
+For ubuntu 14.04 use `sudo apt-get install scylla-server-dbg`
+
 ## Resolve backtraces for scylla >= 2.1
 
 Starting from version 2.1 scylla uses ASLR friendly backtraces, that is
