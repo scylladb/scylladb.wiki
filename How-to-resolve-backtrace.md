@@ -85,6 +85,10 @@ $ seastar-addr2line -e /usr/bin/scylla
   0x208e1589
 ```
 
+For ubuntu 14.04 
+1. sudo apt-get install binutils
+2. sudo apt-get install binutils-multiarch
+
 You may need to press Ctrl+D after pasting the addresses to the input of the script to flush it's stdin buffers.
 
 It should print an output like this:
