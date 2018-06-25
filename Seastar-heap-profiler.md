@@ -30,6 +30,8 @@ Build seastar with heap profiler support:
 #define SEASTAR_HEAPPROF
 ```
 
+Then pass `--heaprof` to command line arguments of your seastar application to enable profiling.
+
 ## Generating flamegraphs
 
 Ensure you have flamegraph.pl tool on PATH:
