@@ -33,7 +33,7 @@ For each new jenkins job:
 
 The order of creation to avoid dependency issues is
 
-   1. scylla-XX-longevity, scylla-XX-ami-test, scylla-XX-ami-i3-test
+   1. scylla-XX-longevity, scylla-XX-ami-test
    1. scylla-XX-ami
    1. scylla-XX-python-driver-matrix
    1. scylla-XX-centos-rpm-test, scylla-XX-centos7.3-rpm-test, scylla-XX-ubuntu-deb-test, scylla-XX-ubuntu-deb-16.04-test, scylla-xx-debian8-deb-test
