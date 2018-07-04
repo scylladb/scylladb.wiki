@@ -54,8 +54,9 @@ The order of creation to avoid dependency issues is
    1. scylla-XX-ubuntu-deb
    1. scylla-XX-ubuntu-deb-16.04
    1. scylla-XX-dtest
-   1. scylla-XX-XX-unitests
-   1. scylla-xx-debian8-deb
+   1. scylla-XX-unittests
+   1. scylla-2.3-debian-deb-8
    1. scylla-XX-pkg
+   1. scylla-XX-daily
 
 ===============
