@@ -28,7 +28,7 @@ Rename the jobs in the new folder for the new release.
 
 ### These are instruction in case folder is not wanted:
 
-=====================
+ =====================
 Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
 
 For each new jenkins job:
