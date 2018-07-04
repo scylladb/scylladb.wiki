@@ -25,6 +25,11 @@
 Copy the last release's folder (started on 2.3) with all jobs in it.
 Configure the version and dash_version parameters on the new folder.
 Rename the jobs in the new folder for the new release.
+The solution is not fully supported on Jenkins, where there is a need to call another job.
+https://stackoverflow.com/questions/11581620/call-a-jenkins-job-by-using-a-variable-for-build-the-name
+So, temporarily, till we'll find a better solution, there is a need to edit these builds, and set the name of the jobs to call:
+
+Optional solution: as we place the builds on a folder, we may stop putting the version on the job name. This will also save us the rename operation.
 
 ### These are instruction in case folder is not wanted:
 
