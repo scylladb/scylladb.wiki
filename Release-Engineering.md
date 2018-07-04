@@ -27,6 +27,7 @@ Configure the version and dash_version parameters on the new folder.
 Rename the jobs in the new folder for the new release.
 
 ### These are instruction in case folder is not wanted:
+
 =====================
 Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
 
@@ -56,4 +57,5 @@ The order of creation to avoid dependency issues is
    1. scylla-XX-XX-unitests
    1. scylla-xx-debian8-deb
    1. scylla-XX-pkg
+
 ===============
