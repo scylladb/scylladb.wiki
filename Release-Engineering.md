@@ -33,9 +33,9 @@ For each new jenkins job:
 
 The order of creation to avoid dependency issues is
 
-   1. scylla-XX-longevity, scylla-XX-ami-test
+   1. scylla-XX-longevity (Hagit: for 2.2 there are 6 longevity builds), scylla-XX-ami-test
    1. scylla-XX-ami
-   1. scylla-XX-python-driver-matrix
+   1. scylla-XX-python-driver-matrix (Hagit: for 2.2 there is only scylla-XX-python-driver-matrix-test)
    1. scylla-XX-centos-rpm-test, scylla-XX-centos7.3-rpm-test, scylla-XX-ubuntu-deb-test, scylla-XX-ubuntu-deb-16.04-test, scylla-xx-debian8-deb-test
    1. scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests, scylla-xx-debian8-deb
    1. scylla-XX-pkg
