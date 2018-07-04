@@ -29,7 +29,19 @@ The solution is not fully supported on Jenkins, where there is a need to call an
 https://stackoverflow.com/questions/11581620/call-a-jenkins-job-by-using-a-variable-for-build-the-name
 So, temporarily, till we'll find a better solution, there is a need to edit these builds, and set the name of the jobs to call:
 
-Optional solution: as we place the builds on a folder, we may stop putting the version on the job name. This will also save us the rename operation.
+   1. scylla-XX-ami
+   1. scylla-XX-ami-test ?? Ask QA. There are dependency issues.
+   1. scylla-XX-centos-rpm
+   1. scylla-XX-centos-rpm-test ?? Ask QA. There are dependency issues.
+   1. scylla-XX-centos7.3-rpm-test ?? Ask QA. There are dependency issues.
+   1. scylla-XX-daily
+   1. scylla-XX-debian-deb-8
+   1. scylla-XX-pkg
+   1. scylla-XX-ubuntu-deb
+   1. scylla-XX-ubuntu-deb-test
+   1. scylla-XX-ubuntu-deb-16.04
+
+Optional solution: as we place the builds on a folder, we may stop putting the version on the job name. This will also save us the rename operation. It is possible to set the version on the description field.
 
 ### These are instruction in case folder is not wanted:
 
@@ -45,7 +57,7 @@ For each new jenkins job:
 
 The order of creation to avoid dependency issues is
 
-   1. scylla-XX-longevity (Hagit: Ask QA what is needed. There are 7 longevity* jobs for 2.2)
+   1. scylla-XX-longevity-test (Hagit: Ask QA what is needed. There are 7 longevity* jobs for 2.2)
    1. scylla-XX-ami-test
    1. scylla-XX-ami
    1. scylla-XX-python-driver-matrix-test
@@ -60,8 +72,8 @@ The order of creation to avoid dependency issues is
    1. scylla-XX-ubuntu-deb-16.04
    1. scylla-XX-dtest
    1. scylla-XX-unittests
-   1. scylla-2.3-debian-deb-8
+   1. scylla-XX-debian-deb-8
    1. scylla-XX-pkg
-   1. scylla-XX-daily
+   1. scylla-XX-daily - This build will run all. Run it to check everything.
 
 ===============
