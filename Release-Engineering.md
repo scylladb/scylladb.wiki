@@ -22,7 +22,13 @@
 
 ### Create Jenkins jobs for a release
 
-  Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
+Copy the 2.3 folder with all jobs in it.
+Configure the version and dash_version parameters on the new folder.
+Rename the jobs in the new folder for the new release.
+
+These are instruction in case folder is not wanted:
+=====================
+Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
 
 For each new jenkins job:
    
@@ -33,9 +39,21 @@ For each new jenkins job:
 
 The order of creation to avoid dependency issues is
 
-   1. scylla-XX-longevity (Hagit: for 2.2 there are 6 longevity builds), scylla-XX-ami-test
+   1. scylla-XX-longevity (Hagit: Ask QA what is needed. There are 7 longevity* jobs for 2.2)
+   1. scylla-XX-ami-test
    1. scylla-XX-ami
-   1. scylla-XX-python-driver-matrix (Hagit: for 2.2 there is only scylla-XX-python-driver-matrix-test)
-   1. scylla-XX-centos-rpm-test, scylla-XX-centos7.3-rpm-test, scylla-XX-ubuntu-deb-test, scylla-XX-ubuntu-deb-16.04-test, scylla-xx-debian8-deb-test
-   1. scylla-XX-build, scylla-XX-centos-rpm, scylla-XX-ubuntu-deb, scylla-XX-ubuntu-deb-16.04, scylla-XX-dtest, scylla-XX-XX-unitests, scylla-xx-debian8-deb
+   1. scylla-XX-python-driver-matrix-test
+   1. scylla-XX-centos-rpm-test
+   1. scylla-XX-centos7.3-rpm-test
+   1. scylla-XX-ubuntu-deb-test
+   1. scylla-XX-ubuntu-deb-16.04-test
+   1. scylla-xx-debian8-deb-test
+   1. scylla-XX-build
+   1. scylla-XX-centos-rpm
+   1. scylla-XX-ubuntu-deb
+   1. scylla-XX-ubuntu-deb-16.04
+   1. scylla-XX-dtest
+   1. scylla-XX-XX-unitests
+   1. scylla-xx-debian8-deb
    1. scylla-XX-pkg
+===============
