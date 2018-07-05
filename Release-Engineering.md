@@ -23,25 +23,14 @@
 ### Create Jenkins jobs for a release
 
 Copy the last release's folder (started on 2.3) with all jobs in it.
+Wishful thinking... Supported now only on enterprise edition. https://stackoverflow.com/questions/20334163/setting-environment-variable-in-cloudbees-jenkins-folder
+Also - on some places - branch (https://stackoverflow.com/questions/46701461/how-to-pass-project-parameter-as-branch-name-to-build-in-jenkins) and builds to run (https://stackoverflow.com/questions/11581620/call-a-jenkins-job-by-using-a-variable-for-build-the-name) - you can't use parameters, so there are many places to edit. Search the last release number, and replace it with the new one.
 Configure the version and dash_version parameters on the new folder.
 Rename the jobs in the new folder for the new release.
-The solution is not fully supported on Jenkins, where there is a need to call another job.
-https://stackoverflow.com/questions/11581620/call-a-jenkins-job-by-using-a-variable-for-build-the-name
-So, temporarily, till we'll find a better solution, there is a need to edit these builds, and set the name of the jobs to call:
 
-   1. scylla-XX-ami
    1. scylla-XX-ami-test ?? Ask QA. There are dependency issues.
-   1. scylla-XX-centos-rpm
    1. scylla-XX-centos-rpm-test ?? Ask QA. There are dependency issues.
    1. scylla-XX-centos7.3-rpm-test ?? Ask QA. There are dependency issues.
-   1. scylla-XX-daily
-   1. scylla-XX-debian-deb-8
-   1. scylla-XX-pkg
-   1. scylla-XX-ubuntu-deb
-   1. scylla-XX-ubuntu-deb-test
-   1. scylla-XX-ubuntu-deb-16.04
-
-Optional solution: as we place the builds on a folder, we may stop putting the version on the job name. This will also save us the rename operation. It is possible to set the version on the description field.
 
 ### These are instruction in case folder is not wanted:
 
