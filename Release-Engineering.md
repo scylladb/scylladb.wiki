@@ -23,14 +23,12 @@
 ### Create Jenkins jobs for a release
 
 Copy the last release's folder (started on 2.3) with all jobs in it.
-Wishful thinking... Supported now only on enterprise edition. https://stackoverflow.com/questions/20334163/setting-environment-variable-in-cloudbees-jenkins-folder
-Also - on some places - branch (https://stackoverflow.com/questions/46701461/how-to-pass-project-parameter-as-branch-name-to-build-in-jenkins) and builds to run (https://stackoverflow.com/questions/11581620/call-a-jenkins-job-by-using-a-variable-for-build-the-name) - you can't use parameters, so there are many places to edit. Search the last release number, and replace it with the new one.
-Configure the version and dash_version parameters on the new folder.
+Wishful thinking... Define a parameter for version on folder level for all builds... Supported now only on enterprise edition. https://stackoverflow.com/questions/20334163/setting-environment-variable-in-cloudbees-jenkins-folder
+So instead:
+Go over all builds: 
+search for the last release string (example 2.3 2-3) and replace it with the new one (3.0 3-0). There should be only few places to change.
 Rename the jobs in the new folder for the new release.
-
-   1. scylla-XX-ami-test ?? Ask QA. There are dependency issues.
-   1. scylla-XX-centos-rpm-test ?? Ask QA. There are dependency issues.
-   1. scylla-XX-centos7.3-rpm-test ?? Ask QA. There are dependency issues.
+Question? Maybe build names should not contaion the version in their names, so we can skip the rename step).
 
 ### These are instruction in case folder is not wanted:
 
