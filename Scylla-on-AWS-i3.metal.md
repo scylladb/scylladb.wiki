@@ -24,4 +24,4 @@ sudo systemctl start scylla-ami-setup
  sudo systemctl start scylla-server
 ```
 
-* ScyllaDB 2.3 will fully support i3.metal out of the box
+* ScyllaDB 2.3 AMIs will fully support i3.metal out of the box
