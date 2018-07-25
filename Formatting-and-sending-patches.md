@@ -82,3 +82,15 @@ $ git format-patch -v2"
 You can find information on how to configure git to use gmail here:
 
 http://morefedora.blogspot.se/2009/02/configuring-git-send-email-to-use-gmail.html
+
+You can configure an ad-hoc gmail password here:
+
+https://myaccount.google.com/apppasswords
+
+After you sign in, select App ("Mail") and Device ("Other", followed by anything), then select "Generate".
+
+Copy the ad-hoc password and modify git configuration as follows:
+
+```
+$ git config --global sendemail.smtppass "<password>"
+```
