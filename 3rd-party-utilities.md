@@ -13,6 +13,7 @@ List of utilities and 3rd party integrated with Cassandra
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader) - loader of CSV files to scylla
 * [Kong](https://konghq.com/kong-community-edition/) - Open Source
 Microservice API Gateway
+* [Apache Kafka®](https://kafka.apache.org/) - Distributed streaming platform
 
 ### Known not to work with Scylla (yet)
 * [Cyanite](http://cyanite.io/) - timeseries data storage service. Use UDT
