@@ -3,7 +3,7 @@ List of utilities and 3rd party integrated with Cassandra
 ### Works with Scylla, tested by the Scylla team
 * [Apache Spark™](https://spark.apache.org/) - Lightning-fast cluster computing
 * [KairosDB](https://kairosdb.github.io/) - Fast time series database on Apache Cassandra
-* [Flink](https://flink.apache.org/) - Stateful Computations over Data Streams
+* [Apache Flink®](https://flink.apache.org/) - Stateful Computations over Data Streams
 
 ### Known to work with Scylla
 * [JanusGraph](http://janusgraph.org/) - Distributed graph database
