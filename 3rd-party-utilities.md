@@ -9,10 +9,10 @@ List of utilities and 3rd party integrated with Cassandra
 * [Newts](https://github.com/OpenNMS/newts) - Time-series data store based on Apache Cassandra
 * [Presto](https://prestodb.io/) - Distributed SQL query engine for Big Data
 * [cassandra-loader](https://github.com/brianmhess/cassandra-loader) - loader of CSV files to scylla
+* [Kong](https://getkong.org/) API management
 
 ### Known not to work with Scylla (yet)
 * [Cyanite](http://cyanite.io/) - timeseries data storage service. Use UDT
-* [Kong](https://getkong.org/) API management
 * [cassandra-mesos](https://github.com/mesosphere/cassandra-mesos) Cassandra on Mesos, with:
   * Health checks
 * [cassandra-reaper](https://github.com/spotify/cassandra-reaper) - Missing JMX APIs in Scylla (https://github.com/scylladb/scylla-jmx/issues/36)
