@@ -4,6 +4,7 @@ List of utilities and 3rd party integrated with Cassandra
 * [Apache Spark™](https://spark.apache.org/) - Lightning-fast cluster computing
 * [KairosDB](https://kairosdb.github.io/) - Fast time series database on Apache Cassandra
 * [Apache Flink®](https://flink.apache.org/) - Stateful Computations over Data Streams
+* [Apache Zeppelin](http://zeppelin.apache.org/) - Web-based tool for interactive data analytics and collaborative documents with SQL, Scala and more.
 
 ### Known to work with Scylla
 * [JanusGraph](http://janusgraph.org/) - Distributed graph database
@@ -38,7 +39,6 @@ Microservice API Gateway
 * [tablesnap](https://github.com/JeremyGrosser/tablesnap) Script that uses inotify to monitor SSTables and upload them to S3
 * [cmb](https://github.com/Comcast/cmb) distributed and scalable queue on top of C*
 * [cassieq](https://github.com/paradoxical-io/cassieq) A distributed queue built off cassandra
-* [zeppelin](https://zeppelin.incubator.apache.org/)
 * [DataStax DevCenter](http://www.datastax.com/what-we-offer/products-services/devcenter)
 * [Netflix/astyanax](https://github.com/Netflix/astyanax) - no CQL support
 * [Hector](https://github.com/hector-client/hector) - no CQL support
