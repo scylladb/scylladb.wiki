@@ -46,7 +46,7 @@ There should be `not stripped` in the output.
 /usr/lib/debug/usr/bin/scylla.debug: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), dynamically linked (uses shared libs), for GNU/Linux 2.6.32, BuildID[sha1]=a3bdc1b0a09a906facf2021fdafdec8809d999f2, not stripped
 ```
 
-`**scylla-debuginfo**` should be installed in production environment, `scylla.debug` is not stripped.
+`scylla-debuginfo` should be installed in production environment, `scylla.debug` is not stripped.
 
 For ubuntu 14.04 use `sudo apt-get install scylla-server-dbg`
 
