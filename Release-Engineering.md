@@ -28,6 +28,7 @@ Define a parameter for version (2.3) and dash-version (2-3) on folder level for 
 On the first time you use it (3.0 / 2.4) Go over all builds and set them to use "folder properties". This works for free style builds (not pipelines).
 search for the last release string (example 2.3 2-3) and replace it with the new one (3.0 3-0). There should be only few places to change.
 Rename the jobs in the new folder for the new release.
+
 Hagit: Question? Maybe build names should not contain the version in their names, so we can skip the rename step).
 
 ### These are instruction in case folder is not wanted:
