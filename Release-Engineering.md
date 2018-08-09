@@ -23,15 +23,12 @@
 ### Create Jenkins jobs for a release
 
 Copy the last release's folder (started on 2.3) with all jobs in it.
-Wishful thinking... Define a parameter for version on folder level for all builds... Supported now only on enterprise edition. https://stackoverflow.com/questions/20334163/setting-environment-variable-in-cloudbees-jenkins-folder
-So instead:
-Go over all builds: 
+Define a parameter for version (2.3) and dash-version (2-3) on folder level for all builds
+
+On the first time you use it (3.0 / 2.4) Go over all builds and set them to use "folder properties". This works for free style builds (not pipelines).
 search for the last release string (example 2.3 2-3) and replace it with the new one (3.0 3-0). There should be only few places to change.
 Rename the jobs in the new folder for the new release.
 Hagit: Question? Maybe build names should not contain the version in their names, so we can skip the rename step).
-Hagit: I saw that a template contains the 2.2 branch in it http://jenkins.cloudius-systems.com:8080/view/scylla-2.2/job/scylla-t-ami-v3/configure
-I think it is not good to have this in a template.
-What is the working procedure? I guess we continue supporting old releases, so having one constant branch on a template is not a good idea.
 
 ### These are instruction in case folder is not wanted:
 
