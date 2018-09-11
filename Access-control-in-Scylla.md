@@ -1,3 +1,6 @@
+For formal Scylla Doc, see
+https://docs.scylladb.com/operating-scylla/security/rbac_usecase/
+
 Access control in Scylla
 ========================
 
