@@ -9,7 +9,7 @@ the partition is stored on. Scylla uses
 [MurmurHash3](https://en.wikipedia.org/wiki/MurmurHash#MurmurHash3) as its
 partitioner algorithm.
 Scylla's partitioner hashes each partition key into a signed integer of 64 bits,
-so tokens are in the range of `-2**32 .. 2**32 - 1`. Multiple partition keys may
+so tokens are in the range of `-2**63 .. 2**63 - 1`. Multiple partition keys may
 share the same token, as there is a limited number of token values to which a
 theoretically unlimited number of partition keys have to be mapped.
 
