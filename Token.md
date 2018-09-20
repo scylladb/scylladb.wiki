@@ -1,7 +1,19 @@
-#Token
+# Token
 
 
-## Basics of Token
+## What is a token
+
+Token is the hash value of a partition key. This hash value is produced by the
+*partitioner*, a hash algorithm, and is used to determine which node or nodes
+the partition is stored on. Scylla uses
+[MurmurHash3](https://en.wikipedia.org/wiki/MurmurHash#MurmurHash3) as its
+partitioner algorithm.
+Scylla's partitioner hashes each partition key into a signed integer of 64 bits,
+so tokens are in the range of `-2**32 .. 2**32 - 1`. Multiple partition keys may
+share the same token, as there is a limited number of token values to which a
+theoretically unlimited number of partition keys have to be mapped.
+
+## How are tokens distributed among nodes
 
 Token is used to split a ring into multiple ranges. Each and every Cassandra node will be responsible for one range or multiple ranges, if vnode is disabled or enabled respectively. We will explain vnode shortly.
 
@@ -9,7 +21,7 @@ For example, assume we have a ring with size 16 and the token range is [-8, -7, 
 
 So the token range is defined as starting from the token assigned to a Node and walking the ring clockwise until next token assigned to another node is seen. 
 
-## How token is selected
+## How are tokens assigned to a node
 
 Before vnode is introduced,  user needs to assign a token to a node manually, through the `initial_token` config option in cassandra.yaml. 
 
