@@ -158,7 +158,7 @@ $ addr2line -Cfpi -e /usr/bin/scylla 0x4ec903, 0x4ec961, 0x57b87f, 0x82d529, 0x4
 
 ## What if I have a stripped binary
 
-If you see `stripped` in the output of `file` then you need fetch debug info file for your binary. See [this page](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info) on how to do that.
+If you see `stripped` in the output of `file` then you need to fetch the debug info file for your binary. See [this page](https://github.com/scylladb/scylla/wiki/How-to-install-scylla-debug-info) on how to do that.
 
 The debug info file should get installed in `/usr/lib/debug/.build-id/${x}/${y}.debug` where ${x} and ${y} form the BuildID of the binary. You can find BuildID in the output of `file` command.
 
