@@ -1,3 +1,5 @@
+## For the latest on Scylla monitoring https://docs.scylladb.com/operating-scylla/monitoring/
+
 Instructions below create a Grafana+Influx or Scylla monitoring 
 
 ## Monitoring Box
