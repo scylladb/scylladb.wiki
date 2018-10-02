@@ -1,3 +1,8 @@
+This document focus on Apache Cassandra repair.
+
+For latest on Scylla repair see https://docs.scylladb.com/operating-scylla/nodetool-commands/repair/
+and https://docs.scylladb.com/operating-scylla/manager/
+
 # Introduction
 
 Cassandra keeps several replicas (the so-called _replication factor_) for each key range, on several different machines. These replicas are in danger of becoming slightly out of sync with each other, e.g., when one replica is briefly unavailable while writes are done to the other replicas, or when a transient network problem caused a write not to reach one replica, despite being ready and willing to accept requests.
