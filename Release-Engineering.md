@@ -22,46 +22,28 @@
 
 ### Create Jenkins jobs for a release
 
-Copy the last release's folder (started on 2.3) with all jobs in it.
-Define a parameter for version (2.3) and dash-version (2-3) on folder level for all builds
+Copy the last release's folder (started on 2.3) with all jobs in it. I,m currently working to set master as a base.
+Define a parameter for version (2.3) and dash-version (2-3) on folder level for all builds.
+Posted a question about the folder property (Can't use it for SCM branch). https://wiki.jenkins.io/display/JENKINS/Folder+Properties+Plugin?showComments=true
 
-On the first time you use it (3.0 / 2.4) Go over all builds and set them to use "folder properties". This works for free style builds (not pipelines).
 search for the last release string (example 2.3 2-3) and replace it with the new one (3.0 3-0). There should be only few places to change.
-Rename the jobs in the new folder for the new release.
 
-Hagit: Question? Maybe build names should not contain the version in their names, so we can skip the rename step).
-
-### These are instruction in case folder is not wanted:
-
- =====================
-Jenkins jobs for specific releases have embedded branch information, in addition they have dependency between them. To ease the creation the sequence should start by creating the leaf jobs (those that do not launch any other jobs) and go back. 
-
-For each new jenkins job:
-   
-   1. Clone the existing job of the previous release
-   1. Update reference in the job to the branch (by replacing previous branch references)
-   1. Update reference in the job to previous release jobs (by replacing the previous release references) 
-
-
-The order of creation to avoid dependency issues is
-
-   1. scylla-XX-longevity-test (Hagit: Ask QA what is needed. There are 7 longevity* jobs for 2.2)
-   1. scylla-XX-ami-test
-   1. scylla-XX-ami
-   1. scylla-XX-python-driver-matrix-test
-   1. scylla-XX-centos-rpm-test
-   1. scylla-XX-centos7.3-rpm-test
-   1. scylla-XX-ubuntu-deb-test
-   1. scylla-XX-ubuntu-deb-16.04-test
-   1. scylla-xx-debian8-deb-test
-   1. scylla-XX-build
-   1. scylla-XX-centos-rpm
-   1. scylla-XX-ubuntu-deb
-   1. scylla-XX-ubuntu-deb-16.04
-   1. scylla-XX-dtest
-   1. scylla-XX-unittests
-   1. scylla-XX-debian-deb-8
-   1. scylla-XX-pkg
-   1. scylla-XX-daily - This build will run all. Run it to check everything.
-
-===============
+The jobs are
+   1. longevity-test
+   1. ami-test
+   1. ami
+   1. python-driver-matrix-test
+   1. centos-rpm-test
+   1. centos7.3-rpm-test
+   1. ubuntu-deb-test
+   1. ubuntu-deb-16.04-test
+   1. debian8-deb-test
+   1. build
+   1. centos-rpm
+   1. ubuntu-deb
+   1. ubuntu-deb-16.04
+   1. dtest
+   1. unittests
+   1. debian-deb-8
+   1. pkg
+   1. daily - This build will run all. Run it to check everything.
