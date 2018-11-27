@@ -35,6 +35,9 @@ struct toc_entry {
   be32<int32_t> offset;
 }
 ```
+
+The `toc` array is sorted by the type field of its members.
+
 # Validation metadata entry
 
 ```c++
