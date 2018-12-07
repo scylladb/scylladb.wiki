@@ -158,7 +158,11 @@ enum class row_extended_flags {
     // Whether the encoded row is a static. If there is no extended flag, the row is assumed not static.
     IS_STATIC = 0x01, 
     // Whether the row deletion is shadowable. If there is no extended flag (or no row deletion), the deletion is assumed not shadowable. This flag is deprecated - see CASSANDRA-11500.
-    HAS_SHADOWABLE_DELETION = 0x02, 
+    // This flag is not supported by Scylla and SSTables that have this flag set fail to be loaded.
+    HAS_SHADOWABLE_DELETION_CASSANDRA = 0x02, 
+    // A Scylla-specific flag (not supported by Cassandra) that indicates the presence of a shadowable tombstone.
+    // See below for details
+    HAS_SHADOWABLE_DELETION_SCYLLA = 0x80, 
 };
 ```
 
@@ -208,6 +212,8 @@ In a way, `liveness_info` is a less hacky successor to CQL row marker used in 2.
 
 If the TTL information was included in the modification statement, the `HAS_TTL` flag is set. In this case, both TTL and local deletion time values are stored as `varint`s using deltas taken from the corresponding minimal values from Memtable stats.
 
+For dead row markers or expired liveness info, a special value -1 of TTL is set.
+
 If the row is deleted, `HAS_DELETION` flag is set. In this case, `deletion_time` is delta-encoded as follows:
 ```c++
 struct delta_deletion_time {
@@ -216,6 +222,13 @@ struct delta_deletion_time {
 };
 ```
 > Note that the order here is different from partition header: in `partition_header`, `local_deletion_time` is serialised first and then followed by `marked_for_delete_at`. Here, delta-encoded `marked_for_delete_at` precedes delta-encoded `local_deletion_time`.
+
+#### Shadowable Tombstones
+Cassandra only maintains up to one tombstone for a row. In case if it is shadowable, Cassandra sets the corresponding HAS_SHADOWABLE_DELETION_CASSANDRA flag.
+
+It turns out that this approach is imperfect and there are known issues with the current shadowable deletions support in Cassandra (see https://issues.apache.org/jira/browse/CASSANDRA-13826 for details).
+To address those, Scylla maintains a separate shadowable tombstone in addition to the regular one. That means a row can have up to two tombstones in Scylla-written SSTables. If the second tombstone is present, the Scylla-specific extended flag HAS_SHADOWABLE_DELETION_SCYLLA is set. 
+Note that Cassandra does not know this flag and would consider those files invalid. This is deemed to be safe to do because shadowable tombstones can only appear in Materialized Views tables and those are not supposed to be ever exported and imported between Scylla and Cassandra.
 
 #### Missing Columns Encoding
 > Reference:
@@ -230,6 +243,8 @@ For larger supersets, the delta between the superset columns count and the curre
 The procedure then differs based on whether the number of columns in the row is less than half of the size of the superset or not.
 If `columns.count() < superset.count() / 2`, the **present** columns indices are written as `varints`, otherwise the **missing** columns indices are written. The logic is clear - we just write whatever appears to be less in count.
 > Although the field is named `missing_columns`, one can see from the algorithm described above that in some cases the values stored are indices of present columns, not missing ones. This may be a bit confusing, but it helps to reason about it in the following way: whatever is stored can be used to get the list of missing columns.
+
+As of today, Scylla treats the whole set of columns as a superset regardless of whether all columns are ever filled or not. See https://github.com/scylladb/scylla/issues/3901 for details.
 
 Lastly, all the cells of the current row are encoded.
 
@@ -383,7 +398,8 @@ For a bound marker, it stores its delta-encoded deletion time, and for boundary 
 
 Initially, an extended `HAS_SHADOWABLE_DELETION` flag has been introduced in 3.0 format to solve a tricky problem described in [CASSANDRA-10261](https://issues.apache.org/jira/browse/CASSANDRA-10261). Later some other problems have been discovered ([CASSANDRA-11500](https://issues.apache.org/jira/browse/CASSANDRA-11500)) which led to a more generic approach that deprecated shadowable tombstones and used expired liveness info instead.
 
-As a result, this flag is not supposed to be written for new SSTables and can be safely ignored on existing files if met.
+As a result, this flag is not supposed to be written for new SSTables by Cassandra.
+Scylla tracks the presence of this flag and fails to load files that have it set.
 
 # References
 1. https://www.datastax.com/2015/12/storage-engine-30
