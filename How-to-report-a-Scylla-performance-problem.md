@@ -1,1 +1,1 @@
-See [How to report performance problem](http://docs.scylladb.com/operating-scylla/troubleshooting/performance_problem/)
+See [How to report performance problem](https://docs.scylladb.com/troubleshooting/report_scylla_problem/#report-a-performance-problem)
