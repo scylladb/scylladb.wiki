@@ -1,8 +1,14 @@
 Quick n' dirty
 ---------------
 
+Record profiling data:
 ```
-$ perf record --call-graph=dwarf ./build/release/scylla
+$ perf record --call-graph=dwarf ./build/release/scylla # Profile entire run
+$ perf record --call-graph dwarf -p $(pgrep scylla) # Attach to running process
+```
+
+Analyze the recorded data:
+```
 $ perf script perf.data > out.perf
 $ stackcollapse-perf.pl out.perf > out.folded # This might take a long time
 $ flamegraph.pl out.folded > out.svg
