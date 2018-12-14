@@ -23,6 +23,7 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 * [[Schema Distribution|Schema-Distribution]]
 * [[Repair|Repair]]
 * [[GDB|Scylla GDB]]
+* [[Perf|Perf]]
 * [[Git bisect|Git bisect]]
 * [[Benchmarking on GCE|Using-GCE-to-benchmark-Scylla]]
 * [[Benchmarking Tutorial]]
