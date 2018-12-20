@@ -26,3 +26,9 @@ Other tools
   * `toplev.py` for doing top-down analysis (more [here](https://github.com/andikleen/pmu-tools/wiki/toplev-manual))
 * [Intel VTune](https://software.intel.com/en-us/vtune) provides similar functionality to perf+hotspot pair and has a free community licence that permits commercial use.
 * [Tomek's scripts](https://github.com/tgrabiec/perf-scripts) provide tools for analyzing scheduling issues
+
+See also
+--------
+
+* https://docs.scylladb.com/kb/use-perf/
+* https://docs.scylladb.com/kb/flamegraph/
