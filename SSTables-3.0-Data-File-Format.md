@@ -212,7 +212,7 @@ In a way, `liveness_info` is a less hacky successor to CQL row marker used in 2.
 
 If the TTL information was included in the modification statement, the `HAS_TTL` flag is set. In this case, both TTL and local deletion time values are stored as `varint`s using deltas taken from the corresponding minimal values from Memtable stats.
 
-For dead row markers or expired liveness info, a special value -1 of TTL is set.
+For dead row markers or expired liveness info, a special value of TTL is set - MAX_BE32, i.e. 0x7FFFFFFF.
 
 If the row is deleted, `HAS_DELETION` flag is set. In this case, `deletion_time` is delta-encoded as follows:
 ```c++
