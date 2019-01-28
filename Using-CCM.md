@@ -61,8 +61,15 @@ To check the cluster status
 1. To add additional command line options use --jvm_arg (you can use more then one)
 
 ```
-cm start --jvm_arg='--default-log-level' --jvm_arg='trace'
+ccm start --jvm_arg='--default-log-level' --jvm_arg='trace'
 
 this will set the default logging
 
+```
+
+2. To create a Cassandra cluster:
+```
+ccm create cas-1 --vnodes -n 1 -v 3.10
+
+this creates a cassandra v3.10 cluster with 1 node
 ```
