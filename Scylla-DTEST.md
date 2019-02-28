@@ -28,13 +28,18 @@ To run towards cassandra / debug / release you can either update the env CASSAND
 ```
 KEEP_TEST_DIR=true PRINT_DEBUG=true DEBUG=true nosetests -v -s
 ```
+
 2. To run a specific test in a test file concatenate class and test
 ```
 nosetests -v <file>.py:<class>.<test>
 ```
 
-3. To change Scylla CPU and memory configuration:
+3. To (re)use a directory for saving the system-under-test nodes' logs:
+```
+LOG_SAVED_DIR=<logs_dir> nosetests -v -s <file>:<class>.<test>
+```
 
+4. To change Scylla CPU and memory configuration:
 ```
 export SCYLLA_EXT_OPTS="--smp 2 --memory 1G"
 ```
