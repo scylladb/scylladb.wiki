@@ -1,7 +1,7 @@
 **It is always recommended to re-compile your application using the new driver. This way compiler will ensure that the code is compatible and can safely work new driver.**
 
 # Main differences between DSE Java driver and OSS/Scylla Java drivers
-1. DSE Java driver can be only used to connect do DSE. "Using the DSE Drivers against anything other than DataStax Enterprise server is a violation of the user license." [[1]](https://support.datastax.com/hc/en-us/articles/115005513246-DataStax-Drivers-for-Apache-Cassandra-VS-DataStax-DSE-Drivers)
+1. DSE Java driver can be only used to connect to DSE. "Using the DSE Drivers against anything other than DataStax Enterprise server is a violation of the user license." [[1]](https://support.datastax.com/hc/en-us/articles/115005513246-DataStax-Drivers-for-Apache-Cassandra-VS-DataStax-DSE-Drivers)
 2. DSE Java driver has Unified Authentication which enables LDAP and Kerberos integration. [[2]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/graph/)
 3. DSE Java driver has support for Solr.
 4. DSE Java driver has support for Graph. [[3]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/graph/)
