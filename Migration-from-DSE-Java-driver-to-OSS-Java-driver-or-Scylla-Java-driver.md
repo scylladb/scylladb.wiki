@@ -5,6 +5,8 @@
 2. DSE Java driver has Unified Authentication which enables LDAP and Kerberos integration. [[2]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/graph/)
 3. DSE Java driver has support for Solr.
 4. DSE Java driver has support for Graph. [[3]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/graph/)
+5. DSE comes with a set of additional types to represent geospatial data: PointType, LineStringType, and PolygonType [[4]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/geo_types/)
+6. DSE Java driver supports DSE specific protocol extentions DSE_V1 and DSE_V2. They are backwards compatible [[5]](https://docs.datastax.com/en/developer/java-driver-dse/1.8/manual/native_protocol/) and add support for Continuous Paging [[6]](https://www.datastax.com/dev/blog/dse-continuous-paging-tuning-and-support-guide) and backpressure.
 
 "Currently, there are no performance differences between the OSS and
 DSE Drivers, as DSE Drivers use the same core code as the OSS Drivers" [[1]](https://support.datastax.com/hc/en-us/articles/115005513246-DataStax-Drivers-for-Apache-Cassandra-VS-DataStax-DSE-Drivers)
