@@ -1,3 +1,9 @@
+NOTE: I think these instructions are no long current.
+  In addition,  a Debian package may need to be build on a non-Debian system
+   based upon:
+      https://github.com/scylladb/scylla/issues/3949
+      https://github.com/scylladb/scylla/issues/3456
+
 First, you'll need git clone following three repositories:
 ```
 git clone https://github.com/scylladb/scylla.git
