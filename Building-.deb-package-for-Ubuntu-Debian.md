@@ -1,8 +1,9 @@
-NOTE: I think these instructions are no long current.
-  In addition,  a Debian package may need to be build on a non-Debian system
-   based upon:
-      https://github.com/scylladb/scylla/issues/3949
-      https://github.com/scylladb/scylla/issues/3456
+NOTE: I think the instructions on this page are no longer current.  The first issue notes:  'runs on many, only builds on one'.  I think Fedora is used as the 'one build platform'.
+* https://github.com/scylladb/scylla/issues/3946 
+* https://github.com/scylladb/scylla/issues/3949
+* https://github.com/scylladb/scylla/issues/3456
+
+----------------
 
 First, you'll need git clone following three repositories:
 ```
