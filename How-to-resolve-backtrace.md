@@ -29,7 +29,7 @@ Backtrace:
   0x208e1589
 ```
 
-To resolve the backtrace, you need an un-stripped Scylla binary matching your version. If unsure if your binary is un-stripped, use `file` command to determine that:
+To resolve the backtrace, you need an **un-stripped** Scylla binary matching your version. If unsure if your binary is un-stripped, use `file` command to determine that:
 
 ```
 $ file build/release/scylla
@@ -45,6 +45,8 @@ There should be `not stripped` in the output.
 [scylla-test@longevity-1-7-gce-amosbranch-scylla-db-node-50f18619-001 ~]$ file /usr/lib/debug/usr/bin/scylla.debug
 /usr/lib/debug/usr/bin/scylla.debug: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), dynamically linked (uses shared libs), for GNU/Linux 2.6.32, BuildID[sha1]=a3bdc1b0a09a906facf2021fdafdec8809d999f2, not stripped
 ```
+
+If your binary is **stripped**, you need to unstrip it. Follow instrucitons in the **What if I have a stripped binary** secton below.
 
 `scylla-debuginfo` should be installed in production environment, `scylla.debug` is not stripped.
 
