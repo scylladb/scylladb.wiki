@@ -40,36 +40,28 @@ Please prepare a commit message for every commit:
 
 http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
 
-## Preparing the patches
+## Sending the patches
 
-Once you have commits you want to send out, use git format-patch to
-generate them.
+Once you have commits you want to send out, you can use git send-email to
+generate and send them.
 
 For multiple patches, use:
 
 ```
-$ git format-patch -n -v1 --cover-letter master
+$ git send-email -n -v1 --cover-letter --annotate master..
 ```
 
 for a single patch:
 
 ```
-$ git format-patch -1
+$ git send-email -1 -v1
 ```
 
-## Sending the patches
+(you can use `--annotate` to add details, and adjust `-v1` for follow-up versions).
 
-Verify the generated patch files and then use git send-email to send them out:
+You can also use `git format-patch` and `git send-mail` separately if you prefer.
 
-```
-$ git send-email  --to scylladb-dev@googlegroups.com 00*.patch
-```
 
-If you need to send more than one revision of the patch, please remember to bump up the version number in the ``-v`` command line option:
-
-```
-$ git format-patch -v2"
-```
 
 You can find information on how to configure git to use gmail here:
 
