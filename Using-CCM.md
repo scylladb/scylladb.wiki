@@ -17,7 +17,7 @@ sudo pip install -I cassandra-driver==3.7.1
 By `scylla-dir` here we mean the directory holding your clone of the Scylla git repository (`git clone https://github.com/scylladb/scylla.git`).
 
 * in the scylla directory build it according to https://github.com/scylladb/scylla#quick-start
-* download scylla-jmx (```git clone https://github.com/scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it with ```mvn install```
+* download scylla-jmx (```git clone https://github.com/scylladb/scylla-jmx.git```) in parallel to scylla directory, compile it according to the instructions in [[README.md](https://github.com/scylladb/scylla-jmx/blob/master/README.md)
 * download scylla-tools-java (```git clone https://github.com/scylladb/scylla-tools-java.git```) anywhere, and compile it (```ant```)
 * create a resources directory `<scylla-dir>/resources`
 * create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
