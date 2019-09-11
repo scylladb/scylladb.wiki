@@ -11,5 +11,5 @@ $ sudo yum install scylla*debuginfo
 On Debian-based systems:
 
 ```console
-$ sudo apt install scylla-dbg
+$ sudo apt install scylla-dbg libc6-dbg
 ```
