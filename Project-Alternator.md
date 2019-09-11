@@ -3,8 +3,8 @@
 ### Resources
 - [Project Alternator](https://www.scylladb.com/alternator/) - Home page and high-level description
 - [Getting Started](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md) - From installation to running simple scripts
-- [AWS DynamoDB compatibility](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#current-compatibility-with-dynamodb)
-- [Design and implementation](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#alternator-design-and-implementation)
+- [AWS DynamoDB compatibility](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#current-compatibility-with-dynamodb) - List of features currently implemented in Project Alternator. 
+- [Design and implementation](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#alternator-design-and-implementation) - Detailed design considerations and implementation descriptions.
 - [[Alternator Monitoring]] - using [Scylla Monitoring Stack](https://docs.scylladb.com/operating-scylla/monitoring/) to watch your cluster's performance and uptime.
 
 ### Blogs
