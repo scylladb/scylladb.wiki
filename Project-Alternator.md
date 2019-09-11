@@ -7,3 +7,4 @@ Resources:
 - [Design and implementation](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#alternator-design-and-implementation)
 - [[Work with Alternator and AWS CLI]]
 - [[Alternator results]]
+- [[Alternator Monitoring]]
