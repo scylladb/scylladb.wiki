@@ -19,7 +19,7 @@ docker inspect -f '{{ .NetworkSettings.IPAddress }}' some-scylla
 sudo yum install epel-release
 sudo yum -y install python-pip
 sudo pip install --upgrade pip
-sudo pip install boto3
+sudo pip install --upgrade boto3
 ```
 
 
