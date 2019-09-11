@@ -1,11 +1,10 @@
-[Alternator](https://www.scylladb.com/alternator/) is an open-source project for an Amazon DynamoDB™-compatible API.
+[Alternator](https://www.scylladb.com/alternator/) is an open-source project for an Amazon DynamoDB™-compatible API. Alternator runs within Scylla. Enabling it is as simple as editing the yaml configuration. Existing DynamoDB clients would simply be pointed at the Scylla cluster. No other client coding is required.
 
 ### Resources
 - [High-level description](https://www.scylladb.com/alternator/)
 - [Getting Started](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md)
 - [AWS DynamoDB compatibility](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#current-compatibility-with-dynamodb)
 - [Design and implementation](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#alternator-design-and-implementation)
-- [[Alternator results]]
 - [[Alternator Monitoring]]
 
 ### Examples
