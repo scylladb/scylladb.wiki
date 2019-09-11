@@ -7,6 +7,9 @@
 - [Design and implementation](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#alternator-design-and-implementation)
 - [[Alternator Monitoring]]
 
+### Blogs
+- [Scylla Alternator: The Open Source DynamoDB-compatible API](https://www.scylladb.com/2019/09/11/scylla-alternator-the-open-source-dynamodb-compatible-api/), 11 Sep 2019
+
 ### Examples
 - [Tic Tac Toe](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md#testing-scyllas-dynamodb-api-support) demo app (from the Getting Started guide)
 - [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]], an example of a serverless implementation
