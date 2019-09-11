@@ -1,4 +1,4 @@
-[Project Alternator](https://www.scylladb.com/alternator/) is an open-source project for an Amazon DynamoDB™-compatible API.
+[Alternator](https://www.scylladb.com/alternator/) is an open-source project for an Amazon DynamoDB™-compatible API.
 
 Resources:
 - [High-level description](https://www.scylladb.com/alternator/)
