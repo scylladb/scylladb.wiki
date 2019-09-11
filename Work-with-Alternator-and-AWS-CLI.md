@@ -5,7 +5,7 @@ For example, with Docker:
 ```
 docker run --name some-scylla-alt --hostname some-scylla-alt -d scylladb/scylla-nightly:alternator --alternator-port 8000
 ```
-scylla-ip (to be uysed below) will be
+scylla-ip (to be used below) will be
 ```
 docker inspect -f '{{ .NetworkSettings.IPAddress }}' some-scylla
 ```
