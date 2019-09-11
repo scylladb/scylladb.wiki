@@ -2,6 +2,8 @@
 
 Evaluate the performance of Alternator, comparing to previous results obtained with https://www.scylladb.com/2018/12/13/scylla-vs-amazon-dynamodb/
 
+The original test compared Scylla Open Source 2.1/Scylla Enterprise 2018.1 vs. Amazon DynamoDB. The test below used a more recent Scylla Open Source 3.0.x release.
+
 ## Server Setup
 
 Alternator cluster is designed to match the ScyllaDB cluster previously seen in the blog: 3 nodes are used, of i3.8xlarge on AWS. The table is created with replication factor of 3.
