@@ -9,6 +9,6 @@
 
 ### Examples
 - [Tic Tac Toe](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md#testing-scyllas-dynamodb-api-support) demo app (from the Getting Started guide)
-- [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]]
+- [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]], an example of a serverless implementation
 - [[Work with Alternator and AWS CLI]]
 - [Testing Alternator with YCSB](https://github.com/scylladb/scylla/wiki/Alternator-results)
