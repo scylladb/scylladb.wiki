@@ -2,6 +2,7 @@
 
 ### Resources
 - [Project Alternator](https://www.scylladb.com/alternator/)
+
    Home page and high-level description
 - [Getting Started](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md)
 - [AWS DynamoDB compatibility](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/alternator.md#current-compatibility-with-dynamodb)
@@ -13,9 +14,12 @@
 
 ### Examples
 - [Tic Tac Toe](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md#testing-scyllas-dynamodb-api-support)
+
    Demo app (from the Getting Started guide)
 - [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]]
+
    An example of a serverless implementation
 - [[Work with Alternator and AWS CLI]]
 - [Testing Alternator with YCSB](https://github.com/scylladb/scylla/wiki/Alternator-results)
+
    An update of our [Scylla vs. DynamoDB Benchmark](https://www.scylladb.com/2018/12/13/scylla-vs-amazon-dynamodb/)
