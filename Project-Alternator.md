@@ -8,6 +8,7 @@
 - [[Alternator Monitoring]]
 
 ### Examples
+- [Tic Tac Toe](https://github.com/scylladb/scylla/blob/alternator-preview/docs/alternator/getting-started.md#testing-scyllas-dynamodb-api-support) (from the Getting Started guide)
 - [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]]
 - [[Work with Alternator and AWS CLI]]
 - [Testing Alternator with YCSB](https://github.com/scylladb/scylla/wiki/Alternator-results)
