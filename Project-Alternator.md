@@ -11,3 +11,4 @@
 ### Examples
 - [[Working With Scylla DynamoDB compatible API from an AWS Lambda Function]]
 - [[Work with Alternator and AWS CLI]]
+- [Testing ALternator with YCSB](https://github.com/scylladb/scylla/wiki/Alternator-results)
