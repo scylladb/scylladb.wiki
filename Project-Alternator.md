@@ -8,6 +8,7 @@
 - [[Alternator Monitoring]] - using [Scylla Monitoring Stack](https://docs.scylladb.com/operating-scylla/monitoring/) to watch your cluster's performance and uptime.
 
 ### Blogs
+- [Migrating from DynamoDB to Scylla’s DynamoDB-compatible API](https://www.scylladb.com/2019/09/12/migrating-from-dynamodb-to-scylla/) - 12 Sep 2019
 - [Scylla Alternator: The Open Source DynamoDB-compatible API](https://www.scylladb.com/2019/09/11/scylla-alternator-the-open-source-dynamodb-compatible-api/) - 11 Sep 2019
 
 ### Examples
