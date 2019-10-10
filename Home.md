@@ -12,7 +12,7 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 
 **Developer Documentation**
 
-Developer documentation is split between this wiki and the [scylla.git/docs](https://github.com/scylladb/scylla/tree/master/docs). The general principle on what can be found where is that documentation that is tightly related to the code itself can be found in [scylla.git/docs](https://github.com/scylladb/scylla/tree/master/docs) and more generic documentation can be found here on the wiki.
+Additional developer-oriented documentation can be found at [scylla.git/docs](https://github.com/scylladb/scylla/tree/master/docs). There is currently no clear definition of what goes where, so when looking for something be sure to check both.
 
 The seastar documentation can be found [here](http://docs.seastar.io/master/index.html).
 
