@@ -17,6 +17,7 @@ Developer documentation is split between this wiki and the [scylla.git/docs](htt
 **Contributing to Scylla**
 
 * [[Formatting and Sending Patches|Formatting-and-Sending-Patches]]
+* [scylla.git/HACKING.md](https://github.com/scylladb/scylla/blob/master/HACKING.md)
 
 **Developer Documentation**
 
