@@ -10,6 +10,10 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 
 * [Scylla Documentation](http://docs.scylladb.com/)
 
+**Developer Documentation**
+
+Developer documentation is split between this wiki and the [scylla.git/docs](https://github.com/scylladb/scylla/tree/master/docs). The general principle on what can be found where is that documentation that is tightly related to the code itself can be found in [scylla.git/docs](https://github.com/scylladb/scylla/tree/master/docs) and more generic documentation can be found here on the wiki.
+
 **Contributing to Scylla**
 
 * [[Formatting and Sending Patches|Formatting-and-Sending-Patches]]
