@@ -8,7 +8,7 @@
 **Fedora:**
 
 ```
-sudo dnf install Cython python-psutil python-yaml libev libev-devel
+sudo dnf install Cython python-psutil python-yaml libev libev-devel patchelf
 sudo pip install -I cassandra-driver==3.7.1
 ```
 
@@ -21,6 +21,9 @@ By `scylla-dir` here we mean the directory holding your clone of the Scylla git 
 * download scylla-tools-java (```git clone https://github.com/scylladb/scylla-tools-java.git```) anywhere, and compile it (```ant```)
 * create a resources directory `<scylla-dir>/resources`
 * create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
+* To use scylla built using the frozen toolchain (`tools/toolchain/dbuild`):
+  * collect all the required libraries to a directory (for example, see [dbuild_collect_so.sh](https://github.com/scylladb/scylla-dtest/blob/next/scripts/dbuild_collect_so.sh))
+  * export `SCYLLA_DBUILD_SO_DIR=<path/to/dynamic_libs>` in the environment.
 
 ### Usage
 
