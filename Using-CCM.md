@@ -23,7 +23,7 @@ By `scylla-dir` here we mean the directory holding your clone of the Scylla git 
 * create a soft link from scylla-tools-java diretory into resources `ln -s <scylla-tools-java-dir> <scylla-dir>/resources/cassandra`
 * To use scylla built using the frozen toolchain (`tools/toolchain/dbuild`):
   * collect all the required libraries to a directory (for example, see [dbuild_collect_so.sh](https://github.com/scylladb/scylla-dtest/blob/next/scripts/dbuild_collect_so.sh))
-  * export `SCYLLA_DBUILD_SO_DIR=<path/to/dynamic_libs>` in the environment.
+  * export `SCYLLA_DBUILD_SO_DIR=</absolute/path/to/dynamic_libs>` in the environment.
 
 ### Usage
 
