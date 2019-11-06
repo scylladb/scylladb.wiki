@@ -31,7 +31,7 @@ assigned a new task:
 
 Change the assignment:
 
-`UPDATE tasks set task_id = 2 WHERE employee_id = 1 IF task_id = 1`
+`UPDATE tasks set task_id = 2 WHERE employee_id = 1 IF task_id = 1;`
 
 Complete the task:
 
