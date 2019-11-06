@@ -6,6 +6,12 @@ Connect with cqlsh:
 
 `docker exec -it lwt cqlsh`
 
+Create and use a keyspace:
+
+`CREATE KEYSPACE lwt WITH replication = { 'class': 'SimpleStrategy', 'replication_factor': 1} and durable_writes=true;`
+
+`USE lwt;`
+
 Create a basic table with two columns: employee and task.
 
 `CREATE TABLE tasks (employee_id int, task_id int, primary key employee_id);`
