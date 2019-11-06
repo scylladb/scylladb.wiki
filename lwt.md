@@ -8,7 +8,7 @@ Connect with cqlsh:
 
 Create a basic table with two columns: employee and task.
 
-CREATE TABLE tasks (employee_id int, task_id int, primary key employee_id);
+`CREATE TABLE tasks (employee_id int, task_id int, primary key employee_id);`
 
 Try to assign a task to employee:
 
