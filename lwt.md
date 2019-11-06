@@ -1,7 +1,10 @@
 # Lightweight transactions quickstart
 Start the container:
 
-`docker run --name lwt  --hostname 127.0.0.3 -d scylladb/scylla-nightly:666.development-201910300121 --experimental 1`
+~`docker run --name lwt  --hostname 127.0.0.3 -d scylladb/scylla-nightly:666.development-201910300121 --experimental 1`~
+
+`docker run --name lwt  --hostname 127.0.0.3 -d amoskong/scylla:lwt --experimental 1`  
+(Note: Will update the image to scylladb/scylla-nightly:lwt later!)
 
 Connect with cqlsh:
 
