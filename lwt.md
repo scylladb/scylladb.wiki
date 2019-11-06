@@ -1,4 +1,4 @@
-Start the container && Connect with cqlsh.
+Start the container  && Connect with cqlsh.
 
 Create a basic table with two columns: employee and task.
 
