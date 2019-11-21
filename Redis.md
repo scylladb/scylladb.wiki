@@ -1,3 +1,16 @@
+#### Support Redis API for Scylla
+- Pull Request: https://github.com/scylladb/scylla/pull/5132 (Merged)
+- Unsolved comments:
+  - from Nadav: redis_transport_port_ssl has been token by other
+  - from Nadav: 
+  - from Nadav: 
+  - from Nadav: 
+  - from Nadav: 
+  - from Amos: get: fix return value when key doesn't exist
+  - from Amos: del: doesn't support to del multiple keys
+- Other issues:
+  - client_state parameter: redis/query_utils.cc:    return proxy.query(schema, make_lw_shared(std::move(cmd)), std::move(partition_ranges), read_consistency_level, {timeout, permit, `service::client_state::for_internal_calls()`}).then()
+
 #### Redis Subcommands Support:
 
 - Reference: https://redis.io/commands
