@@ -77,7 +77,7 @@
 |del     |supported |       |support delete multiple keys once |
 |discard     |       |             |       |
 |dump     |       |             |       |
-|echo     |       |             |       |
+|echo     |supported |             |       |
 |eval     |       |             |       |
 |evalsha     |       |             |       |
 |exec     |       |             |       |
@@ -140,7 +140,7 @@
 |module-unload     |       |             |       |
 |monitor     |       |             |       |
 |move     |       |             |       |
-|mset     |       |             |       |
+|mset     | supported |             |       |
 |msetnx     |       |             |       |
 |multi     |       |             |       |
 |object     |       |             |       |
