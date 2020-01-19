@@ -73,17 +73,19 @@ git config sendemail.smtpuser myemailaddr@gmail.com
 git config sendemail.smtpserverport 587
 ```
 
-You can find information on how to configure git to use Gmail here:
+You can find more details on how to configure git to use Gmail here:
 
 http://morefedora.blogspot.se/2009/02/configuring-git-send-email-to-use-gmail.html
 
-You can configure an ad-hoc Gmail password here:
+You need an application-specific password if you use 2FA on your account. 
+Without 2FA it is possible to work with LSA (less secure apps) enabled.
+You can generate an application-specific password and use that for git-send-email at:
 
-https://myaccount.google.com/apppasswords
+https://myaccount.google.com/apppasswords [[how](https://support.google.com/accounts/answer/185833)]
 
 After you sign in, select App ("Mail") and Device ("Other", followed by anything), then select "Generate".
 
-Copy the ad-hoc password and modify git configuration as follows:
+You can save SMTP password in your git configuration as follows:
 
 ```
 $ git config --global sendemail.smtppass "<password>"
