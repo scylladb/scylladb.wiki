@@ -32,13 +32,20 @@ Build seastar with heap profiler support:
 
 Then pass `--heaprof` to command line arguments of your seastar application to enable profiling.
 
-## Generating flamegraphs
+### Install FlameGraph
 
-Ensure you have flamegraph.pl tool on PATH:
+On recent Fedora versions FlameGraph is available from the system repositories:
 ```
+dnf install flamegraph.noarch
+```
+
+You can also use the git repository directly:
+```sh
 git clone https://github.com/brendangregg/FlameGraph.git
 export PATH=$PATH:`pwd`/FlameGraph
 ```
+
+## Generating flamegraphs
 
 Dump the profile of current shard using GDB:
 ```
