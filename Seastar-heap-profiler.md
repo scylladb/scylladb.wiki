@@ -1,4 +1,4 @@
-## Building faster `libunwind`
+## Building faster `libunwind` on older Fedora
 
 The default libunwind 8.0.1 which comes with Fedora 23 has a performance problem of calling sigprocmask on every context creation. There is a way to work it around.
 
