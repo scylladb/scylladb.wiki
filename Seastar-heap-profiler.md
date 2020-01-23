@@ -32,6 +32,13 @@ Build seastar with heap profiler support:
 
 Then pass `--heaprof` to command line arguments of your seastar application to enable profiling.
 
+If you want to profile only certain section of the code, enable profiling by calling:
+```c++
+seastar::memory::set_heap_profiling_enabled(true);
+//...
+seastar::memory::set_heap_profiling_enabled(false);
+```
+
 ### Install FlameGraph
 
 On recent Fedora versions FlameGraph is available from the system repositories:
