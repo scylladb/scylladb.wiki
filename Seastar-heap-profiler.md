@@ -65,3 +65,5 @@ Generate flamegraph from `heapprof.stacks`:
 ```sh
 $ flamegraph.pl --colors mem < heapprof.stacks > heapprof.svg
 ```
+
+Note that not all image viewer applications will make the svg zoomable. For best result use your browser to open it.
