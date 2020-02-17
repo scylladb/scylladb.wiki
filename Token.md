@@ -17,9 +17,11 @@ theoretically unlimited number of partition keys have to be mapped.
 
 Token is used to split a ring into multiple ranges. Each and every Cassandra node will be responsible for one range or multiple ranges, if vnode is disabled or enabled respectively. We will explain vnode shortly.
 
-For example, assume we have a ring with size 16 and the token range is [-8, -7, ..., 0, 1, ..., 7]. There are two nodes in a cluster. Node A has a token -8 and Node B has a token 0. In this case, Node A will be responsible for range [-8, 0) and Node B will be responsible for range [0, -8). The range [-8, 0) is easy to understand. It is from -8 to -1. How about range [0, -8)? It is from 0 to 7. If you draw a circle and place the numbers evenly on it. It is much easier to figure out the ranges.
+For example, assume we have a ring with size 16 and the token range is [-8, -7, ..., 0, 1, ..., 7]. There are two nodes in a cluster. Node A has a token -7 and Node B has a token 1. In this case, Node A will be responsible for range (1, -7] that is tokens [1, 2, 3, 4, 5, 6, 7, -8, -7] and Node B will be responsible for range (-7, 1] which corresponds to tokens [-6, -5, -4, -3, -2, -1, 0, 1].
 
-So the token range is defined as starting from the token assigned to a Node and walking the ring clockwise until next token assigned to another node is seen. 
+The token values in `system.peers` or `system.local` tables are the end value of the range.
+
+So the token range belonging to a node X is defined as starting from the token of the preceding node in the ring (exclusive) until the token of node X (inclusive).
 
 ## How are tokens assigned to a node
 
