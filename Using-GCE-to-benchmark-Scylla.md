@@ -7,7 +7,7 @@ This document will guide us through setting up a benchmark for a Scylla cluster 
 Creating a cluster to benchmark Scylla starts with a single instance, which we spin up through the `gcloud` CLI tool (or alternatively, through GCE's web interface). We'll create, in the current `gcloud` project and zone, a `n1-standard-4` instance with a local NVME disk, which is a reliable way to ensure good performance, and a small CentOS boot disk:
 
 ```
-gcloud compute instances create `whoami`-scylla-test-1 --machine-type=n1-standard-4 --boot-disk-auto-delete --boot-disk-size=10GB --boot-disk-type "pd-ssd" --local-ssd interface=NVME --image-project=centos-cloud --image-family=centos-7
+gcloud compute instances create `whoami`-scylla-test-1 --machine-type=n1-standard-4 --boot-disk-auto-delete --boot-disk-size=20GB --boot-disk-type "pd-ssd" --local-ssd interface=NVME --image-project=centos-cloud --image-family=centos-7
 ```
 
 Note that instances created with local disks cannot be stopped and then started again.
