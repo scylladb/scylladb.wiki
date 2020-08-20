@@ -31,7 +31,7 @@ tar xvfz scylla-unified-package-0.20200819.2e1499ee93f.tar.gz
 sudo scylla_setup --disks /dev/sdb
 ```
 
-4. Start scylla-server
+3. Start scylla-server
 
 ```
 sudo systemctl start scylla
@@ -56,7 +56,7 @@ Some setup you can do manually or you can ask the Administrator:
 - mount data disk
 - set /etc/fstab to mount data disk automatically
 
-4. Start scylla
+3. Start scylla
 
 ```
 cd ./install_root
