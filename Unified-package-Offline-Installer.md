@@ -69,6 +69,8 @@ cd ./install_root
 ./bin/scylla --options-file ./etc/scylla/scylla.yaml  --developer-mode 1 --workdir ./var/lib/scylla
 ```
 
+Stop scylla / scylla-jmx by `Ctrl + C`, or `kill $pid`
+
 ### Usage
 
 ```
@@ -100,6 +102,8 @@ Other services relay on systemd:
 
 ## Upgrade / Downgrade
 
+### Upgrade
+
 The unified package is based on binary package, it's not a RPM / DEB packages, so it doesn't to upgrade or downgrade by yum / apt.
 Currently only install.sh of scylla supports to upgrade
 
@@ -108,3 +112,7 @@ Currently only install.sh of scylla supports to upgrade
 ```
 
 install.sh of scylla-jmx and scylla-tools don't support to upgrade.
+
+### Downgrade
+
+Downgrade isn't supported by install.sh
