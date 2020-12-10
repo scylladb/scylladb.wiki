@@ -77,9 +77,9 @@ You can find more details on how to configure git to use Gmail here:
 
 http://morefedora.blogspot.se/2009/02/configuring-git-send-email-to-use-gmail.html
 
-You need an application-specific password if you use 2FA on your account. 
-Without 2FA it is possible to work with LSA (less secure apps) enabled.
-You can generate an application-specific password and use that for git-send-email at:
+Without 2FA on your Google account it is possible to work with LSA (less secure apps) enabled (Account settings -> Security -> Less Secure Apps).
+
+If you use 2FA on your account you need an application-specific password. You can generate an application-specific password and use that for git-send-email at: 
 
 https://myaccount.google.com/apppasswords [[how](https://support.google.com/accounts/answer/185833)]
 
