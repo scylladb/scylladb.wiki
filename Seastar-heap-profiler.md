@@ -30,7 +30,7 @@ Build seastar with heap profiler support:
 #define SEASTAR_HEAPPROF
 ```
 
-Then pass `--heaprof` to command line arguments of your seastar application to enable profiling.
+Then pass `--heapprof` to command line arguments of your seastar application to enable profiling.
 
 If you want to profile only certain section of the code, enable profiling by calling:
 ```c++
