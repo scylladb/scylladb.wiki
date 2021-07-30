@@ -16,6 +16,12 @@ $ flamegraph.pl out.folded > out.svg
 
 The tools `stackcollapse-perf.pl` and `flamegraph.pl` are from the [FlameGraph](https://github.com/brendangregg/FlameGraph) project.
 
+Cloning FlameGraph project:
+```
+git clone https://github.com/brendangregg/FlameGraph
+cd FlameGraph
+```
+
 *Note: `--call-graph` limits the size of collected stacks to 8kB. This may result in incomplete and mostly useless flamegraphs in some cases. Increasing that limit may help, e.g.: `perf record --call-graph dwarf,65000 <path to scylla>`.*
 
 Other tools
