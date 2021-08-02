@@ -15,6 +15,8 @@ Note that you need to enable remote jmx for the nodetool to connect to it:
 java -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=7199 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -jar target/scylla-mbean-1.0.jar
 ```
 
+In the service case, the configs are in /etc/sysconfig/scylla-jmx (you can enable the IP and remote connections to local service there - see SCYLLA_JMX_REMOTE and SCYLLA_API_ADDR )
+
 ## Setting API ip and port
 By default the the JMX would connect to a node on the localhost on port 10000.
 
