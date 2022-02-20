@@ -152,6 +152,10 @@ struct statistics {
   // It contains only one commit log position interval - [lower bound of commit log, upper bound of commit log].
 
   array<be32<int32_t>, commit_log_interval> commit_log_intervals;
+
+  // Versions MC and MD of SSTable 3.x format end here.
+
+  optional<UUID> originating_host_id; // 3_11_11 and later (ME format)
 }
 
 using clustering_bound = array<be32<int32_t>, clustering_column>;
