@@ -1,5 +1,7 @@
 ### Install
 
+**Warning: this tutorial was last updated in 2019. It is in some parts obsolete.**
+
 * Install requirements https://github.com/scylladb/scylla-ccm#requirements
 * Install an appropriate version of the Cassandra Python driver. Currently, too old or too new versions will not work correctly, so install specifically version 3.7.1: To do this, first remove your distribution's version, if any (`rpm -e python-cassandra-driver`) and then install version 3.7.1 with ```pip install -I cassandra-driver==3.7.1```.
   The first step (removing your distribution's version) is important, so that when you upgrade your distribution, it doesn't revert you to the wrong version of the package.
