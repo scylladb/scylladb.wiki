@@ -9,6 +9,7 @@ For new releases check Scylla [blog](http://www.scylladb.com/blog/tags/#release)
 **User Documentation**
 
 * [Scylla Documentation](http://docs.scylladb.com/)
+* [[Glossary]]
 
 **Developer Documentation**
 
