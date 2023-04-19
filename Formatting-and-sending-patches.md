@@ -15,6 +15,11 @@ Also configure git to detect renames and copies to make ``git format-patch`` out
 ```
 git config --global diff.renames copies
 ```
+Additionally configure git to order the files in the patch according to our conventions (headers first):
+Run (in your repo):
+```
+git config diff.orderFile .gitorderfile
+```
 An example .gitorderfile is like follows:
 ```
 *.py
@@ -28,11 +33,6 @@ An example .gitorderfile is like follows:
 *
 ```
 
-Additionally configure git to order the files in the patch according to our conventions (headers first):
-Run (in your repo):
-```
-git config diff.orderFile .gitorderfile
-```
 
 ## Commiting your changes
 
