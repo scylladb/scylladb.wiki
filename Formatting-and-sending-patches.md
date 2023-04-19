@@ -15,6 +15,18 @@ Also configure git to detect renames and copies to make ``git format-patch`` out
 ```
 git config --global diff.renames copies
 ```
+An example .gitorderfile is like follows:
+```
+*.py
+*.txt
+*.g
+*.rl
+*.h
+*.hh
+*.c
+*.cc
+*
+```
 
 Additionally configure git to order the files in the patch according to our conventions (headers first):
 Run (in your repo):
