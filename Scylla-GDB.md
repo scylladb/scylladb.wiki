@@ -1,1 +1,1 @@
-There is a comprehensive guide on how to use GDB in [scylla.git/docs/guides/debugging.md](https://github.com/scylladb/scylla/blob/master/docs/guides/debugging.md).
+There is a comprehensive guide on how to use GDB in [scylla.git/docs/guides/debugging.md](https://github.com/scylladb/scylla/blob/master/docs/dev/debugging.md).
